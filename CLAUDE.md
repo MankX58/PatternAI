@@ -4,15 +4,21 @@ Herramienta para modistas y talleres: encontrar o personalizar un patrón y gene
 Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de producto de una fase hasta que la usuaria apruebe el plan de esa fase.**
 
 ## Estado
-- Fase 0 (auditoría + plan): hecha. Plan revisión 2 aprobado para la Fase 1.
-- **Fase 1, subfases 1a + 1b: hechas** (rama `fase-1`). **Punto de control de 1b: esperando la revisión de la usuaria. No empezar 1c hasta que ella lo diga.**
-  - 1a: limpieza del prototipo, TS estricto, ESLint con typescript-eslint, Vitest, Playwright (móvil y escritorio), `check:secrets`, CI.
-  - 1b: export fiel por parche OOXML en `src/lib/xlsx-patch/` (celdas, cuadro de texto, imágenes, hojas extra). El mapping del formato está en `formato-taller.ts`. Hay 20 tests en `tests/xlsx-patch/`.
-  - Ronda 2 de correcciones de la usuaria (aplicada): metadatos sin datos personales (autor = `fill.author`, sin absPath, `<si>` huérfanos vaciados), plantilla rehecha desde una ficha real, holgura de imágenes del 5 % por lado, zip sin carpetas, `app.xml` con las hojas reales, totales con fórmulas, aviso de Google Sheets (`compat.ts`), informe de desbordes (`scripts/overflow-report.ts`).
-  - La usuaria revisó en LibreOffice; Excel 16 local verificado en la ronda 1.
-- Decisiones: Vercel ya tiene proyecto. **Gemini en tier gratuito** → no se envían medidas, fotos ni nombres de clientas; el importador envía solo estructura. Las cuotas son por proyecto: rotar keys del mismo proyecto no suma cuota. Las skills de terceros no se versionan.
+- Fase 0 (auditoría + plan): hecha. Plan revisión 2 aprobado.
+- **Fase 1** en la rama `fase-1`, publicada en GitHub. Con cada push corren el CI y un preview de Vercel.
+  - **1a + 1b: aprobadas por la usuaria.** Export fiel por parche OOXML (`src/lib/xlsx-patch/`); la plantilla de la app es una ficha real anonimizada (`tests/fixtures/formato-taller.xlsx`, ver `scripts/make-fixture.ts`).
+  - **1c (backend y datos): hecha, esperando la revisión de la usuaria. No empezar 1d + 1e hasta que ella lo diga.**
+    - `server/`: esquema Drizzle, Neon (Pool WebSocket), Better Auth con Google, `requireUser()`, `parseJson()` con zod, rate limit en Postgres, `/api/health`, `/api/health/ai` y `/api/brand`.
+    - `api/index.ts`: única función de Vercel. Tests de API con PGlite en `tests/server/`.
+    - **Falta configuración de la usuaria** (no se piden keys en el chat): base Neon, variables en Vercel (ver `.env.example`), cliente OAuth de Google con su URI de redirección, y aplicar la migración (`npm run db:migrate`).
+  - CI: lint, tipos, tests, build, secretos, openpyxl y Playwright en verde. **La captura de LibreOffice no tiene referencia todavía**: hay que bajar el artefacto `capturas-libreoffice`, revisarlo y guardarlo en `tests/visual/`.
+- Decisiones:
+  - Vercel ya tiene proyecto.
+  - **Gemini en tier gratuito**: no se envían medidas, fotos ni nombres de clientas, y el importador envía solo estructura.
+  - Las cuotas de Gemini son por proyecto, así que rotar keys del mismo proyecto no suma cuota.
+  - Las skills de terceros no se versionan.
 - Pendientes de la usuaria: H9 (XXXL: ¿error o 4XL?) y si hay otras usuarias en Auth0. Mientras tanto aplica PLAN.md §10.
-- Siguiente sesión: **1c** (PLAN.md §7.1), después 1d + 1e. Una subfase por sesión; actualizar este bloque al cerrar cada una.
+- Siguiente sesión: **1d + 1e** (PLAN.md §7.1). Para 1e falta el servidor de la API en `npm run dev` (hoy la API solo corre en Vercel y en los tests) y el helper de sesión para E2E (solo con `NODE_ENV=test`).
 - El prototipo v1 (`src/*.jsx`) sigue en pie y se reemplaza por partes.
 
 ## Comandos
@@ -22,7 +28,14 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
 - `node scripts/overflow-report.ts <xlsx…>`: tabla de celdas del mapping donde el texto no cabe (mismo criterio que el aviso del exportador).
 - `python scripts/verify-xlsx.py <xlsx…>`: relectura con openpyxl.
 - `node scripts/render-compare.mjs tmp/export/*.xlsx`: LibreOffice → PDF → PNG comparado con `tests/visual/` (tolerancia 1 %). `UPDATE_BASELINE=1` regenera las referencias. Solo corre en CI (LibreOffice 24.2 fijado por la imagen ubuntu-24.04). Las referencias se crean con la primera captura aprobada del artefacto `capturas-libreoffice`.
-- Previstos: `npm run db:generate` / `db:migrate` (Drizzle), `npm run catalog`.
+- `npm run db:generate`: crea la migración SQL desde `server/db/schema.ts`, sin conexión. `npm run db:migrate` la aplica en la base de `DATABASE_URL`, que lee de `.env.local`.
+- Previsto: `npm run catalog`.
+
+## Notas técnicas del backend (1c)
+- Toda ruta nueva va en `server/app.ts` (no crear más archivos en `api/`). Con datos: `requireUser()` → `consume()` (si escribe) → `parseJson(req, esquemaZod)` → consulta con `eq(tabla.ownerId, user.id)`.
+- Las variables de entorno se validan por grupo y bajo demanda (`server/env.ts`). Los errores dan los nombres de las variables, nunca sus valores.
+- Neon usa `Pool` (WebSocket) porque Better Auth necesita transacciones y el driver HTTP no las tiene.
+- Una sola marca por usuaria (índice único en `brand.owner_id`, con upsert).
 
 ## Notas técnicas del export (1b)
 - Imágenes con `oneCellAnchor` + `xdr:ext` absoluto (la proporción no depende de las columnas). Los medios nuevos se llaman `imageN.ext`, porque ExcelJS ignora nombres con `_`.

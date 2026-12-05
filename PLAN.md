@@ -291,6 +291,8 @@ El flujo completo de aceptación (brief → preset → medidas → ficha → PDF
 
 **1c. Backend y datos**
 - Neon + Drizzle (tablas `user/session/account/verification`, `brand`, `sheet`, `sheet_version`, `sheet_template`, `favorite`, `rate_limit`).
+  - ✅ Hecho. Driver de Neon por WebSocket (`Pool`, `drizzle-orm/neon-serverless`) porque el driver HTTP no tiene transacciones y Better Auth las usa. Tests con PGlite y las mismas migraciones (`drizzle/`). `favorite.preset_id` y `sheet` todavía sin FK a `preset`/`project` (llegan en sus fases).
+  - API en **una sola función** (`api/index.ts` + router en `server/app.ts`, rewrite `/api/:path*` en `vercel.json`), como recomienda Vercel. El rate limit es de ventana fija por ahora.
 - Better Auth con Google.
 - `requireUser()`, zod y rate limit.
 - `/api/health` y `/api/health/ai`.
