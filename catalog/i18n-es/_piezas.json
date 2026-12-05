@@ -125,5 +125,20 @@
   "cutUndercollarSmaller": "Corta el bajocuello un poquito más pequeño",
   "flatFelledSeamAllowance": "Margen de costura francesa plana",
   "flbFacingSide": "Límite vista/forro: lado de la vista",
-  "flbLiningSide": "Límite vista/forro: lado del forro"
+  "flbLiningSide": "Límite vista/forro: lado del forro",
+  "collarstand": "Pie de cuello",
+  "undercollar": "Bajo cuello",
+  "fold": "Doblez",
+  "vent": "Abertura",
+  "pocketback": "Bolsillo trasero",
+  "top": "Arriba",
+  "bottom": "Abajo",
+  "gather": "Fruncir",
+  "loop": "Presilla",
+  "shoulder": "Hombro",
+  "seam": "Costura",
+  "hem": "Ruedo",
+  "head": "Cabeza",
+  "arm": "Brazo",
+  "side": "Costado"
 }

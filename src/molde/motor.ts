@@ -187,6 +187,8 @@ export function traducirSvg(svg: string, slug: string, dic: Diccionario): string
     if (DIAS.test(s)) s = new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }) + ' '
     else if (s.includes('( ephemeral )')) s = s.replace(' ( ephemeral )', '') // sin cuenta de FreeSewing: no aplica
     // Claves sueltas sin espacio de nombres (`foldHere`, `collarStand`): se buscan como las del diseño.
+    // El título de cada pieza lleva su nombre corto en inglés (`front`, `side`).
+    else if (/^[a-z]+$/.test(s.trim()) && (dic.es.p?.[s.trim()] ?? dic.piezas[s.trim()])) s = texto(slug, s.trim())
     // A veces van rellenas con &#160; (texto a lo largo de una línea).
     else if (/(^|[\s;])[a-z]+[A-Z_][A-Za-z_]*(?=[\s&]|$)/.test(s)) s = s.replace(/(^|[\s;])([a-z]+[A-Z_][A-Za-z_]*)(?=[\s&]|$)/g, (_, a: string, k: string) => a + texto(slug, k))
     else if (/[a-z-]+:[A-Za-z0-9.]+/.test(s)) {

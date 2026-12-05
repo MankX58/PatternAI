@@ -44,6 +44,7 @@ describe('motor del molde', () => {
       expect(r.ancho, s).toBeGreaterThan(10)
       expect(r.svg, s).not.toMatch(new RegExp(`>[^<]*\\b(${s}|plugin-annotations):[A-Za-z]`))
       expect(r.svg, s).toContain('xml:lang="es"')
+      expect([...r.svg.matchAll(/<tspan[^>]*>\s*([a-z]+)\s*<\/tspan>/g)].map((m) => m[1]), `${s}: nombres cortos sin traducir`).toEqual([])
       expect([...r.svg.matchAll(/<tspan[^>]*>[^<]*?(?:^|[\s;>])([a-z]+[A-Z][A-Za-z]*)(?=[\s&<])/g)].map((m) => m[1]), s).toEqual([])
       // Cada pieza tiene su caja dentro del molde (sirve para imprimirla entera) y su nombre en español.
       expect(r.piezas.length, s).toBeGreaterThan(0)

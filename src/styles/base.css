@@ -368,25 +368,181 @@ a.pieza:hover { filter: brightness(0.97); }
 .pestanas { display: flex; gap: var(--sp-2); border-bottom: 1px solid var(--borde); margin: var(--sp-4) 0; }
 .pestanas a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sp-3); color: var(--texto-suave); text-decoration: none; border-bottom: 3px solid transparent; font-weight: 600; }
 .pestanas a[aria-current='page'] { color: var(--texto); border-bottom-color: var(--acento); }
-/* Molde: controles a un lado y el papel al otro; en móvil, uno debajo del otro. */
+/* ── Molde ───────────────────────────────────────────────────────────
+   Pasos a la izquierda sobre una cinta métrica (1 cm = 8 px, como el tapete); la mesa con el papel a la derecha. */
 .molde { display: grid; gap: var(--sp-4); }
-@media (min-width: 960px) { .molde { grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); align-items: start; } }
-.molde-controles { display: grid; gap: var(--sp-3); }
-.grupo-molde { border: 1px solid var(--borde); border-radius: var(--radio); padding: var(--sp-2) var(--sp-3); }
+@media (min-width: 960px) {
+  .molde { grid-template-columns: minmax(320px, 410px) minmax(0, 1fr); align-items: start; }
+  .molde-visor { position: sticky; top: var(--sp-3); }
+}
+.pasos-molde {
+  --cinta: 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 calc(var(--cinta) + 30px);
+  position: relative;
+  display: grid;
+  gap: var(--sp-4);
+}
+/* La cinta: kraft con una raya cada centímetro y una más larga cada cinco. */
+.pasos-molde::before {
+  content: '';
+  position: absolute;
+  inset: 4px auto 0 8px;
+  width: var(--cinta);
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(to bottom, var(--pieza-costura) 0 1.5px, transparent 1.5px calc(var(--cm) * 5)) left / 100% 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--pieza-costura) 0 1px, transparent 1px var(--cm)) left / 45% 100% no-repeat,
+    var(--pieza);
+  transform-origin: top;
+  animation: desenrollar 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes desenrollar { from { transform: scaleY(0); } }
+.paso { position: relative; display: grid; gap: var(--sp-2); animation: subir 0.45s calc(var(--i) * 90ms + 150ms) both; }
+.paso > .nota { margin: 0; }
+.paso-titulo { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--t-l); margin: 0; }
+.paso-n {
+  position: absolute;
+  left: calc(-1 * (var(--cinta) + 30px) + 2px);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--brand-primario);
+  color: var(--brand-primario-texto);
+  font: 600 var(--t-m) / 1 var(--f-display);
+  box-shadow: 0 0 0 3px var(--fondo);
+}
+.como-armar { font-size: var(--t-m); margin: var(--sp-2) 0 0; }
+
+/* Radios con forma de botón: el input queda encima, invisible, y el span se pinta. */
+.segmentado, .tallas-letras, .papeles { border: 0; margin: 0; padding: 0; min-width: 0; }
+.segmentado label, .tallas-letras label, .papeles label { position: relative; cursor: pointer; }
+.segmentado input, .tallas-letras input, .papeles input { position: absolute; inset: 0; z-index: 1; opacity: 0; margin: 0; cursor: pointer; }
+.segmentado { display: inline-flex; border: 1px solid var(--borde); border-radius: 999px; padding: 3px; background: var(--superficie); justify-self: start; }
+.segmentado span { display: inline-flex; align-items: center; min-height: 38px; padding: 0 var(--sp-3); border-radius: 999px; font-weight: 600; color: var(--texto-suave); transition: background 0.2s, color 0.2s; }
+.segmentado input:checked + span { background: var(--brand-primario); color: var(--brand-primario-texto); }
+.tallas-letras { display: flex; flex-wrap: wrap; gap: 6px; }
+.tallas-letras span {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--toque);
+  min-height: var(--toque);
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  font: 600 var(--t-m) / 1 var(--f-medida);
+  transition: transform 0.15s, background 0.2s, border-color 0.2s, color 0.2s;
+}
+.tallas-letras label:hover span { border-color: var(--brand-primario); transform: translateY(-2px); }
+.tallas-letras input:checked + span { background: var(--brand-primario); border-color: var(--brand-primario); color: var(--brand-primario-texto); animation: pop 0.25s; }
+.tallas-letras:not(.margenes) { display: grid; grid-template-columns: repeat(7, minmax(var(--toque), 1fr)); }
+.tallas-letras label { display: grid; }
+@media (max-width: 480px) { .tallas-letras:not(.margenes) { grid-template-columns: repeat(4, 1fr); } }
+.margenes span { font-family: var(--f-ui); font-size: var(--t-s); }
+.segmentado input:focus-visible + span, .tallas-letras input:focus-visible + span, .papeles input:focus-visible ~ strong { outline: 3px solid var(--foco); outline-offset: 2px; }
+@keyframes pop { 50% { transform: scale(1.12); } }
+
+/* Las medidas de la talla, impresas sobre un trozo de cinta. */
+.cinta-medidas {
+  margin: 0;
+  padding: 10px var(--sp-3) var(--sp-2);
+  background:
+    repeating-linear-gradient(90deg, var(--pieza-costura) 0 1px, transparent 1px var(--cm)) top / 100% 6px no-repeat,
+    var(--pieza);
+  color: var(--pieza-texto);
+  border-radius: 3px;
+  font-size: var(--t-s);
+}
+
+.grupo-molde { border: 1px solid var(--borde); border-radius: var(--radio); padding: 0 var(--sp-3); background: var(--superficie); transition: border-color 0.2s; }
+.grupo-molde[open] { border-color: var(--brand-primario); }
 .grupo-molde > summary, .grupo-molde > legend { min-height: 44px; display: flex; align-items: center; gap: var(--sp-2); font-weight: 600; cursor: pointer; }
-.rejilla-campos { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); padding-bottom: var(--sp-2); }
+.grupo-molde > summary::after { content: '+'; margin-left: auto; font: 400 var(--t-l) / 1 var(--f-medida); transition: transform 0.2s; }
+.grupo-molde[open] > summary::after { transform: rotate(45deg); }
+.grupo-molde > summary::-webkit-details-marker { display: none; }
+.grupo-molde > summary { list-style: none; }
+.contador { color: var(--texto-suave); font-size: var(--t-xs); }
+.cambios { font-size: var(--t-xs); padding: 2px var(--sp-2); border-radius: 999px; background: var(--pieza); color: var(--pieza-texto); }
+details[open] > :not(summary) { animation: subir 0.25s both; }
+.rejilla-campos { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); padding-bottom: var(--sp-3); }
 .campo-check { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; }
-.campo-check input { width: 22px; height: 22px; }
-.campo-rango input { width: 100%; min-height: 44px; }
+.campo-check input { width: 22px; height: 22px; accent-color: var(--brand-primario); }
+.campo-rango input { width: 100%; min-height: 44px; accent-color: var(--brand-primario); }
+
+/* Papel: tarjetas con la silueta de la hoja (carta, A4 o rollo de plotter). */
+.papeles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+.papeles label {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: var(--sp-3) var(--sp-1) var(--sp-2);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.papeles label:hover { transform: translateY(-2px); }
+.papeles label:has(input:checked) { border-color: var(--brand-primario); box-shadow: inset 0 0 0 1px var(--brand-primario); }
+.papeles small { color: var(--texto-suave); font-size: var(--t-xs); }
+.papel-hoja { display: block; width: 26px; height: 34px; margin-bottom: var(--sp-1); border: 1.5px solid currentColor; background: #fff; transition: transform 0.25s; }
+.papel-hoja[data-papel='a4'] { height: 37px; }
+.papel-hoja[data-papel='plotter'] { width: 40px; height: 34px; border-radius: 0 0 0 0; box-shadow: inset 0 -6px 0 -3px var(--borde); }
+.papeles label:has(input:checked) .papel-hoja { transform: rotate(-6deg); }
+.armar { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); counter-reset: armar; }
+.armar li { display: grid; grid-template-columns: 56px 1fr; gap: var(--sp-3); align-items: center; font-size: var(--t-s); color: var(--texto-suave); }
+.armar svg { color: var(--texto); }
+
+/* Visor: el papel blanco sobre la mesa de corte. */
 .molde-visor { min-width: 0; }
-.molde-barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); }
-.molde-lienzo { overflow: auto; max-height: 80vh; background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: var(--sp-2); }
-.molde-lienzo img { display: block; max-width: none; }
-@media (max-width: 959px) { .molde-visor { order: -1; } .molde-lienzo { max-height: 60vh; } }
-/* Escalado (tallas superpuestas) y salida del molde. */
+.molde-barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.molde-mesa { overflow: auto; max-height: 78vh; padding: var(--sp-4); border-radius: var(--radio); }
+.molde-papel { display: block; max-width: none; margin: 0 auto; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 10px 24px -8px rgb(0 0 0 / 0.45); animation: posar 0.35s ease-out; }
+@keyframes posar { from { opacity: 0.35; transform: translateY(4px) scale(0.995); } }
+@media (max-width: 959px) { .molde-visor { order: -1; } .molde-mesa { max-height: 60vh; padding: var(--sp-3); } }
+.piezas-titulo { font-size: var(--t-m); margin: var(--sp-3) 0 var(--sp-2); }
+.piezas-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); counter-reset: pieza; }
+.piezas-lista li { counter-increment: pieza; display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-1); border-radius: 999px; background: var(--pieza); color: var(--pieza-texto); font-size: var(--t-s); }
+.piezas-lista li::before { content: counter(pieza); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--pieza-texto); color: var(--pieza); font: 600 var(--t-xs) / 1 var(--f-medida); }
+
+/* Aguja que cose: una puntada corre mientras se dibuja el molde o se arma el PDF. */
+.costura { position: relative; height: 10px; margin: var(--sp-1) 0; opacity: 0; transition: opacity 0.2s; overflow: hidden; }
+.costura[data-activa] { opacity: 1; }
+.costura::before {
+  content: '';
+  position: absolute;
+  inset: 4px 0 auto;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--acento) 0 8px, transparent 8px 14px);
+  animation: puntada 0.6s linear infinite;
+}
+.aguja { position: absolute; top: 1px; left: 0; width: 26px; height: 8px; border-radius: 0 50% 50% 0; background: linear-gradient(90deg, transparent 0 3px, var(--texto-suave) 3px); animation: coser 1.2s ease-in-out infinite alternate; }
+@keyframes puntada { to { background-position: 14px 0; } }
+@keyframes coser { from { transform: translateX(0); } to { transform: translateX(calc(100cqw - 26px)); } }
+.costura { container-type: inline-size; }
+
+/* Escalado (tallas superpuestas). */
 .chips-tallas { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .chip-talla { border: 1px solid var(--borde); border-radius: var(--radio); padding: 0 var(--sp-2); }
 .leyenda-tallas { list-style: none; padding: 0; margin: 0 0 var(--sp-2); display: flex; flex-wrap: wrap; gap: var(--sp-3); }
 .leyenda-tallas span { display: inline-block; width: 24px; height: 6px; margin-right: var(--sp-1); vertical-align: middle; }
-.molde-salida { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3); margin-bottom: var(--sp-3); }
-.molde-salida .campo { min-width: 200px; }
+
+/* ── Movimiento en todo el sitio ─────────────────────────────────────
+   Una entrada al cargar cada página y respuestas a lo que hace la usuaria. Todo se apaga con prefers-reduced-motion. */
+@keyframes subir { from { opacity: 0; transform: translateY(10px); } }
+.pagina > * { animation: subir 0.4s both; }
+.lista-presets > li { animation: subir 0.45s calc(min(var(--i, 0), 12) * 45ms) both; }
+.lamina { transition: transform 0.25s, box-shadow 0.25s; }
+.preset:hover .lamina, .preset:focus-visible .lamina { transform: translateY(-4px) rotate(-0.6deg); box-shadow: 0 12px 22px -12px rgb(0 0 0 / 0.45); }
+/* La etiqueta se mece desde su ojal. */
+.btn-etiqueta { transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), filter 0.2s; transform-origin: 15px 50%; }
+.btn-etiqueta:hover:not(:disabled) { transform: rotate(-3deg); }
+.btn-etiqueta:active:not(:disabled) { transform: rotate(1deg) scale(0.98); }
+.chip { transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s; }
+.chip:active { transform: scale(0.96); }
+.pestanas a { transition: color 0.2s, border-color 0.25s; }
+.pestanas a:hover { color: var(--texto); border-bottom-color: var(--borde); }

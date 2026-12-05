@@ -19,7 +19,7 @@ test('ver y ajustar el molde de un preset', async ({ page }) => {
   const antes = await papel(page)
 
   // Talla más grande → molde más grande.
-  await page.getByRole('combobox', { name: 'Talla', exact: true }).selectOption('dama-3XL')
+  await page.getByRole('radio', { name: '3XL', exact: true }).check()
   await expect.poll(() => papel(page).then((p) => p.ancho)).toBeGreaterThan(antes.ancho)
 
   // Opción en español: más largo.
@@ -29,15 +29,15 @@ test('ver y ajustar el molde de un preset', async ({ page }) => {
   await expect.poll(() => papel(page).then((p) => p.alto)).toBeGreaterThan(conTalla.alto)
 
   // Medida propia: el resumen lo cuenta y se puede volver a la talla.
-  await page.getByText('Medidas', { exact: true }).click()
+  await page.getByText('Usar medidas de una clienta', { exact: true }).click()
   await page.getByLabel(/Contorno de pecho/).fill('120')
-  await expect(page.getByText('Medidas (1 cambiada)')).toBeVisible()
+  await expect(page.locator('summary', { hasText: 'Medidas de clienta (1 cambiada)' })).toBeVisible()
   await page.getByRole('button', { name: 'Volver a las medidas de la talla' }).click()
-  await expect(page.getByText('Medidas', { exact: true })).toBeVisible()
+  await expect(page.getByText('Usar medidas de una clienta', { exact: true })).toBeVisible()
 
   // Sin margen de costura cambia el dibujo.
   const src = await molde.getAttribute('src')
-  await page.getByLabel('Incluir margen de costura').uncheck()
+  await page.getByRole('radio', { name: 'Sin margen' }).check()
   await expect.poll(() => molde.getAttribute('src')).not.toBe(src)
 
   await page.getByRole('link', { name: 'Ficha y plano' }).click()
@@ -64,8 +64,9 @@ test('PDF por piezas a escala en carta o A4 (y plotter), descargar el SVG y supe
     const a = await d
     return { nombre: a.suggestedFilename(), pdf: await (await a.createReadStream()).toArray().then((c) => Buffer.concat(c).toString('latin1')) }
   }
-  await page.getByLabel('Papel').selectOption('a4')
-  const paginas = Number(/PDF de (\d+) páginas/.exec((await page.getByText(/^PDF de \d+ páginas/).textContent()) ?? '')?.[1])
+  const a4radio = page.getByRole('radio', { name: /^A4/ })
+  await a4radio.check()
+  const paginas = Number(/(\d+) páginas/.exec((await page.locator('.papeles label', { has: a4radio }).textContent()) ?? '')?.[1])
   const a4 = await bajarPdf()
   expect(a4.nombre).toBe('aaron-M-a4.pdf')
   expect(a4.pdf.startsWith('%PDF-1.4')).toBe(true)
@@ -73,8 +74,8 @@ test('PDF por piezas a escala en carta o A4 (y plotter), descargar el SVG y supe
   // Cada página tiene el tamaño de A4 (vertical u horizontal): la escala la fija el archivo, no el navegador.
   for (const [, w, h] of a4.pdf.matchAll(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g)) expect([w, h].sort()).toEqual(['595.276', '841.89'])
 
-  await page.getByLabel('Papel').selectOption('plotter')
-  await expect(page.getByText(/PDF de 1 hoja de \d+ × \d+ cm/)).toBeVisible()
+  await page.getByRole('radio', { name: /^Plotter/ }).check()
+  await expect(page.getByText(/^1 hoja de \d+ × \d+ cm$/)).toBeVisible()
   const plotter = await bajarPdf()
   expect(plotter.nombre).toBe('aaron-M-plotter.pdf')
   expect(plotter.pdf.match(/\/Type \/Page\b/g)).toHaveLength(1)
@@ -86,7 +87,7 @@ test('PDF por piezas a escala en carta o A4 (y plotter), descargar el SVG y supe
   const svg = await (await archivo.createReadStream()).toArray().then((c) => Buffer.concat(c).toString('utf8'))
   expect(svg).toMatch(/width="[\d.]+mm"/)
 
-  await page.getByLabel('Superponer varias tallas').check()
+  await page.getByLabel('Ver varias tallas a la vez (escalado)').check()
   await page.getByRole('group', { name: 'Tallas que se superponen' }).getByLabel('S', { exact: true }).check()
   await page.getByRole('group', { name: 'Tallas que se superponen' }).getByLabel('XL', { exact: true }).check()
   await expect(page.getByRole('list', { name: 'Colores de las tallas' }).getByRole('listitem')).toHaveText(['M', 'S', 'XL'])

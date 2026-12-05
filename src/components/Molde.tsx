@@ -1,6 +1,6 @@
-// Molde en pantalla: talla de muestra o medidas propias, opciones del diseño, margen de costura y zoom.
+// Molde en pantalla, guiado en 4 pasos (talla → estilo → margen → imprimir) junto a la mesa de corte.
 // El dibujo lo hace un Web Worker (useMolde); aquí solo están los controles y el visor.
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MEDIDAS } from '../../catalog/es.ts'
 import type { Preset } from '../catalog/buscar.ts'
@@ -10,6 +10,7 @@ import { pdfMolde } from '../molde/pdfMolde.ts'
 import { TALLAS, rotulo, tallaPorDefecto } from '../molde/tallas.ts'
 import { useMolde } from '../molde/useMolde.ts'
 
+const MARGENES = [0, 0.6, 1, 1.5, 2] // cm
 const PX_MM = 96 / 25.4 // 100 % = tamaño real en pantalla (aproximado: depende del monitor)
 const GRUPOS = ['fit', 'style', 'length', 'collar', 'closure', 'sleevecap', 'armhole', 'cuffs', 'pockets', 'frontPockets', 'backPockets', 'darts', 'elastic', 'construction', 'advanced']
 
@@ -18,8 +19,7 @@ export default function Molde({ preset }: { preset: Preset }) {
   const [tallaId, setTallaId] = useState(() => tallaPorDefecto(preset.publico))
   const [propias, setPropias] = useState<Record<string, number>>({}) // mm; solo en esta pantalla, no se guardan
   const [opciones, setOpciones] = useState<Record<string, ValorOpcion>>({})
-  const [conMargen, setConMargen] = useState(true)
-  const [margenCm, setMargenCm] = useState(1)
+  const [margenCm, setMargenCm] = useState(1) // 0 = sin margen
   const [zoom, setZoom] = useState<number | 'ajustar'>('ajustar')
   const [papel, setPapel] = useState<Papel>('carta')
   const [armando, setArmando] = useState<'' | 'si' | 'error'>('')
@@ -48,10 +48,10 @@ export default function Molde({ preset }: { preset: Preset }) {
     () => ({
       measurements: medidas,
       options: opciones,
-      sa: conMargen ? Math.round(margenCm * 10) : 0,
+      sa: Math.round(margenCm * 10),
       ...(superpuestas.length > 1 && { tallas: superpuestas.map((x) => ({ nombre: x.letra, medidas: x.medidas })) }),
     }),
-    [medidas, opciones, conMargen, margenCm, superpuestas],
+    [medidas, opciones, margenCm, superpuestas],
   )
   const { cargando, resultado, error } = useMolde(preset.slug, ajustes)
 
@@ -75,7 +75,7 @@ export default function Molde({ preset }: { preset: Preset }) {
     try {
       const blob = await pdfMolde(resultado.svg, resultado.ancho, resultado.alto, resultado.piezas, papel, {
         titulo: t('molde.tituloImpresion', { nombre: preset.nombre, talla: tallaTexto }),
-        detalles: [t('molde.detalleMargen', { margen: conMargen ? t('molde.margenCm', { cm: margenCm }) : t('molde.sinMargen') }), preset.attribution],
+        detalles: [t('molde.detalleMargen', { margen: margenCm ? t('molde.margenCm', { cm: String(margenCm).replace('.', ',') }) : t('molde.sinMargen') }), preset.attribution],
         ...(superpuestas.length > 1 && { leyenda: superpuestas.map((x, i) => ({ nombre: x.letra, color: COLORES_TALLAS[i] ?? '#000' })) }),
         prueba: t('molde.prueba'),
         instrucciones: t('molde.instrucciones', { returnObjects: true }) as string[],
@@ -98,7 +98,9 @@ export default function Molde({ preset }: { preset: Preset }) {
       setArmando('error')
     }
   }
-  const paginasPdf = resultado && papel !== 'plotter' ? planificar(resultado.piezas, resultado.ancho, resultado.alto, papel).length + 1 : 1
+  const paginas = (p: Papel) => (resultado ? planificar(resultado.piezas, resultado.ancho, resultado.alto, p).length + (p === 'plotter' ? 0 : 1) : 0)
+  const cambiosGrupo = (ops: OpcionMeta[]) => ops.filter((o) => o.nombre in opciones && opciones[o.nombre] !== o.dflt).length
+  const ocupado = cargando || armando === 'si'
 
   const control = (o: OpcionMeta) => {
     const v = opciones[o.nombre] ?? o.dflt
@@ -148,76 +150,140 @@ export default function Molde({ preset }: { preset: Preset }) {
     )
   }
 
+  const paso = (n: number, titulo: string, nota: string, cuerpo: ReactNode) => (
+    <li className="paso" style={{ '--i': n } as CSSProperties}>
+      <h2 className="paso-titulo"><span className="paso-n" aria-hidden="true">{n}</span>{titulo}</h2>
+      <p className="nota">{nota}</p>
+      {cuerpo}
+    </li>
+  )
+
   return (
     <div className="molde">
-      <div className="molde-controles">
-        <label className="campo">
-          <span>{t('molde.talla')}</span>
-          <select value={tallaId} onChange={(e) => { setTallaId(e.target.value); setPropias({}) }}>
-            {(['dama', 'caballero'] as const).map((g) => (
-              <optgroup key={g} label={t(`molde.${g}`)}>
-                {TALLAS.filter((x) => x.grupo === g).map((x) => (
-                  <option key={x.id} value={x.id}>{`${x.letra} · ${t(g === 'dama' ? 'molde.rotuloDama' : 'molde.rotuloCaballero', rotulo(x))}`}</option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-        </label>
-        <p className="nota">{t('molde.tallasNota')}</p>
-
-        <fieldset className="grupo-molde">
-          <legend>{t('molde.superponer')}</legend>
-          <label className="campo campo-check">
-            <input type="checkbox" checked={superponer} onChange={(e) => { setSuperponer(e.target.checked); setPropias({}) }} /> <span>{t('molde.superponerVarias')}</span>
-          </label>
-          {superponer && talla && (
-            <div className="chips-tallas" role="group" aria-label={t('molde.tallasSuperponer')}>
-              {TALLAS.filter((x) => x.grupo === talla.grupo && x.id !== talla.id).map((x) => (
-                <label key={x.id} className="campo-check chip-talla">
-                  <input type="checkbox" checked={extra.includes(x.id)} onChange={(e) => setExtra(e.target.checked ? [...extra, x.id] : extra.filter((y) => y !== x.id))} /> {x.letra}
+      <ol className="pasos-molde" aria-label={t('molde.pasos')}>
+        {paso(1, t('molde.paso1'), t('molde.paso1Nota'), (
+          <>
+            <fieldset className="segmentado">
+              <legend className="visualmente-oculto">{t('molde.linea')}</legend>
+              {(['dama', 'caballero'] as const).map((g) => (
+                <label key={g}>
+                  <input type="radio" name="linea" checked={talla?.grupo === g} onChange={() => { setTallaId(`${g}-${talla?.letra ?? 'M'}`); setExtra([]); setPropias({}) }} />
+                  <span>{t(`molde.${g}`)}</span>
                 </label>
               ))}
-            </div>
-          )}
-          {superponer && <p className="nota">{t('molde.superponerNota')}</p>}
-        </fieldset>
+            </fieldset>
+            <fieldset className="tallas-letras">
+              <legend className="visualmente-oculto">{t('molde.talla')}</legend>
+              {TALLAS.filter((x) => x.grupo === talla?.grupo).map((x) => (
+                <label key={x.id} title={t(x.grupo === 'dama' ? 'molde.rotuloDama' : 'molde.rotuloCaballero', rotulo(x))}>
+                  <input type="radio" name="talla" value={x.id} checked={x.id === tallaId} onChange={() => { setTallaId(x.id); setPropias({}); setExtra(extra.filter((y) => y !== x.id)) }} />
+                  <span>{x.letra}</span>
+                </label>
+              ))}
+            </fieldset>
+            {talla && (
+              <p className="cinta-medidas medida" aria-live="polite">
+                {cambiadas ? t('molde.medidasPropias', { count: cambiadas }) : t(talla.grupo === 'dama' ? 'molde.rotuloDama' : 'molde.rotuloCaballero', rotulo(talla))}
+              </p>
+            )}
+            <p className="nota">{t('molde.tallasNota')}</p>
+            {!superponer && <details className="grupo-molde">
+              <summary>{cambiadas ? t('molde.medidasPropias', { count: cambiadas }) : t('molde.medidas')}</summary>
+              <p className="nota">{t('molde.medidasNota')}</p>
+              <div className="rejilla-campos">
+                {[...preset.medidas, ...preset.medidasOpcionales].map((k) => (
+                  <label key={k} className="campo">
+                    <span>{MEDIDAS[k] ?? k} <span className="medida">cm</span></span>
+                    <input type="number" inputMode="decimal" step={0.1} min={1} max={300} value={Math.round((medidas[k] ?? 0)) / 10}
+                      onChange={(e) => { const n = Number(e.target.value); if (n > 0 && n <= 300) setPropias({ ...propias, [k]: Math.round(n * 10) }) }} />
+                  </label>
+                ))}
+              </div>
+              {cambiadas > 0 && <button type="button" className="btn-texto" onClick={() => setPropias({})}>{t('molde.volverTalla')}</button>}
+            </details>}
+            <label className="campo campo-check">
+              <input type="checkbox" checked={superponer} onChange={(e) => { setSuperponer(e.target.checked); setPropias({}) }} /> <span>{t('molde.superponerVarias')}</span>
+            </label>
+            {superponer && talla && (
+              <>
+                <div className="chips-tallas" role="group" aria-label={t('molde.tallasSuperponer')}>
+                  {TALLAS.filter((x) => x.grupo === talla.grupo && x.id !== talla.id).map((x) => (
+                    <label key={x.id} className="campo-check chip-talla">
+                      <input type="checkbox" checked={extra.includes(x.id)} onChange={(e) => setExtra(e.target.checked ? [...extra, x.id] : extra.filter((y) => y !== x.id))} /> {x.letra}
+                    </label>
+                  ))}
+                </div>
+                <p className="nota">{t('molde.superponerNota')}</p>
+              </>
+            )}
+          </>
+        ))}
 
-        {!superponer && <details className="grupo-molde">
-          <summary>{cambiadas ? t('molde.medidasPropias', { count: cambiadas }) : t('molde.medidas')}</summary>
-          <p className="nota">{t('molde.medidasNota')}</p>
-          <div className="rejilla-campos">
-            {[...preset.medidas, ...preset.medidasOpcionales].map((k) => (
-              <label key={k} className="campo">
-                <span>{MEDIDAS[k] ?? k} <span className="medida">cm</span></span>
-                <input type="number" inputMode="decimal" step={0.1} min={1} max={300} value={Math.round((medidas[k] ?? 0)) / 10}
-                  onChange={(e) => { const n = Number(e.target.value); if (n > 0 && n <= 300) setPropias({ ...propias, [k]: Math.round(n * 10) }) }} />
+        {paso(2, t('molde.paso2'), t('molde.paso2Nota'), (
+          <>
+            {grupos.map(([g, ops]) => {
+              const n = cambiosGrupo(ops)
+              return (
+                <details key={g} className="grupo-molde">
+                  <summary>
+                    {t(`molde.grupo.${g}`, { defaultValue: legible(g) })}
+                    <span className="medida contador">{ops.length}</span>
+                    {n > 0 && <span className="cambios">{t('molde.cambios', { count: n })}</span>}
+                  </summary>
+                  <div className="rejilla-campos">{ops.map(control)}</div>
+                </details>
+              )
+            })}
+            {Object.keys(opciones).length > 0 && <button type="button" className="btn-texto" onClick={() => setOpciones({})}>{t('molde.restablecer')}</button>}
+          </>
+        ))}
+
+        {paso(3, t('molde.paso3'), t('molde.paso3Nota'), (
+          <fieldset className="tallas-letras margenes">
+            <legend className="visualmente-oculto">{t('molde.margen')}</legend>
+            {MARGENES.map((cm) => (
+              <label key={cm}>
+                <input type="radio" name="margen" checked={margenCm === cm} onChange={() => setMargenCm(cm)} />
+                <span>{cm ? `${String(cm).replace('.', ',')} cm` : t('molde.sinMargenOpcion')}</span>
               </label>
             ))}
-          </div>
-          {cambiadas > 0 && <button type="button" className="btn-texto" onClick={() => setPropias({})}>{t('molde.volverTalla')}</button>}
-        </details>}
-
-        <fieldset className="grupo-molde">
-          <legend>{t('molde.margen')}</legend>
-          <label className="campo campo-check">
-            <input type="checkbox" checked={conMargen} onChange={(e) => setConMargen(e.target.checked)} /> <span>{t('molde.conMargen')}</span>
-          </label>
-          {conMargen && (
-            <label className="campo">
-              <span>{t('molde.anchoMargen')}</span>
-              <input type="number" inputMode="decimal" min={0.3} max={5} step={0.1} value={margenCm} onChange={(e) => Number(e.target.value) > 0 && setMargenCm(Number(e.target.value))} />
-            </label>
-          )}
-        </fieldset>
-
-        {grupos.map(([g, ops]) => (
-          <details key={g} className="grupo-molde">
-            <summary>{t(`molde.grupo.${g}`, { defaultValue: legible(g) })} <span className="medida">{ops.length}</span></summary>
-            <div className="rejilla-campos">{ops.map(control)}</div>
-          </details>
+          </fieldset>
         ))}
-        {Object.keys(opciones).length > 0 && <button type="button" className="btn-texto" onClick={() => setOpciones({})}>{t('molde.restablecer')}</button>}
-      </div>
+
+        {paso(4, t('molde.paso4'), t('molde.paso4Nota'), resultado && svgUrl && (
+          <>
+            <fieldset className="papeles">
+              <legend className="visualmente-oculto">{t('molde.papel')}</legend>
+              {([...Object.keys(PAPELES), 'plotter'] as Papel[]).map((k) => (
+                <label key={k}>
+                  <input type="radio" name="papel" value={k} checked={papel === k} onChange={() => setPapel(k)} />
+                  <span className="papel-hoja" data-papel={k} aria-hidden="true" />
+                  <strong>{t(`molde.papeles.${k}`)}</strong>
+                  <small>{t(`molde.papelesNota.${k}`)}</small>
+                  <small className="medida">
+                    {k === 'plotter'
+                      ? t('molde.paginasPlotter', { ancho: Math.ceil(resultado.ancho / 10) + 2, alto: Math.ceil(resultado.alto / 10) + 9 })
+                      : t('molde.paginas', { count: paginas(k) })}
+                  </small>
+                </label>
+              ))}
+            </fieldset>
+            <div className="acciones">
+              <button type="button" className="btn-etiqueta" onClick={() => void descargarPdf()} disabled={armando === 'si'}>
+                {armando === 'si' ? t('molde.armandoPdf') : t('molde.descargarPdf')}
+              </button>
+              <a className="btn-texto" href={svgUrl} download={`${preset.slug}-${nombreTallas}.svg`}>{t('molde.descargarSvg')}</a>
+            </div>
+            {armando === 'error' && <p className="aviso" data-tipo="error" role="alert">{t('molde.errorPdf')}</p>}
+            <h3 className="como-armar">{t('molde.comoArmar')}</h3>
+            <ol className="armar">
+              {(t('molde.armar', { returnObjects: true }) as string[]).map((x, i) => (
+                <li key={i}><Ilustracion n={i} />{x}</li>
+              ))}
+            </ol>
+          </>
+        ))}
+      </ol>
 
       <div className="molde-visor">
         <div className="molde-barra" role="toolbar" aria-label={t('molde.zoom')}>
@@ -227,8 +293,9 @@ export default function Molde({ preset }: { preset: Preset }) {
           <button type="button" className="btn-texto" aria-pressed={zoom === 'ajustar'} onClick={() => setZoom('ajustar')}>{t('molde.ajustar')}</button>
           <button type="button" className="btn-texto" onClick={() => setZoom(1)}>{t('molde.tamanoReal')}</button>
           {resultado && <span className="nota">{t('molde.medidaPapel', { ancho: Math.round(resultado.ancho / 10), alto: Math.round(resultado.alto / 10) })}</span>}
-          <span role="status" className="nota">{cargando ? t('molde.dibujando') : ''}</span>
+          <span role="status" className="nota">{cargando ? t('molde.dibujando') : armando === 'si' ? t('molde.armandoPdf') : ''}</span>
         </div>
+        <div className="costura" data-activa={ocupado || undefined} aria-hidden="true"><span className="aguja" /></div>
         {superpuestas.length > 1 && (
           <ul className="leyenda-tallas" aria-label={t('molde.leyenda')}>
             {superpuestas.map((x, i) => (
@@ -236,34 +303,51 @@ export default function Molde({ preset }: { preset: Preset }) {
             ))}
           </ul>
         )}
-        {resultado && svgUrl && (
-          <div className="molde-salida">
-            <label className="campo">
-              <span>{t('molde.papel')}</span>
-              <select value={papel} onChange={(e) => setPapel(e.target.value as Papel)}>
-                {([...Object.keys(PAPELES), 'plotter'] as Papel[]).map((k) => <option key={k} value={k}>{t(`molde.papeles.${k}`)}</option>)}
-              </select>
-            </label>
-            <span className="nota">
-              {papel === 'plotter'
-                ? t('molde.paginasPlotter', { ancho: Math.ceil(resultado.ancho / 10) + 2, alto: Math.ceil(resultado.alto / 10) + 9 })
-                : t('molde.paginas', { count: paginasPdf })}
-            </span>
-            <button type="button" className="btn-etiqueta" onClick={() => void descargarPdf()} disabled={armando === 'si'}>
-              {armando === 'si' ? t('molde.armandoPdf') : t('molde.descargarPdf')}
-            </button>
-            <a className="btn-texto" href={svgUrl} download={`${preset.slug}-${nombreTallas}.svg`}>{t('molde.descargarSvg')}</a>
-          </div>
-        )}
-        {armando === 'error' && <p className="aviso" data-tipo="error" role="alert">{t('molde.errorPdf')}</p>}
         {error && <p className="aviso" data-tipo="error" role="alert">{t('molde.error')}</p>}
         {resultado && resultado.errores.length > 0 && <p className="aviso" role="alert">{t('molde.avisoMedidas')}</p>}
-        <div className="molde-lienzo" ref={visor}>
+        <div className="tapete molde-mesa" ref={visor} aria-label={t('molde.mesa')} role="region">
           {svgUrl && resultado && (
-            <img src={svgUrl} alt={t('molde.alt', { nombre: preset.nombre })} width={Math.round(resultado.ancho * PX_MM * escala)} height={Math.round(resultado.alto * PX_MM * escala)} />
+            <img key={svgUrl} className="molde-papel" src={svgUrl} alt={t('molde.alt', { nombre: preset.nombre })} width={Math.round(resultado.ancho * PX_MM * escala)} height={Math.round(resultado.alto * PX_MM * escala)} />
           )}
         </div>
+        {resultado && resultado.piezas.length > 0 && (
+          <>
+            <h3 className="piezas-titulo">{t('molde.piezasMolde')}</h3>
+            <ol className="piezas-lista">
+              {resultado.piezas.map((p) => <li key={p.id}>{p.nombre}</li>)}
+            </ol>
+          </>
+        )}
       </div>
     </div>
+  )
+}
+
+/** Dibujos de "cómo armarlo": impresora al 100 %, cuadro de 5 cm y rombos que se unen. */
+function Ilustracion({ n }: { n: number }) {
+  const comun = { width: 56, height: 44, viewBox: '0 0 56 44', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, 'aria-hidden': true } as const
+  if (n === 0)
+    return (
+      <svg {...comun}>
+        <rect x="10" y="4" width="36" height="12" rx="1" />
+        <rect x="4" y="16" width="48" height="16" rx="3" />
+        <rect x="12" y="28" width="32" height="14" fill="var(--superficie)" />
+        <text x="28" y="39" textAnchor="middle" fontSize="8" fill="currentColor" stroke="none">100%</text>
+      </svg>
+    )
+  if (n === 1)
+    return (
+      <svg {...comun}>
+        <rect x="14" y="6" width="28" height="28" />
+        <path d="M14 40h28M14 37v6M42 37v6" />
+        <text x="28" y="24" textAnchor="middle" fontSize="8" fill="currentColor" stroke="none">5 cm</text>
+      </svg>
+    )
+  return (
+    <svg {...comun}>
+      <rect x="3" y="6" width="24" height="32" strokeDasharray="3 2" />
+      <rect x="29" y="6" width="24" height="32" strokeDasharray="3 2" />
+      <path d="M27 16l-5 6 5 6zM29 16l5 6-5 6z" fill="var(--acento)" stroke="none" />
+    </svg>
   )
 }

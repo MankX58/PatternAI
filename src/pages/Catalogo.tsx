@@ -1,5 +1,5 @@
 // Catálogo de presets: búsqueda por texto y facetas, sin IA. Los datos vienen de `npm run catalog`.
-import { useDeferredValue, useMemo, useState } from 'react'
+import { useDeferredValue, useMemo, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import presetsJson from '../catalog/presets.json'
 import { buscar, type Filtros, type Preset } from '../catalog/buscar.ts'
@@ -85,8 +85,8 @@ export default function Catalogo() {
         <p>{t('catalogo.sinResultados')}</p>
       ) : (
         <ul className="lista-presets">
-          {resultados.map((p) => (
-            <li key={p.slug}>
+          {resultados.map((p, i) => (
+            <li key={p.slug} style={{ '--i': i } as CSSProperties}>
               <a className="preset" href={`#/catalogo/${p.slug}`}>
                 <img className="lamina" src={p.plano ? `/catalog/planos/${p.slug}.svg` : `/catalog/${p.slug}.svg`} alt="" loading="lazy" width="320" height="200" />
                 <strong className="preset-nombre">{p.nombre}</strong>
