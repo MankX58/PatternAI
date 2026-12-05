@@ -10,7 +10,7 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
   - **1c (backend y datos): aprobada.** El preview de Vercel carga la función: `/api/health` responde `{"ok":false,"db":"error"}` porque aún no hay `DATABASE_URL`.
     - `server/`: esquema Drizzle, Neon (Pool WebSocket), Better Auth con Google, `requireUser()`, `parseJson()` con zod, rate limit en Postgres, `/api/health`, `/api/health/ai` y `/api/brand`.
     - `api/index.ts`: única función de Vercel. Tests de API con PGlite en `tests/server/`.
-    - **Falta configuración de la usuaria** (no se piden keys en el chat): base Neon, variables en Vercel (ver `.env.example`), cliente OAuth de Google con su URI de redirección, y aplicar la migración (`npm run db:migrate`).
+    - **Falta configuración de la usuaria** (no se piden keys en el chat): base Neon, variables en Vercel (ver `.env.example`), cliente OAuth de Google con su URI de redirección, y aplicar la migración. **Hecho el 2026-12-05:** migraciones 0000 y 0001 aplicadas en la base de `DATABASE_URL` del `.env` local; login local verificado hasta la redirección a Google.
   - CI completo en verde, incluida la comparación con LibreOffice 24.2 (referencias en `tests/visual/`, 0 % de diferencia). Si cambia la plantilla: bajar el artefacto con `gh run download <id> --name capturas-libreoffice`, revisarlo y reemplazar las referencias.
 - Decisiones:
   - Vercel ya tiene proyecto.
