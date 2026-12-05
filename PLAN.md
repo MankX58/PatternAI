@@ -2,6 +2,7 @@
 
 > Fase 0: auditoría y plan. Todavía no hay código de producto. Este documento se aprueba antes de empezar la Fase 1.
 > Fecha: 2026-12-05 · Repo: `github.com/MankX58/PatternAI` (público) · Carpeta local: `ConfeccIA/`
+> **Revisión 2:** incorpora las respuestas a las preguntas (§10) y los cambios a–g que pediste: export de imágenes (§4.1), prueba de concepto en la Fase 1, flujo de punta a punta en la Fase 1, salud de los modelos fuera del cold start, `.xls` rechazado, dirección visual A y revisión con una modista real en la Fase 3.
 
 ---
 
@@ -40,13 +41,17 @@ Copié tus 4 archivos a `reference/`: `plantillas fichas.xlsx` (plantilla), `Fic
 - **1 hoja** (`Hoja1`), rango `A1:L18` (12 columnas), A4 vertical, ajustada a 1 página, Calibri 16/20 negrita, rellenos con colores del tema.
 - **Encabezado (filas 1–5):** título; `FECHA` (A2:D2); `RESPONSABLE` (E2:J2); `FICHA No. n/N` (K2); `MARCA` (A3:F3); `LÍNEA` (G3:L3, p. ej. "Intimatewear - Femenino"); `COLECCIÓN` (A4:F4); `TIPO PRENDA` (G4:L4); `DESCRIPCIÓN` (A5:L5, texto largo, fila de 124–140 pt).
   - **Detalle clave para el importador y el exportador:** la etiqueta y el valor van **en la misma celda** (`"MARCA    Proyecto 5"`, `"LÍNEA : Beachwear - Femenino"`). Al escribir hay que conservar el prefijo y reemplazar solo el valor.
-- **Planos técnicos (A6 título, A7:L7 con fila de 408 pt):** una imagen anclada en E–L de la fila 7. En las fichas llenas es un plano **delantero/espalda con callouts numerados (1–12), una leyenda (título + descripción) y "lupas" A/B/C** (vistas de detalle con texto). El modelo de datos de croquis copia esa estructura.
+- **Planos técnicos (A6 título, A7:L7 con fila de 408 pt).** Lo que hay es un dibujo DrawingML (`xl/drawings/drawing1.xml`), no celdas:
+  - **Cuadro de texto** (`xdr:sp txBox`) en A7:D7 con las **especificaciones por zona**. Son párrafos "**Etiqueta:** texto", con la etiqueta en negrita, 8,5 pt y relleno azul claro. Por ejemplo: "**Pretina:** elástica ancha con multicanales…" o "**Cadenas principales (fijas):** …". openpyxl no lo ve; lo encontré leyendo el XML.
+  - **Imagen** (`xdr:pic`, `twoCellAnchor editAs="oneCell"`) en E7:L7. En las fichas llenas es un plano **delantero/espalda con callouts numerados (1–12), una leyenda (título + descripción) y "lupas" A/B/C** (vistas de detalle con texto). El modelo de datos de croquis copia esa estructura.
+- **Comentarios de ayuda** (`comments1.xml` + `vmlDrawing1.vml`) en 21 celdas. Explican qué va en cada campo ("(Día, Mes, Año)", "Mencionar código según proveedor textil"…). Se **conservan** al exportar y se reutilizan como ayudas en la UI y como pistas para el importador.
 - **Curva de tallas (A8:H10):** S, M, L, XL, XXL, XXXL, **XXXL (repetida en H9)** y fila `CANTIDAD`.
 - **Curva de color (I8:L10):** `COLOR` y `CANTIDAD` (J9:L9 combinadas).
-- **Variantes de color (A11 título; A12:D15, E12:H15, I12:L15):** 3 bloques. Cada uno tiene una imagen de **paleta** (muestras con nombre, HEX y uso: "base enterizo", "hilos / cordón") y una tabla `COLOR | CÓDIGO | HILO` × `TELA BASE | TELA COMP` (filas 16–18).
+- **Variantes de color (A11 título; A12:D15, E12:H15, I12:L15):** 3 espacios para imagen de **paleta** (muestras con nombre, HEX y uso: "base enterizo", "hilos / cordón"). En las fichas llenas solo el primero trae imagen (anclada en A12:D15); los otros dos están vacíos, así que el exportador tiene que **poder crear anclajes nuevos**, no solo reemplazar los que hay. Debajo, una tabla `COLOR | CÓDIGO | HILO` × `TELA BASE | TELA COMP` (filas 16–18).
+- Celdas: textos en `sharedStrings` (el mismo "TELA BASE" lo usan 6 celdas). Cada celda lleva su estilo `s=`. No hay fórmulas.
 - Ya llenas, contienen **nombres reales de personas** (responsables). El repo es **público**, así que no los subo a git (ver la pregunta 1).
 
-**Qué no trae tu formato:** medidas por talla, avíos detallados, ruta de operaciones, costos. El prototipo sí tenía esas 3 hojas. Mi propuesta: la hoja de diseño es la **página 1, reproducida fielmente**, y las demás secciones van en hojas adicionales con el mismo estilo (ver la pregunta 2).
+**Qué no trae tu formato:** medidas por talla, avíos detallados, ruta de operaciones, costos. **Decidido:** la página 1 se reproduce fielmente, y las 3 hojas del prototipo (Diseño/Avíos/Procesos, Orden operacional, Costos) van como **hojas adicionales que se activan o desactivan** en cada ficha.
 
 ---
 
@@ -61,13 +66,13 @@ Copié tus 4 archivos a `reference/`: `plantillas fichas.xlsx` (plantilla), `Fic
 | Validación | **zod** compartido front/back (`/shared/schemas`) | Un solo esquema para formularios, API, salida de Gemini y fichas. |
 | Base de datos | **Neon Postgres + Drizzle ORM** (+ `pg_trgm`, `unaccent`, `pgvector`) | Neon se conecta desde el Marketplace de Vercel, tiene ramas por preview y su driver funciona serverless. Drizzle está tipado y sus migraciones son SQL. **pgvector** cubre los embeddings sin otro servicio, y `pg_trgm` + `unaccent` la búsqueda tolerante a errores en español. |
 | Archivos | **Vercel Blob** con *client uploads* (token firmado por el backend) | Las funciones de Vercel aceptan cuerpos de máximo ~4,5 MB; con el token, los Excel e imágenes suben directo a Blob. Validación de tipo y tamaño en el token y otra vez al procesar. Blobs **privados** por usuaria. |
-| Auth | **Migrar de Auth0 a Better Auth** (Google + enlace mágico por correo), tablas en la misma BD vía `drizzleAdapter(db, { provider: "pg" })` | Hoy la auth es frágil: no hay backend que valide nada. Con Better Auth: sesión en cookie httpOnly del mismo dominio, sin vendor externo ni límites de MAU, `deleteUser` nativo (para el derecho al borrado) y el `user.id` sirve como llave de aislamiento en todas las tablas. Alternativa si prefieres quedarte en Auth0: validar el JWT con `jose` en cada función (pregunta 4). |
+| Auth | **Better Auth, solo con Google** al inicio. Tablas en la misma BD vía `drizzleAdapter(db, { provider: "pg" })`. El enlace mágico por correo queda para después. | Hoy la auth es frágil: no hay backend que valide nada. Con Better Auth: sesión en cookie httpOnly del mismo dominio, sin vendor externo ni límites de MAU, `deleteUser` nativo (para el derecho al borrado) y el `user.id` sirve como llave de aislamiento en todas las tablas. Al primer login, los favoritos guardados en el `localStorage` del prototipo se importan a la BD una sola vez. |
 | Aislamiento | Cada tabla con datos de usuaria lleva `owner_id`; un helper `requireUser()` filtra **siempre** por él. Tests que intentan leer datos ajenos y deben recibir 404. | Las medidas de clientas son datos personales. Se puede añadir RLS de Postgres más adelante si hay equipos o talleres compartidos. |
 | Rate limit | Tabla `rate_limit` en Postgres (ventana deslizante por usuaria y endpoint) | Sin un servicio más. Se pasa a Upstash Redis si la latencia molesta. |
-| IA | `@google/genai` (v3.x) **solo en `/api`**. `GEMINI_API_KEY_1..N` con rotación ante 429/503. Modelos en `GEMINI_MODEL_FAST` y `GEMINI_MODEL_PRO`, validados al arrancar con `models.list()`. Salida estructurada con `responseMimeType: "application/json"` + `responseJsonSchema` (generado desde zod) y **re-validada con zod**. | No hay IDs de modelo en el código. Si una key está en cuota se pasa a la siguiente, y si fallan todas se usa la ruta sin IA. |
+| IA | `@google/genai` (v3.x) **solo en `/api`**. `GEMINI_API_KEY_1..N` con rotación ante 429/503. Modelos en `GEMINI_MODEL_FAST` y `GEMINI_MODEL_PRO`. **No se validan en el cold start.** Se validan en: (1) `GET /api/health/ai`, protegido con `HEALTH_TOKEN`, que hace `models.get` de cada modelo configurado y prueba cada key con una llamada mínima; (2) un job de CI programado (semanal y en cada deploy a producción) que llama a ese endpoint y falla si un modelo ya no existe. Salida estructurada con `responseMimeType: "application/json"` + `responseJsonSchema` (generado desde zod) y **re-validada con zod**. | No hay IDs de modelo en el código y el arranque de las funciones no tiene latencia extra. Si una key está en cuota se pasa a la siguiente, y si fallan todas se usa la ruta sin IA. |
 | Motor de patrones | FreeSewing v4 (**todo en v4**; se eliminan los plugins v2). **Import dinámico por diseño** (`@freesewing/aaron`…) dentro de un **Web Worker** | Pasa de un bundle de 3,5 MB a cargar un diseño cuando se abre. El SVG se dibuja fuera del hilo principal. |
-| Excel: lectura | **ExcelJS** (`.xlsx`, `.csv`). `.xls` antiguo: SheetJS **fijado desde su CDN oficial** (la versión de npm es vulnerable), solo en el servidor. `.xlsm` → rechazado. | ExcelJS lee combinadas, estilos, imágenes y hojas ocultas. |
-| Excel: escritura "en su formato" | **Parche quirúrgico OOXML con JSZip**: abrir el `.xlsx` original y modificar solo los `<c>` de `sheetN.xml` (más `sharedStrings`) de las celdas mapeadas; el resto del zip se copia byte a byte. | ExcelJS **recrea** el archivo y en un ciclo lectura→escritura pierde formas, gráficos, temas y validaciones (el último release es de dic-2024). Editar solo las celdas cumple "edita el archivo, no lo recrea" y conserva estilos, imágenes, fórmulas y combinadas. Las fórmulas que dependan de esas celdas se recalculan al abrir (`fullCalcOnLoad`). |
+| Excel: lectura | **ExcelJS** para `.xlsx` y `.csv`; el XML de dibujos (cuadros de texto, anclajes) se lee con **JSZip**. **`.xls` (Excel 97-2003) se rechaza en la v1** con un mensaje amable: *"Este archivo es de una versión antigua de Excel. Ábrelo y usa Archivo → Guardar como → Libro de Excel (.xlsx)"*. Se detecta por *magic bytes* (OLE2 `D0 CF 11 E0`), no por la extensión. `.xlsm`/`.xltm` (o un zip con `vbaProject.bin`) también se rechazan. **No hay SheetJS en ninguna forma**: se eliminan `xlsx` y `xlsx-js-style`. | ExcelJS lee combinadas, estilos, imágenes y hojas ocultas. Sin SheetJS desaparecen la vulnerabilidad y la dependencia del CDN. |
+| Excel: escritura "en su formato" | **Parche quirúrgico OOXML con JSZip.** Se abre el `.xlsx` original y se modifican solo las partes necesarias: celdas, cuadros de texto, imágenes y anclajes del dibujo (detalle en §4.1). Todo lo demás se copia byte a byte. Las hojas adicionales (avíos, operaciones, costos) se **generan** como partes nuevas del mismo paquete. El exportador es un módulo TS puro que corre **en el navegador** (funciona offline y sin el límite de 4,5 MB) y en Node para los tests. | ExcelJS **recrea** el archivo y en un ciclo lectura→escritura pierde formas, cuadros de texto, comentarios con formato y temas (el último release es de dic-2024). El parche cumple "edita el archivo, no lo recrea". |
 | PDF de ficha | **@react-pdf/renderer** con carga diferida en el cliente, A4 y carta | Determinista y funciona offline, sin Chromium en el servidor. |
 | PDF de patrón a escala | Exportar el SVG de FreeSewing a escala 1:1 + teselado A4/carta con marcas de unión (enfoque del "lab" de FreeSewing: `pdfkit` + `svg-to-pdfkit` en un Worker). Formato grande (plotter): PDF de 1 página. | Se verifica en la Fase 3 con la doc vigente antes de fijarlo. |
 | Offline / PWA | `vite-plugin-pwa` + **IndexedDB (Dexie)** para fichas y clientas. Cola de cambios; **último cambio gana por sección**, con aviso si chocan versiones. | Cubre "editar en el celular sin señal" sin montar un CRDT. Ponytail: CRDT solo si hay edición simultánea real. |
@@ -128,7 +133,7 @@ type ∈ header | sketch | size_curve | color_curve | color_variants | measureme
      | packaging | notes | changelog | custom_table
 ```
 
-- **sketch**: `views[]` (frente, espalda, detalle: imagen o SVG), `callouts[]` `{n, viewId, x, y, titulo, descripcion}` y `lupas[]` `{letra, imagen, texto}`. Es lo mismo que hacen tus planos.
+- **sketch**: `views[]` (frente, espalda, detalle: imagen o SVG), `callouts[]` `{n, viewId, x, y, titulo, descripcion}`, `lupas[]` `{letra, imagen, texto}` y `specs[]` `{etiqueta, texto}` (lo que va en tu cuadro de texto). Es lo mismo que hacen tus planos. Se puede subir un plano ya hecho (PNG/JPG) o componerlo en la app.
 - **color_variants**: `variants[]` `{nombre, paleta: [{nombre, hex, uso}], filas: [{rol: tela_base|tela_comp|…, color, codigo, hilo}]}`.
 - **measurements**: `points[]` `{codigo, nombre, comoMedir, tolerancia}` × `values{talla: número}` + `grading` (regla por punto).
 - **operations**: `{secuencia, operacion, maquina, guia, ppp, aguja, hiloSup, hiloInf, tiempoStd}`.
@@ -136,7 +141,22 @@ type ∈ header | sketch | size_curve | color_curve | color_variants | measureme
 - **provenance** por campo: `user | pattern | rule | ai_suggested | ai_accepted | import`. Lo que viene de la IA se muestra como **"sugerido"** hasta que la usuaria lo acepta.
 - Migraciones `v1→v2` como funciones puras con test.
 
-**Plantilla por defecto "Formato Taller (página 1)"** = `sheet_template` builtin con tu `plantillas fichas.xlsx` y su `mapping` (celda → campo, incluidas las celdas "etiqueta + valor").
+**Plantilla por defecto "Formato Taller (página 1)"** = `sheet_template` builtin con tu `plantillas fichas.xlsx` y su `mapping`. El `mapping` tiene 4 tipos de destino:
+
+```ts
+Mapping = {
+  cells:     [{ ref: "A3", field: "meta.marca", mode: "prefix", prefix: "MARCA    " }  // etiqueta + valor
+              | { ref: "B10", field: "sizes.qty.S", mode: "value", type: "number" }],
+  textboxes: [{ drawing: "drawing1.xml", shapeName: "TextBox 1", field: "sketch.specs" }],
+  images:    [{ slot: "sketch",    range: "E7:L7",   fit: "contain" },
+              { slot: "palette.0", range: "A12:D15", fit: "contain" },
+              { slot: "palette.1", range: "E12:H15", fit: "contain" },
+              { slot: "palette.2", range: "I12:L15", fit: "contain" }],
+  extraSheets: ["avios_procesos", "orden_operacional", "costos"]   // cada una se puede apagar
+}
+```
+
+**Costeo:** COP y cm por defecto. Las tarifas (valor del minuto, rubros CIF, margen, desperdicio) se piden en un **asistente de primer uso** y luego se editan en la configuración de la marca. Las fórmulas del prototipo **no** se usan como valores reales: solo sirven de ejemplo dentro del asistente, marcadas como tal.
 
 ---
 
@@ -155,6 +175,46 @@ type ∈ header | sketch | size_curve | color_curve | color_variants | measureme
    6. Se guarda como `sheet_template`.
 4. **Exportar en su formato:** `mapping` + `sheet.doc` → parche OOXML sobre el xlsx original → descarga. Test de ida y vuelta: exportar, reimportar y comparar.
 
+### 4.1 Export fiel al formato: qué se toca y cómo
+
+Entrada: el xlsx de la plantilla (bytes originales), el `mapping` y la ficha. Salida: un xlsx nuevo. **Cualquier parte del zip que no aparezca abajo se copia byte a byte** (styles, theme, comments, vmlDrawing, docProps, sheets no mapeadas).
+
+**Celdas** (`xl/worksheets/sheetN.xml` + `xl/sharedStrings.xml`)
+1. Se busca el `<c r="…">`. Si no existe (celda vacía sin estilo), se crea dentro de su `<row>` en orden de columna, y si la fila no existe se crea en orden.
+2. **Siempre se conserva `s=`** (el estilo). Nunca se tocan celdas con `<f>` (fórmula): si el mapping apunta a una, el export avisa y no la pisa.
+3. Texto: se **añade** un `<si>` nuevo al final de `sharedStrings` y la celda apunta a ese índice (`t="s"`). **Nunca se edita un `<si>` existente**, porque otras celdas lo comparten ("TELA BASE" ×6). Se actualizan `count` y `uniqueCount`. Si el `<si>` original tenía rich text (`<r>`), se conservan los runs de la etiqueta y solo se cambia el del valor.
+4. Etiqueta + valor (`mode: "prefix"`): se escribe `prefix + valor`. El prefijo se toma literal de la plantilla al crear el mapping (`"MARCA    "`, `"LÍNEA : "`…), así se respeta su espaciado.
+5. Números: `<v>` sin `t`. Fechas: texto con el formato de la plantilla (`"FECHA: 18/10/2026"`).
+6. Combinadas: solo se escribe la celda superior izquierda del rango; `<mergeCells>` no se toca.
+7. Desborde: si el texto estimado no cabe en la celda (ancho de columnas × alto de fila, Calibri 16), se avisa en la pantalla de export. **No se cambia el alto de fila sin permiso**; la usuaria puede elegir "ajustar alto" y entonces se modifica el `ht` de esa fila.
+
+**Cuadro de texto** (`xl/drawings/drawingN.xml`, `xdr:sp` con `txBody`)
+- Se ubica por `cNvPr/@name` (o por `@id`). Se toma como molde el primer `<a:p>`, con su run de etiqueta (`b="1"`) y su run de texto, y se generan tantos párrafos como `specs[]`, con los mismos `rPr`. Se respetan `bodyPr`, relleno y anclaje del cuadro.
+
+**Imágenes: reemplazar las que hay** (plano y paleta 1)
+1. Se resuelve la cadena `sheetN.xml <drawing r:id>` → `sheetN.xml.rels` → `drawingN.xml` → `<xdr:pic>` → `r:embed` → `drawingN.xml.rels` → `xl/media/imageK.ext`.
+2. La imagen nueva se escribe como **parte nueva** `xl/media/cf_<sha1-8>.png`. **No se sobrescribe `imageK.png`**, por si otro dibujo la usa. El `Target` de ese `rId` pasa a la parte nueva.
+3. Si ninguna relación del paquete apunta ya a `imageK.png`, se borra del zip para no dejar huérfanos.
+4. `[Content_Types].xml`: se asegura un `<Default Extension="png|jpeg">`.
+5. **Anclaje:** se recalcula `from`/`to` (col, colOff, row, rowOff en EMU) para que la imagen quepa **sin deformarse** (modo `contain`, centrada) dentro del rango del slot. Para eso se usan los anchos reales de columna (`<cols>` o el ancho por defecto de la hoja, carácter → px → ×9525 EMU) y los altos de fila (`ht` en pt × 12700 EMU). También se actualiza `<a:xfrm><a:off/><a:ext cx cy/>` y se conserva `editAs="oneCell"`, para que la imagen se mueva con las celdas y no cambie de tamaño.
+
+**Imágenes: añadir las que faltan** (paletas 2 y 3, o un plano en una plantilla vacía)
+1. Se agrega un `<xdr:twoCellAnchor editAs="oneCell">` con `<xdr:pic>`, un `cNvPr id` único (máximo existente + 1) y un `rId` nuevo en `drawingN.xml.rels`.
+2. Si la hoja no tiene dibujo: se crea `xl/drawings/drawingN.xml` + su `.rels`, una relación en `sheetN.xml.rels`, el `<Override>` en `[Content_Types].xml` y el elemento `<drawing r:id>` en `sheetN.xml` **en la posición que exige el esquema** (después de `pageSetup`/`headerFooter`/`rowBreaks`…, antes de `legacyDrawing`). Esto importa: tus fichas tienen `legacyDrawing` (comentarios), y un orden incorrecto hace que Excel pida "reparar" el archivo.
+
+**Qué imágenes se generan**
+- **Plano:** si la ficha trae un plano subido (PNG/JPG), se usa tal cual. Si se compuso en la app (vistas SVG + callouts + leyenda + lupas), se rasteriza en el navegador (canvas) a PNG a **300 ppp del tamaño del slot** (~2200×1650 px para E7:L7). WebP/HEIC/SVG se convierten a PNG, porque Excel solo garantiza PNG/JPEG.
+- **Paleta por variante:** se dibuja desde `variants[i].paleta` con el mismo estilo de tus paletas (muestras, nombre, HEX, uso).
+
+**Hojas adicionales** (avíos y procesos, orden operacional, costos; cada una se activa o desactiva)
+- Son nuestras, no de tu formato, así que **se generan**: partes nuevas `sheetM.xml`, entrada en `workbook.xml` + `workbook.xml.rels` + `[Content_Types].xml`, y sus estilos **se agregan al final** de `styles.xml` (fonts, fills, borders, `cellXfs`) con índices desplazados. Así no se altera ningún estilo existente. Usan Calibri y los mismos colores de tema que la página 1.
+
+**Verificación (automática en cada test de export)**
+1. Diff del zip: todas las partes no listadas arriba son **byte-idénticas** al original.
+2. Diff de celdas: solo cambiaron las celdas del mapping; `s=`, merges, comentarios y `pageSetup` siguen iguales.
+3. Re-lectura con ExcelJS + openpyxl sin errores; imágenes presentes con la relación de aspecto correcta (±1 %).
+4. **Sin "reparar":** LibreOffice headless convierte el archivo a PDF en CI (falla si no abre), y se compara una captura del PDF de la página 1 contra una de referencia. La prueba manual en Excel la haces tú una vez por cada cambio del exportador.
+
 **Medidas, consumos y costos son siempre cálculo determinista.** La IA solo sugiere el texto y la estructura (operaciones, descripción, glosario, traducción, revisión).
 
 ---
@@ -164,7 +224,7 @@ type ∈ header | sketch | size_curve | color_curve | color_variants | measureme
 - [ ] Ninguna variable `VITE_*` contiene secretos. `GEMINI_*`, `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BLOB_READ_WRITE_TOKEN` y `GOOGLE_CLIENT_SECRET` solo existen en `/api`.
 - [ ] `.env.local` en `.gitignore` (ya cubierto por `*.local`). `.env.example` sin valores.
 - [ ] El job `secrets-scan` de CI corre `gitleaks` sobre el repo y `grep -rE "AIza|GEMINI|sk-" dist/` sobre el build (debe dar 0).
-- [ ] zod en cada endpoint. Límites: xlsx/csv ≤ 10 MB, imagen ≤ 8 MB, PDF ≤ 15 MB. MIME + *magic bytes*. `.xlsm`/`.xltm` rechazados. Imágenes re-codificadas (sin EXIF/GPS).
+- [ ] zod en cada endpoint. Límites: xlsx/csv ≤ 10 MB, imagen ≤ 8 MB, PDF ≤ 15 MB. MIME + *magic bytes*. `.xls` (OLE2) rechazado con el mensaje "guárdalo como .xlsx"; `.xlsm`/`.xltm`/zip con `vbaProject.bin` rechazados. Zip-bomb: tope de tamaño descomprimido (100 MB) y de número de partes. Imágenes re-codificadas (sin EXIF/GPS).
 - [ ] Prompt injection: el contenido del usuario va dentro de bloques delimitados y declarados como datos, y el system prompt lo dice. La salida pasa por un esquema estricto. La IA **no tiene herramientas** ni hace acciones: solo devuelve JSON.
 - [ ] SVG de terceros sanitizados (DOMPurify) o generados localmente por FreeSewing.
 - [ ] CSP estricta en `vercel.json`, cookies `httpOnly; Secure; SameSite=Lax`, CSRF cubierto por Better Auth.
@@ -190,15 +250,59 @@ type ∈ header | sketch | size_curve | color_curve | color_variants | measureme
 | # | Fase | Entregable verificable |
 |---|---|---|
 | 0 | **Auditoría + plan** | Este PLAN.md, CLAUDE.md y `reference/` (fuera de git). |
-| 1 | **Cimientos** | Limpieza de la raíz, TS estricto, router, i18n, Neon + Drizzle + migraciones, Better Auth, `/api` con zod y rate limit, favoritos en la BD (y migración desde localStorage), tokens de diseño y componentes base ("El taller"), CI (lint, typecheck, vitest, playwright, secrets-scan), `.env.example`. Lint en verde y bundle inicial < 250 KB gzip. |
+| 1 | **Cimientos + export fiel + flujo mínimo** | Ver el detalle abajo. Termina con login → guardar ficha → exportar xlsx, probado en el navegador. |
 | 2 | **Catálogo** | Pipeline de ingestión, presets con licencia y atribución, búsqueda por trigram y facetas (sin IA), embeddings, vista SVG paramétrica en Worker, colecciones, reporte de cobertura con conteo. |
-| 3 | **Motor de fichas** | Esquema v1 + editor (tablas con teclado, deshacer/rehacer, autoguardado, duplicar), plantilla "tu formato" fiel, autocompletado desde el patrón, costeo determinista, PDF A4/carta, export xlsx con parche OOXML, respaldo JSON. **Test:** exportar tu plantilla y compararla celda a celda con el original. |
-| 4 | **Importador universal** | Heurísticas + Gemini por zonas, revisión visual, plantillas reutilizables, conversión de unidades. Tests con tu archivo y **5 xlsx sintéticos** (horizontal, vertical, tallas en filas, inglés, pulgadas + fórmulas + combinadas). |
+| 3 | **Motor de fichas** | Esquema completo + editor (tablas con teclado, deshacer/rehacer, autoguardado, duplicar), compositor de plano (vistas + callouts + lupas + specs) y de paletas, hojas adicionales activables, autocompletado desde el patrón, **plantillas de ficha por tipo de prenda**, costeo determinista con asistente de tarifas de primer uso, PDF A4/carta, respaldo JSON. **Hito con una modista real:** antes de cerrar la fase, una modista o patronista revisa las plantillas por tipo de prenda (puntos de medida, operaciones y secuencia, avíos, consumos base) y el resultado exportado en tu formato. Sus correcciones entran en la fase, y la fase no cierra sin esa revisión. Tú consigues a la persona; yo preparo un documento de revisión corto (qué mirar, dónde anotar). |
+| 4 | **Importador universal** | Heurísticas + Gemini por zonas (incluidos cuadros de texto y comentarios del Excel como pistas), revisión visual, plantillas reutilizables, conversión de unidades, **inserción de filas** en tablas variables (desplaza celdas, merges, anclajes y área de impresión). Tests con tu archivo y **5 xlsx sintéticos** (horizontal, vertical, tallas en filas, inglés, pulgadas + fórmulas + combinadas). |
 | 5 | **Gemini** | Brief inteligente, foto → borrador, operaciones sugeridas, revisión, traducción ES/EN, chat contextual con streaming, caché, rotación de keys y degradación sin IA. |
 | 6 | **Clientas y taller** | Clientas + medidas + guía visual, a medida / producción, proyectos con tablero de estados, versiones con diff, enlace de solo lectura con expiración, búsqueda global, export y borrado de datos. |
 | 7 | **Pulido** | PWA offline + sync, patrón a escala con teselado, accesibilidad AA, Lighthouse móvil ≥ 90, README y guía "añadir preset o fuente", skill `ficha-tecnica-modista`. |
 
 El flujo completo de aceptación (brief → preset → medidas → ficha → PDF + Excel en tu formato, y lo mismo con un Excel ajeno) queda como test E2E de Playwright desde la Fase 5.
+
+### 7.1 Detalle de la Fase 1 (en este orden)
+
+**1a. Limpieza y TypeScript**
+- Raíz limpia: se borran `fs.html`, `out.txt`, `extract.cjs`, `parse.cjs`, `getimg.js`, `test.js`, `test-svg.mjs`, `scrape.cjs`, `linedrawings.json`, `scripts/fetchPatterns.js`, el código Seamly2D muerto y `public/assets/{patterns,img}`. `svgs.json` se queda hasta la Fase 2.
+- Fuera `axios`, `xlsx`, `xlsx-js-style` y los plugins FreeSewing v2.
+- `package.json` → `confeccia`; título "ConfeccIA".
+- TS estricto, lint en verde, Vitest, Playwright y CI de GitHub Actions (lint, typecheck, test, e2e, secrets-scan).
+
+**1b. Prueba de concepto del export fiel** (módulo `src/lib/xlsx-patch`, sin UI)
+- Fixture: copia **anonimizada** de `plantillas fichas.xlsx` en `tests/fixtures/formato-taller.xlsx`, con los nombres reemplazados, la imagen del plano cambiada por un dibujo neutro y el cuadro de texto con texto de ejemplo. Los originales siguen solo en `reference/`.
+- Casos que tiene que pasar:
+  1. Celdas etiqueta + valor (MARCA, LÍNEA, COLECCIÓN, TIPO PRENDA, RESPONSABLE, FECHA, FICHA No., DESCRIPCIÓN).
+  2. Celdas combinadas (escribir solo la superior izquierda).
+  3. Shared strings compartidos ("TELA BASE") sin afectar a las otras celdas.
+  4. Curva de tallas y color con números.
+  5. Cuadro de texto con 5 specs en formato **etiqueta en negrita:** texto.
+  6. **Reemplazo** del plano por una imagen de otra proporción (que no se deforme).
+  7. **Alta** de las paletas 2 y 3 en slots vacíos.
+  8. Comentarios y `pageSetup` intactos.
+  9. Hojas adicionales generadas y desactivables.
+- Además se corre sobre tus 4 archivos reales en local (no en CI) para confirmar que todos abren.
+- **⏸ Punto de control:** te entrego un reporte (qué pasó, qué no, capturas de LibreOffice, diff de partes) y **3 archivos exportados para que los abras en tu Excel**. **No sigo con 1c hasta que lo revises.**
+
+**1c. Backend y datos**
+- Neon + Drizzle (tablas `user/session/account/verification`, `brand`, `sheet`, `sheet_version`, `sheet_template`, `favorite`, `rate_limit`).
+- Better Auth con Google.
+- `requireUser()`, zod y rate limit.
+- `/api/health` y `/api/health/ai`.
+- `.env.example`.
+
+**1d. Sistema de diseño base** (dirección A): tokens claro/oscuro, tipografías auto-hospedadas, tarjeta kraft con borde dentado, botón etiqueta, inputs, tabla densa/cómoda, chequeo de contraste en un test.
+
+**1e. Flujo mínimo de punta a punta**
+1. Login con Google.
+2. "Nueva ficha" con plantilla Formato Taller: formulario de encabezado, curva de tallas/color, tabla de variantes y subida de plano.
+3. Guardar en la BD (autoguardado + `sheet_version`).
+4. Reabrir.
+5. Exportar xlsx en tu formato.
+
+- **Prueba E2E** (Playwright, móvil y escritorio): con Google real no se puede automatizar, así que en CI la sesión se **siembra** con un helper que crea una usuaria y su cookie en la BD de pruebas. **Ese helper solo existe cuando `NODE_ENV=test` y nunca se despliega.** El test descarga el xlsx y verifica sus valores.
+- El login real con Google lo verificas tú en el preview de Vercel.
+
+**Criterio de cierre:** build, lint, typecheck, tests y E2E en verde; bundle inicial < 250 KB gzip; `dist/` sin secretos.
 
 ---
 
@@ -206,7 +310,8 @@ El flujo completo de aceptación (brief → preset → medidas → ficha → PDF
 
 | Riesgo | Mitigación |
 |---|---|
-| Que el export a Excel no sea fiel a tu formato | Parche OOXML (no se recrea el archivo) + test de diff celda a celda y de estilos contra el original. |
+| Que el export a Excel no sea fiel a tu formato (celdas, cuadro de texto, imágenes) | Parche OOXML (§4.1) + **prueba de concepto con punto de control en la Fase 1** + diff de partes y celdas + apertura en LibreOffice en CI + tu revisión en Excel. |
+| Que Excel pida "reparar" el archivo por un XML mal ordenado | Orden de elementos según el esquema OOXML, con test; validación con LibreOffice en CI y revisión manual tuya en el punto de control. |
 | Errores del importador con formatos raros | Confianza por zona; debajo del umbral se pregunta; corpus de fixtures que crece con cada caso real. |
 | Cuota o precio de Gemini | Varias keys, caché por hash, modelo rápido por defecto, PRO solo para imágenes/Excel, toda la app usable sin IA. |
 | Privacidad (medidas de clientas en un LLM) | No se envían salvo cuando hace falta y con aviso; tier de pago recomendado; borrado total. |
@@ -220,7 +325,9 @@ El flujo completo de aceptación (brief → preset → medidas → ficha → PDF
 
 ## 9. Dirección visual "El taller" (2 propuestas)
 
-### A — "Tapete de corte" ⭐ recomendada
+> **Decidido: dirección A**, con el kraft de B **solo para las tarjetas o "piezas"**. La B queda como referencia.
+
+### A — "Tapete de corte" ✅ elegida
 - **Concepto:** la app es el tapete verde de corte. La cuadrícula sutil (1 cm = 8 px de grid) es el fondo de las áreas de trabajo; las fichas y tarjetas son **papel kraft** encima con borde de tijera dentada y costura punteada; las anotaciones son **tiza azul**; el acento es el **alfiler rojo**.
 - **Paleta (luz de taller):** tinta `#1E1B18` · crudo `#F4EFE6` (fondo) · kraft `#E6D5B8` (tarjetas) · verde tapete `#2F5D50` · azul tiza `#3C6A8C` · rojo alfiler `#B8312A` (acento). Contrastes medidos: alfiler/crudo 5,22 ✓, tiza/crudo 5,05 ✓, tapete/crudo 6,54 ✓, tinta/kraft 11,9 ✓. Alfiler sobre kraft da 4,15: solo vale para texto grande o íconos, nunca para texto normal.
 - **Taller de noche:** fondo `#121B18`, superficie `#1B2925`, texto `#ECE5D8`, tiza `#A7C3D8`, alfiler `#E3584F`.
@@ -255,13 +362,17 @@ El flujo completo de aceptación (brief → preset → medidas → ficha → PDF
 
 ---
 
-## 10. Preguntas (máx. 8)
+## 10. Decisiones de la usuaria (revisión 2)
 
-1. **Archivos de referencia:** tienen nombres reales (responsables) y el repo es **público**. ¿Los dejo fuera de git (`reference/` en `.gitignore`) y subo solo una **copia anonimizada** de la plantilla para los tests? *(Por defecto: sí.)*
-2. **Alcance de "tu formato":** ¿es solo la hoja de diseño de 1 página, o también las 3 hojas del prototipo (Diseño/Avíos/Procesos, Orden operacional, Costos con los 12 rubros CIF)? *(Por defecto: página 1 fiel + las otras como hojas adicionales con el mismo estilo.)*
-3. **Tallas:** la plantilla repite `XXXL` en H9. ¿La octava talla es `4XL`, o la quito?
-4. **Auth:** ¿apruebas migrar de Auth0 a **Better Auth** (Google + enlace mágico)? ¿Hay usuarias reales en Auth0 que conservar?
-5. **Correo:** para el enlace mágico hace falta un proveedor de envío (propongo **Resend**, que tiene tier gratis). ¿Lo uso, o arranco solo con Google?
-6. **Nombre y repo:** ¿renombro a **ConfeccIA** (package, título y proyecto en Vercel) y sigo en este mismo repo (`MankX58/PatternAI`, con su historial) o prefieres un repo nuevo?
-7. **Cuentas:** ¿ya tienes proyecto en Vercel? Neon y Blob se conectan desde el Marketplace de Vercel **con tu cuenta**: los creas tú y yo dejo las variables documentadas. Para Gemini, ¿tus keys son del tier gratuito o de pago? (afecta la privacidad de las medidas, sección 5)
-8. **Costeo por defecto:** ¿moneda COP, centímetros y la estructura de costeo del prototipo (minuto a $250, CIF por rubros, margen ×2) como valores **editables** iniciales, o tienes tus propias tarifas?
+| # | Tema | Decisión |
+|---|---|---|
+| 1 | Archivos de referencia | `reference/` fuera de git; los tests usan una copia **anonimizada** de la plantilla (`tests/fixtures/formato-taller.xlsx`). |
+| 2 | Alcance del formato | Página 1 fiel + las 3 hojas del prototipo como **hojas adicionales activables**. |
+| 3 | `XXXL` repetida en H9 | ⏳ **Pendiente.** Mientras tanto no bloquea: el exportador escribe los encabezados de talla desde la ficha (B9:H9), así que el duplicado no se arrastra. La lista por defecto es S, M, L, XL, XXL, XXXL y H9 queda vacía. Si es `4XL`, se agrega a la lista por defecto. |
+| 4 | Auth | Better Auth, **solo Google**. ⏳ **Pendiente:** si hay usuarias reales en Auth0. No bloquea: la cuenta se identifica por el correo de Google, y los favoritos del `localStorage` viejo se importan al primer login. |
+| 5 | Correo | Sin enlace mágico al inicio; queda para después. |
+| 6 | Nombre y repo | **ConfeccIA** en este mismo repo, conservando el historial. El dominio actual de Vercel se mantiene o se redirige: al renombrar el proyecto en Vercel, el dominio viejo `*.vercel.app` se deja asignado con **redirección 308** al nuevo. Eso lo haces tú en Vercel → Settings → Domains; dejo los pasos en el README. |
+| 7 | Cuentas | ⏳ **Pendiente:** si ya hay proyecto en Vercel y el tier de tus keys de Gemini. Mientras no se confirme el tier de pago, **las medidas de clientas no se envían a Gemini** (funciona igual con cálculo determinista). |
+| 8 | Costeo | COP y cm; tarifas editables con un **asistente de primer uso**. Las fórmulas del prototipo son solo marcadores de posición. |
+
+Cambios pedidos e incorporados: **a)** imágenes y anclajes en el export (§4.1) · **b)** prueba de concepto con punto de control (§7.1, 1b) · **c)** flujo de punta a punta al final de la Fase 1 (§7.1, 1e) · **d)** salud de los modelos fuera del cold start (§2, fila IA) · **e)** `.xls` rechazado y sin SheetJS (§2, §5) · **f)** dirección A + kraft en tarjetas (§9) · **g)** hito con una modista real en la Fase 3 (§7).
