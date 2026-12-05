@@ -40,6 +40,18 @@ export interface Resultado {
   errores: string[]
   /** Opciones que aplican con estos ajustes, con su grupo (las demás se ocultan). */
   opciones: OpcionMeta[]
+  /** Cada pieza (stack de FreeSewing) con su caja en mm dentro del molde, para imprimirla entera. */
+  piezas: Pieza[]
+}
+
+export interface Pieza {
+  /** id del grupo <g> de la pieza en el SVG. */
+  id: string
+  nombre: string
+  x: number
+  y: number
+  ancho: number
+  alto: number
 }
 
 /** Textos del diseño (en.json de FreeSewing o su traducción en catalog/i18n-es). */
@@ -76,6 +88,7 @@ type ConfigOpcion = {
 export interface Disenho {
   new (settings: object): {
     draft(): { render(): string }
+    stacks?: Record<string, { topLeft?: { x: number; y: number }; width?: number; height?: number }>
     setStores?: { logs: { error: unknown[] } }[]
     store: { logs: { error: unknown[] } }
   }
@@ -163,7 +176,7 @@ const DIAS = /^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, .*\d{4} $/
 export function traducirSvg(svg: string, slug: string, dic: Diccionario): string {
   const texto = (ns: string, k: string): string => {
     if (ns === 'plugin-annotations') return dic.anotaciones[`${ns}:${k}`] ?? dic.anotaciones[`${ns}:${k.charAt(0).toLowerCase()}${k.slice(1)}`] ?? k
-    if (ns !== slug) return k
+    if (ns !== slug) return dic.piezas[k] ?? k // clave de un diseño base (simone usa `simon:`)
     return (
       dic.es.p?.[k] ?? dic.es.s?.[k] ?? dic.piezas[k] ?? dic.en.p?.[k] ?? dic.en.s?.[k] ??
       legible(k) // última opción: la clave legible
@@ -173,6 +186,9 @@ export function traducirSvg(svg: string, slug: string, dic: Diccionario): string
     let s = t
     if (DIAS.test(s)) s = new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }) + ' '
     else if (s.includes('( ephemeral )')) s = s.replace(' ( ephemeral )', '') // sin cuenta de FreeSewing: no aplica
+    // Claves sueltas sin espacio de nombres (`foldHere`, `collarStand`): se buscan como las del diseño.
+    // A veces van rellenas con &#160; (texto a lo largo de una línea).
+    else if (/(^|[\s;])[a-z]+[A-Z_][A-Za-z_]*(?=[\s&]|$)/.test(s)) s = s.replace(/(^|[\s;])([a-z]+[A-Z_][A-Za-z_]*)(?=[\s&]|$)/g, (_, a: string, k: string) => a + texto(slug, k))
     else if (/[a-z-]+:[A-Za-z0-9.]+/.test(s)) {
       s = s.replace(/([a-z][a-z-]*):([A-Za-z0-9.]+)/g, (m, ns: string, k: string) => (ns === 'http' || ns === 'https' ? m : texto(ns, k)))
       // Listas de corte: "Cortar,2,en espejo,de,tela principal," → con espacios.
@@ -213,5 +229,24 @@ export function dibujar(D: Disenho, slug: string, ajustes: Ajustes, dic: Diccion
   const alto = Number(/height="([\d.]+)mm"/.exec(svg)?.[1] ?? 0)
   svg = traducirSvg(svg.replace(/<style[^>]*>[\s\S]*?<\/style>/, `<style>${CSS}</style>`), slug, dic).replace(/xml:lang="en"/, 'xml:lang="es"')
   if (varias) svg = colorearTallas(svg, tallas.length)
-  return { svg, ancho, alto, errores, opciones: opcionesVisibles(D, ajustes, dic) }
+  return { svg, ancho, alto, errores, opciones: opcionesVisibles(D, ajustes, dic), piezas: piezasDe(svg, pattern.stacks ?? {}, slug, dic) }
+}
+
+/** La caja de cada pieza: su tamaño sale de FreeSewing y su posición, del translate del grupo en el SVG. */
+function piezasDe(svg: string, stacks: NonNullable<InstanceType<Disenho>['stacks']>, slug: string, dic: Diccionario): Pieza[] {
+  const piezas: Pieza[] = []
+  for (const [, id, nombre, tx, ty] of svg.matchAll(/<g id="([^"]*?stack-([\w.-]+?))"\s+transform="translate\(([-\d.e]+),\s*([-\d.e]+)\)"/g)) {
+    const s = stacks[nombre ?? '']
+    if (!id || id.includes('-part-') || !s?.topLeft || !s.width || !s.height) continue
+    const clave = (nombre ?? '').split('.').slice(1).join('.')
+    piezas.push({
+      id,
+      nombre: dic.es.p?.[clave] ?? dic.piezas[clave] ?? dic.en.p?.[clave] ?? legible(clave),
+      x: s.topLeft.x + Number(tx),
+      y: s.topLeft.y + Number(ty),
+      ancho: s.width,
+      alto: s.height,
+    })
+  }
+  return piezas
 }

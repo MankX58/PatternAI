@@ -44,6 +44,16 @@ describe('motor del molde', () => {
       expect(r.ancho, s).toBeGreaterThan(10)
       expect(r.svg, s).not.toMatch(new RegExp(`>[^<]*\\b(${s}|plugin-annotations):[A-Za-z]`))
       expect(r.svg, s).toContain('xml:lang="es"')
+      expect([...r.svg.matchAll(/<tspan[^>]*>[^<]*?(?:^|[\s;>])([a-z]+[A-Z][A-Za-z]*)(?=[\s&<])/g)].map((m) => m[1]), s).toEqual([])
+      // Cada pieza tiene su caja dentro del molde (sirve para imprimirla entera) y su nombre en español.
+      expect(r.piezas.length, s).toBeGreaterThan(0)
+      for (const p of r.piezas) {
+        expect(r.svg, s).toContain(`id="${p.id}"`)
+        expect(p.x, `${s} ${p.id}`).toBeGreaterThanOrEqual(-0.5)
+        expect(p.y, `${s} ${p.id}`).toBeGreaterThanOrEqual(-0.5)
+        expect(p.x + p.ancho, `${s} ${p.id}`).toBeLessThanOrEqual(r.ancho + 0.5)
+        expect(p.y + p.alto, `${s} ${p.id}`).toBeLessThanOrEqual(r.alto + 0.5)
+      }
     }
   }, 120_000)
 
@@ -102,5 +112,7 @@ describe('varias tallas superpuestas', () => {
     expect(r.svg).toContain(`.talla-1 path:not(.sa){stroke:${COLORES_TALLAS[1]}}`)
     expect((r.svg.match(/class="[^"]*talla-1"/g) ?? []).length).toBe((r.svg.match(/class="[^"]*talla-0"/g) ?? []).length)
     expect(r.alto).toBeGreaterThanOrEqual(una.alto)
+    expect(r.piezas.map((p) => p.nombre)).toEqual(una.piezas.map((p) => p.nombre))
+    for (const p of r.piezas) expect(p.x + p.ancho).toBeLessThanOrEqual(r.ancho + 0.5)
   })
 })

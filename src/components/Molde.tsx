@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next'
 import { MEDIDAS } from '../../catalog/es.ts'
 import type { Preset } from '../catalog/buscar.ts'
 import { COLORES_TALLAS, legible, type OpcionMeta, type ValorOpcion } from '../molde/motor.ts'
-import { PAPELES, documentoImpresion, imprimir, mosaico, type Papel } from '../molde/impresion.ts'
+import { PAPELES, planificar, type Papel } from '../molde/impresion.ts'
+import { pdfMolde } from '../molde/pdfMolde.ts'
 import { TALLAS, rotulo, tallaPorDefecto } from '../molde/tallas.ts'
 import { useMolde } from '../molde/useMolde.ts'
 
@@ -21,6 +22,7 @@ export default function Molde({ preset }: { preset: Preset }) {
   const [margenCm, setMargenCm] = useState(1)
   const [zoom, setZoom] = useState<number | 'ajustar'>('ajustar')
   const [papel, setPapel] = useState<Papel>('carta')
+  const [armando, setArmando] = useState<'' | 'si' | 'error'>('')
   const [superponer, setSuperponer] = useState(false)
   const [extra, setExtra] = useState<string[]>([]) // otras tallas a superponer (ids)
   const visor = useRef<HTMLDivElement>(null)
@@ -66,25 +68,37 @@ export default function Molde({ preset }: { preset: Preset }) {
   const cambiadas = Object.keys(propias).length
   const nombreTallas = (superpuestas.length > 1 ? superpuestas.map((x) => x.letra).join('-') : cambiadas ? t('molde.aMedida') : talla?.letra ?? '').replace(/\s+/g, '-')
 
-  const imprimirMolde = () => {
-    if (!resultado || !svgUrl) return
+  const descargarPdf = async () => {
+    if (!resultado) return
+    setArmando('si')
     const tallaTexto = superpuestas.length > 1 ? superpuestas.map((x) => x.letra).join(', ') : cambiadas ? t('molde.aMedida') : talla?.letra ?? ''
-    imprimir(
-      documentoImpresion(svgUrl, resultado.ancho, resultado.alto, papel, {
+    try {
+      const blob = await pdfMolde(resultado.svg, resultado.ancho, resultado.alto, resultado.piezas, papel, {
         titulo: t('molde.tituloImpresion', { nombre: preset.nombre, talla: tallaTexto }),
-        detalles: [
-          t('molde.detalleMargen', { margen: conMargen ? t('molde.margenCm', { cm: margenCm }) : t('molde.sinMargen') }),
-          t('molde.detallePapel', { papel: t(`molde.papeles.${papel}`), ancho: Math.round(resultado.ancho / 10), alto: Math.round(resultado.alto / 10) }),
-          preset.attribution,
-        ],
-        armado: t('molde.armado'),
+        detalles: [t('molde.detalleMargen', { margen: conMargen ? t('molde.margenCm', { cm: margenCm }) : t('molde.sinMargen') }), preset.attribution],
+        ...(superpuestas.length > 1 && { leyenda: superpuestas.map((x, i) => ({ nombre: x.letra, color: COLORES_TALLAS[i] ?? '#000' })) }),
         prueba: t('molde.prueba'),
         instrucciones: t('molde.instrucciones', { returnObjects: true }) as string[],
-        hoja: (e, n, total) => t('molde.hoja', { etiqueta: e, n, total }),
-        ...(superpuestas.length > 1 && { leyenda: superpuestas.map((x, i) => ({ nombre: x.letra, color: COLORES_TALLAS[i] ?? '#000' })) }),
-      }),
-    )
+        piezas: t('molde.indicePiezas'),
+        piezaEn: (nombre, paginas) => t('molde.piezaEn', { nombre, paginas }),
+        piezaUnida: (nombre, paginas, filas, columnas) => t('molde.piezaUnida', { nombre, paginas, filas, columnas }),
+        pagina: (n, total) => t('molde.paginaDe', { n, total }),
+        escala: t('molde.escalaPdf'),
+        tramo: (nombre, etiqueta) => t('molde.tramo', { nombre, etiqueta }),
+        recorta: (vecina) => t('molde.recorta', { vecina }),
+        pegaAqui: (vecina) => t('molde.pegaAqui', { vecina }),
+      })
+      const a = document.createElement('a')
+      a.href = URL.createObjectURL(blob)
+      a.download = `${preset.slug}-${nombreTallas}-${papel}.pdf`
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(a.href), 10_000)
+      setArmando('')
+    } catch {
+      setArmando('error')
+    }
   }
+  const paginasPdf = resultado && papel !== 'plotter' ? planificar(resultado.piezas, resultado.ancho, resultado.alto, papel).length + 1 : 1
 
   const control = (o: OpcionMeta) => {
     const v = opciones[o.nombre] ?? o.dflt
@@ -227,14 +241,21 @@ export default function Molde({ preset }: { preset: Preset }) {
             <label className="campo">
               <span>{t('molde.papel')}</span>
               <select value={papel} onChange={(e) => setPapel(e.target.value as Papel)}>
-                {(Object.keys(PAPELES) as Papel[]).map((k) => <option key={k} value={k}>{t(`molde.papeles.${k}`)}</option>)}
+                {([...Object.keys(PAPELES), 'plotter'] as Papel[]).map((k) => <option key={k} value={k}>{t(`molde.papeles.${k}`)}</option>)}
               </select>
             </label>
-            <span className="nota">{t('molde.hojas', { count: mosaico(resultado.ancho, resultado.alto, papel).hojas.length })}</span>
-            <button type="button" className="btn-etiqueta" onClick={imprimirMolde}>{t('molde.imprimir')}</button>
+            <span className="nota">
+              {papel === 'plotter'
+                ? t('molde.paginasPlotter', { ancho: Math.ceil(resultado.ancho / 10) + 2, alto: Math.ceil(resultado.alto / 10) + 9 })
+                : t('molde.paginas', { count: paginasPdf })}
+            </span>
+            <button type="button" className="btn-etiqueta" onClick={() => void descargarPdf()} disabled={armando === 'si'}>
+              {armando === 'si' ? t('molde.armandoPdf') : t('molde.descargarPdf')}
+            </button>
             <a className="btn-texto" href={svgUrl} download={`${preset.slug}-${nombreTallas}.svg`}>{t('molde.descargarSvg')}</a>
           </div>
         )}
+        {armando === 'error' && <p className="aviso" data-tipo="error" role="alert">{t('molde.errorPdf')}</p>}
         {error && <p className="aviso" data-tipo="error" role="alert">{t('molde.error')}</p>}
         {resultado && resultado.errores.length > 0 && <p className="aviso" role="alert">{t('molde.avisoMedidas')}</p>}
         <div className="molde-lienzo" ref={visor}>

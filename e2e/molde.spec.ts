@@ -52,27 +52,32 @@ test('el vestido de baño propio abre en la ficha y avisa que el molde llega des
   await expect(page.getByText(/El patrón por medidas llega más adelante/)).toBeVisible()
 })
 
-test('imprimir a escala en carta o A4, descargar el SVG y superponer tallas', async ({ page }) => {
-  // El diálogo de impresión no se puede manejar desde la prueba: se registra la llamada en cada frame.
-  await page.addInitScript(() => {
-    window.print = () => { (window.top as Window & { __impreso?: number }).__impreso = ((window.top as Window & { __impreso?: number }).__impreso ?? 0) + 1 }
-  })
+test('PDF por piezas a escala en carta o A4 (y plotter), descargar el SVG y superponer tallas', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/#/catalogo/aaron')
   await expect(page.getByRole('img', { name: /^Molde de/ })).toBeVisible()
 
+  const bajarPdf = async () => {
+    const d = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Descargar PDF para imprimir' }).click()
+    const a = await d
+    return { nombre: a.suggestedFilename(), pdf: await (await a.createReadStream()).toArray().then((c) => Buffer.concat(c).toString('latin1')) }
+  }
   await page.getByLabel('Papel').selectOption('a4')
-  await expect(page.getByText(/Se imprime en \d+ hojas/)).toBeVisible()
-  const hojas = Number(/(\d+) hojas/.exec((await page.getByText(/Se imprime en/).textContent()) ?? '')?.[1])
-  await page.getByRole('button', { name: 'Imprimir a escala real' }).click()
-  await expect.poll(() => page.evaluate(() => (window as Window & { __impreso?: number }).__impreso)).toBe(1)
-  const doc = page.frameLocator('iframe.impresion')
-  await expect(doc.locator('[data-hoja]')).toHaveCount(hojas)
-  await expect(doc.locator('.prueba')).toHaveText('Este cuadro debe medir 5 × 5 cm') // el iframe es invisible: solo sirve para imprimir
-  // El cuadro de prueba mide 5 cm en el documento (50 mm a 96 ppp = 189 px).
-  const lado = await doc.locator('.prueba').evaluate((el) => el.getBoundingClientRect().width)
-  expect(Math.abs(lado - (50 * 96) / 25.4)).toBeLessThan(1)
+  const paginas = Number(/PDF de (\d+) páginas/.exec((await page.getByText(/^PDF de \d+ páginas/).textContent()) ?? '')?.[1])
+  const a4 = await bajarPdf()
+  expect(a4.nombre).toBe('aaron-M-a4.pdf')
+  expect(a4.pdf.startsWith('%PDF-1.4')).toBe(true)
+  expect(a4.pdf.match(/\/Type \/Page\b/g)).toHaveLength(paginas)
+  // Cada página tiene el tamaño de A4 (vertical u horizontal): la escala la fija el archivo, no el navegador.
+  for (const [, w, h] of a4.pdf.matchAll(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g)) expect([w, h].sort()).toEqual(['595.276', '841.89'])
+
+  await page.getByLabel('Papel').selectOption('plotter')
+  await expect(page.getByText(/PDF de 1 hoja de \d+ × \d+ cm/)).toBeVisible()
+  const plotter = await bajarPdf()
+  expect(plotter.nombre).toBe('aaron-M-plotter.pdf')
+  expect(plotter.pdf.match(/\/Type \/Page\b/g)).toHaveLength(1)
 
   const descarga = page.waitForEvent('download')
   await page.getByRole('link', { name: 'Descargar SVG (tamaño real)' }).click()
