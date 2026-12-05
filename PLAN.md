@@ -314,6 +314,24 @@ El flujo completo de aceptación (brief → preset → medidas → ficha → PDF
 
 ---
 
+### 7.2 Propuesta: Fase 2 reordenada, "ficha automática desde un preset" (pendiente de aprobación)
+
+Pedido de la usuaria al aprobar 1d + 1e (2026-12-05): la modista no debe llenar la ficha a mano. Debe elegir un preset (patrón prehecho), recibir la ficha **y el plano** ya llenos y luego ajustarlos. El editor de 1e queda como pantalla de ajuste, no como punto de partida.
+
+Esto adelanta a la Fase 2 partes de la Fase 3 (plantillas por tipo de prenda, autocompletado, compositor de plano) y deja para la Fase 3 el costeo, las hojas adicionales, el PDF y el hito con la modista real.
+
+| Sub | Entregable verificable |
+|---|---|
+| 2a | **Catálogo de presets.** Ingesta de los ~70 diseños de FreeSewing con licencia, autor y atribución; tags en español con sinónimos CO; búsqueda por facetas y texto (sin IA). Un preset = diseño + opciones por defecto + tipo de prenda + plano. Reporte de cobertura por tipo de prenda. |
+| 2b | **Planos automáticos.** Plano técnico frente y espalda por preset, en SVG y en línea, generado o tomado de una fuente con licencia verificada (a revisar: los dibujos planos del monorepo de FreeSewing). Las opciones del preset que cambian la silueta (largo, cuello, manga, cierre) cambian el plano. Las especificaciones salen numeradas sobre el plano. |
+| 2c | **Plantillas por tipo de prenda.** Para cada tipo (vestido de baño, blusa, pantalón, falda, vestido…): puntos de medida, especificaciones base, operaciones, avíos y consumo base, en datos versionados (no en código). Se revisan con la modista real en la Fase 3. |
+| 2d | **"Crear ficha desde este preset".** Un clic llena encabezado (tipo de prenda, descripción armada con reglas, colección y línea), curva de tallas, plano, especificaciones y variantes. Los valores fijos de la marca (marca, responsable, curva de tallas usual, colores frecuentes) se piden una vez y se prellenan siempre. Cada campo guarda su origen (`preset`, `regla`, `marca`, `usuaria`) y se puede editar. |
+| 2e | **Personalizar.** Cambiar opciones del preset en la ficha y ver el patrón (SVG en un Worker) y el plano actualizados. Duplicar una ficha para hacer variantes. Guardar una ficha propia como preset de la marca. |
+
+E2E de cierre: buscar "vestido de baño" → elegir preset → crear ficha → cambiar una opción → descargar el xlsx con plano y especificaciones llenos, sin escribir nada a mano.
+
+La IA (Fase 5) se apoya en esto: el brief o una foto de referencia eligen y ajustan el preset; no reemplazan el cálculo determinista.
+
 ## 8. Riesgos
 
 | Riesgo | Mitigación |
