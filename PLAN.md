@@ -314,7 +314,7 @@ El flujo completo de aceptación (brief → preset → medidas → ficha → PDF
 
 ---
 
-### 7.2 Propuesta: Fase 2 reordenada, "ficha automática desde un preset" (pendiente de aprobación)
+### 7.2 Fase 2 reordenada: "ficha automática desde un preset" (aprobada el 2026-12-05)
 
 Pedido de la usuaria al aprobar 1d + 1e (2026-12-05): la modista no debe llenar la ficha a mano. Debe elegir un preset (patrón prehecho), recibir la ficha **y el plano** ya llenos y luego ajustarlos. El editor de 1e queda como pantalla de ajuste, no como punto de partida.
 

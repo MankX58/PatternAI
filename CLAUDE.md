@@ -19,7 +19,7 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
   - Las skills de terceros no se versionan.
 - Pendientes de la usuaria: H9 (XXXL: ¿error o 4XL?) y si hay otras usuarias en Auth0. Mientras tanto aplica PLAN.md §10.
   - **1d + 1e: aprobadas por la usuaria** (2026-12-05; login con Google probado en local). Fase 1 cerrada.
-- **Siguiente: Fase 2 reordenada (PLAN.md §7.2), propuesta y pendiente de aprobación.** Objetivo de la usuaria: la ficha y el plano salen automáticos desde un preset y luego se editan; no se llenan a mano.
+- **Fase 2 reordenada (PLAN.md §7.2): aprobada el 2026-12-05.** Rama `fase-2` (desde `fase-1`), una subfase por sesión con punto de control. **Siguiente: 2a (catálogo de presets).** Objetivo de la usuaria: la ficha y el plano salen automáticos desde un preset y luego se editan; no se llenan a mano.
     - 1d: `src/styles/tokens.css` (claro/oscuro) y `base.css` (fuentes auto-hospedadas, `.tapete`, `.pieza` kraft con borde dentado, `.btn-etiqueta` con ojal, `.campo`, `.tabla` densa/cómoda). Contraste AA medido en `tests/design/contrast.test.ts`.
     - 1e: shell TS (`src/main.tsx`, `src/Shell.tsx`) con rutas por hash (`#/` catálogo del prototipo, `#/fichas`, `#/fichas/:id`), i18next y Better Auth en el cliente (Auth0 eliminado). Fichas en `server/sheets.ts` (autoguardado con `rev` + `sheet_version`, imágenes en `sheet_image`, export `GET /api/sheets/:id/export`). Esquema en `shared/schemas/ficha.ts`. Migración `0001`.
     - API local: plugin de Vite `server/dev-api.ts` (dev y preview). Sin `DATABASE_URL` usa PGlite en `.pglite/`. Con `NODE_ENV=test` (solo `scripts/e2e-server.ts`): PGlite en memoria y `POST /api/test/session`. Hay test que impide importarlo desde producción.
