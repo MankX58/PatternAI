@@ -46,6 +46,8 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
     - Preset con `molde: true` (campo nuevo de `Preset`); `cargadores()` importa los propios desde `./propios/<slug>.ts` y el worker toma `m.default`. Textos en `catalog/i18n-es/vestido-bano-enterizo.json`.
     - Paso a paso escrito en el repo (`catalog/pasos-es/vestido-bano-enterizo.md`, frontmatter `source: propio` → `propio: true`, aviso y atribución propios).
     - Falta: que el plano de la ficha y el molde compartan la selección de opciones (va con la 2h/2i).
+  - **Paso a paso más cómodo (pedido de la usuaria, 2026-12-05):** un paso abierto a la vez (el primero sin hacer), sobre un "hilo" de puntadas; el botón redondo con el número marca el paso y "Listo, siguiente paso" lo marca y abre el siguiente. Índice lateral fijo en escritorio (≥ 1024 px), progreso fijo arriba, lista de corte y notas plegables. Abrir/cerrar con `grid-template-rows` y `inert` en lo cerrado.
+  - **Volver al catálogo:** `src/catalog/memoria.ts` guarda en `sessionStorage` la búsqueda y el último patrón abierto; el botón dice a qué búsqueda vuelve y el catálogo resalta (`data-visto`) el patrón del que se viene.
   - **2c (molde en pantalla): aprobada por la usuaria (2026-12-05).**
     - `src/molde/motor.ts` (puro, probado en Node): dibuja con FreeSewing v4, traduce las claves de texto del SVG (`onyx:front`, `plugin-annotations:cut`), pone estilo propio y devuelve opciones visibles con su grupo y título en español (los `menu` pueden ser funciones).
     - `src/molde/worker.ts` (Web Worker, `worker.format: 'es'` en vite.config para que cada diseño sea un chunk) + `useMolde.ts`. Cargadores generados por `npm run catalog` en `src/molde/disenos.gen.ts`.

@@ -547,24 +547,115 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .pestanas a { transition: color 0.2s, border-color 0.25s; }
 .pestanas a:hover { color: var(--texto); border-bottom-color: var(--borde); }
 
+/* ── Volver al catálogo ──────────────────────────────────────────────
+   Una etiqueta que dice adónde vuelve (y a qué búsqueda); la flecha se adelanta al pasar el puntero. */
+.volver-catalogo {
+  display: inline-flex; align-items: center; gap: var(--sp-2); max-width: 100%;
+  min-height: var(--toque); padding: 0 var(--sp-3) 0 var(--sp-2);
+  border: 1px solid var(--borde); border-radius: 999px; background: var(--superficie);
+  color: var(--texto); font-weight: 600; text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.volver-flecha { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.volver-busqueda { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 20ch; font-weight: 400; color: var(--texto-suave); }
+.volver-catalogo:hover { background: var(--pieza); border-color: var(--brand-primario); box-shadow: 0 6px 14px -10px rgb(0 0 0 / 0.5); }
+.volver-catalogo:hover .volver-flecha { transform: translateX(-4px); }
+.volver-catalogo:active { transform: scale(0.97); }
+.volver-catalogo:active .volver-flecha { transform: translateX(-8px); }
+.preset-detalle > .volver-catalogo { margin-bottom: var(--sp-3); }
+/* El patrón del que se viene: una costura de alfiler que se desvanece. */
+@keyframes resaltar { 0%, 40% { outline-color: var(--acento); } 100% { outline-color: transparent; } }
+.preset[data-visto] { outline: 2px dashed transparent; outline-offset: 6px; border-radius: var(--radio); animation: resaltar 2.2s 0.3s both; }
+
 /* ── Paso a paso ─────────────────────────────────────────────────────
-   La lista de corte va en tabla sin ornamento; cada paso es una tarjeta que se marca como hecha. */
-.paso-a-paso { display: grid; gap: var(--sp-5); max-width: 860px; }
-.paso-a-paso h2 { margin-bottom: var(--sp-2); }
+   La lista de corte y las notas se pliegan. Los pasos van sobre un hilo: cada uno es un botón redondo con su
+   número que se marca como hecho, y solo uno está abierto a la vez. La tabla de corte va sin ornamento. */
+.paso-a-paso { display: grid; gap: var(--sp-4); max-width: 1100px; }
+.paso-a-paso h2 { margin: 0; }
+.tarjeta-pasos { border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); padding: 0 var(--sp-3); transition: border-color 0.2s; }
+.tarjeta-pasos[open] { padding-bottom: var(--sp-3); }
+.tarjeta-pasos > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 56px; cursor: pointer; font-weight: 600; }
+.tarjeta-pasos > summary::-webkit-details-marker { display: none; }
+.tarjeta-pasos > summary:hover { color: var(--brand-primario); }
+.tarjeta-pasos[open] > summary { margin-bottom: var(--sp-2); }
+.tarjeta-pasos[open] > :not(summary) { animation: subir 0.3s both; }
+.paso-chevron { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.tarjeta-pasos[open] > summary .paso-chevron, [data-abierto] > .paso-cabeza .paso-chevron { transform: rotate(180deg); }
 .corte .tabla th[scope='row'] { font-weight: 600; color: var(--texto); }
-.pasos-cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2) var(--sp-4); }
+.pasos { display: grid; gap: var(--sp-3); }
+.pasos > * { margin: 0; }
+.pasos-cabecera {
+  position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4); padding: var(--sp-2) 0; background: var(--fondo); border-bottom: 1px solid var(--borde);
+}
 .avance { display: flex; align-items: center; gap: var(--sp-2); margin: 0; color: var(--texto-suave); font-size: var(--t-s); }
-.avance-barra { display: inline-block; width: 140px; height: 8px; border-radius: 999px; background: var(--pieza); overflow: hidden; }
-.avance-barra span { display: block; height: 100%; background: var(--brand-primario); transition: width 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.pasos-costura { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-3); }
-.paso-costura { padding: var(--sp-3) var(--sp-4); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); transition: border-color 0.25s, opacity 0.25s; }
-.paso-costura[data-hecho] { border-color: var(--brand-primario); opacity: 0.72; }
-.paso-costura h3 { margin: 0 0 var(--sp-2); font-size: var(--t-l); }
-.paso-check { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--toque); cursor: pointer; }
-.paso-check input { flex: none; width: 24px; height: 24px; accent-color: var(--brand-primario); }
-.paso-costura[data-hecho] .paso-check input { animation: pop 0.25s; }
-.paso-seccion > h3, .paso-seccion > h4 { margin: var(--sp-3) 0 var(--sp-1); }
+.avance-barra { display: inline-block; width: 160px; height: 10px; border-radius: 999px; background: var(--pieza); overflow: hidden; }
+.avance-barra span { display: block; height: 100%; border-radius: inherit; background: repeating-linear-gradient(90deg, var(--brand-primario) 0 10px, color-mix(in srgb, var(--brand-primario) 80%, var(--fondo)) 10px 14px); transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+.pasos-layout { display: grid; gap: var(--sp-4); align-items: start; }
+.pasos-indice { display: none; }
+@media (min-width: 1024px) {
+  .pasos-layout { grid-template-columns: 240px minmax(0, 1fr); }
+  .pasos-indice { display: block; position: sticky; top: 72px; max-height: calc(100vh - 96px); overflow: auto; }
+}
+.pasos-indice ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.pasos-indice button {
+  display: flex; align-items: flex-start; gap: var(--sp-2); width: 100%; min-height: 40px; padding: var(--sp-1) var(--sp-2);
+  border: 0; border-left: 3px solid transparent; border-radius: 0 var(--radio) var(--radio) 0; background: none;
+  color: var(--texto-suave); font: var(--t-s) / 1.35 var(--f-ui); text-align: left; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.pasos-indice button:hover { background: var(--superficie); color: var(--texto); }
+.pasos-indice button[aria-current] { border-left-color: var(--acento); background: var(--superficie); color: var(--texto); font-weight: 600; }
+.indice-num { flex: none; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 3px; border: 1.5px solid var(--brand-primario); border-radius: 50%; font: 600 var(--t-xs) / 1 var(--f-ui); color: var(--brand-primario); }
+.pasos-indice button[data-hecho] .indice-num { background: var(--brand-primario); color: transparent; position: relative; }
+.pasos-indice button[data-hecho] .indice-num::after { content: '✓'; position: absolute; color: var(--brand-primario-texto); }
+
+/* El hilo: una puntada entre botón y botón; lo hecho queda cosido (línea continua). */
+.pasos-costura { list-style: none; margin: 0; padding: 0; display: grid; }
+.paso-costura { position: relative; padding-bottom: var(--sp-3); scroll-margin-top: 72px; }
+.paso-costura::before { content: ''; position: absolute; left: 21px; top: 44px; bottom: 0; border-left: 2px dashed var(--borde); }
+.paso-costura:last-child::before { display: none; }
+.paso-costura[data-hecho]::before { border-left-style: solid; border-color: var(--brand-primario); }
+.paso-cabeza { display: flex; align-items: center; gap: var(--sp-3); }
+.paso-cabeza h3 { flex: 1; margin: 0; font-size: var(--t-l); }
+.paso-cabeza h3 button {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); width: 100%; min-height: var(--toque);
+  padding: var(--sp-1) var(--sp-2); border: 0; border-radius: var(--radio); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.paso-cabeza h3 button:hover { background: var(--superficie); color: var(--brand-primario); }
+.paso-costura[data-hecho]:not([data-abierto]) .paso-cabeza h3 button { color: var(--texto-suave); }
+.paso-num {
+  position: relative; flex: none; display: grid; place-items: center; width: var(--toque); height: var(--toque);
+  border: 2px solid var(--brand-primario); border-radius: 50%; background: var(--fondo); color: var(--brand-primario);
+  font: 600 var(--t-l) / 1 var(--f-display); transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.paso-num input { position: absolute; inset: -2px; z-index: 1; margin: 0; opacity: 0; cursor: pointer; border-radius: 50%; }
+.paso-num:has(input:focus-visible) { outline: 3px solid var(--foco); outline-offset: 2px; }
+.paso-num:hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-primario) 18%, transparent); }
+[data-abierto] > .paso-cabeza .paso-num { border-color: var(--acento); color: var(--acento); }
+.paso-num:has(input:checked) { background: var(--brand-primario); border-color: var(--brand-primario); animation: pop 0.3s; }
+.paso-num input:checked + span { color: transparent; }
+.paso-num input:checked + span::after { content: '✓'; position: absolute; inset: 0; display: grid; place-items: center; color: var(--brand-primario-texto); font-family: var(--f-ui); }
+.paso-nota .paso-num { border-style: dashed; border-color: var(--borde); color: var(--texto-suave); font: italic 600 var(--t-m) / 1 var(--f-display); }
+
+/* Abrir y cerrar sin saltos: la fila crece de 0 a su alto. */
+.paso-cuerpo { display: grid; grid-template-rows: 0fr; margin-left: calc(var(--toque) + var(--sp-3)); transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.paso-cuerpo > div { min-height: 0; overflow: hidden; border-radius: var(--radio); }
+[data-abierto] > .paso-cuerpo { grid-template-rows: 1fr; }
+[data-abierto] > .paso-cuerpo > div { position: relative; z-index: 1; margin-top: var(--sp-2); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--borde); background: var(--superficie); box-shadow: 0 10px 24px -20px rgb(0 0 0 / 0.5); }
+[data-abierto] > .paso-cuerpo > div > * { animation: subir 0.35s 0.05s both; }
+@media (max-width: 600px) {
+  .paso-cuerpo { margin-left: 0; }
+  [data-abierto] > .paso-cuerpo > div { padding: var(--sp-3); }
+}
+.paso-acciones { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-4); padding-top: var(--sp-3); border-top: 1px dashed var(--borde); }
+.pasos-grupo h3 { margin: var(--sp-3) 0 var(--sp-3) calc(var(--toque) + var(--sp-3)); font: 600 var(--t-m) / 1.3 var(--f-ui); color: var(--texto-suave); }
+.pasos-fin { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) var(--sp-4); border-radius: var(--radio); background: var(--pieza); color: var(--pieza-texto); animation: pop 0.4s; }
+.pasos-fin p { margin: 0; font: 600 var(--t-l) / 1.3 var(--f-display); }
+
 .paso-texto { max-width: 68ch; }
+.paso-texto > :first-child { margin-top: 0; }
 .paso-texto p, .paso-texto li { line-height: 1.6; }
 .paso-texto figure { margin: var(--sp-3) 0; }
 .paso-texto img { display: block; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); }

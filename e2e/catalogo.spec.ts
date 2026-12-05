@@ -28,8 +28,8 @@ test('buscar vestido de baño, filtrar y ver la atribución del preset', async (
   await expect(page.getByRole('img', { name: /Contorno de las piezas/ })).toBeVisible()
   await expect(page.getByText('Contorno de cadera')).toBeVisible() // medidas en español
   await expect(page.getByRole('link', { name: 'Ver el diseño original' })).toHaveAttribute('href', 'https://freesewing.eu/designs/onyx/')
-  const img = await page.getByRole('img', { name: /Contorno de las piezas/ }).evaluate((el: HTMLImageElement) => el.naturalWidth)
-  expect(img).toBeGreaterThan(0)
+  const img = page.getByRole('img', { name: /Contorno de las piezas/ })
+  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
   expect(errors).toEqual([])
 })
 
@@ -57,4 +57,16 @@ test('el plano del vestido de baño cambia con las opciones y numera las especif
   expect(await plano.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
   await expect(page.getByRole('link', { name: 'Ver el código del diseño' })).toBeVisible()
   expect(errors).toEqual([])
+})
+
+test('volver al catálogo deja la búsqueda como estaba y resalta el patrón', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('searchbox', { name: 'Buscar patrón' }).fill('vestido de baño')
+  await page.locator('.preset', { hasText: 'Enterizo de baño Onyx' }).click()
+  const volver = page.getByRole('link', { name: /Volver al catálogo/ })
+  await expect(volver).toContainText('a «vestido de baño»')
+  await volver.click()
+  await expect(page.getByRole('searchbox', { name: 'Buscar patrón' })).toHaveValue('vestido de baño')
+  await expect(page.getByRole('status')).toHaveText('5 patrones')
+  await expect(page.locator('#preset-onyx')).toHaveAttribute('data-visto', 'true')
 })

@@ -1,10 +1,11 @@
 // Detalle de un preset con dos pestañas: el molde para coser y la ficha (plano, especificaciones, medidas).
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import presetsJson from '../catalog/presets.json'
 import type { Preset } from '../catalog/buscar.ts'
 import { MEDIDAS } from '../../catalog/es.ts'
 import PlanoParametrico from '../components/PlanoParametrico.tsx'
+import { leerBusqueda, marcarVisto } from '../catalog/memoria.ts'
 
 const Molde = lazy(() => import('../components/Molde.tsx'))
 const PasoAPaso = lazy(() => import('../components/PasoAPaso.tsx'))
@@ -13,6 +14,7 @@ const presets = presetsJson as Preset[]
 export default function PresetDetalle({ slug, pestana }: { slug: string; pestana?: 'molde' | 'ficha' | 'pasos' }) {
   const { t } = useTranslation()
   const p = presets.find((x) => x.slug === slug)
+  useEffect(() => marcarVisto(slug), [slug])
   if (!p) return <p className="aviso" data-tipo="error" role="alert">{t('catalogo.noEncontrado')}</p>
   const tieneMolde = p.molde
   const activa = pestana ?? (tieneMolde ? 'molde' : 'ficha')
@@ -25,7 +27,7 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
 
   return (
     <article className="preset-detalle">
-      <a className="btn-texto volver" href="#/">{t('catalogo.volver')}</a>
+      <VolverCatalogo />
       <h1>{p.nombre}</h1>
       <p className="preset-tipo">
         {t('catalogo.resumen', {
@@ -96,5 +98,20 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
         </div>
       )}
     </article>
+  )
+}
+
+/** Vuelve al catálogo tal como quedó: dice a qué búsqueda vuelve y la flecha se adelanta al pasar el puntero. */
+function VolverCatalogo() {
+  const { t } = useTranslation()
+  const q = leerBusqueda().q.trim()
+  return (
+    <a className="volver-catalogo" href="#/">
+      <svg className="volver-flecha" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 12H5m6-7-7 7 7 7" />
+      </svg>
+      <span>{t('catalogo.volver')}</span>
+      {q && <span className="volver-busqueda">{t('catalogo.volverBusqueda', { q })}</span>}
+    </a>
   )
 }

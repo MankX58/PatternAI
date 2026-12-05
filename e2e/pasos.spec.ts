@@ -12,13 +12,21 @@ test('seguir el paso a paso de un diseño traducido', async ({ page }) => {
   await expect(corte.getByRole('rowheader', { name: 'Delantero' })).toBeVisible()
   await expect(corte.getByRole('row', { name: /Ribete de punto de la sisa\s+2/ })).toContainText('en espejo')
 
+  // Se abre solo el primer paso; "Listo" lo marca y abre el siguiente.
   await expect(page.getByText(/0 de \d+ pasos hechos/)).toBeVisible()
-  await page.getByRole('checkbox').first().check()
+  const abiertos = page.locator('.paso-cabeza button[aria-expanded="true"]')
+  await expect(abiertos).toHaveCount(1)
+  await expect(page.locator('[data-abierto] .paso-texto img').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Listo, siguiente paso' }).first().click()
   await expect(page.getByText(/1 de \d+ pasos hechos/)).toBeVisible()
-  await page.reload()
-  await expect(page.getByText(/1 de \d+ pasos hechos/)).toBeVisible()
+  await expect(abiertos).toHaveCount(1)
   await expect(page.getByRole('checkbox').first()).toBeChecked()
-  await expect(page.locator('.paso-texto img').first()).toBeVisible()
+  // El botón redondo del número también marca el paso.
+  await page.getByRole('checkbox').nth(1).check()
+  await expect(page.getByText(/2 de \d+ pasos hechos/)).toBeVisible()
+  await page.reload()
+  await expect(page.getByText(/2 de \d+ pasos hechos/)).toBeVisible()
+  await expect(page.getByRole('checkbox').first()).toBeChecked()
   expect(errors).toEqual([])
 })
 
@@ -26,7 +34,7 @@ test('un diseño sin traducir muestra la guía original en inglés', async ({ pa
   await page.goto('/#/catalogo/simone/pasos')
   await expect(page.locator('.corte table')).toBeVisible()
   await expect(page.getByText(/aún no tiene el paso a paso en español/)).toBeVisible()
-  await expect(page.locator('ol.pasos-costura[lang="en"]')).toContainText('Step')
+  await expect(page.locator('ol.pasos-costura[lang="en"]')).toContainText('Bust Darts')
   await expect(page.getByText(/versión original en inglés/)).toBeVisible()
 })
 

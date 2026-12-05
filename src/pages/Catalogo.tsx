@@ -1,16 +1,25 @@
 // Catálogo de presets: búsqueda por texto y facetas, sin IA. Los datos vienen de `npm run catalog`.
-import { useDeferredValue, useMemo, useState, type CSSProperties } from 'react'
+import { useDeferredValue, useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import presetsJson from '../catalog/presets.json'
 import { buscar, type Filtros, type Preset } from '../catalog/buscar.ts'
 import { PUBLICOS } from '../../catalog/es.ts'
+import { guardarBusqueda, leerBusqueda, leerVisto, olvidarVisto } from '../catalog/memoria.ts'
 
 const presets = presetsJson as Preset[]
 const TELAS = ['punto', 'plana'] as const
 
 export default function Catalogo() {
   const { t } = useTranslation()
-  const [f, setF] = useState<Filtros>({ q: '' })
+  // La búsqueda se recuerda en la pestaña: al volver de un patrón el catálogo queda como estaba.
+  const [f, setFiltros] = useState<Filtros>(leerBusqueda)
+  const setF = (n: Filtros) => { setFiltros(n); guardarBusqueda(n) }
+  // El patrón del que se viene se resalta y se trae a la vista.
+  const [visto] = useState(leerVisto)
+  useEffect(() => {
+    if (visto) document.getElementById(`preset-${visto}`)?.scrollIntoView({ block: 'center' })
+    olvidarVisto()
+  }, [visto])
   const [abiertos, setAbiertos] = useState(() => window.matchMedia('(min-width: 768px)').matches)
   const q = useDeferredValue(f.q)
   const tipoNombre = (k: string) => t(`catalogo.tipo.${k}`)
@@ -87,7 +96,7 @@ export default function Catalogo() {
         <ul className="lista-presets">
           {resultados.map((p, i) => (
             <li key={p.slug} style={{ '--i': i } as CSSProperties}>
-              <a className="preset" href={`#/catalogo/${p.slug}`}>
+              <a className="preset" id={`preset-${p.slug}`} href={`#/catalogo/${p.slug}`} data-visto={p.slug === visto || undefined}>
                 <img className="lamina" src={p.plano ? `/catalog/planos/${p.slug}.svg` : `/catalog/${p.slug}.svg`} alt="" loading="lazy" width="320" height="200" />
                 <strong className="preset-nombre">{p.nombre}</strong>
                 <span>{p.publico === 'bebe' ? tipoNombre(p.tipo) : t('catalogo.tipoPublico', { tipo: tipoNombre(p.tipo), publico: t(`catalogo.publico.${p.publico}`).toLowerCase() })}</span>
