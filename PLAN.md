@@ -193,13 +193,13 @@ Entrada: el xlsx de la plantilla (bytes originales), el `mapping` y la ficha. Sa
 
 **Imágenes: reemplazar las que hay** (plano y paleta 1)
 1. Se resuelve la cadena `sheetN.xml <drawing r:id>` → `sheetN.xml.rels` → `drawingN.xml` → `<xdr:pic>` → `r:embed` → `drawingN.xml.rels` → `xl/media/imageK.ext`.
-2. La imagen nueva se escribe como **parte nueva** `xl/media/cf_<sha1-8>.png`. **No se sobrescribe `imageK.png`**, por si otro dibujo la usa. El `Target` de ese `rId` pasa a la parte nueva.
+2. La imagen nueva se escribe como **parte nueva** `xl/media/imageN.png` con el primer N libre (ExcelJS no reconoce nombres con `_`). **No se sobrescribe `imageK.png`**, por si otro dibujo la usa. El `Target` de ese `rId` pasa a la parte nueva.
 3. Si ninguna relación del paquete apunta ya a `imageK.png`, se borra del zip para no dejar huérfanos.
 4. `[Content_Types].xml`: se asegura un `<Default Extension="png|jpeg">`.
-5. **Anclaje:** se recalcula `from`/`to` (col, colOff, row, rowOff en EMU) para que la imagen quepa **sin deformarse** (modo `contain`, centrada) dentro del rango del slot. Para eso se usan los anchos reales de columna (`<cols>` o el ancho por defecto de la hoja, carácter → px → ×9525 EMU) y los altos de fila (`ht` en pt × 12700 EMU). También se actualiza `<a:xfrm><a:off/><a:ext cx cy/>` y se conserva `editAs="oneCell"`, para que la imagen se mueva con las celdas y no cambie de tamaño.
+5. **Anclaje:** el anclaje pasa a `<xdr:oneCellAnchor>` con `from` (col, colOff, row, rowOff en EMU) y un `<xdr:ext cx cy>` absoluto, para que la imagen quepa **sin deformarse** (modo `contain`, centrada) dentro del rango del slot. Con `ext` absoluto la proporción no depende de cómo cada programa mida las columnas. El `from` se calcula con los anchos reales de columna (`<cols>` o el ancho por defecto, carácter → px → ×9525 EMU) y los altos de fila (`ht` en pt × 12700 EMU). También se actualiza `<a:xfrm>`. La imagen se mueve con las celdas y no cambia de tamaño.
 
 **Imágenes: añadir las que faltan** (paletas 2 y 3, o un plano en una plantilla vacía)
-1. Se agrega un `<xdr:twoCellAnchor editAs="oneCell">` con `<xdr:pic>`, un `cNvPr id` único (máximo existente + 1) y un `rId` nuevo en `drawingN.xml.rels`.
+1. Se agrega un `<xdr:oneCellAnchor>` con `<xdr:pic>`, un `cNvPr id` único (máximo existente + 1) y un `rId` nuevo en `drawingN.xml.rels`.
 2. Si la hoja no tiene dibujo: se crea `xl/drawings/drawingN.xml` + su `.rels`, una relación en `sheetN.xml.rels`, el `<Override>` en `[Content_Types].xml` y el elemento `<drawing r:id>` en `sheetN.xml` **en la posición que exige el esquema** (después de `pageSetup`/`headerFooter`/`rowBreaks`…, antes de `legacyDrawing`). Esto importa: tus fichas tienen `legacyDrawing` (comentarios), y un orden incorrecto hace que Excel pida "reparar" el archivo.
 
 **Qué imágenes se generan**

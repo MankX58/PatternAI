@@ -1,5 +1,5 @@
-import React from 'react';
 import { designs } from '@freesewing/collection';
+import { designName } from '../utils/designName';
 
 export function ProfileView({ user, logout, setAppMode, favorites, toggleFavorite, selectPatternAndGoToStudio }) {
   return (
@@ -30,8 +30,7 @@ export function ProfileView({ user, logout, setAppMode, favorites, toggleFavorit
               {favorites.map(name => {
                 const Design = designs[name];
                 if(!Design) return null;
-                let fullName = name;
-                try { const p = new Design(); if(p.designConfig?.data?.name) fullName = p.designConfig.data.name; } catch(e){}
+                const fullName = designName(name, Design);
                 const photoUrl = `https://cdn.freesewing.eu/design/${name}.webp`;
                 return (
                   <div key={name} className="gallery-card" onClick={() => selectPatternAndGoToStudio(name, fullName, Design)}>

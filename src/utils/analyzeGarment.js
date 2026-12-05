@@ -1,4 +1,4 @@
-export const analyzeGarment = (measurements, options, name) => {
+export const analyzeGarment = (measurements, options) => {
   let type = 'Accesorio / Básico';
   let linea = 'Unisex / Básicos';
   let telasBase = [{ ref: 'Tela Base', prov: 'Proveedor Local (Medellín)', comp: '100% Algodón', color: 'Blanco/00', ancho: '1.50', consumo: 1.00, precioMetro: 12000 }];

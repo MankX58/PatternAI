@@ -1,6 +1,5 @@
-import React from 'react';
 
-export function StudioPatternCard({ name, fullName, isSelected, onClick }) {
+export function StudioPatternCard({ fullName, isSelected, onClick }) {
   return (
     <div className={`studio-pattern-card ${isSelected ? 'selected' : ''}`} onClick={onClick}>
       <div className="card-icon">📄</div>

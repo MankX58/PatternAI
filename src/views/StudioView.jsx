@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { designs } from '@freesewing/collection';
+import { designName } from '../utils/designName';
 import svgs from '../svgs.json';
 import { StudioPatternCard } from '../components/StudioPatternCard';
 import { TechPanel } from '../components/TechPanel';
@@ -13,11 +14,7 @@ export function StudioView({
   const [searchTerm, setSearchTerm] = useState('');
 
   const filteredNames = Object.entries(designs).filter(([name, Design]) => {
-    let fullName = name;
-    try {
-      const p = new Design();
-      if (p.designConfig?.data?.name) fullName = p.designConfig.data.name;
-    } catch(e){}
+    const fullName = designName(name, Design);
     return fullName.toLowerCase().includes(searchTerm.toLowerCase()) || name.toLowerCase().includes(searchTerm.toLowerCase());
   }).map(([name]) => name);
 
@@ -64,11 +61,7 @@ export function StudioView({
             </div>
             <div className="sidebar-list">
               {Object.entries(designs).filter(([name]) => filteredNames.includes(name)).map(([name, Design]) => {
-                  let fullName = name;
-                  try {
-                    const p = new Design();
-                    if (p.designConfig?.data?.name) fullName = p.designConfig.data.name;
-                  } catch (e) {}
+                  const fullName = designName(name, Design);
   
                   return (
                     <StudioPatternCard 
@@ -118,7 +111,7 @@ export function StudioView({
 
         <aside className="studio-sidebar-right">
           <div className="sidebar-header"><h4>Inspector (IA)</h4><div className="panel-icons">⋮</div></div>
-          <div className="sidebar-panel-content"><TechPanel {...selectedPattern} /></div>
+          <div className="sidebar-panel-content"><TechPanel key={selectedPattern.name} {...selectedPattern} /></div>
         </aside>
       </div>
     </div>

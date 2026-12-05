@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { designs } from '@freesewing/collection';
+import { designName } from '../utils/designName';
 import svgs from '../svgs.json';
 
 export function GalleryView({
@@ -13,11 +14,7 @@ export function GalleryView({
   const [animationParent] = useAutoAnimate();
 
   const filteredNames = Object.entries(designs).filter(([name, Design]) => {
-    let fullName = name;
-    try {
-      const p = new Design();
-      if (p.designConfig?.data?.name) fullName = p.designConfig.data.name;
-    } catch(e){}
+    const fullName = designName(name, Design);
     return fullName.toLowerCase().includes(searchTerm.toLowerCase()) || name.toLowerCase().includes(searchTerm.toLowerCase());
   }).map(([name]) => name);
 
@@ -55,11 +52,7 @@ export function GalleryView({
           </div>
           <div className="gallery-grid" ref={animationParent}>
             {Object.entries(designs).filter(([name]) => filteredNames.includes(name)).map(([name, Design]) => {
-                let fullName = name;
-                try {
-                  const p = new Design();
-                  if (p.designConfig?.data?.name) fullName = p.designConfig.data.name;
-                } catch (e) {}
+                const fullName = designName(name, Design);
 
                 const photoUrl = `https://cdn.freesewing.eu/design/${name}.webp`;
                 return (

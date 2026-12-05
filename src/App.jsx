@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
 import './App.css';
 import { designs } from '@freesewing/collection';
@@ -6,12 +6,14 @@ import { GalleryView } from './views/GalleryView';
 import { StudioView } from './views/StudioView';
 import { ProfileView } from './views/ProfileView';
 
+const readFavs = (sub) => (sub ? JSON.parse(localStorage.getItem(`patternAI_favs_${sub}`)) || [] : []);
+
 function App() {
   const { loginWithRedirect, logout, user, isAuthenticated } = useAuth0();
   const [appMode, setAppMode] = useState('gallery'); 
   const [viewMode, setViewMode] = useState('line'); 
   const [galleryViewMode, setGalleryViewMode] = useState('photo'); 
-  const [favorites, setFavorites] = useState([]);
+  const [favState, setFavState] = useState({ sub: undefined, list: [] });
   const [isLightMode, setIsLightMode] = useState(false);
 
   const defaultPattern = Object.entries(designs)[0];
@@ -22,20 +24,14 @@ function App() {
     editorUrl: `https://freesewing.eu/editor/#s=${encodeURIComponent(JSON.stringify({ design: defaultPattern[0], view: 'measurements' }))}`
   });
 
-  useEffect(() => {
-    if (user?.sub) {
-      const stored = JSON.parse(localStorage.getItem(`patternAI_favs_${user.sub}`));
-      setFavorites(stored || []);
-    } else {
-      setFavorites([]);
-    }
-  }, [user?.sub]);
+  // Favoritos derivados de la usuaria actual (sin setState en efecto). Pasan a la BD en la Fase 2.
+  const favorites = favState.sub === user?.sub ? favState.list : readFavs(user?.sub);
 
   const toggleFavorite = (name, e) => {
     if(e) e.stopPropagation();
     if (!user?.sub) return;
     let newFavs = favorites.includes(name) ? favorites.filter(f => f !== name) : [...favorites, name];
-    setFavorites(newFavs);
+    setFavState({ sub: user.sub, list: newFavs });
     localStorage.setItem(`patternAI_favs_${user.sub}`, JSON.stringify(newFavs));
   };
 
