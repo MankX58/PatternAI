@@ -266,14 +266,17 @@ describe('paquete normalizado y sin datos de la plantilla', () => {
     expect(text(original, 'xl/drawings/drawing1.xml')).toMatch(/sz="850"/)
   })
 
-  it('ajusta el texto en las variantes 2 y 3', () => {
+  it('variantes con ajuste de texto y la misma letra; etiquetas TELA sin recortar', () => {
     const xfs = byLocal(xml(exported, 'xl/styles.xml'), 'cellXfs')[0]!
     const list = byLocal(xfs as never, 'xf')
     const c = cells(exported)
-    for (const ref of ['B17', 'F17', 'H18', 'J17', 'L18']) {
-      const xf = list[Number(c.get(ref)?.s)]!
-      expect(byLocal(xf as never, 'alignment')[0]?.getAttribute('wrapText'), ref).toBe('1')
-    }
+    const xfOf = (ref: string) => list[Number(c.get(ref)?.s)]!
+    const wraps = (ref: string) => byLocal(xfOf(ref) as never, 'alignment')[0]?.getAttribute('wrapText')
+    const variants = ['B17', 'D18', 'F17', 'H18', 'J17', 'L18']
+    for (const ref of [...variants, 'A17', 'E17', 'I18']) expect(wraps(ref), ref).toBe('1')
+    expect(new Set(variants.map((r) => xfOf(r).getAttribute('fontId'))).size).toBe(1)
+    // Los encabezados COLOR/CÓDIGO/HILO comparten estilo con las etiquetas y no cambian.
+    expect(wraps('B16')).toBeNull()
   })
 
   it('sin entradas de carpeta y con app.xml que lista las hojas reales', async () => {

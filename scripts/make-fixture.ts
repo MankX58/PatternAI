@@ -1,7 +1,8 @@
 // Genera tests/fixtures/formato-taller.xlsx, la plantilla "Formato Taller" de la app: copia ANONIMIZADA
 // de una ficha real llena. Se anonimizan los DATOS, no la estructura: pageSetup, combinadas, altos de
 // fila, estilos, tamaño del cuadro de texto, anclajes, comentarios y entradas de carpeta del zip quedan
-// como en el original. Cambios de estructura: ajustar texto en las variantes 2 y 3 (aprobado) y fila 18
+// como en el original. Cambios de estructura aprobados: variantes 2 y 3 con ajuste de texto y 11 pt como la 1,
+// etiquetas TELA BASE/COMP con ajuste de texto, y fila 18
 // a 69,95 pt como en las otras fichas reales (panty, bustier), para que quepan 3 líneas en las variantes.
 // reference/ está fuera de git (datos personales); solo el resultado anonimizado se versiona.
 // Uso: node scripts/make-fixture.ts
@@ -14,7 +15,8 @@ const SRC = 'reference/Ficha_tecnica_vestido_de_bano.xlsx'
 const OUT = 'tests/fixtures/formato-taller.xlsx'
 const NEUTRAL = 'ConfeccIA'
 const FAKE_PATH = 'C:\\ConfeccIA\\' // ruta ficticia: el exportador debe quitarla y el test lo comprueba
-const WRAP_CELLS = ['F', 'G', 'H', 'J', 'K', 'L'].flatMap((c) => [`${c}17`, `${c}18`])
+const VARIANT_CELLS = ['F', 'G', 'H', 'J', 'K', 'L'].flatMap((c) => [`${c}17`, `${c}18`])
+const LABEL_CELLS = ['A', 'E', 'I'].flatMap((c) => [`${c}17`, `${c}18`])
 
 // Valor neutro por campo. Los textos con prefijo conservan la etiqueta original tal cual.
 const PLACEHOLDER: Record<string, string> = {
@@ -107,29 +109,39 @@ put(
   }),
 )
 
-// 5. Arreglo aprobado: ajustar texto en las variantes 2 y 3 (en el original solo la 1 lo tiene).
-//    Se agrega un xf nuevo por cada estilo usado (copia + wrapText) y se apunta la celda a él.
+// 5. Arreglos aprobados de la plantilla de la app (cada estilo se copia a un xf nuevo; los
+//    originales no cambian porque otras celdas, como los encabezados, los comparten):
+//    - variantes 2 y 3: ajustar texto y la misma letra que la variante 1 (11 pt);
+//    - etiquetas TELA BASE / TELA COMP: ajustar texto para que no se recorten en columnas angostas.
 let styles = await read('xl/styles.xml')
 const xfsBlock = /<cellXfs count="(\d+)">([\s\S]*?)<\/cellXfs>/.exec(styles)
 if (!xfsBlock) throw new Error('styles.xml sin cellXfs')
 const xfs = [...(xfsBlock[2] ?? '').matchAll(/<xf\b[^>]*?(?:\/>|>[\s\S]*?<\/xf>)/g)].map((m) => m[0])
-const wrapped = new Map<number, number>()
-for (const ref of WRAP_CELLS) {
-  const re = new RegExp(`(<c r="${ref}"[^>]*?\\bs=")(\\d+)"`)
-  const s = Number(re.exec(sheet)?.[2] ?? NaN)
+const styleOf = (ref: string) => {
+  const s = Number(new RegExp(`<c r="${ref}"[^>]*?\\bs="(\\d+)"`).exec(sheet)?.[1] ?? NaN)
   if (Number.isNaN(s)) throw new Error(`${ref} sin estilo`)
-  if (!wrapped.has(s)) {
-    const base = xfs[s] ?? ''
-    const xf = /wrapText=/.test(base)
-      ? base
-      : /<alignment\b/.test(base)
-        ? base.replace(/<alignment\b/, '<alignment wrapText="1"')
-        : base.replace(/\/>$/, ' applyAlignment="1"><alignment wrapText="1"/></xf>')
-    xfs.push(xf)
-    wrapped.set(s, xfs.length - 1)
-  }
-  sheet = sheet.replace(re, `$1${wrapped.get(s)}"`)
+  return s
 }
+const withWrap = (xf: string) =>
+  /wrapText=/.test(xf)
+    ? xf
+    : /<alignment\b/.test(xf)
+      ? xf.replace(/<alignment\b/,'<alignment wrapText="1"')
+      : xf.replace(/\/>$/, ' applyAlignment="1"><alignment wrapText="1"/></xf>')
+const variantFont = /fontId="(\d+)"/.exec(xfs[styleOf('B17')] ?? '')?.[1] ?? '0'
+function restyle(refs: string[], edit: (xf: string) => string) {
+  const done = new Map<number, number>()
+  for (const ref of refs) {
+    const s = styleOf(ref)
+    if (!done.has(s)) {
+      xfs.push(edit(xfs[s] ?? ''))
+      done.set(s, xfs.length - 1)
+    }
+    sheet = sheet.replace(new RegExp(`(<c r="${ref}"[^>]*?\\bs=")\\d+"`), `$1${done.get(s)}"`)
+  }
+}
+restyle(VARIANT_CELLS, (xf) => withWrap(xf).replace(/fontId="\d+"/, `fontId="${variantFont}"`))
+restyle(LABEL_CELLS, withWrap)
 sheet = sheet.replace(/(<row r="18"[^>]*\sht=")[\d.]+"/, '$169.95"')
 styles = styles.replace(xfsBlock[0], `<cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs>`)
 put('xl/styles.xml', styles)
