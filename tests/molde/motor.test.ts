@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { designs } from '@freesewing/collection'
-import { dibujar, legible, porDefecto, type Diccionario, type Disenho, type TextosDiseno } from '../../src/molde/motor.ts'
+import { COLORES_TALLAS, dibujar, legible, porDefecto, type Diccionario, type Disenho, type TextosDiseno } from '../../src/molde/motor.ts'
 import { TALLAS } from '../../src/molde/tallas.ts'
 import { DISENOS } from '../../src/molde/disenos.gen.ts'
 
@@ -88,5 +88,19 @@ describe('tallas estándar', () => {
       expect(pechos.every((p, i) => p > 0 && (i === 0 || p >= pechos[i - 1]!))).toBe(true)
       expect(new Set(pechos).size, g).toBe(7) // ninguna letra repite el mismo juego
     }
+  })
+})
+
+describe('varias tallas superpuestas', () => {
+  it('dibuja cada talla con su color y la principal en tinta', () => {
+    const tallas = TALLAS.filter((t) => t.grupo === 'dama' && ['M', 'S', 'L'].includes(t.letra)).map((t) => ({ nombre: t.letra, medidas: t.medidas }))
+    const r = dibujar(D('aaron'), 'aaron', { measurements: talla('dama-M'), options: {}, sa: 10, tallas }, dic('aaron'))
+    const una = dibujar(D('aaron'), 'aaron', { measurements: talla('dama-M'), options: {}, sa: 10 }, dic('aaron'))
+    expect(r.svg).toContain('talla-0')
+    expect(r.svg).toContain('talla-2')
+    expect(r.svg).not.toContain('talla-3')
+    expect(r.svg).toContain(`.talla-1 path:not(.sa){stroke:${COLORES_TALLAS[1]}}`)
+    expect((r.svg.match(/class="[^"]*talla-1"/g) ?? []).length).toBe((r.svg.match(/class="[^"]*talla-0"/g) ?? []).length)
+    expect(r.alto).toBeGreaterThanOrEqual(una.alto)
   })
 })

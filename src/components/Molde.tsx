@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MEDIDAS } from '../../catalog/es.ts'
 import type { Preset } from '../catalog/buscar.ts'
-import { legible, type OpcionMeta, type ValorOpcion } from '../molde/motor.ts'
+import { COLORES_TALLAS, legible, type OpcionMeta, type ValorOpcion } from '../molde/motor.ts'
+import { PAPELES, documentoImpresion, imprimir, mosaico, type Papel } from '../molde/impresion.ts'
 import { TALLAS, rotulo, tallaPorDefecto } from '../molde/tallas.ts'
 import { useMolde } from '../molde/useMolde.ts'
 
@@ -19,6 +20,9 @@ export default function Molde({ preset }: { preset: Preset }) {
   const [conMargen, setConMargen] = useState(true)
   const [margenCm, setMargenCm] = useState(1)
   const [zoom, setZoom] = useState<number | 'ajustar'>('ajustar')
+  const [papel, setPapel] = useState<Papel>('carta')
+  const [superponer, setSuperponer] = useState(false)
+  const [extra, setExtra] = useState<string[]>([]) // otras tallas a superponer (ids)
   const visor = useRef<HTMLDivElement>(null)
   const [anchoVisor, setAnchoVisor] = useState(800)
 
@@ -30,9 +34,23 @@ export default function Molde({ preset }: { preset: Preset }) {
     return () => ro.disconnect()
   }, [])
 
-  const base = (TALLAS.find((x) => x.id === tallaId) ?? TALLAS[0])?.medidas
+  const talla = TALLAS.find((x) => x.id === tallaId) ?? TALLAS[0]
+  const base = talla?.medidas
   const medidas = useMemo(() => ({ ...base, ...propias }), [base, propias])
-  const ajustes = useMemo(() => ({ measurements: medidas, options: opciones, sa: conMargen ? Math.round(margenCm * 10) : 0 }), [medidas, opciones, conMargen, margenCm])
+  // Superponer: la talla elegida es la principal (en tinta) y las demás van en color, en orden de talla.
+  const superpuestas = useMemo(
+    () => (superponer && talla ? [talla, ...TALLAS.filter((x) => x.grupo === talla.grupo && x.id !== talla.id && extra.includes(x.id))] : []),
+    [superponer, talla, extra],
+  )
+  const ajustes = useMemo(
+    () => ({
+      measurements: medidas,
+      options: opciones,
+      sa: conMargen ? Math.round(margenCm * 10) : 0,
+      ...(superpuestas.length > 1 && { tallas: superpuestas.map((x) => ({ nombre: x.letra, medidas: x.medidas })) }),
+    }),
+    [medidas, opciones, conMargen, margenCm, superpuestas],
+  )
   const { cargando, resultado, error } = useMolde(preset.slug, ajustes)
 
   const svgUrl = useMemo(() => (resultado ? URL.createObjectURL(new Blob([resultado.svg], { type: 'image/svg+xml' })) : undefined), [resultado])
@@ -46,6 +64,27 @@ export default function Molde({ preset }: { preset: Preset }) {
     return [...g].sort(([a], [b]) => orden(a) - orden(b))
   }, [resultado])
   const cambiadas = Object.keys(propias).length
+  const nombreTallas = (superpuestas.length > 1 ? superpuestas.map((x) => x.letra).join('-') : cambiadas ? t('molde.aMedida') : talla?.letra ?? '').replace(/\s+/g, '-')
+
+  const imprimirMolde = () => {
+    if (!resultado || !svgUrl) return
+    const tallaTexto = superpuestas.length > 1 ? superpuestas.map((x) => x.letra).join(', ') : cambiadas ? t('molde.aMedida') : talla?.letra ?? ''
+    imprimir(
+      documentoImpresion(svgUrl, resultado.ancho, resultado.alto, papel, {
+        titulo: t('molde.tituloImpresion', { nombre: preset.nombre, talla: tallaTexto }),
+        detalles: [
+          t('molde.detalleMargen', { margen: conMargen ? t('molde.margenCm', { cm: margenCm }) : t('molde.sinMargen') }),
+          t('molde.detallePapel', { papel: t(`molde.papeles.${papel}`), ancho: Math.round(resultado.ancho / 10), alto: Math.round(resultado.alto / 10) }),
+          preset.attribution,
+        ],
+        armado: t('molde.armado'),
+        prueba: t('molde.prueba'),
+        instrucciones: t('molde.instrucciones', { returnObjects: true }) as string[],
+        hoja: (e, n, total) => t('molde.hoja', { etiqueta: e, n, total }),
+        ...(superpuestas.length > 1 && { leyenda: superpuestas.map((x, i) => ({ nombre: x.letra, color: COLORES_TALLAS[i] ?? '#000' })) }),
+      }),
+    )
+  }
 
   const control = (o: OpcionMeta) => {
     const v = opciones[o.nombre] ?? o.dflt
@@ -112,7 +151,24 @@ export default function Molde({ preset }: { preset: Preset }) {
         </label>
         <p className="nota">{t('molde.tallasNota')}</p>
 
-        <details className="grupo-molde">
+        <fieldset className="grupo-molde">
+          <legend>{t('molde.superponer')}</legend>
+          <label className="campo campo-check">
+            <input type="checkbox" checked={superponer} onChange={(e) => { setSuperponer(e.target.checked); setPropias({}) }} /> <span>{t('molde.superponerVarias')}</span>
+          </label>
+          {superponer && talla && (
+            <div className="chips-tallas" role="group" aria-label={t('molde.tallasSuperponer')}>
+              {TALLAS.filter((x) => x.grupo === talla.grupo && x.id !== talla.id).map((x) => (
+                <label key={x.id} className="campo-check chip-talla">
+                  <input type="checkbox" checked={extra.includes(x.id)} onChange={(e) => setExtra(e.target.checked ? [...extra, x.id] : extra.filter((y) => y !== x.id))} /> {x.letra}
+                </label>
+              ))}
+            </div>
+          )}
+          {superponer && <p className="nota">{t('molde.superponerNota')}</p>}
+        </fieldset>
+
+        {!superponer && <details className="grupo-molde">
           <summary>{cambiadas ? t('molde.medidasPropias', { count: cambiadas }) : t('molde.medidas')}</summary>
           <p className="nota">{t('molde.medidasNota')}</p>
           <div className="rejilla-campos">
@@ -125,7 +181,7 @@ export default function Molde({ preset }: { preset: Preset }) {
             ))}
           </div>
           {cambiadas > 0 && <button type="button" className="btn-texto" onClick={() => setPropias({})}>{t('molde.volverTalla')}</button>}
-        </details>
+        </details>}
 
         <fieldset className="grupo-molde">
           <legend>{t('molde.margen')}</legend>
@@ -159,6 +215,26 @@ export default function Molde({ preset }: { preset: Preset }) {
           {resultado && <span className="nota">{t('molde.medidaPapel', { ancho: Math.round(resultado.ancho / 10), alto: Math.round(resultado.alto / 10) })}</span>}
           <span role="status" className="nota">{cargando ? t('molde.dibujando') : ''}</span>
         </div>
+        {superpuestas.length > 1 && (
+          <ul className="leyenda-tallas" aria-label={t('molde.leyenda')}>
+            {superpuestas.map((x, i) => (
+              <li key={x.id}><span style={{ background: COLORES_TALLAS[i] }} />{x.letra}</li>
+            ))}
+          </ul>
+        )}
+        {resultado && svgUrl && (
+          <div className="molde-salida">
+            <label className="campo">
+              <span>{t('molde.papel')}</span>
+              <select value={papel} onChange={(e) => setPapel(e.target.value as Papel)}>
+                {(Object.keys(PAPELES) as Papel[]).map((k) => <option key={k} value={k}>{t(`molde.papeles.${k}`)}</option>)}
+              </select>
+            </label>
+            <span className="nota">{t('molde.hojas', { count: mosaico(resultado.ancho, resultado.alto, papel).hojas.length })}</span>
+            <button type="button" className="btn-etiqueta" onClick={imprimirMolde}>{t('molde.imprimir')}</button>
+            <a className="btn-texto" href={svgUrl} download={`${preset.slug}-${nombreTallas}.svg`}>{t('molde.descargarSvg')}</a>
+          </div>
+        )}
         {error && <p className="aviso" data-tipo="error" role="alert">{t('molde.error')}</p>}
         {resultado && resultado.errores.length > 0 && <p className="aviso" role="alert">{t('molde.avisoMedidas')}</p>}
         <div className="molde-lienzo" ref={visor}>

@@ -25,7 +25,12 @@ export interface Ajustes {
   options: Record<string, ValorOpcion>
   /** Margen de costura en mm; 0 = sin margen. */
   sa: number
+  /** Varias tallas superpuestas (escalado): la primera es la principal. Con menos de 2 se dibuja una sola. */
+  tallas?: { nombre: string; medidas: Record<string, number> }[]
 }
+
+/** Color de cada talla superpuesta, en el orden de `Ajustes.tallas` (la principal en tinta). */
+export const COLORES_TALLAS = ['#1e1b18', '#a3342c', '#2f5f8a', '#2f6f5e', '#8a6d3b', '#7a3d8a', '#c26a1b', '#4d7c0f']
 
 export interface Resultado {
   svg: string
@@ -177,12 +182,36 @@ export function traducirSvg(svg: string, slug: string, dic: Diccionario): string
   })
 }
 
+/**
+ * FreeSewing superpone las tallas como grupos `part` repetidos dentro de cada pieza (stack), en el orden
+ * principal → resto. Se marca cada grupo con `talla-N` para darle su color.
+ */
+export function colorearTallas(svg: string, n: number): string {
+  let pieza = ''
+  let i = 0
+  const marcado = svg.replace(/<g id="([^"]*?)-part-[^"]*"\s+class="sample-[^"]*"/g, (m, stack: string) => {
+    if (stack !== pieza) [pieza, i] = [stack, 0]
+    return m.replace(/class="([^"]*)"/, `class="$1 talla-${i++ % n}"`)
+  })
+  const css = COLORES_TALLAS.slice(0, n).map((c, k) => `.talla-${k} path:not(.sa){stroke:${c}}`).join('')
+  return marcado.replace('</style>', `${css}</style>`)
+}
+
 export function dibujar(D: Disenho, slug: string, ajustes: Ajustes, dic: Diccionario): Resultado {
-  const pattern = new D({ ...ajustes, complete: true, paperless: false, units: 'metric' })
-  let svg = pattern.draft().render()
+  const { tallas, ...settings } = ajustes
+  const varias = tallas && tallas.length > 1
+  const pattern = new D({
+    ...settings,
+    complete: true,
+    paperless: false,
+    units: 'metric',
+    ...(varias && { sample: { type: 'models', models: Object.fromEntries(tallas.map((t) => [t.nombre, t.medidas])), focus: tallas[0]?.nombre } }),
+  }) as InstanceType<Disenho> & { sample(): { render(): string } }
+  let svg = (varias ? pattern.sample() : pattern.draft()).render()
   const errores = (pattern.setStores?.[0]?.logs.error ?? pattern.store.logs.error).map(String)
   const ancho = Number(/width="([\d.]+)mm"/.exec(svg)?.[1] ?? 0)
   const alto = Number(/height="([\d.]+)mm"/.exec(svg)?.[1] ?? 0)
   svg = traducirSvg(svg.replace(/<style[^>]*>[\s\S]*?<\/style>/, `<style>${CSS}</style>`), slug, dic).replace(/xml:lang="en"/, 'xml:lang="es"')
+  if (varias) svg = colorearTallas(svg, tallas.length)
   return { svg, ancho, alto, errores, opciones: opcionesVisibles(D, ajustes, dic) }
 }

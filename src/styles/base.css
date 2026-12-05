@@ -383,3 +383,10 @@ a.pieza:hover { filter: brightness(0.97); }
 .molde-lienzo { overflow: auto; max-height: 80vh; background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: var(--sp-2); }
 .molde-lienzo img { display: block; max-width: none; }
 @media (max-width: 959px) { .molde-visor { order: -1; } .molde-lienzo { max-height: 60vh; } }
+/* Escalado (tallas superpuestas) y salida del molde. */
+.chips-tallas { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.chip-talla { border: 1px solid var(--borde); border-radius: var(--radio); padding: 0 var(--sp-2); }
+.leyenda-tallas { list-style: none; padding: 0; margin: 0 0 var(--sp-2); display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.leyenda-tallas span { display: inline-block; width: 24px; height: 6px; margin-right: var(--sp-1); vertical-align: middle; }
+.molde-salida { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3); margin-bottom: var(--sp-3); }
+.molde-salida .campo { min-width: 200px; }

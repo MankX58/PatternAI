@@ -51,3 +51,40 @@ test('el vestido de baño propio abre en la ficha y avisa que el molde llega des
   await page.getByRole('link', { name: 'Molde', exact: true }).click()
   await expect(page.getByText(/El patrón por medidas llega más adelante/)).toBeVisible()
 })
+
+test('imprimir a escala en carta o A4, descargar el SVG y superponer tallas', async ({ page }) => {
+  // El diálogo de impresión no se puede manejar desde la prueba: se registra la llamada en cada frame.
+  await page.addInitScript(() => {
+    window.print = () => { (window.top as Window & { __impreso?: number }).__impreso = ((window.top as Window & { __impreso?: number }).__impreso ?? 0) + 1 }
+  })
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/#/catalogo/aaron')
+  await expect(page.getByRole('img', { name: /^Molde de/ })).toBeVisible()
+
+  await page.getByLabel('Papel').selectOption('a4')
+  await expect(page.getByText(/Se imprime en \d+ hojas/)).toBeVisible()
+  const hojas = Number(/(\d+) hojas/.exec((await page.getByText(/Se imprime en/).textContent()) ?? '')?.[1])
+  await page.getByRole('button', { name: 'Imprimir a escala real' }).click()
+  await expect.poll(() => page.evaluate(() => (window as Window & { __impreso?: number }).__impreso)).toBe(1)
+  const doc = page.frameLocator('iframe.impresion')
+  await expect(doc.locator('[data-hoja]')).toHaveCount(hojas)
+  await expect(doc.locator('.prueba')).toHaveText('Este cuadro debe medir 5 × 5 cm') // el iframe es invisible: solo sirve para imprimir
+  // El cuadro de prueba mide 5 cm en el documento (50 mm a 96 ppp = 189 px).
+  const lado = await doc.locator('.prueba').evaluate((el) => el.getBoundingClientRect().width)
+  expect(Math.abs(lado - (50 * 96) / 25.4)).toBeLessThan(1)
+
+  const descarga = page.waitForEvent('download')
+  await page.getByRole('link', { name: 'Descargar SVG (tamaño real)' }).click()
+  const archivo = await descarga
+  expect(archivo.suggestedFilename()).toBe('aaron-M.svg')
+  const svg = await (await archivo.createReadStream()).toArray().then((c) => Buffer.concat(c).toString('utf8'))
+  expect(svg).toMatch(/width="[\d.]+mm"/)
+
+  await page.getByLabel('Superponer varias tallas').check()
+  await page.getByRole('group', { name: 'Tallas que se superponen' }).getByLabel('S', { exact: true }).check()
+  await page.getByRole('group', { name: 'Tallas que se superponen' }).getByLabel('XL', { exact: true }).check()
+  await expect(page.getByRole('list', { name: 'Colores de las tallas' }).getByRole('listitem')).toHaveText(['M', 'S', 'XL'])
+  await expect(page.getByRole('link', { name: 'Descargar SVG (tamaño real)' })).toHaveAttribute('download', 'aaron-M-S-XL.svg')
+  expect(errors).toEqual([])
+})

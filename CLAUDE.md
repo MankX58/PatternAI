@@ -29,7 +29,12 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
     - Planos de FreeSewing (MIT, `@freesewing/react` 4.10.2): `npm run planos` (`scripts/planos.ts`) lee los `.mjs` de `tmp/freesewing-react/package/components/LineDrawing` **como texto** (no se instala ni se ejecuta código del paquete: se trata como datos) → `public/catalog/planos/<slug>.svg`. 64 de 73. Son fijos. Para regenerar: `npm pack @freesewing/react@4.10.2` y extraer en `tmp/freesewing-react/`. No corre en CI; el catálogo marca `plano` según exista el archivo.
     - Plano paramétrico propio `src/planos/vestido-bano.ts` (preset `vestido-bano-enterizo`, `parametrico: true`, sin patrón): opciones escote/tirante/espalda/pierna, callouts `{n, vista, x, y, titulo, descripcion}`. UI en `src/components/PlanoParametrico.tsx`.
   - **Moldería aprobada (PLAN.md §7.3, 2026-12-05):** subfases 2c–2i (molde, imprimir, paso a paso, molde propio del vestido de baño, y luego las de ficha).
-  - **2c (molde en pantalla): hecha, pendiente de aprobación.**
+  - **2d (descargar e imprimir): hecha, pendiente de aprobación.**
+    - `src/molde/impresion.ts` (puro): `mosaico()` reparte el molde en hojas carta o A4 (margen 10 mm, la orientación que gaste menos hojas, etiquetas A1, B2…). `documentoImpresion()` arma la hoja de armado (cuadro de prueba de 5 cm, instrucciones, mapa) y una página por hoja con sus vecinas; `imprimir()` lo imprime desde un iframe con `@page`. PDF = "Guardar como PDF" del diálogo.
+    - Descarga del SVG 1:1 (`<slug>-<talla>.svg`).
+    - Escalado: `Ajustes.tallas` usa `sample` de FreeSewing (`type: 'models'`); `colorearTallas()` marca cada grupo `part` repetido con `talla-N` y `COLORES_TALLAS` (la principal en tinta).
+    - E2E: `window.print` se reemplaza con `addInitScript` y se revisa el iframe `.impresion`.
+  - **2c (molde en pantalla): aprobada por la usuaria (2026-12-05).**
     - `src/molde/motor.ts` (puro, probado en Node): dibuja con FreeSewing v4, traduce las claves de texto del SVG (`onyx:front`, `plugin-annotations:cut`), pone estilo propio y devuelve opciones visibles con su grupo y título en español (los `menu` pueden ser funciones).
     - `src/molde/worker.ts` (Web Worker, `worker.format: 'es'` en vite.config para que cada diseño sea un chunk) + `useMolde.ts`. Cargadores generados por `npm run catalog` en `src/molde/disenos.gen.ts`.
     - Traducciones es-CO hechas en el repo (no Gemini): `catalog/i18n-es/<slug>.json` (misma forma que el `en.json` del diseño; hay test), `plugin-annotations.json`, `_piezas.json` (nombres sueltos) y `_opciones.json` (generado: une las opciones de todos, porque muchas se heredan del diseño base).
