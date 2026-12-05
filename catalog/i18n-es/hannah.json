@@ -1,0 +1,48 @@
+{
+  "t": "Buzo con capota Hannah",
+  "d": "Un patrón de FreeSewing para un buzo con capota ajustado",
+  "s": {
+    "overlap": "Cruce"
+  },
+  "p": {
+    "hood": "Capota"
+  },
+  "o": {
+    "hoodHeight": {
+      "t": "Alto de la capota",
+      "d": "Qué tan alta es la capota"
+    },
+    "hoodDepth": {
+      "t": "Profundidad de la capota",
+      "d": "Qué tan profunda es la capota"
+    },
+    "hoodCutback": {
+      "t": "Recorte de la capota",
+      "d": "Qué tan abierta queda la capota en el delantero"
+    },
+    "hoodShape": {
+      "t": "Forma de la capota",
+      "d": "Cómo se une la capota al cuerpo"
+    },
+    "hoodOverlap": {
+      "t": "Cruce de la capota",
+      "d": "Cuánto se cruza la capota en el delantero"
+    },
+    "neckBasedOn.neck": {
+      "t": "Cuello",
+      "d": "Asegura que el cuello pase por la abertura del cuello"
+    },
+    "neckBasedOn.head": {
+      "t": "Cabeza",
+      "d": "Asegura que la cabeza pase por la abertura del cuello"
+    },
+    "neckBasedOn.waist": {
+      "t": "Cintura",
+      "d": "Asegura que la cintura pase por la abertura del cuello"
+    },
+    "neckBasedOn.seat": {
+      "t": "Glúteo",
+      "d": "Asegura que el glúteo pase por la abertura del cuello"
+    }
+  }
+}

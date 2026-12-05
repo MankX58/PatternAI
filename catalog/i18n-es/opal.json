@@ -1,0 +1,346 @@
+{
+  "t": "Overol Opal",
+  "d": "Un diseño de FreeSewing para overol",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "bib": "Peto",
+    "pocketSlash": "Bolsillo sesgado",
+    "pocketBack": "Bolsillo trasero",
+    "pocketBib": "Bolsillo del peto",
+    "pocketSlashShield": "Fondo de bolsillo",
+    "pocketCarpenter": "Bolsillo de carpintero",
+    "pocketCarpenterExtra": "2.º bolsillo de carpintero",
+    "hammerLoop": "Presilla para martillo",
+    "waistband": "Pretina",
+    "bibPlacket": "Tapeta del peto"
+  },
+  "s": {
+    "crossSeamFrontTooSmall.t": "No se puede trazar el **delantero**.",
+    "crossSeamFrontTooSmall.d": "El **tiro delantero**, de largo {{{length}}}, es demasiado corto para trazarlo sobre un cuerpo con el glúteo {{{depth}}} debajo de la cintura y una horquilla del tiro que se extiende {{{girth}}} horizontalmente más allá de la cintura. Revisa tus medidas y opciones, sobre todo *tiro delantero*, *cintura a glúteo* y *holgura del tiro*.",
+    "fold": "Doblez",
+    "grainlineEitherWay": "El hilo de la tela puede ir en cualquier sentido"
+  },
+  "o": {
+    "hemAllowance": {
+      "t": "Margen del ruedo",
+      "d": "Define el ancho de los ruedos alrededor de los petos delantero y de espalda y de los tirantes, como porcentaje del margen de costura."
+    },
+    "legHemAllowance": {
+      "t": "Margen del ruedo de las piernas",
+      "d": "Define el ancho de los ruedos de las piernas, como porcentaje del margen de costura."
+    },
+    "waistEase": {
+      "t": "Holgura de cintura",
+      "d": "Controla qué tan ancha queda la prenda en la cintura."
+    },
+    "waistBalance": {
+      "t": "Balance de cintura",
+      "d": "Controla qué parte de la cintura queda en el delantero y qué parte en la espalda."
+    },
+    "seatEase": {
+      "t": "Holgura de glúteo",
+      "d": "Controla qué tan ancha queda la prenda en el glúteo."
+    },
+    "seatBalance": {
+      "t": "Balance de glúteo",
+      "d": "Controla qué parte del glúteo queda en el delantero y qué parte en la espalda."
+    },
+    "thighShape": {
+      "t": "Forma del muslo",
+      "d": "Controla qué tan alargados son los muslos de la prenda. Los valores altos dan muslos más profundos pero más angostos."
+    },
+    "legHemEase": {
+      "t": "Holgura del ruedo de la pierna",
+      "d": "Controla cuánta holgura hay en la parte inferior de las piernas."
+    },
+    "legLength": {
+      "t": "Largo de pierna",
+      "d": "Controla qué tan largas quedan las piernas de la prenda."
+    },
+    "crossSeamCurveStart": {
+      "t": "Inicio de la curva del tiro trasero",
+      "d": "Controla dónde empieza a curvarse el tiro en la espalda."
+    },
+    "crossSeamCurveBend": {
+      "t": "Profundidad de la curva del tiro trasero",
+      "d": "Controla qué tan profunda es la curva del tiro trasero."
+    },
+    "crossSeamCurveAngle": {
+      "t": "Ángulo de la curva del tiro trasero",
+      "d": "Controla con qué ángulo llega el tiro trasero a la horquilla del tiro."
+    },
+    "crotchSeamCurveStart": {
+      "t": "Inicio de la curva del tiro delantero",
+      "d": "Controla dónde empieza a curvarse el tiro en el delantero."
+    },
+    "crotchSeamCurveBend": {
+      "t": "Profundidad de la curva del tiro delantero",
+      "d": "Controla qué tan profunda es la curva del tiro delantero."
+    },
+    "crotchSeamCurveAngle": {
+      "t": "Ángulo de la curva del tiro delantero",
+      "d": "Controla con qué ángulo llega el tiro delantero a la horquilla del tiro."
+    },
+    "crotchForkBalance": {
+      "t": "Balance de la horquilla del tiro",
+      "d": "Controla qué tan atrás o adelante queda la horquilla del tiro."
+    },
+    "crotchEase": {
+      "t": "Holgura del tiro",
+      "d": "Controla la holgura horizontal en la horquilla del tiro."
+    },
+    "crotchDrop": {
+      "t": "Caída del tiro",
+      "d": "Controla la holgura vertical en la horquilla del tiro."
+    },
+    "legBalance": {
+      "t": "Balance de la pierna",
+      "d": "Los valores positivos pasan más tela a la espalda; los negativos, al delantero."
+    },
+    "waistPosition": {
+      "t": "Posición de la cintura",
+      "d": "Controla dónde queda la pretina en el delantero del overol. 0 es la cintura natural y -100 es el glúteo."
+    },
+    "outseamHeight": {
+      "t": "Altura de la costura del costado",
+      "d": "Controla cuánto sube la costura del costado por encima de la cintura y, por tanto, desde qué altura se separan los petos delantero y de espalda."
+    },
+    "waistbandWidth": {
+      "t": "Ancho de pretina",
+      "d": "Controla qué tan ancha es la pretina delantera."
+    },
+    "waistbandLayers": {
+      "t": "Capas de la pretina",
+      "d": "Define en cuántas capas se dobla la pretina delantera."
+    },
+    "pocketSlash": {
+      "t": "Bolsillo sesgado",
+      "d": "Activa o desactiva los bolsillos sesgados (delanteros) en el patrón."
+    },
+    "pocketSlashOpeningWidth": {
+      "t": "Ancho de la boca del bolsillo sesgado",
+      "d": "Controla qué tan anchas son las bocas de los bolsillos sesgados."
+    },
+    "pocketSlashOpeningHeight": {
+      "t": "Alto de la boca del bolsillo sesgado",
+      "d": "Controla qué tan altas son las bocas de los bolsillos sesgados."
+    },
+    "pocketSlashOpeningCurve": {
+      "t": "Curva del bolsillo sesgado",
+      "d": "Controla la forma de las bocas de los bolsillos sesgados. 0 es una boca recta; los valores mayores la curvan más."
+    },
+    "pocketSlashWidth": {
+      "t": "Ancho del bolsillo sesgado",
+      "d": "Controla qué tan anchas son las bolsas de los bolsillos sesgados."
+    },
+    "pocketSlashHeight": {
+      "t": "Alto del bolsillo sesgado",
+      "d": "Controla qué tan profundas son las bolsas de los bolsillos sesgados."
+    },
+    "pocketSlashShieldOverlap": {
+      "t": "Sobreposición del fondo de bolsillo",
+      "d": "Controla cuánto sobrepasa el fondo de bolsillo la boca de los bolsillos sesgados."
+    },
+    "bibWaistDrop": {
+      "t": "Caída de cintura",
+      "d": "Agrega tela en el centro de la cintura para que la prenda envuelva mejor el abdomen."
+    },
+    "bibHeight": {
+      "t": "Alto del peto",
+      "d": "Controla qué tan alto es el peto delantero."
+    },
+    "bibWidth": {
+      "t": "Ancho del peto",
+      "d": "Controla qué tan ancha es la parte superior del peto delantero."
+    },
+    "bibPocketOnFold": {
+      "t": "Bolsillo del peto al doblez",
+      "d": "Define si el bolsillo del peto se traza para cortar al doblez o como pieza completa."
+    },
+    "bibPocketOnFoldNo": {
+      "t": "Pieza completa",
+      "d": "Traza el bolsillo del peto como pieza completa."
+    },
+    "bibPocketOnFoldYes": {
+      "t": "Al doblez",
+      "d": "Traza el bolsillo del peto para cortar al doblez."
+    },
+    "bibPlacketWidth": {
+      "t": "Ancho de la tapeta del peto",
+      "d": "Controla qué tan ancha es la tapeta en la parte superior del peto delantero."
+    },
+    "bibPlacketLayers": {
+      "t": "Capas de la tapeta del peto",
+      "d": "Define cuántas capas de tela lleva la tapeta en la parte superior del peto delantero."
+    },
+    "pocketBib": {
+      "t": "Bolsillo del peto",
+      "d": "Activa o desactiva el bolsillo del peto en el patrón."
+    },
+    "pocketBibVerticalPosition": {
+      "t": "Posición vertical del bolsillo del peto",
+      "d": "Controla a qué altura del peto queda el bolsillo."
+    },
+    "pocketBibStyle": {
+      "t": "Estilo del bolsillo del peto",
+      "d": "Elige entre los tipos o estilos de bolsillo del peto disponibles."
+    },
+    "pocketBibWidth": {
+      "t": "Ancho del bolsillo del peto",
+      "d": "Controla qué tan ancha es la parte superior del bolsillo del peto."
+    },
+    "pocketBibHeight": {
+      "t": "Alto del bolsillo del peto",
+      "d": "Controla qué tan alto es el bolsillo del peto."
+    },
+    "pocketBibFeatureWidth": {
+      "t": "Ancho del detalle del bolsillo del peto",
+      "d": "El efecto exacto de esta opción depende del estilo de bolsillo del peto elegido."
+    },
+    "pocketBibFeatureHeight": {
+      "t": "Alto del detalle del bolsillo del peto",
+      "d": "El efecto exacto de esta opción depende del estilo de bolsillo del peto elegido."
+    },
+    "pocketBibFeatureCurve": {
+      "t": "Curva del detalle del bolsillo del peto",
+      "d": "El efecto exacto de esta opción depende del estilo de bolsillo del peto elegido."
+    },
+    "backBibBaseAngle": {
+      "t": "Ángulo de la base del peto de espalda",
+      "d": "Controla el ángulo con el que sube el peto de espalda desde la costura del costado."
+    },
+    "backBibBaseCurve": {
+      "t": "Curva de la base del peto de espalda",
+      "d": "Controla qué tan curvo es el peto de espalda al subir desde la costura del costado."
+    },
+    "backBibHexagonVerticalPosition": {
+      "t": "Posición vertical del hexágono del peto de espalda",
+      "d": "Controla a qué altura queda el hexágono que forman los tirantes al cruzarse."
+    },
+    "backBibHexagonHeight": {
+      "t": "Alto del hexágono del peto de espalda",
+      "d": "Controla qué tan alto es el hexágono que forman los tirantes al cruzarse."
+    },
+    "backBibHexagonWidth": {
+      "t": "Ancho del hexágono del peto de espalda",
+      "d": "Controla qué tan ancho es el hexágono que forman los tirantes al cruzarse."
+    },
+    "backBibHexagonSideHeight": {
+      "t": "Alto de los lados del hexágono del peto de espalda",
+      "d": "Controla qué tan altos son los lados izquierdo y derecho del hexágono que forman los tirantes al cruzarse."
+    },
+    "strapLength": {
+      "t": "Largo del tirante",
+      "d": "Controla qué tan largos son los tirantes."
+    },
+    "strapWidth": {
+      "t": "Ancho del tirante",
+      "d": "Controla qué tan anchos son los tirantes."
+    },
+    "strapPosition": {
+      "t": "Posición del tirante",
+      "d": "Controla dónde quedan los tirantes con respecto al hexágono."
+    },
+    "strapTaperCurve": {
+      "t": "Curva del angostamiento del tirante",
+      "d": "Controla qué tan curvo es el angostamiento de los tirantes."
+    },
+    "strapTaperPosition": {
+      "t": "Posición del angostamiento del tirante",
+      "d": "Controla qué tan larga es la parte angostada de los tirantes."
+    },
+    "pocketBack": {
+      "t": "Bolsillo trasero",
+      "d": "Activa o desactiva los bolsillos traseros en el patrón."
+    },
+    "pocketBackPositionX": {
+      "t": "Posición horizontal del bolsillo trasero",
+      "d": "Controla dónde quedan los bolsillos traseros en sentido horizontal."
+    },
+    "pocketBackPositionY": {
+      "t": "Posición vertical del bolsillo trasero",
+      "d": "Controla dónde quedan los bolsillos traseros en sentido vertical."
+    },
+    "pocketBackWidth": {
+      "t": "Ancho del bolsillo trasero",
+      "d": "Controla qué tan anchos son los bolsillos traseros."
+    },
+    "pocketBackHeight": {
+      "t": "Alto del bolsillo trasero",
+      "d": "Controla qué tan altos son los bolsillos traseros."
+    },
+    "pocketBackCornerWidth": {
+      "t": "Ancho de la esquina del bolsillo trasero",
+      "d": "Controla qué tan anchas son las esquinas inferiores izquierda y derecha del bolsillo trasero."
+    },
+    "pocketBackCornerHeight": {
+      "t": "Alto de la esquina del bolsillo trasero",
+      "d": "Controla qué tan altas son las esquinas inferiores izquierda y derecha del bolsillo trasero."
+    },
+    "pocketCarpenter": {
+      "t": "Bolsillo de carpintero",
+      "d": "Activa o desactiva un bolsillo de carpintero debajo del bolsillo trasero derecho."
+    },
+    "pocketCarpenterHeight": {
+      "t": "Alto del bolsillo de carpintero",
+      "d": "Controla qué tan alto es el bolsillo de carpintero."
+    },
+    "pocketCarpenterAnchorX": {
+      "t": "Posición horizontal del anclaje del bolsillo de carpintero",
+      "d": "Controla dónde se ancla horizontalmente el bolsillo de carpintero debajo del bolsillo trasero."
+    },
+    "pocketCarpenterAnchorY": {
+      "t": "Posición vertical del anclaje del bolsillo de carpintero",
+      "d": "Controla dónde se ancla verticalmente el bolsillo de carpintero debajo del bolsillo trasero."
+    },
+    "pocketCarpenterAnchorWidth": {
+      "t": "Ancho del anclaje del bolsillo de carpintero",
+      "d": "Controla qué tan ancha es la parte del bolsillo de carpintero que va anclada debajo del bolsillo trasero."
+    },
+    "pocketCarpenterOpeningHeight": {
+      "t": "Alto de la boca del bolsillo de carpintero",
+      "d": "Controla qué tan alta es la boca del bolsillo de carpintero."
+    },
+    "pocketCarpenterExtra": {
+      "t": "Bolsillo de carpintero adicional",
+      "d": "Activa o desactiva un segundo bolsillo sobre la parte inferior del bolsillo de carpintero."
+    },
+    "pocketCarpenterExtraHeight": {
+      "t": "Alto del bolsillo de carpintero adicional",
+      "d": "Controla qué tan alto es el segundo bolsillo de carpintero."
+    },
+    "hammerLoop": {
+      "t": "Presilla para martillo",
+      "d": "Activa o desactiva una presilla para martillo debajo del bolsillo trasero izquierdo."
+    },
+    "hammerLoopWidth": {
+      "t": "Ancho de la presilla para martillo",
+      "d": "Qué tan ancha es la presilla para martillo."
+    },
+    "hammerLoopCornerX": {
+      "t": "Posición horizontal de la esquina de la presilla para martillo",
+      "d": "Controla hacia dónde se curva la presilla para martillo. Se usa para calcular su largo."
+    },
+    "hammerLoopCornerY": {
+      "t": "Posición vertical de la esquina de la presilla para martillo",
+      "d": "Controla hacia dónde se curva la presilla para martillo. Se usa para calcular su largo."
+    },
+    "hammerLoopCurve": {
+      "t": "Curva de la presilla para martillo",
+      "d": "Controla qué tan curva es la presilla para martillo. Se usa para calcular su largo."
+    },
+    "hammerLoopOutseam": {
+      "t": "Presilla para martillo en la costura del costado",
+      "d": "Controla qué tan abajo en la costura del costado se inserta la presilla para martillo. Se usa para calcular su largo."
+    },
+    "hammerLoopFirstFold": {
+      "t": "Primer doblez de la presilla para martillo",
+      "d": "Controla qué tan ancho es el primer doblez de la presilla para martillo."
+    },
+    "hammerLoopSecondFold": {
+      "t": "Segundo doblez de la presilla para martillo",
+      "d": "Controla qué tan ancho es el segundo doblez de la presilla para martillo."
+    }
+  }
+}

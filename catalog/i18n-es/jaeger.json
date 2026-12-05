@@ -1,0 +1,214 @@
+{
+  "t": "Chaqueta Jaeger",
+  "d": "Jaeger es una chaqueta tipo blazer deportivo con dos botones y bolsillos de parche.",
+  "p": {
+    "backBase": "Base de la espalda",
+    "chestPocketBag": "Bolsa del bolsillo del pecho",
+    "chestPocketWelt": "Ribete del bolsillo del pecho",
+    "collar": "Cuello",
+    "collarStand": "Pie de cuello",
+    "frontBase": "Base del delantero",
+    "frontFacing": "Vista delantera",
+    "frontLining": "Forro delantero",
+    "chestPiece": "Pechera",
+    "innerPocketBag": "Bolsa del bolsillo interior",
+    "innerPocketWelt": "Ribete del bolsillo interior",
+    "pocket": "Bolsillo",
+    "pocketLining": "Forro del bolsillo",
+    "side": "Costado",
+    "topSleeve": "Manga superior",
+    "underCollar": "Bajocuello",
+    "underSleeve": "Manga inferior"
+  },
+  "s": {
+    "cutFrontFacing.t": "La vista delantera no se muestra",
+    "cutFrontFacing.d": "La **Vista delantera** (1a) no se muestra, pero puedes calcarla de la pieza Delantero (1), que tiene marcado el límite vista/forro (sin incluir el margen de costura).",
+    "cutFrontLining.t": "El forro delantero no se muestra",
+    "cutFrontLining.d": "El **Forro delantero** (1b) no se muestra, pero puedes calcarlo de la pieza Delantero (1), que tiene marcado el límite vista/forro (sin incluir el margen de costura).",
+    "cutChestPiece.t": "La pechera no se muestra",
+    "cutChestPiece.d": "La **Pechera** (1c) no se muestra, pero puedes calcarla de la pieza Delantero (1), que tiene marcado el límite de la pechera (sin incluir el margen de costura).",
+    "cutInnerPocketBag.t": "La bolsa del bolsillo interior no se muestra",
+    "cutInnerPocketBag.d": "La **Bolsa del bolsillo interior** es un rectángulo de forro de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutInnerPocketWelt.t": "El ribete del bolsillo interior no se muestra",
+    "cutInnerPocketWelt.d": "El **Ribete del bolsillo interior** es un rectángulo de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "foldAlongThisLine": "Doblar por esta línea"
+  },
+  "o": {
+    "centerBackDart": {
+      "t": "Pinza del centro de la espalda",
+      "d": "Pinza en el centro de la espalda, a la altura del cuello, para una espalda redondeada"
+    },
+    "sleeveVentLength": {
+      "t": "Largo de la abertura de la manga",
+      "d": "Largo de la abertura de la manga"
+    },
+    "sleeveVentWidth": {
+      "t": "Ancho de la abertura de la manga",
+      "d": "Ancho de la abertura de la manga"
+    },
+    "chestShaping": {
+      "t": "Forma del pecho",
+      "d": "Cuánta forma se da para acomodar la curva del pecho"
+    },
+    "frontDartPlacement": {
+      "t": "Ubicación de la pinza delantera",
+      "d": "Ubicación de las pinzas delanteras"
+    },
+    "frontOverlap": {
+      "t": "Cruce delantero",
+      "d": "Cuánto se extiende la tela más allá de los botones del cierre"
+    },
+    "sideFrontPlacement": {
+      "t": "Ubicación costado/delantero",
+      "d": "La ubicación del límite entre el costado y el delantero"
+    },
+    "chestPocketDepth": {
+      "t": "Profundidad del bolsillo del pecho",
+      "d": "La profundidad del bolsillo del pecho"
+    },
+    "chestPocketWidth": {
+      "t": "Ancho del bolsillo del pecho",
+      "d": "El ancho del bolsillo del pecho"
+    },
+    "chestPocketPlacement": {
+      "t": "Ubicación del bolsillo del pecho",
+      "d": "La ubicación del bolsillo del pecho"
+    },
+    "chestPocketAngle": {
+      "t": "Ángulo del bolsillo del pecho",
+      "d": "El ángulo con que se ubica el bolsillo del pecho"
+    },
+    "chestPocketWeltSize": {
+      "t": "Tamaño del ribete del bolsillo del pecho",
+      "d": "El tamaño del ribete del bolsillo del pecho"
+    },
+    "frontPocketPlacement": {
+      "t": "Ubicación del bolsillo delantero",
+      "d": "Ubicación del bolsillo delantero"
+    },
+    "frontPocketWidth": {
+      "t": "Ancho del bolsillo delantero",
+      "d": "El ancho del bolsillo delantero"
+    },
+    "frontPocketDepth": {
+      "t": "Profundidad del bolsillo delantero",
+      "d": "La profundidad del bolsillo delantero"
+    },
+    "frontPocketRadius": {
+      "t": "Radio del bolsillo delantero",
+      "d": "El radio con que se redondea el bolsillo delantero"
+    },
+    "innerPocketPlacement": {
+      "t": "Ubicación del bolsillo interior",
+      "d": "La ubicación del bolsillo interior"
+    },
+    "innerPocketWidth": {
+      "t": "Ancho del bolsillo interior",
+      "d": "El ancho del bolsillo interior"
+    },
+    "innerPocketDepth": {
+      "t": "Profundidad del bolsillo interior",
+      "d": "La profundidad del bolsillo interior"
+    },
+    "innerPocketWeltHeight": {
+      "t": "Alto del ribete del bolsillo interior",
+      "d": "El alto del ribete del bolsillo interior"
+    },
+    "pocketFoldover": {
+      "t": "Doblez del bolsillo",
+      "d": "Cuánto se dobla la tela principal hacia adentro del bolsillo"
+    },
+    "centerFrontHemDrop": {
+      "t": "Caída del ruedo en el centro delantero",
+      "d": "Cuánto se baja el ruedo hacia el centro delantero"
+    },
+    "backVent": {
+      "t": "Abertura de la espalda",
+      "d": "El número de aberturas en la espalda"
+    },
+    "backVentLength": {
+      "t": "Largo de la abertura de la espalda",
+      "d": "El largo de la(s) abertura(s) de la espalda"
+    },
+    "buttonLength": {
+      "t": "Largo de abotonadura",
+      "d": "La distancia en la que se reparten los botones"
+    },
+    "frontCutawayAngle": {
+      "t": "Ángulo del corte delantero",
+      "d": "El ángulo con que el delantero se recorta hacia el ruedo"
+    },
+    "frontCutawayStart": {
+      "t": "Inicio del corte delantero",
+      "d": "El punto donde el delantero empieza a abrirse hacia el ruedo"
+    },
+    "frontCutawayEnd": {
+      "t": "Fin del corte delantero",
+      "d": "Si lo subes, el corte delantero queda más cerca del centro delantero"
+    },
+    "collarSpread": {
+      "t": "Apertura del cuello",
+      "d": "La apertura del cuello controla cómo cae el cuello sobre los hombros"
+    },
+    "lapelStart": {
+      "t": "Inicio de la solapa",
+      "d": "Punto donde el centro delantero pasa a ser la solapa"
+    },
+    "lapelReduction": {
+      "t": "Reducción de la solapa",
+      "d": "Cuánto se mete hacia adentro la punta de las solapas"
+    },
+    "collarHeight": {
+      "t": "Alto del cuello",
+      "d": "Alto del cuello"
+    },
+    "collarNotchDepth": {
+      "t": "Profundidad de la muesca del cuello",
+      "d": "Profundidad de la muesca del cuello"
+    },
+    "collarNotchAngle": {
+      "t": "Ángulo de la muesca del cuello",
+      "d": "Ángulo de la muesca del cuello"
+    },
+    "collarNotchReturn": {
+      "t": "Retorno de la muesca del cuello",
+      "d": "Cuánto se devuelve el cuello desde la muesca, comparado con la solapa"
+    },
+    "rollLineCollarHeight": {
+      "t": "Alto del cuello en la línea de quiebre",
+      "d": "Qué tan pegada al cuello va la línea de quiebre"
+    },
+    "hemRadius": {
+      "t": "Radio del ruedo",
+      "d": "Cuánto se redondea el ruedo"
+    },
+    "hipsEase": {
+      "t": "Holgura de cadera",
+      "d": "Controla la holgura en la cadera"
+    },
+    "waistEase": {
+      "t": "Holgura de cintura",
+      "d": "Controla la holgura en la cintura"
+    },
+    "buttons": {
+      "t": "Número de botones",
+      "d": "Controla el número de botones"
+    },
+    "buttons.1": {
+      "t": "Un botón",
+      "d": "Traza un patrón con un solo botón"
+    },
+    "buttons.2": {
+      "t": "Dos botones",
+      "d": "Traza un patrón con dos botones"
+    },
+    "buttons.3": {
+      "t": "Tres botones",
+      "d": "Traza un patrón con tres botones"
+    },
+    "collarRoll": {
+      "t": "Vuelta del cuello",
+      "d": "Controla cuánto se voltea el cuello: cuánto más alto queda el cuello superior que el bajocuello."
+    }
+  }
+}

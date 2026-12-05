@@ -1,0 +1,130 @@
+{
+  "t": "Short Ashley",
+  "d": "Una descripción de Ashley",
+  "p": {
+    "front": "Delantero",
+    "back": "Espalda",
+    "beltLoops": "Pasadores",
+    "flyExtension": "Extensión de la bragueta",
+    "flyFacing": "Vista de la bragueta",
+    "pocket": "Bolsillo delantero",
+    "pocket_back": "Bolsillo trasero",
+    "pocket_facing": "Vista del bolsillo",
+    "waist_back": "Pretina de la espalda",
+    "waistband_left": "Pretina izquierda",
+    "waistband_right": "Pretina derecha",
+    "yoke": "Canesú"
+  },
+  "s": {
+    "cutBeltloops.t": "Los pasadores no se muestran",
+    "cutBeltloops.d": "Los **Pasadores** son {{{ count }}} piezas rectangulares de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutPocketFacing.t": "La vista del bolsillo no se muestra",
+    "cutPocketFacing.d": "La **Vista del bolsillo** (8) no se muestra, pero puedes calcarla de la pieza Bolsillo (7), que tiene marcado el límite vista/forro (sin margen de costura).",
+    "cutWaistbandLeft.t": "La pretina izquierda no se muestra",
+    "cutWaistbandLeft.d": "La **Pretina izquierda** es una pieza rectangular de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutWaistbandRight.t": "La pretina derecha no se muestra",
+    "cutWaistbandRight.d": "La **Pretina derecha** es una pieza rectangular de tela de {{{ width }}} de ancho y {{{ length }}} de largo."
+  },
+  "o": {
+    "lengthInseam": {
+      "t": "Largo en la entrepierna",
+      "d": "Controla el largo total del short en la entrepierna, respecto a la medida total de entrepierna"
+    },
+    "outseamShorter": {
+      "t": "Acortar la costura exterior",
+      "d": "Acorta la costura exterior para crear un ángulo en el ruedo"
+    },
+    "pocketDepth": {
+      "t": "Profundidad del bolsillo",
+      "d": "Qué tan abajo de la cintura terminan los bolsillos. Mide desde la cintura hasta donde llegan las puntas de los dedos al costado."
+    },
+    "pocketOpeningDepth": {
+      "t": "Profundidad de la boca del bolsillo",
+      "d": "Qué tan profunda es la boca de los bolsillos. No puede ser menor que la abertura delantera necesaria."
+    },
+    "pocketBottomCurve": {
+      "t": "Curva inferior de la boca del bolsillo",
+      "d": "Ajusta la curva de la parte de abajo de la boca del bolsillo"
+    },
+    "pocketCurveControl": {
+      "t": "Curva de la bolsa del bolsillo",
+      "d": "Ajusta la curva de la parte de abajo de la bolsa del bolsillo"
+    },
+    "pocketFacingUnderlap": {
+      "t": "Ancho interior de la bolsa del bolsillo",
+      "d": "Cuánto se extiende la bolsa del bolsillo a lo ancho más allá de la boca, por dentro del short."
+    },
+    "outseamAngle": {
+      "t": "Ángulo de la costura exterior",
+      "d": "Cuánto se gira la costura exterior"
+    },
+    "inseamAngle": {
+      "t": "Ángulo de la entrepierna",
+      "d": "Cuánto se gira la costura de la entrepierna"
+    },
+    "backPocketDepth": {
+      "t": "Profundidad del bolsillo trasero",
+      "d": "La profundidad (vertical) del bolsillo trasero"
+    },
+    "backPocketWidth": {
+      "t": "Ancho del bolsillo trasero",
+      "d": "El ancho del bolsillo trasero"
+    },
+    "backPocketTopHemAllowance": {
+      "t": "Margen del ruedo del bolsillo trasero",
+      "d": "Cuánta tela adicional se dobla en la parte de arriba del bolsillo trasero"
+    },
+    "frontPanelPercentage": {
+      "t": "Ancho de la boca del bolsillo",
+      "d": "Qué tan ancha se traza la boca del bolsillo delantero"
+    },
+    "beltLoops": {
+      "t": "Pasadores",
+      "d": "Controla la cantidad de pasadores"
+    },
+    "yokeAngle": {
+      "t": "Ángulo del canesú",
+      "d": "Cuánto se curva el canesú para dar forma al glúteo"
+    },
+    "yokeDepth": {
+      "t": "Profundidad del canesú",
+      "d": "Qué tan profundo es el canesú en el centro de la espalda"
+    },
+    "waistbandCurve": {
+      "t": "Curva de la pretina",
+      "d": "Controla qué tan curva es la pretina, si no se define automáticamente"
+    },
+    "waistbandAngleAutomatic": {
+      "t": "Ángulo automático de la pretina",
+      "d": "Cómo se define el ángulo de la pretina"
+    },
+    "waistbandAngleAutomaticYes": {
+      "t": "Automático",
+      "d": "Definir el ángulo de la pretina automáticamente"
+    },
+    "waistbandAngleAutomaticNo": {
+      "t": "Manual",
+      "d": "Definir el ángulo de la pretina a mano"
+    },
+    "flyCurve": {
+      "t": "Curva de la bragueta",
+      "d": "Controla la curva del pespunte en J de la bragueta"
+    },
+    "flyLength": {
+      "t": "Largo de la bragueta",
+      "d": "Controla el largo de la bragueta"
+    },
+    "flyWidth": {
+      "t": "Ancho de la bragueta",
+      "d": "Controla qué tan separado está el pespunte en J del borde de la bragueta"
+    },
+    "hemExtraSeamAllowance": {
+      "t": "Margen del ruedo",
+      "d": "Cuánto espacio se deja abajo en las piernas para el ruedo, como porcentaje del margen de costura del resto"
+    },
+    "yokeRecoveryShift": {
+      "t": "Corrección del canesú",
+      "d": "Ajústalo si las esquinas de arriba del canesú se alejan mucho del ángulo recto"
+    }
+  }
+}

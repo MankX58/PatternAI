@@ -1,0 +1,42 @@
+{
+  "t": "Lacerna Lunetius",
+  "d": "Lunetius es una lacerna, una capa histórica romana",
+  "p": {
+    "lacerna": "Lacerna"
+  },
+  "s": {},
+  "o": {
+    "lengthRatio": {
+      "t": "Proporción del largo",
+      "d": "Controla el largo de la prenda"
+    },
+    "widthRatio": {
+      "t": "Proporción del ancho",
+      "d": "Controla el ancho de la prenda"
+    },
+    "length": {
+      "t": "Largo",
+      "d": "Elige entre los distintos estilos de largo"
+    },
+    "length.toHips": {
+      "t": "A la cadera",
+      "d": "Traza una lacerna que llega a la cadera"
+    },
+    "length.toUpperLeg": {
+      "t": "A la parte alta de la pierna",
+      "d": "Traza una lacerna que llega a la parte alta de la pierna o al muslo"
+    },
+    "length.toKnee": {
+      "t": "A la rodilla",
+      "d": "Traza una lacerna que llega a la rodilla"
+    },
+    "length.toBelowKnee": {
+      "t": "Debajo de la rodilla",
+      "d": "Traza una lacerna que llega debajo de la rodilla"
+    },
+    "length.toFloor": {
+      "t": "Al piso",
+      "d": "Traza una lacerna larga hasta el piso"
+    }
+  }
+}

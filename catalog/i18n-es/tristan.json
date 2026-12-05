@@ -1,0 +1,127 @@
+{
+  "t": "Top Tristan",
+  "d": "Tristan es un top sin mangas ajustado, con cortes princesa.",
+  "p": {
+    "peplumFront": "Peplum delantero",
+    "peplumBack": "Peplum de espalda"
+  },
+  "s": {
+    "strapWidthAdjusted.t": "Se ajustó el ancho del tirante",
+    "strapWidthAdjusted.d": "El ancho del tirante se ajustó a {{{ width }}} según la posición del tirante en el hombro.",
+    "peplumWidth.t": "Tamaño del peplum",
+    "peplumWidth.d": "El peplum tendrá {{{ peplumWidth }}} de largo.",
+    "frontOutside": "Delantero exterior",
+    "frontInside": "Delantero interior",
+    "backOutside": "Espalda exterior",
+    "backInside": "Espalda interior",
+    "frontPeplum": "Peplum delantero",
+    "backPeplum": "Peplum de espalda",
+    "hem": "Ruedo"
+  },
+  "o": {
+    "frontShoulderWidth": {
+      "t": "Ancho de hombro delantero",
+      "d": "Controla cuánto ancho se agrega al hombro en el delantero"
+    },
+    "cutDepthBack": {
+      "t": "Profundidad del escote de espalda",
+      "d": "Controla la profundidad del escote en la espalda"
+    },
+    "cutDepthFront": {
+      "t": "Profundidad del escote delantero",
+      "d": "Controla la profundidad del escote en el delantero"
+    },
+    "cutRoundnessBack": {
+      "t": "Redondez del escote de espalda",
+      "d": "Controla qué tan 'redondo' es el escote de espalda: en V, redondo o cuadrado"
+    },
+    "cutRoundnessFront": {
+      "t": "Redondez del escote delantero",
+      "d": "Controla qué tan 'redondo' es el escote delantero: en V, redondo o cuadrado"
+    },
+    "strapWidth": {
+      "t": "Ancho de los tirantes",
+      "d": "Controla el ancho de los tirantes"
+    },
+    "zipperLocation": {
+      "t": "Ubicación de la cremallera",
+      "d": "Dónde va la cremallera: costado, espalda o delantero"
+    },
+    "zipperLocation.front": {
+      "t": "Cremallera en el delantero",
+      "d": "La cremallera irá en el delantero"
+    },
+    "zipperLocation.side": {
+      "t": "Cremallera en el costado",
+      "d": "La cremallera irá en el costado"
+    },
+    "zipperLocation.back": {
+      "t": "Cremallera en la espalda",
+      "d": "La cremallera irá en la espalda"
+    },
+    "hem": {
+      "t": "Opción de ruedo",
+      "d": "Agrega un ruedo."
+    },
+    "hemYes": {
+      "t": "Agregar ruedo",
+      "d": "Agrega un ruedo en la cintura"
+    },
+    "hemNo": {
+      "t": "Sin ruedo",
+      "d": "No agrega ruedo en la cintura"
+    },
+    "hemSize": {
+      "t": "Tamaño del ruedo",
+      "d": "Tamaño del ruedo, como porcentaje de la distancia entre el escote y la cintura"
+    },
+    "lacing": {
+      "t": "Opción de encordado",
+      "d": "Quita parte de la costura para crear una abertura para encordar"
+    },
+    "lacingYes": {
+      "t": "Agregar encordado",
+      "d": "Quita parte de la costura para crear una abertura para encordar"
+    },
+    "lacingNo": {
+      "t": "Sin encordado",
+      "d": "Cierra las costuras de forma normal"
+    },
+    "lacingLocation": {
+      "t": "Ubicación del encordado",
+      "d": "Encordado en el delantero o en la espalda"
+    },
+    "lacingLocation.back": {
+      "t": "Encordado en la espalda",
+      "d": "El encordado irá en la espalda"
+    },
+    "lacingLocation.front": {
+      "t": "Encordado en el delantero",
+      "d": "El encordado irá en el delantero"
+    },
+    "lacingWidth": {
+      "t": "Ancho del encordado",
+      "d": "Ancho de la abertura del encordado"
+    },
+    "peplum": {
+      "t": "Peplum",
+      "d": "Agrega un peplum"
+    },
+    "peplumYes": {
+      "t": "Agregar peplum",
+      "d": "Genera la pieza del peplum."
+    },
+    "peplumNo": {
+      "t": "Sin peplum",
+      "d": "El patrón se genera sin peplum"
+    },
+    "peplumSize": {
+      "t": "Tamaño del peplum",
+      "d": "Controla el tamaño del peplum"
+    },
+    "peplumFullness": {
+      "t": "Vuelo del peplum",
+      "d": "Controla el 'vuelo' del peplum: de medio círculo a círculo completo."
+    }
+  }
+}

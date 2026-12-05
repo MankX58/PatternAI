@@ -1,0 +1,81 @@
+{
+  "t": "Bolso Hortensia",
+  "d": "Hortensia es un bolso de mano.",
+  "p": {
+    "top": "Parte superior",
+    "bottom": "Base",
+    "bottomPanel": "Paño de la base",
+    "frontPanel": "Paño delantero",
+    "sidePanel": "Paño lateral",
+    "sidePanelReinforcement": "Refuerzo del paño lateral",
+    "strap": "Asa",
+    "zipperPanel": "Paño de la cremallera"
+  },
+  "s": {
+    "cutBottomPanel.t": "El paño de la base no se muestra",
+    "cutBottomPanel.d": "El **Paño de la base** es un rectángulo de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutFrontPanel.t": "El paño delantero no se muestra",
+    "cutFrontPanel.d": "El **Paño delantero** es un rectángulo de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutStrap.t": "El asa no se muestra",
+    "cutStrap.d": "El **Asa** es un rectángulo de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutStrapReducedSa.t": "El asa no se muestra (y tiene margen de costura reducido)",
+    "cutStrapReducedSa.d": "El **Asa** es un rectángulo de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutZipperPanel.t": "El paño de la cremallera no se muestra",
+    "cutZipperPanel.d": "El **Paño de la cremallera** es un rectángulo de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "strapLength": "Largo de las asas",
+    "strapSaReduced.t": "El margen de costura del asa está reducido",
+    "strapSaReduced.d": "Como el asa es muy angosta, redujimos su margen de costura al 80% del ancho del asa",
+    "handleWidth": "Ancho de las asas",
+    "zipperSize": "Tamaño estándar de cremallera"
+  },
+  "o": {
+    "size": {
+      "t": "Tamaño",
+      "d": "Controla el tamaño general del bolso"
+    },
+    "zipperSize": {
+      "t": "Tamaño de la cremallera",
+      "d": "Qué tamaño de cremallera usar"
+    },
+    "zipperSize.#3": {
+      "t": "Cremallera #3",
+      "d": "Las cremalleras #3 tienen dientes de 3mm de ancho"
+    },
+    "zipperSize.#4": {
+      "t": "Cremallera #4",
+      "d": "Las cremalleras #4 tienen dientes de 4mm de ancho."
+    },
+    "zipperSize.#4.5": {
+      "t": "Cremallera #4.5",
+      "d": "Las cremalleras #4.5 tienen dientes de 4.5mm de ancho."
+    },
+    "zipperSize.#5": {
+      "t": "Cremallera #5",
+      "d": "Las cremalleras #5 tienen dientes de 5mm de ancho."
+    },
+    "zipperSize.#6": {
+      "t": "Cremallera #6",
+      "d": "Las cremalleras #6 tienen dientes de 6mm de ancho."
+    },
+    "zipperSize.#8": {
+      "t": "Cremallera #8",
+      "d": "Las cremalleras #8 tienen dientes de 8mm de ancho."
+    },
+    "zipperSize.#10": {
+      "t": "Cremallera #10",
+      "d": "Las cremalleras #10 tienen dientes de 10mm de ancho."
+    },
+    "zipperSize.invisible": {
+      "t": "Cremallera invisible",
+      "d": "Una cremallera invisible se pega de forma que los dientes no se ven."
+    },
+    "strapLength": {
+      "t": "Largo del asa",
+      "d": "Controla el largo del asa"
+    },
+    "handleWidth": {
+      "t": "Ancho del asa",
+      "d": "Controla el ancho del asa"
+    }
+  }
+}

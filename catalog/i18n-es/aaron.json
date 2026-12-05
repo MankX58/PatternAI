@@ -1,0 +1,58 @@
+{
+  "t": "Camiseta esqueleto Aaron",
+  "d": "Aaron es una camiseta deportiva o esqueleto.",
+  "p": {
+    "armBinding": "Ribete de punto de la sisa",
+    "neckBinding": "Ribete de punto de la abertura del cuello"
+  },
+  "s": {
+    "cutArmBinding.t": "El ribete de punto de la sisa no se muestra",
+    "cutArmBinding.d": "El **ribete de punto de la sisa** son dos tiras de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutNeckBinding.t": "El ribete de punto de la abertura del cuello no se muestra",
+    "cutNeckBinding.d": "El **ribete de punto de la abertura del cuello** es una tira de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutOneStripToFinishTheNeckOpening": "Corta una tira para terminar la abertura del cuello",
+    "cutTwoStripsToFinishTheArmholes": "Corta dos tiras para terminar las sisas",
+    "largeSaAdaptKnitBindingWidth.t": "Considera reducir el ancho del ribete de punto",
+    "largeSaAdaptKnitBindingWidth.d": "El ancho predeterminado del ribete de punto es 6 veces el margen de costura. Como el margen de costura que elegiste ({{{ sa }}}) es mayor que el de 1cm usado al diseñar el patrón, es probable que el ribete de punto quede demasiado ancho. \n\nPuedes reducir el ancho del ribete de punto para compensar el margen de costura más grande.",
+    "length": "Largo",
+    "width": "Ancho"
+  },
+  "o": {
+    "armholeDrop": {
+      "t": "Caída de la sisa",
+      "d": "Baja la sisa en esta cantidad. Los valores negativos la suben."
+    },
+    "backlineBend": {
+      "t": "Forma de la sisa de la espalda",
+      "d": "Define la forma/curva de la sisa en la espalda."
+    },
+    "hipsEase": {
+      "t": "Holgura de cadera",
+      "d": "La holgura en tu cadera."
+    },
+    "knitBindingWidth": {
+      "t": "Ancho del ribete de punto",
+      "d": "Controla el ancho del ribete de punto como porcentaje del margen de costura elegido, o de 1cm si no se usa margen de costura."
+    },
+    "necklineBend": {
+      "t": "Forma del escote",
+      "d": "Define la forma/curva del escote en el delantero."
+    },
+    "necklineDrop": {
+      "t": "Caída del escote",
+      "d": "Cuánto se recorta el escote en el delantero."
+    },
+    "shoulderStrapPlacement": {
+      "t": "Posición del tirante",
+      "d": "Define si el tirante queda más cerca del cuello (números más bajos) o del hombro (números más altos)."
+    },
+    "shoulderStrapWidth": {
+      "t": "Ancho del tirante",
+      "d": "El ancho de los tirantes."
+    },
+    "stretchFactor": {
+      "t": "Elasticidad",
+      "d": "Define la holgura negativa horizontal."
+    }
+  }
+}

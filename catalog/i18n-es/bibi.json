@@ -1,0 +1,185 @@
+{
+  "t": "Bloque base Bibi",
+  "d": "Bibi es un bloque base multifuncional para blusas y vestidos de tela de punto.",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "sleeve": "Manga",
+    "waistband": "Pretina",
+    "cuff": "Puño",
+    "neckBinding": "Ribete del cuello",
+    "armholeBinding": "Ribete de la sisa"
+  },
+  "s": {
+    "dartNo.t": "Sin pinza de busto",
+    "dartNo.d": "Recoger la tela con frunces",
+    "dartYes.t": "Crear pinza de busto",
+    "dartYes.d": "Si hace falta, traza una pinza de busto para igualar el largo de los costados",
+    "sleevesNo.t": "Sin mangas",
+    "sleevesNo.d": "Traza el patrón sin mangas",
+    "sleevesYes.t": "Con mangas",
+    "sleevesYes.d": "Traza el patrón con mangas",
+    "fitWaistNo.t": "No ajustar la cintura",
+    "fitWaistNo.d": "Ajuste suelto y forma más rectangular",
+    "fitWaistYes.t": "Ajustar la cintura",
+    "fitWaistYes.d": "Forma más ceñida al cuerpo",
+    "length.underbust.t": "Bajo busto",
+    "length.underbust.d": "Crea un top tipo bralette que solo cubre el busto.",
+    "length.waist.t": "Cintura",
+    "length.waist.d": "Crea un crop top.",
+    "length.hips.t": "Cadera",
+    "length.hips.d": "Crea una blusa al largo de la cadera.",
+    "length.seat.t": "Glúteo",
+    "length.seat.d": "Crea una blusa al largo del glúteo.",
+    "length.knee.t": "Rodilla",
+    "length.knee.d": "Crea un vestido al largo de la rodilla.",
+    "length.floor.t": "Piso",
+    "length.floor.d": "Crea un vestido hasta el piso. Usa un largo adicional negativo para que la prenda no arrastre.",
+    "cutCuff.t": "El puño no se muestra",
+    "cutCuff.d": "El **Puño** (6) es una pieza rectangular de rib de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "cutWaistband.t": "La pretina no se muestra",
+    "cutWaistband.d": "La **Pretina** (5) es una pieza rectangular de rib de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "cutNeckBinding.t": "El ribete del cuello no se muestra",
+    "cutNeckBinding.d": "El **Ribete del cuello** (3) es una pieza rectangular de rib de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "cutArmholeBinding.t": "El ribete de la sisa no se muestra",
+    "cutArmholeBinding.d": "El **Ribete de la sisa** (4) es una pieza rectangular de rib de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "useWaistRibbingNo.t": "Sin rib",
+    "useWaistRibbingNo.d": "No incluir rib",
+    "useWaistRibbingYes.t": "Con rib",
+    "useWaistRibbingYes.d": "Incluir rib en la pretina",
+    "useCuffRibbingNo.t": "Sin rib",
+    "useCuffRibbingNo.d": "No incluir rib",
+    "useCuffRibbingYes.t": "Con rib",
+    "useCuffRibbingYes.d": "Incluir rib en la manga"
+  },
+  "o": {
+    "draftForHighBust": {
+      "t": "Ajuste de busto",
+      "d": "Si el patrón se traza con un ajuste básico de busto amplio (FBA). Da una prenda más ajustada para personas con busto."
+    },
+    "draftForHighBustYes": {
+      "t": "Trazar con ajuste de busto",
+      "d": "Recomendado para la mayoría de personas con busto. Solo tiene efecto si están las medidas opcionales de busto."
+    },
+    "draftForHighBustNo": {
+      "t": "Trazar sin ajuste de busto",
+      "d": "Traza el patrón solo con la medida del pecho."
+    },
+    "cuffEase": {
+      "t": "Amplitud de la manga",
+      "d": "Controla qué tan anchas son las mangas."
+    },
+    "sleeveLength": {
+      "t": "Largo de la manga",
+      "d": "Controla el largo de las mangas"
+    },
+    "necklineBend": {
+      "t": "Curva del escote delantero",
+      "d": "Controla la curva del escote delantero."
+    },
+    "backNeckBend": {
+      "t": "Curva del escote de la espalda",
+      "d": "Controla la curva del escote de la espalda."
+    },
+    "necklineDepth": {
+      "t": "Profundidad del escote delantero",
+      "d": "Controla qué tan profunda es la abertura del cuello en el delantero."
+    },
+    "backNeckCutout": {
+      "t": "Profundidad del escote de la espalda",
+      "d": "Controla qué tan profunda es la abertura del cuello en la espalda."
+    },
+    "necklineWidth": {
+      "t": "Ancho del escote",
+      "d": "Controla el ancho de la abertura del cuello."
+    },
+    "fitWaist": {
+      "t": "Ajustar la cintura",
+      "d": "Si se ajusta o no la cintura."
+    },
+    "waistEase": {
+      "t": "Holgura en la cintura",
+      "d": "Holgura en la cintura (solo si la cintura va ajustada)."
+    },
+    "hipsEase": {
+      "t": "Holgura en la cadera",
+      "d": "Holgura en la cadera."
+    },
+    "seatEase": {
+      "t": "Holgura en el glúteo",
+      "d": "Holgura en el glúteo."
+    },
+    "bustEase": {
+      "t": "Holgura en el busto",
+      "d": "Holgura en el busto. Solo aplica con el ajuste de busto activado."
+    },
+    "flare": {
+      "t": "Vuelo",
+      "d": "Cuánta tela lleva el ruedo del diseño. Solo aplica cuando el diseño pasa de la cintura."
+    },
+    "dart": {
+      "t": "Permitir pinza de busto",
+      "d": "Permite crear una pinza de busto si hace falta"
+    },
+    "sleeves": {
+      "t": "Mangas",
+      "d": "Traza el patrón con mangas"
+    },
+    "strapWidth": {
+      "t": "Ancho del tirante",
+      "d": "Qué tan anchos son los tirantes. Solo aplica sin mangas."
+    },
+    "armholeCurveFront": {
+      "t": "Curva de la sisa delantera",
+      "d": "Qué tan redonda es la curva de la sisa en el delantero. Valores más altos descubren más piel."
+    },
+    "armholeCurveBack": {
+      "t": "Curva de la sisa de la espalda",
+      "d": "Qué tan redonda es la curva de la sisa en la espalda. Valores más altos dejan libres los omóplatos."
+    },
+    "armholeDropBack": {
+      "t": "Caída de la sisa de la espalda",
+      "d": "Cuánto se curva hacia abajo la sisa de la espalda."
+    },
+    "length": {
+      "t": "Largo",
+      "d": "Qué línea de medida se usa para el ruedo. Puedes afinar con la opción de largo adicional."
+    },
+    "useWaistRibbing": {
+      "t": "Rib en la pretina",
+      "d": "Incluir rib en la pretina"
+    },
+    "useCuffRibbing": {
+      "t": "Rib en el puño",
+      "d": "Incluir rib en la manga"
+    },
+    "ribbingHeight": {
+      "t": "Alto del rib",
+      "d": "Controla el alto del rib"
+    },
+    "ribbingStretch": {
+      "t": "Elasticidad del rib",
+      "d": "Úsala para adaptar el patrón a la elasticidad del rib que vas a usar."
+    },
+    "bindingHeight": {
+      "t": "Alto del ribete de punto",
+      "d": "Controla el alto del ribete de punto del cuello y la sisa."
+    },
+    "seatBackAdjustment": {
+      "t": "Ajuste del glúteo en la espalda",
+      "d": "Controla la influencia de la medida del glúteo en la espalda."
+    },
+    "curvatureAdjustment": {
+      "t": "Ajuste de curvatura",
+      "d": "Controla qué tan recta es la costura del costado por encima del ruedo."
+    },
+    "lengthAdjustment": {
+      "t": "Ajuste de largo",
+      "d": "Controla cuánto se alarga el delantero para compensar la curva del busto. Tiene poco efecto en bustos pequeños."
+    },
+    "waistAdjustment": {
+      "t": "Ajuste de cintura",
+      "d": "Controla el ancho mínimo en la cintura para evitar una forma de reloj de arena exagerada."
+    }
+  }
+}

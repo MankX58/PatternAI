@@ -1,0 +1,167 @@
+{
+  "t": "Pantalón cruzado Waralee",
+  "d": "Waralee es un pantalón cruzado.",
+  "p": {
+    "backPocket": "Bolsillo trasero",
+    "cutout": "Recorte",
+    "facingBack": "Vista del bolsillo trasero",
+    "facingFront": "Vista del bolsillo delantero",
+    "mini": "Versión reducida",
+    "pants": "Pantalón",
+    "pantsProto": "Prototipo del pantalón",
+    "pocket": "Bolsillo",
+    "strapBack": "Tirante de espalda",
+    "strapFront": "Tirante delantero",
+    "waistbandBack": "Pretina de espalda",
+    "waistbandFront": "Pretina delantera"
+  },
+  "s": {
+    "thisIsNotAPart": "Esta no es una pieza real",
+    "doNotCutFromFabric": "No cortes esto en la tela",
+    "useMeasurementsToCutFromFabric": "Usa estas medidas para cortar la forma en la tela",
+    "cutBackPocket.t": "El bolsillo trasero no se muestra",
+    "cutBackPocket.d": "El **bolsillo trasero** se hace con dos rectángulos de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutFacingback.t": "La vista del bolsillo trasero no se muestra",
+    "cutFacingback.d": "La **vista del bolsillo trasero** se hace con un rectángulo de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutFacingfront.t": "La vista del bolsillo delantero no se muestra",
+    "cutFacingfront.d": "La **vista del bolsillo delantero** se hace con un rectángulo de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutwaistBandBack.t": "La pretina de espalda no se muestra",
+    "cutwaistBandBack.d": "La **pretina de espalda** se hace con dos tiras de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutwaistBandFront.t": "La pretina delantera no se muestra",
+    "cutwaistBandFront.d": "La **pretina delantera** se hace con dos tiras de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutstrapBack.t": "El tirante de espalda no se muestra",
+    "cutstrapBack.d": "El **tirante de espalda** se hace con dos tiras de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutstrapFront.t": "El tirante delantero no se muestra",
+    "cutstrapFront.d": "El **tirante delantero** se hace con dos tiras de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "showPants.t": "Se muestra el pantalón completo",
+    "showPants.d": "Se muestra el **pantalón completo**. Imprimirlo gasta mucho papel. Considera ocultar esta pieza: se mostrará una versión reducida con las medidas.",
+    "hidePants.t": "No se muestra el pantalón completo",
+    "hidePants.d": "No se muestra el **pantalón completo**. En su lugar aparece una versión reducida con las medidas, para que lo cortes directamente en la tela. Así se ahorra bastante papel al imprimir este patrón."
+  },
+  "o": {
+    "backPocket": {
+      "t": "Bolsillo trasero",
+      "d": "Si se incluye o no un bolsillo trasero"
+    },
+    "backPocketYes": {
+      "t": "Bolsillo trasero",
+      "d": "Se incluye el bolsillo trasero"
+    },
+    "backPocketNo": {
+      "t": "Sin bolsillo trasero",
+      "d": "El patrón se traza sin bolsillo trasero"
+    },
+    "frontPocket": {
+      "t": "Bolsillo delantero",
+      "d": "Si se incluye o no un bolsillo delantero"
+    },
+    "frontPocketYes": {
+      "t": "Bolsillo delantero",
+      "d": "Se incluye el bolsillo delantero"
+    },
+    "frontPocketNo": {
+      "t": "Sin bolsillo delantero",
+      "d": "El patrón se traza sin bolsillo delantero"
+    },
+    "hemWidth": {
+      "t": "Ancho del ruedo",
+      "d": "Ancho del ruedo en la parte inferior del pantalón"
+    },
+    "waistbandWidth": {
+      "t": "Pretina",
+      "d": "Ancho de la pretina"
+    },
+    "waistRaise": {
+      "t": "Subir cintura",
+      "d": "Cuánto subir la cintura respecto a la medida de altura del glúteo. Influye en la profundidad del recorte del tiro."
+    },
+    "crotchBack": {
+      "t": "Tiro trasero",
+      "d": "Porcentaje del contorno de glúteo que debe ocupar el tiro trasero. Da más o menos espacio entre la costura del costado y la espalda."
+    },
+    "crotchFront": {
+      "t": "Tiro delantero",
+      "d": "Porcentaje del contorno de glúteo que debe ocupar el tiro delantero. Da más o menos espacio entre la costura del costado y el delantero."
+    },
+    "crotchFactorBackHor": {
+      "t": "Factor horizontal del tiro trasero",
+      "d": "Sirve para mover horizontalmente la curva del tiro en la espalda"
+    },
+    "crotchFactorBackVer": {
+      "t": "Factor vertical del tiro trasero",
+      "d": "Sirve para mover verticalmente la curva del tiro en la espalda"
+    },
+    "crotchFactorFrontHor": {
+      "t": "Factor horizontal del tiro delantero",
+      "d": "Sirve para mover horizontalmente la curva del tiro en el delantero"
+    },
+    "crotchFactorFrontVer": {
+      "t": "Factor vertical del tiro delantero",
+      "d": "Sirve para mover verticalmente la curva del tiro en el delantero"
+    },
+    "waistOverlap": {
+      "t": "Cruce en la cintura",
+      "d": "Define cuánto se cruzan las solapas de las piernas en la cintura. Con 0 se encuentran en la costura del costado y con 100, en el centro delantero o de espalda."
+    },
+    "legSize": {
+      "t": "Largo de pierna",
+      "d": "Define qué tan largo queda el pantalón. Es un factor de la medida de entrepierna: cuanto mayor el valor, más largo el pantalón."
+    },
+    "backRaise": {
+      "t": "Subir espalda",
+      "d": "Sube la cintura en la espalda. La cintura no es horizontal: sube hacia atrás. Este ajuste te permite subirla en la espalda si lo necesitas para un buen ajuste."
+    },
+    "fitWaist": {
+      "t": "Ajustar la prenda a la cintura",
+      "d": "Tradicionalmente, el pantalón cruzado no se ajusta a la cintura y se acomoda con la flexibilidad de la tela."
+    },
+    "fitWaistNo": {
+      "t": "No ajustar la prenda a la cintura",
+      "d": "El pantalón cruzado tradicional."
+    },
+    "fitWaistYes": {
+      "t": "Ajustar la prenda a la cintura",
+      "d": "Ajusta el recorte del tiro para que la cintura quede mejor."
+    },
+    "frontPocketStyle": {
+      "t": "Estilo del bolsillo delantero",
+      "d": "Bolsillo de ribete o bolsillo escondido en la pretina."
+    },
+    "frontPocketStyle.welt": {
+      "t": "Bolsillo delantero de ribete",
+      "d": "El bolsillo delantero será de ribete, inclinado y oculto por el cruce."
+    },
+    "frontPocketStyle.waistband": {
+      "t": "Bolsillo delantero en la pretina",
+      "d": "El bolsillo delantero quedará escondido en la costura de la pretina."
+    },
+    "knotPlacement": {
+      "t": "Ubicación del nudo o nudos",
+      "d": "El nudo de los amarres puede ir adelante, atrás o adelante y atrás (tradicional)."
+    },
+    "knotPlacement.front": {
+      "t": "Nudo adelante",
+      "d": "El nudo de los amarres quedará adelante."
+    },
+    "knotPlacement.back": {
+      "t": "Nudo atrás",
+      "d": "El nudo de los amarres quedará atrás."
+    },
+    "knotPlacement.traditional": {
+      "t": "Nudo adelante y atrás",
+      "d": "El nudo de los amarres quedará adelante y atrás."
+    },
+    "separateWaistband": {
+      "t": "Pretina aparte",
+      "d": "Crea una pretina aparte o un ruedo del ancho de la pretina."
+    },
+    "separateWaistbandNo": {
+      "t": "Sin pretina aparte",
+      "d": "La pretina se forma con un ruedo doblado."
+    },
+    "separateWaistbandYes": {
+      "t": "Pretina aparte",
+      "d": "La pretina es una pieza aparte que se cose al pantalón."
+    }
+  }
+}

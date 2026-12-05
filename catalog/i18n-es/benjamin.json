@@ -1,0 +1,90 @@
+{
+  "t": "Corbatín Benjamin",
+  "d": "Benjamin es un patrón de corbatín con cuatro formas diferentes.",
+  "p": {
+    "base": "Base",
+    "bow1": "Moño",
+    "bow2": "Moño",
+    "bow3": "Moño",
+    "collarBand": "Banda del cuello"
+  },
+  "s": {
+    "cutRibbon": "Corta la cinta de ajuste:",
+    "cutCollarBandFlag.t": "La banda del cuello no se muestra",
+    "cutCollarBandFlag.d": "La **Banda del cuello** son dos tiras de tela de {{ height }} de ancho y {{ length }} de largo."
+  },
+  "o": {
+    "adjustmentRibbon": {
+      "t": "Cinta de ajuste",
+      "d": "Si se incluye o no una cinta de ajuste"
+    },
+    "adjustmentRibbonYes": {
+      "t": "Incluir cinta de ajuste",
+      "d": "Genera un patrón que incluye una cinta de ajuste"
+    },
+    "adjustmentRibbonNo": {
+      "t": "Sin cinta de ajuste",
+      "d": "Genera un patrón sin cinta de ajuste"
+    },
+    "bandLength": {
+      "t": "Largo de la banda",
+      "d": "Largo de la banda"
+    },
+    "tipWidth": {
+      "t": "Ancho de las puntas",
+      "d": "Ancho de las puntas"
+    },
+    "knotWidth": {
+      "t": "Ancho del nudo",
+      "d": "Ancho del nudo"
+    },
+    "bowLength": {
+      "t": "Largo del moño",
+      "d": "Largo del moño (ya anudado)"
+    },
+    "bowStyle": {
+      "t": "Estilo del moño",
+      "d": "Estilo del moño"
+    },
+    "bowStyle.diamond": {
+      "t": "Diamante",
+      "d": "Usa un moño en forma de diamante"
+    },
+    "bowStyle.butterfly": {
+      "t": "Mariposa",
+      "d": "Usa un moño tipo mariposa"
+    },
+    "bowStyle.square": {
+      "t": "Cuadrado",
+      "d": "Usa un moño cuadrado"
+    },
+    "bowStyle.widesquare": {
+      "t": "Cuadrado ancho",
+      "d": "Usa un moño cuadrado ancho"
+    },
+    "endStyle": {
+      "t": "Estilo de las puntas",
+      "d": "Estilo de las puntas del moño"
+    },
+    "endStyle.straight": {
+      "t": "Rectas",
+      "d": "Usa puntas rectas en el moño"
+    },
+    "endStyle.pointed": {
+      "t": "En punta",
+      "d": "Usa puntas en pico en el moño"
+    },
+    "endStyle.rounded": {
+      "t": "Redondeadas",
+      "d": "Usa puntas redondeadas en el moño"
+    },
+    "collarEase": {
+      "t": "Holgura del cuello",
+      "d": "La holgura alrededor del cuello"
+    },
+    "collarBandHeight": {
+      "t": "Alto de la banda del cuello",
+      "d": "El alto (o ancho, si prefieres) de la banda del cuello"
+    }
+  }
+}

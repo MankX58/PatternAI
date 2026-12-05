@@ -1,0 +1,207 @@
+{
+  "t": "Bloque base Breanna",
+  "d": "Breanna es un bloque base de cuerpo para personas con busto.",
+  "p": {
+    "back": "Espalda",
+    "base": "Base",
+    "frontBase": "Base del delantero",
+    "front": "Delantero",
+    "sleevecap": "Copa de la manga",
+    "sleeve": "Manga"
+  },
+  "s": {},
+  "o": {
+    "acrossBackFactor": {
+      "t": "Factor de ancho de espalda",
+      "d": "Controla el ancho de espalda como factor de tu medida de hombro a hombro."
+    },
+    "armholeDepthFactor": {
+      "t": "Factor de profundidad de sisa",
+      "d": "Controla la profundidad de la sisa. Valores más altos dan una sisa más profunda."
+    },
+    "backNeckCutout": {
+      "t": "Escote de espalda",
+      "d": "Qué tan profundo es el escote en la espalda"
+    },
+    "bicepsEase": {
+      "t": "Holgura de bíceps",
+      "d": "La holgura en la parte superior del brazo. Intentamos respetarla, pero ajustar la manga a la sisa tiene prioridad sobre la holgura exacta."
+    },
+    "collarEase": {
+      "t": "Holgura del cuello",
+      "d": "La holgura alrededor de tu cuello"
+    },
+    "chestEase": {
+      "t": "Holgura de pecho",
+      "d": "La holgura en tu pecho."
+    },
+    "cuffEase": {
+      "t": "Holgura del puño",
+      "d": "La holgura en tu muñeca."
+    },
+    "frontArmholeDeeper": {
+      "t": "Profundidad extra de sisa delantera",
+      "d": "Cuánto más profunda quieres la sisa delantera que la de la espalda."
+    },
+    "frontScyeDart": {
+      "t": "Pinza de sisa delantera",
+      "d": "Controla la pinza en la parte delantera de la sisa. Ayuda a evitar que la sisa se abra."
+    },
+    "shoulderDart": {
+      "t": "Pinza de hombro",
+      "d": "Si se incluye o no una pinza en el hombro para redondear la espalda"
+    },
+    "shoulderDartNo": {
+      "t": "Sin pinza de hombro",
+      "d": "Traza un patrón sin pinzas de hombro"
+    },
+    "shoulderDartYes": {
+      "t": "Con pinza de hombro",
+      "d": "Traza un patrón con pinzas de hombro"
+    },
+    "shoulderDartSize": {
+      "t": "Tamaño de la pinza de hombro",
+      "d": "El tamaño de la pinza de hombro"
+    },
+    "shoulderDartLength": {
+      "t": "Largo de la pinza de hombro",
+      "d": "El largo de la pinza de hombro"
+    },
+    "shoulderEase": {
+      "t": "Holgura de hombro",
+      "d": "La holgura en tu hombro. Aumenta la distancia de hombro a hombro para dar cabida a capas adicionales o grosor."
+    },
+    "shoulderSlopeReduction": {
+      "t": "Reducción de caída de hombro",
+      "d": "Cuánto se reduce la caída de hombro para dar espacio a hombreras."
+    },
+    "sleeveLengthBonus": {
+      "t": "Largo adicional de manga",
+      "d": "Cuánto se alarga la manga. Un valor negativo la acorta."
+    },
+    "sleevecapEase": {
+      "t": "Holgura de la copa de la manga",
+      "d": "Cuánto más larga es la costura de la copa de la manga que la costura de la sisa."
+    },
+    "sleevecapTopFactorX": {
+      "t": "Punto alto de la copa X",
+      "d": "Controla la posición horizontal del punto más alto de la copa de la manga."
+    },
+    "sleevecapTopFactorY": {
+      "t": "Punto alto de la copa Y",
+      "d": "Controla la altura de la copa de la manga. Un valor más alto da una copa más alta y estrecha."
+    },
+    "sleevecapBackFactorX": {
+      "t": "Copa de la manga espalda X",
+      "d": "Controla la posición del punto de referencia de la espalda en la copa de la manga sobre el eje X (horizontal)"
+    },
+    "sleevecapBackFactorY": {
+      "t": "Copa de la manga espalda Y",
+      "d": "Controla la posición del punto de referencia de la espalda en la copa de la manga sobre el eje Y (vertical)"
+    },
+    "sleevecapFrontFactorX": {
+      "t": "Copa de la manga delantero X",
+      "d": "Controla la posición del punto de referencia del delantero en la copa de la manga sobre el eje X (horizontal)"
+    },
+    "sleevecapFrontFactorY": {
+      "t": "Copa de la manga delantero Y",
+      "d": "Controla la posición del punto de referencia del delantero en la copa de la manga sobre el eje Y (vertical)"
+    },
+    "sleevecapQ1Offset": {
+      "t": "Desplazamiento Q1 de la copa",
+      "d": "Controla la curvatura de la copa de la manga en el primer cuadrante (sisa delantera)"
+    },
+    "sleevecapQ2Offset": {
+      "t": "Desplazamiento Q2 de la copa",
+      "d": "Controla la curvatura de la copa de la manga en el segundo cuadrante (hombro delantero)"
+    },
+    "sleevecapQ3Offset": {
+      "t": "Desplazamiento Q3 de la copa",
+      "d": "Controla la curvatura de la copa de la manga en el tercer cuadrante (hombro de la espalda)"
+    },
+    "sleevecapQ4Offset": {
+      "t": "Desplazamiento Q4 de la copa",
+      "d": "Controla la curvatura de la copa de la manga en el cuarto cuadrante (sisa de la espalda)"
+    },
+    "sleevecapQ1Spread1": {
+      "t": "Extensión Q1 de la copa hacia abajo",
+      "d": "Controla cuánto se extiende la curvatura del primer cuadrante de la copa hacia la sisa"
+    },
+    "sleevecapQ1Spread2": {
+      "t": "Extensión Q1 de la copa hacia arriba",
+      "d": "Controla cuánto se extiende la curvatura del primer cuadrante de la copa hacia el hombro"
+    },
+    "sleevecapQ2Spread1": {
+      "t": "Extensión Q2 de la copa hacia abajo",
+      "d": "Controla cuánto se extiende la curvatura del segundo cuadrante de la copa hacia la sisa"
+    },
+    "sleevecapQ2Spread2": {
+      "t": "Extensión Q2 de la copa hacia arriba",
+      "d": "Controla cuánto se extiende la curvatura del segundo cuadrante de la copa hacia el hombro"
+    },
+    "sleevecapQ3Spread1": {
+      "t": "Extensión Q3 de la copa hacia arriba",
+      "d": "Controla cuánto se extiende la curvatura del tercer cuadrante de la copa hacia el hombro"
+    },
+    "sleevecapQ3Spread2": {
+      "t": "Extensión Q3 de la copa hacia abajo",
+      "d": "Controla cuánto se extiende la curvatura del tercer cuadrante de la copa hacia la sisa"
+    },
+    "sleevecapQ4Spread1": {
+      "t": "Extensión Q4 de la copa hacia arriba",
+      "d": "Controla cuánto se extiende la curvatura del cuarto cuadrante de la copa hacia el hombro"
+    },
+    "sleevecapQ4Spread2": {
+      "t": "Extensión Q4 de la copa hacia abajo",
+      "d": "Controla cuánto se extiende la curvatura del cuarto cuadrante de la copa hacia la sisa"
+    },
+    "waistDart": {
+      "t": "Pinza de cintura",
+      "d": "Si se incluye o no una pinza en la cintura para redondear la espalda"
+    },
+    "waistDartNo": {
+      "t": "Sin pinza de cintura",
+      "d": "Traza un patrón sin pinzas de cintura"
+    },
+    "waistDartYes": {
+      "t": "Con pinza de cintura",
+      "d": "Traza un patrón con pinzas de cintura"
+    },
+    "waistDartSize": {
+      "t": "Tamaño de la pinza de cintura",
+      "d": "El tamaño de la pinza de cintura"
+    },
+    "waistDartLength": {
+      "t": "Largo de la pinza de cintura",
+      "d": "El largo de la pinza de cintura"
+    },
+    "verticalEase": {
+      "t": "Holgura vertical",
+      "d": "La holgura que se reparte a lo largo de la prenda"
+    },
+    "waistEase": {
+      "t": "Holgura de cintura",
+      "d": "La holgura en la cintura"
+    },
+    "primaryBustDart": {
+      "t": "Pinza de busto",
+      "d": "Dónde ubicar la pinza de busto para dar forma al pecho"
+    },
+    "primaryBustDartLength": {
+      "t": "Largo de la pinza de busto",
+      "d": "El largo de la pinza de busto"
+    },
+    "secondaryBustDart": {
+      "t": "Pinza de busto secundaria",
+      "d": "Opcionalmente, incluye una pinza de busto secundaria para repartir la forma del pecho"
+    },
+    "secondaryBustDartLength": {
+      "t": "Largo de la pinza de busto secundaria",
+      "d": "El largo de la pinza de busto secundaria"
+    },
+    "primaryBustDartShaping": {
+      "t": "Forma de las pinzas de busto",
+      "d": "Controla el equilibrio entre la pinza de busto principal y la secundaria"
+    }
+  }
+}

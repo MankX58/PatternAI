@@ -25,7 +25,7 @@ export function Shell() {
   const route = useHash().replace(/^#/, '') || '/'
   const { data: session, isPending } = authClient.useSession()
   const fichaId = /^\/fichas\/([\w-]+)$/.exec(route)?.[1]
-  const presetSlug = /^\/catalogo\/([\w-]+)$/.exec(route)?.[1]
+  const [, presetSlug, pestana] = /^\/catalogo\/([\w-]+)(?:\/(molde|ficha))?$/.exec(route) ?? []
   const enFichas = route === '/fichas' || Boolean(fichaId)
 
   if (route === '/prototipo') {
@@ -54,7 +54,7 @@ export function Shell() {
       </header>
       <main className="pagina">
         {!enFichas ? (
-          <Suspense fallback={null}>{presetSlug ? <PresetDetalle key={presetSlug} slug={presetSlug} /> : <Catalogo />}</Suspense>
+          <Suspense fallback={null}>{presetSlug ? <PresetDetalle key={presetSlug} slug={presetSlug} pestana={pestana as 'molde' | 'ficha' | undefined} /> : <Catalogo />}</Suspense>
         ) : isPending ? (
           <p role="status">{t('sesion.cargando')}</p>
         ) : !session ? (

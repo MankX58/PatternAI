@@ -1,0 +1,61 @@
+{
+  "t": "Camiseta Teagan",
+  "d": "Teagan es un patrón de camiseta ajustada.",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "sleeve": "Manga"
+  },
+  "s": {
+    "fullLengthFromHps.t": "Largo de la camiseta: {{{ length }}}",
+    "fullLengthFromHps.d": "El largo total de la camiseta (del punto alto del hombro al ruedo) es {{{ length }}}.",
+    "neckOpeningLength.t": "Largo de la abertura del cuello: {{{ length }}}",
+    "neckOpeningLength.d": "El largo total de la abertura del cuello de la camiseta es {{{ length }}}. Sirve para el acabado con ribete de punto."
+  },
+  "o": {
+    "draftForHighBust": {
+      "t": "Trazar con alto busto",
+      "d": "Traza el patrón con la medida de alto busto (si está disponible) en vez del pecho (completo). Da una prenda más ajustada para personas con busto."
+    },
+    "sleeveEase": {
+      "t": "Holgura de manga",
+      "d": "Holgura de las mangas"
+    },
+    "sleeveLength": {
+      "t": "Largo de manga",
+      "d": "Controla el largo de las mangas"
+    },
+    "necklineBend": {
+      "t": "Curvatura del escote",
+      "d": "Controla la curvatura del escote."
+    },
+    "necklineDepth": {
+      "t": "Profundidad del escote",
+      "d": "Controla qué tan profunda baja la abertura del cuello."
+    },
+    "necklineWidth": {
+      "t": "Ancho del escote",
+      "d": "Controla el ancho de la abertura del cuello."
+    },
+    "fitWaist": {
+      "t": "Ajustar la cintura",
+      "d": "Si se ajusta la cintura o solo el pecho y la cadera."
+    },
+    "fitWaistNo": {
+      "t": "No ajustar la cintura",
+      "d": "Traza un patrón que pasa suavemente del pecho a la cadera, sin tener en cuenta la medida de cintura"
+    },
+    "fitWaistYes": {
+      "t": "Ajustar la cintura",
+      "d": "Traza un patrón ajustado en pecho, cintura y cadera (poco común en una camiseta)"
+    },
+    "waistEase": {
+      "t": "Holgura de cintura",
+      "d": "Holgura en la cintura (solo aplica cuando la cintura va ajustada)."
+    },
+    "hipsEase": {
+      "t": "Holgura de cadera",
+      "d": "Holgura en la cadera."
+    }
+  }
+}

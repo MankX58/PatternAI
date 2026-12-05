@@ -1,0 +1,43 @@
+{
+  "t": "Delantal Albert",
+  "d": "Albert es un delantal.",
+  "p": {
+    "front": "Delantero",
+    "pocket": "Bolsillo",
+    "strap": "Tirante"
+  },
+  "s": {
+    "attachStrap": "Une aquí el tirante",
+    "cutPocket.t": "El bolsillo no se muestra por ahora",
+    "cutPocket.d": "El **bolsillo** es una pieza rectangular de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutStrap.t": "Los tirantes no se muestran por ahora",
+    "cutStrap.d": "Los **tirantes** son dos tiras de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "foldHere": "Dobla aquí"
+  },
+  "o": {
+    "backOpening": {
+      "t": "Abertura trasera",
+      "d": "Controla la abertura en la parte de atrás del delantal"
+    },
+    "chestDepth": {
+      "t": "Largo del tirante",
+      "d": "Controla el largo de los tirantes"
+    },
+    "lengthBonus": {
+      "t": "Largo adicional",
+      "d": "Controla el largo del delantal"
+    },
+    "bibLength": {
+      "t": "Largo del peto",
+      "d": "Controla el largo del peto"
+    },
+    "bibWidth": {
+      "t": "Ancho del peto",
+      "d": "Controla el ancho del peto"
+    },
+    "strapWidth": {
+      "t": "Ancho del tirante",
+      "d": "Controla el ancho del tirante"
+    }
+  }
+}

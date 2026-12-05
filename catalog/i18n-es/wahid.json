@@ -1,0 +1,134 @@
+{
+  "t": "Chaleco Wahid",
+  "d": "Wahid es un chaleco clásico entallado.",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "frontFacing": "Vista delantera",
+    "frontLining": "Forro delantero",
+    "pocketBag": "Bolsa del bolsillo",
+    "pocketFacing": "Vista del bolsillo",
+    "pocketInterfacing": "Entretela del bolsillo",
+    "pocketWelt": "Ribete del bolsillo"
+  },
+  "s": {
+    "cutFrontFacing.t": "La vista delantera no se muestra",
+    "cutFrontFacing.d": "La **Vista delantera** (1a) no se muestra, pero puedes calcarla de la pieza Delantero (1). Calca el contorno a la izquierda del límite vista/forro, que va de la punta de la pinza a la costura del hombro. \n\nNo se muestra porque el ajuste general **expand** está desactivado. Actívalo para ver esta pieza del patrón.",
+    "cutFrontLining.t": "El forro delantero no se muestra",
+    "cutFrontLining.d": "El **Forro delantero** (1b) no se muestra, pero puedes calcarlo de la pieza Delantero (1). Calca el contorno a la derecha del límite vista/forro, que va de la punta de la pinza a la costura del hombro. \n\nNo se muestra porque el ajuste general **expand** está desactivado. Actívalo para ver esta pieza del patrón.",
+    "cutPocketWelt.t": "El ribete del bolsillo no se muestra",
+    "cutPocketWelt.d": "El **Ribete del bolsillo** (3) es una pieza rectangular de tela de {{{ w }}} de ancho y {{{ l }}} de largo (esta pieza no lleva margen de costura). \n\nNo se muestra porque el ajuste general **expand** está desactivado. Actívalo para ver esta pieza del patrón.",
+    "noBackDart.t": "La pinza de la espalda no es necesaria",
+    "noBackDart.d": "Según tus medidas, la pinza de la espalda no es necesaria, así que puedes saltarte esta parte de las instrucciones. \n\nPuede que haga falta ajustar a mano si el pecho es mucho menor que la cintura y la cadera.",
+    "cutPocketInterfacing.t": "La entretela del bolsillo no se muestra",
+    "cutPocketInterfacing.d": "La **Entretela del bolsillo** (6) es una pieza rectangular de {{{ w }}} de ancho y {{{ l }}} de largo (esta pieza no lleva margen de costura). \n\nNo se muestra porque el ajuste general **expand** está desactivado. Actívalo para ver esta pieza del patrón.",
+    "flbFacingSide": "Límite vista/forro: lado de la vista",
+    "flbLiningSide": "Límite vista/forro: lado del forro"
+  },
+  "o": {
+    "backScyeDart": {
+      "t": "Pinza de sisa en la espalda",
+      "d": "Cuánto se recoge con una pinza en la parte de atrás de la sisa."
+    },
+    "frontScyeDart": {
+      "t": "Pinza de sisa en el delantero",
+      "d": "Cuánto se recoge con una pinza en la parte delantera de la sisa."
+    },
+    "pocketLocation": {
+      "t": "Ubicación del bolsillo",
+      "d": "Define dónde va el bolsillo"
+    },
+    "pocketWidth": {
+      "t": "Ancho del bolsillo",
+      "d": "Define el ancho del bolsillo"
+    },
+    "weltHeight": {
+      "t": "Alto del ribete",
+      "d": "Define el alto del ribete"
+    },
+    "necklineDrop": {
+      "t": "Caída del escote",
+      "d": "Define qué tan abajo llega el escote en el delantero"
+    },
+    "frontStyle": {
+      "t": "Estilo de la abertura del cuello",
+      "d": "Estilo de la abertura del cuello"
+    },
+    "frontStyle.classic": {
+      "t": "Clásico",
+      "d": "Chaleco con abertura del cuello clásica en V"
+    },
+    "frontStyle.rounded": {
+      "t": "Redondeado",
+      "d": "Chaleco con abertura del cuello en V redondeada"
+    },
+    "hemStyle": {
+      "t": "Estilo del ruedo",
+      "d": "Estilo del ruedo delantero"
+    },
+    "hemStyle.classic": {
+      "t": "clásico",
+      "d": "Chaleco con ruedo clásico en punta"
+    },
+    "hemStyle.rounded": {
+      "t": "Redondeado",
+      "d": "Chaleco con ruedo redondeado"
+    },
+    "hemStyle.square": {
+      "t": "Recto",
+      "d": "Chaleco con ruedo recto"
+    },
+    "hemRadius": {
+      "t": "Radio del ruedo",
+      "d": "Radio con el que se redondea el ruedo"
+    },
+    "backInset": {
+      "t": "Entrada de la sisa en la espalda",
+      "d": "Cuánto se recorta hacia adentro la sisa en la espalda"
+    },
+    "frontInset": {
+      "t": "Entrada de la sisa en el delantero",
+      "d": "Cuánto se recorta hacia adentro la sisa en el delantero"
+    },
+    "shoulderInset": {
+      "t": "Entrada en el hombro",
+      "d": "Cuánto se recorta hacia adentro la costura del hombro en el extremo del hombro"
+    },
+    "neckInset": {
+      "t": "Entrada en el cuello",
+      "d": "Cuánto se recorta hacia adentro la costura del hombro junto al cuello"
+    },
+    "pocketAngle": {
+      "t": "Ángulo del bolsillo",
+      "d": "Ángulo de inclinación del bolsillo"
+    },
+    "buttons": {
+      "t": "Botones",
+      "d": "Cuántos botones usar."
+    },
+    "waistEase": {
+      "t": "Holgura en la cintura",
+      "d": "Controla la holgura en la cintura."
+    },
+    "hipsEase": {
+      "t": "Holgura en la cadera",
+      "d": "Controla la holgura en la cadera."
+    },
+    "centerBackDart": {
+      "t": "Pinza en el centro de la espalda",
+      "d": "Si se incluye una pinza en el centro de la espalda para ajustar una espalda redondeada."
+    },
+    "legacyWaistHips": {
+      "t": "Anchos de cintura y cadera heredados",
+      "d": "Actívala para calcular los anchos de cintura y cadera a la manera antigua (v3), con el contorno de pecho, en lugar de la nueva (con las medidas de cintura y cadera)."
+    },
+    "legacyWaistHipsNo": {
+      "t": "Calcular anchos de cintura y cadera a la manera nueva",
+      "d": "Usa las medidas de cintura y cadera para calcular sus anchos"
+    },
+    "legacyWaistHipsYes": {
+      "t": "Calcular anchos de cintura y cadera a la manera antigua (v3)",
+      "d": "Usa la medida del pecho para aproximar los anchos de cintura y cadera"
+    }
+  }
+}

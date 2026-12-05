@@ -12,6 +12,22 @@ import { OPCIONES, planoVestidoBano } from '../src/planos/vestido-bano.ts'
 const EXCLUIDOS = new Set(['library']) // no es una prenda: partes reutilizables para otros diseños
 const OUT_JSON = 'src/catalog/presets.json'
 const OUT_REPORT = 'coverage-report.md'
+const OUT_DISENOS = 'src/molde/disenos.gen.ts'
+const OUT_OPCIONES = 'catalog/i18n-es/_opciones.json'
+// Valores de listas que ningún diseño traduce (vienen de diseños base).
+const OPCIONES_EXTRA: Record<string, { t: string }> = {
+  'pocketBibStyle.pentagon': { t: 'Pentágono' },
+  'pocketBibStyle.hexagon': { t: 'Hexágono' },
+  'pocketBibStyle.curvedBottom': { t: 'Fondo curvo' },
+  'pocketBibStyle.rectangle': { t: 'Rectángulo' },
+  'secondaryBustDart.none': { t: 'Ninguna' },
+  'length.underbust': { t: 'Bajo busto' },
+  'length.waist': { t: 'Cintura' },
+  'length.hips': { t: 'Cadera' },
+  'length.seat': { t: 'Glúteo' },
+  'length.knee': { t: 'Rodilla' },
+  'length.floor': { t: 'Al piso' },
+}
 const thumbPath = (slug: string) => `public/catalog/${slug}.svg`
 const planoPath = (slug: string) => `public/catalog/planos/${slug}.svg`
 
@@ -170,12 +186,36 @@ export function coverageReport(presets: Preset[]): string {
   ].join('\n')
 }
 
+/** Import dinámico por diseño: cada molde se baja solo cuando se abre (lo usa el Web Worker). */
+function cargadores(presets: Preset[]): string {
+  const fs = presets.filter((p) => !p.parametrico).map((p) => p.slug).sort()
+  return [
+    '// Generado por `npm run catalog`. No editar a mano.',
+    'export const DISENOS: Record<string, () => Promise<Record<string, unknown>>> = {',
+    ...fs.map((s) => `  ${s}: () => import('@freesewing/${s}'),`),
+    '}',
+    '',
+  ].join('\n')
+}
+
+/** Todas las opciones traducidas en un solo diccionario: muchas se heredan de un diseño base (Aaron usa las de Brian). */
+function opcionesComunes(presets: Preset[]): string {
+  const todas: Record<string, { t: string; d?: string }> = { ...OPCIONES_EXTRA }
+  for (const p of presets.filter((x) => !x.parametrico).sort((a, b) => a.slug.localeCompare(b.slug))) {
+    const es = JSON.parse(readFileSync(`catalog/i18n-es/${p.slug}.json`, 'utf8')) as { o?: Record<string, { t: string; d?: string }> }
+    for (const [k, v] of Object.entries(es.o ?? {})) todas[k] ??= v
+  }
+  return JSON.stringify(Object.fromEntries(Object.entries(todas).sort(([a], [b]) => a.localeCompare(b))), null, 1) + '\n'
+}
+
 function main() {
   const check = process.argv.includes('--check')
   const { presets, thumbs, planos } = buildCatalog()
   const outputs = new Map<string, string>([
     [OUT_JSON, JSON.stringify(presets, null, 2) + '\n'],
     [OUT_REPORT, coverageReport(presets)],
+    [OUT_DISENOS, cargadores(presets)],
+    [OUT_OPCIONES, opcionesComunes(presets)],
     ...[...thumbs].map(([slug, svg]) => [thumbPath(slug), svg] as [string, string]),
     ...[...planos].map(([slug, svg]) => [planoPath(slug), svg] as [string, string]),
   ])

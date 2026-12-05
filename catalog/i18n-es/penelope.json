@@ -1,0 +1,108 @@
+{
+  "t": "Falda lápiz Penelope",
+  "d": "Penelope es una falda lápiz con o sin abertura en la espalda.",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "waistband": "Pretina"
+  },
+  "s": {},
+  "o": {
+    "backDartDepthFactor": {
+      "t": "Factor de largo de la pinza de espalda",
+      "d": "Cuánto baja la pinza de espalda desde la pretina. Es un factor de la medida de cintura natural a glúteo."
+    },
+    "backVent": {
+      "t": "Abertura de espalda",
+      "d": "Agrega una abertura en la espalda de la falda."
+    },
+    "backVentNo": {
+      "t": "Sin abertura en la espalda",
+      "d": "Caminar será todo un reto."
+    },
+    "backVentYes": {
+      "t": "Abertura en la espalda",
+      "d": "Facilita caminar."
+    },
+    "backVentLength": {
+      "t": "Largo de la abertura de espalda",
+      "d": "Largo de la abertura de espalda como porcentaje del largo de la falda."
+    },
+    "curvedDarts": {
+      "t": "Pinzas curvas",
+      "d": "Si se usan o no pinzas curvas."
+    },
+    "curvedDartsNo": {
+      "t": "Pinzas rectas",
+      "d": "Las pinzas serán rectas, para el aspecto clásico."
+    },
+    "curvedDartsYes": {
+      "t": "Pinzas curvas",
+      "d": "Las pinzas serán curvas, lo que redondea más la forma de la espalda y el delantero."
+    },
+    "dartToSideSeamFactor": {
+      "t": "Reparto entre pinzas y costado",
+      "d": "Porcentaje de la diferencia entre cadera y cintura que se toma en las pinzas frente a la costura del costado."
+    },
+    "frontDartDepthFactor": {
+      "t": "Factor de largo de la pinza delantera",
+      "d": "Cuánto baja la pinza delantera desde la pretina. Es un factor de la medida de cintura natural a glúteo."
+    },
+    "hem": {
+      "t": "Tamaño del ruedo",
+      "d": "El tamaño del ruedo, en valor absoluto."
+    },
+    "hemBonus": {
+      "t": "Ajuste del ruedo",
+      "d": "Reduce el contorno de la falda en el ruedo. Porcentaje de la medida de glúteo."
+    },
+    "lengthBonus": {
+      "t": "Largo adicional",
+      "d": "Define el largo de la falda. Porcentaje de la medida de cintura natural a rodilla."
+    },
+    "nrOfDarts": {
+      "t": "Número de pinzas",
+      "d": "Número de pinzas del patrón. El máximo es 2. El patrón puede reducirlo si los cálculos dan pinzas demasiado pequeñas."
+    },
+    "seatEase": {
+      "t": "Holgura de glúteo",
+      "d": "Holgura a la altura del glúteo."
+    },
+    "waistband": {
+      "t": "Pretina",
+      "d": "Agrega una pretina al patrón."
+    },
+    "waistbandNo": {
+      "t": "Sin pretina",
+      "d": "Solo la falda, nada más."
+    },
+    "waistbandYes": {
+      "t": "Falda con pretina",
+      "d": "Agrega una pretina."
+    },
+    "waistbandOverlap": {
+      "t": "Cruce de la pretina",
+      "d": "Cuánto se cruza la pretina en el delantero."
+    },
+    "waistbandWidth": {
+      "t": "Ancho de pretina",
+      "d": "El ancho de la pretina."
+    },
+    "waistEase": {
+      "t": "Holgura de cintura",
+      "d": "Holgura a la altura de la cintura."
+    },
+    "zipperLocation": {
+      "t": "Ubicación de la cremallera",
+      "d": "Dónde va la cremallera."
+    },
+    "zipperLocation.backSeam": {
+      "t": "Cremallera en la costura de la espalda",
+      "d": "Buena opción si llevas abertura de espalda."
+    },
+    "zipperLocation.sideSeam": {
+      "t": "Cremallera en la costura del costado",
+      "d": "Permite cortar la espalda al doblez y eliminar la costura de la espalda."
+    }
+  }
+}

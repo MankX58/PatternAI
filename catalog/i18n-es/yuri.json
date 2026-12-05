@@ -1,0 +1,19 @@
+{
+  "t": "Buzo con capota Yuri",
+  "d": "Yuri es un cárdigan elegante sin cremallera basado en los buzos con capota Huey y Hugo",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "gusset": "Refuerzo",
+    "hoodCenter": "Centro de la capota",
+    "hoodSide": "Costado de la capota",
+    "sleeve": "Manga"
+  },
+  "s": {},
+  "o": {
+    "hipsEase": {
+      "t": "Holgura de cadera",
+      "d": "Controla la holgura en la cadera"
+    }
+  }
+}

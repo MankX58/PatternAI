@@ -1,0 +1,248 @@
+{
+  "t": "Pantalón de escalada Crux",
+  "d": "Pantalón de escalada Crux",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "gusset": "Refuerzo",
+    "backpocket": "Bolsillo trasero",
+    "backpocketpoints": "Puntos del bolsillo trasero",
+    "backpocketfacing": "Vista del bolsillo trasero",
+    "backpocketcargo": "Tira cargo del bolsillo trasero",
+    "flyshield": "Protector de bragueta",
+    "frontpocket": "Bolsillo delantero",
+    "frontpocketpoints": "Puntos del bolsillo delantero",
+    "frontpocketfacing": "Vista del bolsillo delantero",
+    "frontpocketcargo": "Tira cargo del bolsillo delantero",
+    "basepoints": "Puntos base",
+    "waistband": "Pretina",
+    "waistbanda": "Pretina extra",
+    "hipsLine": "Línea aproximada de la cadera",
+    "seatLine": "Línea aproximada del glúteo",
+    "kneeLine": "Línea aproximada de la rodilla"
+  },
+  "s": {
+    "cutWaistband.t": "La pretina no se muestra",
+    "cutWaistband.d": "La **pretina** es una tira de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutWaistbanda.t": "La pretina extra no se muestra",
+    "cutWaistbanda.d": "La **pretina extra** es una tira de tela de {{{ width }}} de ancho y {{{ length }}} de largo."
+  },
+  "o": {
+    "hemLength": {
+      "t": "Largo del ruedo",
+      "d": "Largo/ancho del ruedo"
+    },
+    "hemType": {
+      "t": "Tipo de ruedo",
+      "d": "El tipo de ruedo"
+    },
+    "hemType.hem": {
+      "t": "Ruedo tradicional",
+      "d": "Ruedo doblado hacia adentro"
+    },
+    "hemType.ribknit": {
+      "t": "Ruedo en rib",
+      "d": "El ruedo se reemplaza por rib"
+    },
+    "waistbandType": {
+      "t": "Tipo de pretina",
+      "d": "El tipo de pretina"
+    },
+    "waistbandType.standard": {
+      "t": "Pretina estándar",
+      "d": "Pretina en tela principal"
+    },
+    "waistbandType.elastic": {
+      "t": "Pretina con elástico",
+      "d": "Pretina con elástico por dentro"
+    },
+    "waistbandType.ribknit": {
+      "t": "Pretina en rib",
+      "d": "La pretina se reemplaza por rib"
+    },
+    "waistBandWidth": {
+      "t": "Ancho de la pretina",
+      "d": "El ancho de la pretina"
+    },
+    "waistbandLower": {
+      "t": "Posición de la pretina",
+      "d": "Porcentaje entre la cintura y la cadera"
+    },
+    "articulatedKnee": {
+      "t": "Rodilla articulada",
+      "d": "Tipo de bota del pantalón"
+    },
+    "articulatedKneeYes": {
+      "t": "Rodilla articulada",
+      "d": "Hace la rodilla articulada"
+    },
+    "articulatedKneeNo": {
+      "t": "Bota estándar",
+      "d": "No hace la rodilla articulada"
+    },
+    "curvedDarts": {
+      "t": "Pinzas curvas",
+      "d": "Tipo de pinzas"
+    },
+    "curvedDartsYes": {
+      "t": "Pinzas curvas",
+      "d": "Usa pinzas curvas"
+    },
+    "curvedDartsNo": {
+      "t": "Pinzas rectas",
+      "d": "Usa pinzas rectas"
+    },
+    "legLength": {
+      "t": "Largo de la pierna",
+      "d": "Tipo de largo de la pierna"
+    },
+    "legLength.long": {
+      "t": "Largo",
+      "d": "Pantalón largo estándar"
+    },
+    "legLength.capris": {
+      "t": "Capri",
+      "d": "Bota justo debajo de la rodilla"
+    },
+    "legLength.shorts": {
+      "t": "Corto",
+      "d": "Pantalón corto, justo encima de la rodilla"
+    },
+    "legLength.custom": {
+      "t": "Personalizado",
+      "d": "Define tu propio largo de pierna"
+    },
+    "legLengthCustom": {
+      "t": "Largo de pierna personalizado",
+      "d": "Define tu propio largo de pierna"
+    },
+    "frontPocketType": {
+      "t": "Tipo de bolsillo delantero",
+      "d": "El tipo de bolsillo delantero"
+    },
+    "frontPocketType.standard": {
+      "t": "Estándar",
+      "d": "Bolsillo delantero curvo"
+    },
+    "frontPocketType.hole": {
+      "t": "Con abertura",
+      "d": "Bolsillo delantero curvo con abertura"
+    },
+    "frontPocketType.diamond": {
+      "t": "Rombo",
+      "d": "Bolsillo delantero con abertura en forma de rombo"
+    },
+    "frontPocketType.square": {
+      "t": "Cuadrado",
+      "d": "Bolsillo delantero cuadrado"
+    },
+    "backPocketType": {
+      "t": "Tipo de bolsillo trasero",
+      "d": "El tipo de bolsillo trasero"
+    },
+    "backPocketType.standard": {
+      "t": "Estándar",
+      "d": "Bolsillo trasero curvo"
+    },
+    "backPocketType.hole": {
+      "t": "Con abertura",
+      "d": "Bolsillo trasero curvo con abertura"
+    },
+    "backPocketType.diamond": {
+      "t": "Rombo",
+      "d": "Bolsillo trasero con abertura en forma de rombo"
+    },
+    "backPocketType.square": {
+      "t": "Cuadrado",
+      "d": "Bolsillo trasero cuadrado"
+    },
+    "frontPocketCargo": {
+      "t": "Bolsillo delantero cargo",
+      "d": "Agrega espacio extra"
+    },
+    "frontPocketCargoYes": {
+      "t": "Bolsillo delantero cargo",
+      "d": "Agrega una tira de tela para dar profundidad al bolsillo delantero"
+    },
+    "frontPocketCargoNo": {
+      "t": "Bolsillo de parche normal",
+      "d": "Sin tela extra"
+    },
+    "backPocketCargo": {
+      "t": "Bolsillo trasero cargo",
+      "d": "Agrega espacio extra"
+    },
+    "backPocketCargoYes": {
+      "t": "Bolsillo trasero cargo",
+      "d": "Agrega una tira de tela para dar profundidad al bolsillo trasero"
+    },
+    "backPocketCargoNo": {
+      "t": "Bolsillo de parche normal",
+      "d": "Sin tela extra"
+    },
+    "frontPocketInside": {
+      "t": "Bolsillo delantero por dentro",
+      "d": "Invierte el bolsillo delantero"
+    },
+    "frontPocketInsideYes": {
+      "t": "Pasar el bolsillo por dentro",
+      "d": "El bolsillo de parche pasa a ser un bolsillo interno"
+    },
+    "frontPocketInsideNo": {
+      "t": "Bolsillo de parche normal",
+      "d": "El bolsillo va por fuera"
+    },
+    "backPocketInside": {
+      "t": "Bolsillo trasero por dentro",
+      "d": "Invierte el bolsillo trasero"
+    },
+    "backPocketInsideYes": {
+      "t": "Pasar el bolsillo por dentro",
+      "d": "El bolsillo de parche pasa a ser un bolsillo interno"
+    },
+    "backPocketInsideNo": {
+      "t": "Bolsillo de parche normal",
+      "d": "El bolsillo va por fuera"
+    },
+    "frontPocketCargoWidth": {
+      "t": "Ancho cargo del bolsillo delantero",
+      "d": "Ajusta el ancho de la tira de tela extra"
+    },
+    "backPocketCargoWidth": {
+      "t": "Ancho cargo del bolsillo trasero",
+      "d": "Ajusta el ancho de la tira de tela extra"
+    },
+    "fullness": {
+      "t": "Amplitud",
+      "d": "Agrega amplitud extra a las botas del pantalón"
+    },
+    "waistReduction": {
+      "t": "Reducción de cintura",
+      "d": "Hace la pretina más pequeña de lo calculado"
+    },
+    "hipsShift": {
+      "t": "Desplazamiento de cadera",
+      "d": "Pasa tela del delantero a la espalda. Sirve para compensar si necesitas más espacio en la cadera atrás o adelante. Los números negativos la mueven hacia la espalda."
+    },
+    "gussetDepth": {
+      "t": "Profundidad del refuerzo",
+      "d": "Hasta dónde baja el refuerzo por la pierna"
+    },
+    "gussetWidthFront": {
+      "t": "Ancho del refuerzo adelante",
+      "d": "Hasta dónde sube el refuerzo por la costura delantera"
+    },
+    "gussetWidthBack": {
+      "t": "Ancho del refuerzo atrás",
+      "d": "Hasta dónde sube el refuerzo por la costura de la espalda"
+    },
+    "gussetExtraSpace": {
+      "t": "Espacio extra del refuerzo",
+      "d": "Agrega espacio extra entre el delantero y la espalda en el refuerzo"
+    },
+    "flyWidth": {
+      "t": "Ancho de la bragueta",
+      "d": "El ancho de la bragueta"
+    }
+  }
+}

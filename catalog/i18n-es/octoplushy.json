@@ -1,0 +1,81 @@
+{
+  "t": "Pulpo de peluche Octoplushy",
+  "d": "Un compañero de muchos brazos para abrazos de otro nivel",
+  "p": {
+    "armSection1": "Sección del brazo 1",
+    "armSection2": "Sección del brazo 2",
+    "eye1": "Ojo 1",
+    "eye2": "Ojo 2",
+    "eye3": "Ojo 3",
+    "headSection1": "Sección de la cabeza 1",
+    "headSection2": "Sección de la cabeza 2"
+  },
+  "s": {
+    "eye": "Ojo",
+    "mouth": "Boca",
+    "stitchLine": "Línea de costura",
+    "foldLine": "Líneas de doblez",
+    "octopusEye.t": "El ojo del pulpo no se muestra",
+    "octopusEye.d": "El **ojo del pulpo** es una pieza circular de tela de {{{ width }}} de diámetro.",
+    "octopusPupil.t": "La pupila del pulpo no se muestra",
+    "octopusPupil.d": "La **pupila del pulpo** es una pieza circular de tela de {{{ width }}} de diámetro.",
+    "octopusEyebrow.t": "La ceja del pulpo no se muestra",
+    "octopusEyebrow.d": "La **ceja del pulpo** es una pieza rectangular de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "squidEye.t": "El ojo del calamar no se muestra",
+    "squidEye.d": "El **ojo del calamar** es una pieza circular de tela de {{{ width }}} de diámetro.",
+    "squidPupil.t": "La pupila del calamar no se muestra",
+    "squidPupil.d": "La **pupila del calamar** es una pieza circular de tela de {{{ width }}} de diámetro.",
+    "squidEyebrow.t": "La ceja del calamar no se muestra",
+    "squidEyebrow.d": "La **ceja del calamar** es una pieza rectangular de tela de {{{ width }}} de ancho y {{{ length }}} de largo."
+  },
+  "o": {
+    "size": {
+      "t": "Tamaño",
+      "d": "Controla el tamaño general (el valor que se muestra es el tamaño de la cabeza)"
+    },
+    "type": {
+      "t": "Tipo",
+      "d": "Te permite elegir una de las variantes de este diseño"
+    },
+    "type.octoplushy": {
+      "t": "Octoplushy",
+      "d": "Traza la variante Octoplushy"
+    },
+    "type.octopus": {
+      "t": "Pulpo",
+      "d": "Traza la variante pulpo"
+    },
+    "type.squid": {
+      "t": "Calamar",
+      "d": "Traza la variante calamar"
+    },
+    "armWidth": {
+      "t": "Ancho del brazo",
+      "d": "Controla el ancho de los brazos"
+    },
+    "armLength": {
+      "t": "Largo del brazo",
+      "d": "Controla el largo de los brazos"
+    },
+    "neckWidth": {
+      "t": "Ancho del cuello",
+      "d": "Define el ancho en el cuello"
+    },
+    "armTaper": {
+      "t": "Angostamiento del brazo",
+      "d": "Controla cuánto se angostan los brazos"
+    },
+    "bottomTopArmRatio": {
+      "t": "Proporción inferior/superior del brazo",
+      "d": "Cambia la proporción entre la tela de la parte superior de los brazos y la de la parte inferior"
+    },
+    "bottomArmReduction": {
+      "t": "Reducción inferior del brazo",
+      "d": "Cambia qué tan larga es la tela inferior de los brazos frente a la superior. Hace que los brazos se enrosquen más"
+    },
+    "bottomArmReductionPlushy": {
+      "t": "Reducción inferior del brazo (peluche)",
+      "d": "Cambia qué tan larga es la tela inferior de los brazos frente a la superior. Hace que los brazos se enrosquen más"
+    }
+  }
+}

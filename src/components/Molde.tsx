@@ -1,0 +1,172 @@
+// Molde en pantalla: talla de muestra o medidas propias, opciones del diseño, margen de costura y zoom.
+// El dibujo lo hace un Web Worker (useMolde); aquí solo están los controles y el visor.
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { MEDIDAS } from '../../catalog/es.ts'
+import type { Preset } from '../catalog/buscar.ts'
+import { legible, type OpcionMeta, type ValorOpcion } from '../molde/motor.ts'
+import { TALLAS, rotulo, tallaPorDefecto } from '../molde/tallas.ts'
+import { useMolde } from '../molde/useMolde.ts'
+
+const PX_MM = 96 / 25.4 // 100 % = tamaño real en pantalla (aproximado: depende del monitor)
+const GRUPOS = ['fit', 'style', 'length', 'collar', 'closure', 'sleevecap', 'armhole', 'cuffs', 'pockets', 'frontPockets', 'backPockets', 'darts', 'elastic', 'construction', 'advanced']
+
+export default function Molde({ preset }: { preset: Preset }) {
+  const { t } = useTranslation()
+  const [tallaId, setTallaId] = useState(() => tallaPorDefecto(preset.publico))
+  const [propias, setPropias] = useState<Record<string, number>>({}) // mm; solo en esta pantalla, no se guardan
+  const [opciones, setOpciones] = useState<Record<string, ValorOpcion>>({})
+  const [conMargen, setConMargen] = useState(true)
+  const [margenCm, setMargenCm] = useState(1)
+  const [zoom, setZoom] = useState<number | 'ajustar'>('ajustar')
+  const visor = useRef<HTMLDivElement>(null)
+  const [anchoVisor, setAnchoVisor] = useState(800)
+
+  useEffect(() => {
+    const el = visor.current
+    if (!el) return
+    const ro = new ResizeObserver(([e]) => e && setAnchoVisor(e.contentRect.width))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  const base = (TALLAS.find((x) => x.id === tallaId) ?? TALLAS[0])?.medidas
+  const medidas = useMemo(() => ({ ...base, ...propias }), [base, propias])
+  const ajustes = useMemo(() => ({ measurements: medidas, options: opciones, sa: conMargen ? Math.round(margenCm * 10) : 0 }), [medidas, opciones, conMargen, margenCm])
+  const { cargando, resultado, error } = useMolde(preset.slug, ajustes)
+
+  const svgUrl = useMemo(() => (resultado ? URL.createObjectURL(new Blob([resultado.svg], { type: 'image/svg+xml' })) : undefined), [resultado])
+  useEffect(() => () => { if (svgUrl) URL.revokeObjectURL(svgUrl) }, [svgUrl])
+
+  const escala = zoom === 'ajustar' ? (resultado ? Math.min(1, (anchoVisor - 16) / (resultado.ancho * PX_MM)) : 1) : zoom
+  const grupos = useMemo(() => {
+    const g = new Map<string, OpcionMeta[]>()
+    for (const o of resultado?.opciones ?? []) g.set(o.grupo, [...(g.get(o.grupo) ?? []), o])
+    const orden = (x: string) => (GRUPOS.includes(x) ? GRUPOS.indexOf(x) : GRUPOS.length)
+    return [...g].sort(([a], [b]) => orden(a) - orden(b))
+  }, [resultado])
+  const cambiadas = Object.keys(propias).length
+
+  const control = (o: OpcionMeta) => {
+    const v = opciones[o.nombre] ?? o.dflt
+    const id = `op-${o.nombre}`
+    const poner = (x: ValorOpcion) => setOpciones({ ...opciones, [o.nombre]: x })
+    const ayuda = o.ayuda
+    const etiqueta = (valor?: string) => (
+      <span>
+        {o.titulo}
+        {valor !== undefined && <output htmlFor={id} className="medida"> {valor}</output>}
+      </span>
+    )
+    if (o.tipo === 'bool')
+      return (
+        <label key={o.nombre} htmlFor={id} className="campo campo-check" title={ayuda}>
+          <input id={id} type="checkbox" checked={Boolean(v)} onChange={(e) => poner(e.target.checked)} /> {etiqueta()}
+        </label>
+      )
+    if (o.tipo === 'list')
+      return (
+        <label key={o.nombre} htmlFor={id} className="campo" title={ayuda}>
+          {etiqueta()}
+          <select id={id} value={String(v)} onChange={(e) => poner(e.target.value)}>
+            {(o.lista ?? []).map((x) => (
+              <option key={x} value={x}>{o.etiquetas?.[x] ?? x}</option>
+            ))}
+          </select>
+        </label>
+      )
+    if (o.tipo === 'count' || o.tipo === 'mm') {
+      const cm = o.tipo === 'mm'
+      return (
+        <label key={o.nombre} htmlFor={id} className="campo" title={ayuda}>
+          {etiqueta(cm ? 'cm' : undefined)}
+          <input id={id} type="number" inputMode="decimal" step={cm ? 0.1 : 1} min={o.min !== undefined ? (cm ? o.min / 10 : o.min) : undefined} max={o.max !== undefined ? (cm ? o.max / 10 : o.max) : undefined}
+            value={cm ? Number(v) / 10 : Number(v)} onChange={(e) => e.target.value !== '' && poner(cm ? Number(e.target.value) * 10 : Math.round(Number(e.target.value)))} />
+        </label>
+      )
+    }
+    const pct = o.tipo === 'pct'
+    const mostrar = pct ? `${Math.round(Number(v) * 1000) / 10} %` : `${Math.round(Number(v) * 10) / 10}°`
+    return (
+      <label key={o.nombre} htmlFor={id} className="campo campo-rango" title={ayuda}>
+        {etiqueta(mostrar)}
+        <input id={id} type="range" min={o.min} max={o.max} step={pct ? 0.001 : 0.1} value={Number(v)} onChange={(e) => poner(Number(e.target.value))} />
+      </label>
+    )
+  }
+
+  return (
+    <div className="molde">
+      <div className="molde-controles">
+        <label className="campo">
+          <span>{t('molde.talla')}</span>
+          <select value={tallaId} onChange={(e) => { setTallaId(e.target.value); setPropias({}) }}>
+            {(['dama', 'caballero'] as const).map((g) => (
+              <optgroup key={g} label={t(`molde.${g}`)}>
+                {TALLAS.filter((x) => x.grupo === g).map((x) => (
+                  <option key={x.id} value={x.id}>{t(g === 'dama' ? 'molde.rotuloDama' : 'molde.rotuloCaballero', rotulo(x))}</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        <p className="nota">{t('molde.tallasNota')}</p>
+
+        <details className="grupo-molde">
+          <summary>{cambiadas ? t('molde.medidasPropias', { count: cambiadas }) : t('molde.medidas')}</summary>
+          <p className="nota">{t('molde.medidasNota')}</p>
+          <div className="rejilla-campos">
+            {[...preset.medidas, ...preset.medidasOpcionales].map((k) => (
+              <label key={k} className="campo">
+                <span>{MEDIDAS[k] ?? k} <span className="medida">cm</span></span>
+                <input type="number" inputMode="decimal" step={0.1} min={1} max={300} value={Math.round((medidas[k] ?? 0)) / 10}
+                  onChange={(e) => { const n = Number(e.target.value); if (n > 0 && n <= 300) setPropias({ ...propias, [k]: Math.round(n * 10) }) }} />
+              </label>
+            ))}
+          </div>
+          {cambiadas > 0 && <button type="button" className="btn-texto" onClick={() => setPropias({})}>{t('molde.volverTalla')}</button>}
+        </details>
+
+        <fieldset className="grupo-molde">
+          <legend>{t('molde.margen')}</legend>
+          <label className="campo campo-check">
+            <input type="checkbox" checked={conMargen} onChange={(e) => setConMargen(e.target.checked)} /> <span>{t('molde.conMargen')}</span>
+          </label>
+          {conMargen && (
+            <label className="campo">
+              <span>{t('molde.anchoMargen')}</span>
+              <input type="number" inputMode="decimal" min={0.3} max={5} step={0.1} value={margenCm} onChange={(e) => Number(e.target.value) > 0 && setMargenCm(Number(e.target.value))} />
+            </label>
+          )}
+        </fieldset>
+
+        {grupos.map(([g, ops]) => (
+          <details key={g} className="grupo-molde">
+            <summary>{t(`molde.grupo.${g}`, { defaultValue: legible(g) })} <span className="medida">{ops.length}</span></summary>
+            <div className="rejilla-campos">{ops.map(control)}</div>
+          </details>
+        ))}
+        {Object.keys(opciones).length > 0 && <button type="button" className="btn-texto" onClick={() => setOpciones({})}>{t('molde.restablecer')}</button>}
+      </div>
+
+      <div className="molde-visor">
+        <div className="molde-barra" role="toolbar" aria-label={t('molde.zoom')}>
+          <button type="button" className="btn-texto" aria-label={t('molde.alejar')} onClick={() => setZoom(Math.max(0.1, escala / 1.5))}>−</button>
+          <span className="medida">{Math.round(escala * 100)} %</span>
+          <button type="button" className="btn-texto" aria-label={t('molde.acercar')} onClick={() => setZoom(Math.min(4, escala * 1.5))}>+</button>
+          <button type="button" className="btn-texto" aria-pressed={zoom === 'ajustar'} onClick={() => setZoom('ajustar')}>{t('molde.ajustar')}</button>
+          <button type="button" className="btn-texto" onClick={() => setZoom(1)}>{t('molde.tamanoReal')}</button>
+          {resultado && <span className="nota">{t('molde.medidaPapel', { ancho: Math.round(resultado.ancho / 10), alto: Math.round(resultado.alto / 10) })}</span>}
+          <span role="status" className="nota">{cargando ? t('molde.dibujando') : ''}</span>
+        </div>
+        {error && <p className="aviso" data-tipo="error" role="alert">{t('molde.error')}</p>}
+        {resultado && resultado.errores.length > 0 && <p className="aviso" role="alert">{t('molde.avisoMedidas')}</p>}
+        <div className="molde-lienzo" ref={visor}>
+          {svgUrl && resultado && (
+            <img src={svgUrl} alt={t('molde.alt', { nombre: preset.nombre })} width={Math.round(resultado.ancho * PX_MM * escala)} height={Math.round(resultado.alto * PX_MM * escala)} />
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

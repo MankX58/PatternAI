@@ -1,0 +1,12 @@
+{
+  "t": "Disfraz Gozer",
+  "d": "Un patrón de FreeSewing para un disfraz de Halloween",
+  "p": {
+    "ghost": "fantasma"
+  },
+  "s": {
+    "partialPart.t": "La pieza principal solo se muestra en parte.",
+    "partialPart.d": "La pieza real es un círculo de radio {{{ radius }}}."
+  },
+  "o": {}
+}

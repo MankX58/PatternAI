@@ -1,0 +1,28 @@
+{
+  "t": "Top drapeado Diana",
+  "d": "Diana es un top con escote drapeado.",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "sleeve": "Manga"
+  },
+  "s": {},
+  "o": {
+    "shoulderSeamLength": {
+      "t": "Largo de la costura del hombro",
+      "d": "Controla el largo de la costura del hombro"
+    },
+    "drapeAngle": {
+      "t": "Ángulo del drapeado",
+      "d": "Controla la cantidad de drapeado"
+    },
+    "hipsEase": {
+      "t": "Holgura de cadera",
+      "d": "Controla la holgura en la cadera"
+    },
+    "waistEase": {
+      "t": "Holgura de cintura",
+      "d": "Controla la holgura en la cintura"
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "t": "Pantalón bombacho Percy",
+  "d": "Percy es una pantaloneta o bombacho abullonado.",
+  "p": {
+    "front": "Delantero",
+    "back": "Espalda",
+    "cuff": "Puño",
+    "waist_back": "Cintura espalda",
+    "waist_front": "Cintura delantera",
+    "waist_side": "Cintura costado",
+    "pocket": "Bolsillo",
+    "pocket_facing": "Vista del bolsillo"
+  },
+  "s": {
+    "cutCuff.t": "El puño no se muestra",
+    "cutCuff.d": "Los **Puños** son dos tiras de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutPocketFacing.t": "La vista del bolsillo no se muestra",
+    "cutPocketFacing.d": "La **Vista del bolsillo** (8) no se muestra, pero puedes calcarla de la pieza Bolsillo (7). Corta la esquina siguiendo el contorno que deja el límite verde del forro, sin olvidar el margen de costura."
+  },
+  "o": {
+    "cuffWidth": {
+      "t": "Ancho del puño",
+      "d": "Qué tan anchos quedan los puños de las piernas."
+    },
+    "pocketDepth": {
+      "t": "Profundidad del bolsillo",
+      "d": "Qué tan abajo de la cintura terminan los bolsillos. Mide desde tu cintura hasta donde llegan las puntas de los dedos en el costado."
+    },
+    "pocketOpeningDepth": {
+      "t": "Profundidad de la boca del bolsillo",
+      "d": "Qué tan profunda es la boca de los bolsillos. No puede ser menor que la abertura delantera necesaria."
+    },
+    "pocketBottomCurve": {
+      "t": "Curva inferior del bolsillo",
+      "d": "Ajusta la curva inferior de la boca del bolsillo"
+    },
+    "pocketCurveControl": {
+      "t": "Control de la curva del bolsillo",
+      "d": "Ajusta la curva del fondo de la bolsa del bolsillo"
+    },
+    "pocketFacingUnderlap": {
+      "t": "Cruce de la vista del bolsillo",
+      "d": "Cuánto se meten los bolsillos, las vistas del bolsillo y las piezas de cintura del costado debajo del paño delantero"
+    },
+    "frontPleat": {
+      "t": "Pliegue delantero",
+      "d": "Si se genera un pliegue en el paño delantero."
+    },
+    "frontPleatYes": {
+      "t": "Sí",
+      "d": "Generar un pliegue en el paño delantero."
+    },
+    "frontPleatNo": {
+      "t": "No",
+      "d": "No generar un pliegue en el paño delantero."
+    },
+    "spread": {
+      "t": "Abrir",
+      "d": "Si se cortan y abren los paños del cuerpo."
+    },
+    "spreadYes": {
+      "t": "Sí",
+      "d": "Cortar y abrir los paños del cuerpo."
+    },
+    "spreadNo": {
+      "t": "No",
+      "d": "No cortar ni abrir los paños del cuerpo."
+    },
+    "frontPleatPosition": {
+      "t": "Posición del pliegue delantero",
+      "d": "Dónde se genera el pliegue en el paño delantero."
+    },
+    "frontPleatWidth": {
+      "t": "Ancho del pliegue delantero",
+      "d": "Qué tan grande es el pliegue en el paño delantero."
+    },
+    "frontPleatDisplayLength": {
+      "t": "Largo de la vista previa del pliegue delantero",
+      "d": "Hasta dónde se dibujan las líneas de vista previa del pliegue. No cambia la forma en absoluto."
+    },
+    "lengthInseam": {
+      "t": "Largo de entrepierna",
+      "d": "El largo de la entrepierna de la pantaloneta. 100% = hasta el piso, 40-50% = hasta la rodilla."
+    },
+    "frontPanelPercentage": {
+      "t": "Ancho del paño delantero",
+      "d": "Qué proporción del delantero del pantalón ocupa el paño delantero."
+    },
+    "hemRatio": {
+      "t": "Proporción del ruedo",
+      "d": "Cuánto vuelo tiene el ruedo, comparado con la misma altura en un Titan básico. Es muy aproximado. El vuelo no pasa de 90 grados en total."
+    },
+    "slashIterations": {
+      "t": "Número de cortes",
+      "d": "Cuántos cortes se hacen para abrir los paños del cuerpo. Súbelo si se ve dentado."
+    }
+  }
+}

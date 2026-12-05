@@ -1,0 +1,137 @@
+{
+  "t": "Bloque base de cuerpo Noble",
+  "d": "Noble es un bloque base de cuerpo con cortes princesa",
+  "p": {
+    "back": "Espalda",
+    "backInside": "Espalda interior",
+    "backOutside": "Espalda exterior",
+    "backPoints": "Base de la espalda",
+    "front": "Delantero",
+    "frontInside": "Delantero interior",
+    "frontOutside": "Delantero exterior",
+    "frontPoints": "Base del delantero"
+  },
+  "s": {},
+  "o": {
+    "dartPosition": {
+      "t": "Posición de la pinza",
+      "d": "Controla si el corte sale del hombro o de la sisa"
+    },
+    "dartPosition.armhole": {
+      "t": "Pinza en la sisa",
+      "d": "Lleva el corte princesa a la sisa"
+    },
+    "dartPosition.shoulder": {
+      "t": "Pinza en el hombro",
+      "d": "Lleva el corte princesa al hombro"
+    },
+    "chestEase": {
+      "t": "Holgura del pecho",
+      "d": "Controla la holgura en el pecho"
+    },
+    "waistEase": {
+      "t": "Holgura de cintura",
+      "d": "Controla la holgura en la cintura"
+    },
+    "bustSpanEase": {
+      "t": "Holgura de separación de busto",
+      "d": "Controla la holgura a lo largo de la separación de busto"
+    },
+    "waistdartposition": {
+      "t": "Posición de la pinza de cintura",
+      "d": "Controla la posición de la 'pinza' de cintura: la mueve hacia el centro (negativo) o hacia el costado (positivo)"
+    },
+    "backDartHeight": {
+      "t": "Controla la altura de la pinza de la espalda",
+      "d": "Altura de la pinza de la espalda"
+    },
+    "waistDartLength": {
+      "t": "Largo de la pinza de cintura",
+      "d": "Controla el largo de la pinza de cintura"
+    },
+    "shoulderDartCurvature": {
+      "t": "Curvatura de la pinza del hombro",
+      "d": "Controla la curvatura de la parte superior de la pinza del hombro"
+    },
+    "shoulderDartPosition": {
+      "t": "Posición de la pinza del hombro",
+      "d": "Controla la posición de la pinza del hombro"
+    },
+    "upperDartLength": {
+      "t": "Largo de la pinza superior",
+      "d": "Controla el largo de la pinza superior"
+    },
+    "armholeDartPosition": {
+      "t": "Posición de la pinza de sisa",
+      "d": "Controla la posición de la pinza de sisa"
+    },
+    "armholeDepth": {
+      "t": "Profundidad de la sisa",
+      "d": "Controla la profundidad de la sisa"
+    },
+    "armholeDartCurved": {
+      "t": "Curvatura del corte princesa",
+      "d": "Controla la curvatura del corte princesa"
+    },
+    "armholeDartCurvedYes": {
+      "t": "Corte princesa curvo",
+      "d": "El corte princesa tendrá la curvatura de la v1"
+    },
+    "armholeDartCurvedNo": {
+      "t": "Corte princesa más recto",
+      "d": "El corte princesa tendrá la curvatura de la v2"
+    },
+    "armholeDartCurvePoint": {
+      "t": "Punto de curva del corte princesa en la sisa",
+      "d": "Controla dónde (en vertical) empieza la curva del corte princesa"
+    },
+    "armholeDartCurveWidth": {
+      "t": "Ancho de curva del corte princesa en la sisa",
+      "d": "Controla el radio de la curva del corte princesa"
+    },
+    "backArmholeSlant": {
+      "t": "Inclinación de la sisa de la espalda",
+      "d": "Controla la inclinación de la sisa en la espalda"
+    },
+    "backArmholeCurvature": {
+      "t": "Curvatura de la sisa de la espalda",
+      "d": "Controla qué tan honda es la curva de la sisa en la espalda"
+    },
+    "frontArmholeCurvature": {
+      "t": "Curvatura de la sisa delantera",
+      "d": "Controla qué tan honda es la curva de la sisa en la parte baja del delantero"
+    },
+    "frontArmholePitchDepth": {
+      "t": "Profundidad del aplome de la sisa delantera",
+      "d": "Controla cuánto entra la sisa en el delantero"
+    },
+    "backArmholePitchDepth": {
+      "t": "Profundidad del aplome de la sisa de la espalda",
+      "d": "Controla cuánto entra la sisa en la espalda"
+    },
+    "backNeckCutout": {
+      "t": "Escote de la espalda",
+      "d": "Controla qué tan hondo es el escote en la espalda"
+    },
+    "backHemSlope": {
+      "t": "Inclinación del ruedo de la espalda",
+      "d": "Controla la inclinación del ruedo de la espalda"
+    },
+    "frontShoulderWidth": {
+      "t": "Ancho del hombro delantero",
+      "d": "Controla cuánto ancho se suma al hombro en el delantero"
+    },
+    "highBustWidth": {
+      "t": "Ancho del alto busto",
+      "d": "Controla el ancho del alto busto"
+    },
+    "shoulderToShoulderEase": {
+      "t": "Holgura de hombro a hombro",
+      "d": "Controla la holgura a lo largo de la medida de hombro a hombro"
+    },
+    "fullChestEaseReduction": {
+      "t": "Reducción de holgura del pecho completo",
+      "d": "Te permite reducir por separado la holgura alrededor del pecho para que ajuste más en esa zona"
+    }
+  }
+}

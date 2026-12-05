@@ -1,0 +1,43 @@
+{
+  "t": "Buzo Sven",
+  "d": "Sven es un buzo sencillo.",
+  "p": {
+    "back": "Espalda",
+    "cuff": "Puño",
+    "front": "Delantero",
+    "sleeve": "Manga",
+    "waistband": "Pretina"
+  },
+  "s": {
+    "cutCuff.t": "El puño no se muestra",
+    "cutCuff.d": "El **puño** (6) es una pieza rectangular de rib de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "cutWaistband.t": "La pretina no se muestra",
+    "cutWaistband.d": "La **pretina** (4) es una pieza rectangular de rib de {{{ w }}} de ancho y {{{ l }}} de largo."
+  },
+  "o": {
+    "hipsEase": {
+      "t": "Holgura de cadera",
+      "d": "Controla la holgura en tu cadera (la parte inferior del buzo)"
+    },
+    "ribbing": {
+      "t": "Rib",
+      "d": "Si el ruedo y los puños se terminan o no con rib."
+    },
+    "ribbingNo": {
+      "t": "Sin rib",
+      "d": "No termina el ruedo y los puños con rib, sino con un ruedo clásico"
+    },
+    "ribbingYes": {
+      "t": "Con rib",
+      "d": "Termina el ruedo y los puños con rib"
+    },
+    "ribbingHeight": {
+      "t": "Alto del rib",
+      "d": "El alto del rib en puños y ruedo."
+    },
+    "ribbingStretch": {
+      "t": "Elasticidad del rib",
+      "d": "La holgura negativa que se aplica al rib de puños y ruedo."
+    }
+  }
+}

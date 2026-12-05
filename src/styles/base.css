@@ -364,3 +364,22 @@ a.pieza:hover { filter: brightness(0.97); }
 .opciones-plano { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin-bottom: var(--sp-4); }
 .especificaciones { padding-left: 1.5em; }
 .especificaciones li { margin-bottom: var(--sp-1); }
+/* Pestañas del preset: Molde | Ficha y plano. */
+.pestanas { display: flex; gap: var(--sp-2); border-bottom: 1px solid var(--borde); margin: var(--sp-4) 0; }
+.pestanas a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sp-3); color: var(--texto-suave); text-decoration: none; border-bottom: 3px solid transparent; font-weight: 600; }
+.pestanas a[aria-current='page'] { color: var(--texto); border-bottom-color: var(--acento); }
+/* Molde: controles a un lado y el papel al otro; en móvil, uno debajo del otro. */
+.molde { display: grid; gap: var(--sp-4); }
+@media (min-width: 960px) { .molde { grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); align-items: start; } }
+.molde-controles { display: grid; gap: var(--sp-3); }
+.grupo-molde { border: 1px solid var(--borde); border-radius: var(--radio); padding: var(--sp-2) var(--sp-3); }
+.grupo-molde > summary, .grupo-molde > legend { min-height: 44px; display: flex; align-items: center; gap: var(--sp-2); font-weight: 600; cursor: pointer; }
+.rejilla-campos { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); padding-bottom: var(--sp-2); }
+.campo-check { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; }
+.campo-check input { width: 22px; height: 22px; }
+.campo-rango input { width: 100%; min-height: 44px; }
+.molde-visor { min-width: 0; }
+.molde-barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); }
+.molde-lienzo { overflow: auto; max-height: 80vh; background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: var(--sp-2); }
+.molde-lienzo img { display: block; max-width: none; }
+@media (max-width: 959px) { .molde-visor { order: -1; } .molde-lienzo { max-height: 60vh; } }

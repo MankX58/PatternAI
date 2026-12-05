@@ -1,0 +1,100 @@
+{
+  "t": "Leggings Lily",
+  "d": "Un patrón de FreeSewing para leggings básicos",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "waistband": "Pretina"
+  },
+  "s": {
+    "adjustEase.t": "Ajusta la holgura a la elasticidad de la tela",
+    "adjustEase.d": "La holgura de rodilla, glúteo y cintura debe ser elasticidad de la tela * -1/10; haz clic en el botón para ajustar las tres.",
+    "adjustEase": "ajustar holgura"
+  },
+  "o": {
+    "lengthReduction": {
+      "t": "Reducción de largo",
+      "d": "Controla cuánto se acortan los leggings respecto al largo hasta el tobillo"
+    },
+    "fabricStretch": {
+      "t": "Elasticidad de la tela",
+      "d": "Cuánto se puede estirar la tela a lo ancho; se usa para calcular la holgura"
+    },
+    "fitGuides": {
+      "t": "Mostrar guías de medidas",
+      "d": "Muestra guías para las medidas horizontales"
+    },
+    "waistEase": {
+      "t": "Holgura de cintura",
+      "d": "Controla la holgura en tu cintura"
+    },
+    "seatEase": {
+      "t": "Holgura de glúteo",
+      "d": "Controla la holgura en tu glúteo"
+    },
+    "kneeEase": {
+      "t": "Holgura de rodilla",
+      "d": "Controla la holgura en la rodilla"
+    },
+    "waistHeight": {
+      "t": "Altura de cintura",
+      "d": "Controla la altura de la cintura: 100% = altura de cintura, 0% = altura de cadera"
+    },
+    "crotchDrop": {
+      "t": "Caída del tiro",
+      "d": "Baja el tiro para un ajuste más holgado"
+    },
+    "crossSeamCurveStart": {
+      "t": "Inicio de la curva del tiro",
+      "d": "Controla en qué punto de la costura del tiro empieza la curva"
+    },
+    "crossSeamCurveBend": {
+      "t": "Curvatura del tiro",
+      "d": "Controla la curvatura de la costura del tiro"
+    },
+    "crossSeamCurveAngle": {
+      "t": "Ángulo del tiro",
+      "d": "Controla el ángulo de la costura del tiro"
+    },
+    "crotchSeamCurveStart": {
+      "t": "Inicio de la curva de la entrepierna",
+      "d": "Controla en qué punto de la costura de la entrepierna empieza la curva"
+    },
+    "crotchSeamCurveBend": {
+      "t": "Curvatura de la entrepierna",
+      "d": "Controla la curvatura de la costura de la entrepierna"
+    },
+    "crotchSeamCurveAngle": {
+      "t": "Ángulo de la entrepierna",
+      "d": "Controla el ángulo de la costura de la entrepierna"
+    },
+    "grainlinePosition": {
+      "t": "Posición del hilo de la tela",
+      "d": "Controla la posición horizontal de la pierna respecto al glúteo"
+    },
+    "waistbandWidth": {
+      "t": "Ancho de la pretina",
+      "d": "El ancho de la pretina"
+    },
+    "waistAngle": {
+      "t": "Ángulo de la pretina",
+      "d": "Cambia el ángulo de la pretina vista de lado"
+    },
+    "useWaistAngleFor": {
+      "t": "Aplicar el ángulo de la pretina en",
+      "d": "Aplica el ángulo de la pretina al delantero, a la espalda o a ambos"
+    },
+    "useWaistAngleFor.both": {
+      "t": "Ambos",
+      "d": "Aplica el ángulo de la pretina al delantero y a la espalda"
+    },
+    "useWaistAngleFor.backOnly": {
+      "t": "Espalda",
+      "d": "Aplica el ángulo de la pretina solo a la espalda"
+    },
+    "useWaistAngleFor.frontOnly": {
+      "t": "Delantero",
+      "d": "Aplica el ángulo de la pretina solo al delantero"
+    }
+  }
+}

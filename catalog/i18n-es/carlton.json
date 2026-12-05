@@ -1,0 +1,162 @@
+{
+  "t": "Abrigo Carlton",
+  "d": "Para un disfraz de Sherlock Holmes o simplemente un abrigo muy bonito.",
+  "p": {
+    "back": "Espalda",
+    "backStay": "Estabilizador de la espalda",
+    "belt": "Cinturón",
+    "chestPocketWelt": "Ribete del bolsillo del pecho",
+    "chestPocketBag": "Bolsa del bolsillo del pecho",
+    "collar": "Cuello",
+    "collarStand": "Pie de cuello",
+    "cuffFacing": "Vista del puño",
+    "front": "Delantero",
+    "frontFacing": "Vista delantera",
+    "frontLining": "Forro delantero",
+    "innerPocketBag": "Bolsa del bolsillo interior",
+    "innerPocketTab": "Lengüeta del bolsillo interior",
+    "innerPocketWelt": "Ribete del bolsillo interior",
+    "pocketFlap": "Tapa del bolsillo",
+    "pocketLining": "Forro del bolsillo",
+    "pocket": "Bolsillo",
+    "tail": "Faldón",
+    "topsleeve": "Manga superior",
+    "undersleeve": "Manga inferior"
+  },
+  "s": {
+    "cutBackStay.t": "El estabilizador de la espalda no se muestra",
+    "cutBackStay.d": "El **Estabilizador de la espalda** (2a) no se muestra, pero puedes calcarlo de la pieza Espalda (2). Calca el contorno por encima de la línea de la lona, que va en curva desde la parte superior del doblez de la espalda hasta debajo de la sisa.",
+    "cutChestPocketBag.t": "La bolsa del bolsillo del pecho no se muestra",
+    "cutChestPocketBag.d": "La **Bolsa del bolsillo del pecho** (17) es un rectángulo de tela de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "cutChestPocketWelt.t": "El ribete del bolsillo del pecho no se muestra",
+    "cutChestPocketWelt.d": "El **Ribete del bolsillo del pecho** (12) es un rectángulo de tela de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "cutFrontFacing.t": "La vista delantera no se muestra",
+    "cutFrontFacing.d": "La **Vista delantera** (1a) no se muestra, pero puedes calcarla de la pieza Delantero (1). Calca el contorno a la izquierda del límite vista/forro.",
+    "cutFrontLining.t": "El forro delantero no se muestra",
+    "cutFrontLining.d": "El **Forro delantero** (1b) no se muestra, pero puedes calcarlo de la pieza Delantero (1). Calca el contorno a la derecha del límite vista/forro.",
+    "cutInnerPocketBag.t": "La bolsa del bolsillo interior no se muestra",
+    "cutInnerPocketBag.d": "La **Bolsa del bolsillo interior** (14) es un rectángulo de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "cutInnerPocketWelt.t": "El ribete del bolsillo interior no se muestra",
+    "cutInnerPocketWelt.d": "El **Ribete del bolsillo interior** (13) es un rectángulo de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "cutTail.t": "El faldón no se muestra",
+    "cutTail.d": "El **Faldón** (5) es un rectángulo de tela de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "flbFacingSide": "Límite vista/forro - lado de la vista",
+    "flbLiningSide": "Límite vista/forro - lado del forro",
+    "hipLine": "Línea de cadera",
+    "seatLine": "Línea de glúteo"
+  },
+  "o": {
+    "seatEase": {
+      "t": "Holgura de glúteo",
+      "d": "Holgura alrededor de los glúteos"
+    },
+    "pocketPlacementHorizontal": {
+      "t": "Ubicación horizontal del bolsillo",
+      "d": "La ubicación (horizontal) de los bolsillos"
+    },
+    "pocketPlacementVertical": {
+      "t": "Ubicación vertical del bolsillo",
+      "d": "La ubicación (vertical) de los bolsillos"
+    },
+    "collarHeight": {
+      "t": "Alto del cuello",
+      "d": "Alto del cuello"
+    },
+    "length": {
+      "t": "Largo",
+      "d": "Largo total"
+    },
+    "pocketFlapRadius": {
+      "t": "Radio de la tapa del bolsillo",
+      "d": "Cuánto se redondea la tapa del bolsillo"
+    },
+    "pocketRadius": {
+      "t": "Radio del bolsillo",
+      "d": "Cuánto se redondea el bolsillo"
+    },
+    "chestPocketHeight": {
+      "t": "Alto del bolsillo del pecho",
+      "d": "Alto del bolsillo del pecho"
+    },
+    "beltWidth": {
+      "t": "Ancho del cinturón",
+      "d": "Ancho del cinturón"
+    },
+    "buttonSpacingHorizontal": {
+      "t": "Separación horizontal de los botones",
+      "d": "Separación horizontal de los botones; también define el cruce del cierre delantero"
+    },
+    "lapelReduction": {
+      "t": "Reducción de la solapa",
+      "d": "Controla cuánto se mete hacia adentro la punta de la solapa."
+    },
+    "frontOverlap": {
+      "t": "Cruce delantero",
+      "d": "Controla cuánto se cruzan el delantero derecho y el izquierdo en el centro delantero."
+    },
+    "pocketHeight": {
+      "t": "Alto del bolsillo",
+      "d": "Controla el alto de los bolsillos delanteros"
+    },
+    "pocketWidth": {
+      "t": "Ancho del bolsillo",
+      "d": "Controla el ancho de los bolsillos delanteros"
+    },
+    "chestPocketPlacement": {
+      "t": "Ubicación del bolsillo del pecho",
+      "d": "Controla la ubicación del bolsillo del pecho."
+    },
+    "chestPocketAngle": {
+      "t": "Ángulo del bolsillo del pecho",
+      "d": "Controla la inclinación del bolsillo del pecho."
+    },
+    "chestPocketWidth": {
+      "t": "Ancho del bolsillo del pecho",
+      "d": "Controla el ancho del bolsillo del pecho."
+    },
+    "innerPocketPlacement": {
+      "t": "Ubicación del bolsillo interior",
+      "d": "Controla la ubicación del bolsillo interior."
+    },
+    "innerPocketDepth": {
+      "t": "Profundidad del bolsillo interior",
+      "d": "Controla la profundidad del bolsillo interior."
+    },
+    "innerPocketWidth": {
+      "t": "Ancho del bolsillo interior",
+      "d": "Controla el ancho del bolsillo interior."
+    },
+    "innerPocketWeltHeight": {
+      "t": "Alto del ribete del bolsillo interior",
+      "d": "Controla el alto de los ribetes del bolsillo interior."
+    },
+    "sleeveBend": {
+      "t": "Curvatura de la manga",
+      "d": "El ángulo de la manga en el codo."
+    },
+    "sleevecapHeight": {
+      "t": "Alto de la copa de la manga",
+      "d": "Controla el alto de la copa de la manga."
+    },
+    "sleevecapEase": {
+      "t": "Holgura de la copa de la manga",
+      "d": "Controla la holgura de la copa de la manga."
+    },
+    "cuffLength": {
+      "t": "Largo del puño",
+      "d": "Controla el largo (o alto, si prefieres) de los puños."
+    },
+    "collarFlare": {
+      "t": "Vuelo del cuello",
+      "d": "Controla el vuelo del cuello cambiando el largo de caída (entre el cuello y las puntas) del cuello."
+    },
+    "collarSpread": {
+      "t": "Apertura del cuello",
+      "d": "Controla qué tan pegado al cuello queda el cuello de la prenda."
+    },
+    "waistEase": {
+      "t": "Holgura de cintura",
+      "d": "Controla la holgura en la cintura."
+    }
+  }
+}

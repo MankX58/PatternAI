@@ -1,0 +1,111 @@
+{
+  "t": "Bloque base de cuerpo Bella",
+  "d": "Bella es un bloque base de cuerpo para personas con busto.",
+  "p": {
+    "back": "Espalda",
+    "frontSideDart": "Delantero",
+    "sleeve": "Manga"
+  },
+  "s": {
+    "cbSeamBustBelowWaist.t": "Altura del busto ajustada en el centro de la espalda",
+    "cbSeamBustBelowWaist.d": "No se encontró cómo ubicar el punto de busto por encima de la línea de cintura en la costura del centro de la espalda. Como solución intermedia, usamos la altura de la cintura. \n\nRevisa tus medidas antes de contactar a soporte.",
+    "sideSeamBustBelowWaist.t": "Altura del busto ajustada en la costura del costado",
+    "sideSeamBustBelowWaist.d": "No se encontró cómo ubicar el punto de busto por encima de la línea de cintura en la costura del costado. Como solución intermedia, usamos la altura de la cintura. \n\nRevisa tus medidas antes de contactar a soporte.",
+    "bustDartCompromise.t": "Punta de la pinza de busto ajustada",
+    "bustDartCompromise.d": "No se encontró cómo ajustar la pinza de busto. Como solución intermedia, usamos la pinza de busto tal como se trazó al principio.\n\nRevisa tus medidas antes de contactar a soporte."
+  },
+  "o": {
+    "chestEase": {
+      "t": "Holgura del pecho",
+      "d": "Controla la holgura en la parte más ancha del pecho"
+    },
+    "waistEase": {
+      "t": "Holgura de cintura",
+      "d": "Controla la holgura en la cintura"
+    },
+    "bustSpanEase": {
+      "t": "Holgura de separación de busto",
+      "d": "Controla la holgura (horizontal) que se suma a la separación de busto al ubicar el punto de busto."
+    },
+    "shoulderToShoulderEase": {
+      "t": "Holgura de hombro a hombro",
+      "d": "Controla la holgura entre los hombros. Viene en -0,5% porque Bella implementa un bloque que se usa en la industria."
+    },
+    "fullChestEaseReduction": {
+      "t": "Reducción de holgura del pecho completo",
+      "d": "Te permite reducir por separado la holgura alrededor del pecho para que ajuste más en esa zona"
+    },
+    "backDartHeight": {
+      "t": "Altura de la pinza de la espalda",
+      "d": "Controla la altura de la pinza de la espalda"
+    },
+    "bustDartLength": {
+      "t": "Largo de la pinza de busto",
+      "d": "Controla el largo de la pinza de busto"
+    },
+    "waistDartLength": {
+      "t": "Largo de la pinza de cintura",
+      "d": "Controla el largo de la pinza de cintura"
+    },
+    "bustDartCurve": {
+      "t": "Curva de la pinza de busto",
+      "d": "Controla la curvatura de la pinza de busto"
+    },
+    "bustDartAngle": {
+      "t": "Ángulo de la pinza de busto",
+      "d": "El ángulo de la pinza de busto"
+    },
+    "bustDartMinimumFabric": {
+      "t": "Tela mínima alrededor de la pinza de busto",
+      "d": "El largo mínimo de costura del costado por encima y por debajo de la pinza de busto"
+    },
+    "waistDartCurve": {
+      "t": "Curva de la pinza de cintura",
+      "d": "Controla la curvatura de la pinza de cintura"
+    },
+    "armholeDepth": {
+      "t": "Profundidad de la sisa",
+      "d": "Controla la profundidad de la sisa"
+    },
+    "backArmholeSlant": {
+      "t": "Inclinación de la sisa de la espalda",
+      "d": "Gira un poco la sisa alrededor de su punto de aplome"
+    },
+    "frontArmholeCurvature": {
+      "t": "Curvatura de la sisa delantera",
+      "d": "Controla qué tan honda es la curva de la sisa en la parte baja del delantero"
+    },
+    "backArmholeCurvature": {
+      "t": "Curvatura de la sisa de la espalda",
+      "d": "Controla qué tan honda es la curva de la sisa en la parte baja de la espalda"
+    },
+    "frontArmholePitchDepth": {
+      "t": "Profundidad del aplome de la sisa delantera",
+      "d": "Ajusta la ubicación horizontal del punto de aplome de la sisa delantera"
+    },
+    "backArmholePitchDepth": {
+      "t": "Profundidad del aplome de la sisa de la espalda",
+      "d": "Ajusta la ubicación horizontal del punto de aplome de la sisa de la espalda"
+    },
+    "backNeckCutout": {
+      "t": "Escote de la espalda",
+      "d": "Controla qué tan honda es la abertura del cuello en la espalda"
+    },
+    "backHemSlope": {
+      "t": "Inclinación del ruedo de la espalda",
+      "d": "Controla la inclinación del ruedo en la espalda"
+    },
+    "frontShoulderWidth": {
+      "t": "Ancho del hombro delantero",
+      "d": "Controla qué tan angostos son los hombros delanteros respecto a la espalda"
+    },
+    "highBustWidth": {
+      "t": "Ancho del alto busto",
+      "d": "Te permite ajustar el ancho del alto busto en el delantero"
+    },
+    "bellaSleeve": {
+      "t": "Manga",
+      "d": "Agrega mangas a la prenda"
+    }
+  }
+}

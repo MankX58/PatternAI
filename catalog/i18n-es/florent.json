@@ -1,0 +1,18 @@
+{
+  "t": "Boina Florent",
+  "d": "Florent es una boina plana, una gorra redondeada con una visera pequeña y rígida al frente.",
+  "p": {
+    "brimBottom": "Visera inferior",
+    "brimInterfacing": "Entretela de la visera",
+    "brimTop": "Visera superior",
+    "side": "Costado",
+    "top": "Copa"
+  },
+  "s": {},
+  "o": {
+    "headEase": {
+      "t": "Holgura de la cabeza",
+      "d": "La holgura alrededor de la cabeza"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "t": "Chaqueta Devon",
+  "d": "Un diseño de chaqueta de jean",
+  "p": {
+    "backPanel": "Paño de la espalda",
+    "backSide": "Costado de la espalda",
+    "backYoke": "Canesú de la espalda",
+    "base": "Base",
+    "collar": "Cuello",
+    "cuff": "Puño",
+    "frontFacing": "Vista delantera",
+    "frontInside": "Paño delantero interior",
+    "frontPanel": "Paño delantero",
+    "frontSidePanel": "Paño delantero exterior",
+    "frontYoke": "Canesú delantero",
+    "pocket": "Bolsillo",
+    "pocketflap": "Tapa del bolsillo",
+    "underCollar": "Cuello inferior",
+    "upperCollar": "Cuello superior",
+    "topSleeve": "Manga superior",
+    "underSleeve": "Manga inferior",
+    "waistband": "Pretina"
+  },
+  "s": {
+    "largeShoulderWidth.t": "El ancho de hombros es mayor de lo previsto",
+    "largeShoulderWidth.d": "El patrón no pudo generar una sisa con forma óptima con las medidas y opciones dadas. Ten en cuenta que el patrón generado puede no ser correcto. Vuelve a tomar las medidas, verifica que sean correctas y genera un patrón nuevo con ellas.",
+    "cutWaistband.t": "La pretina no se muestra",
+    "cutWaistband.d": "La **pretina** es una tira de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutCuff.t": "Los puños no se muestran",
+    "cutCuff.d": "Los **puños** requieren dos tiras de tela de {{{ width }}} de ancho y {{{ length }}} de largo."
+  },
+  "o": {
+    "cuffWidth": {
+      "t": "Ancho del puño",
+      "d": "El ancho del puño."
+    },
+    "frontPocket": {
+      "t": "Bolsillo delantero",
+      "d": "Actívala para crear un bolsillo delantero"
+    },
+    "frontPocketNo": {
+      "t": "Sin bolsillo delantero",
+      "d": "No poner bolsillo delantero en la costura del paño"
+    },
+    "frontPocketYes": {
+      "t": "Crear bolsillo delantero",
+      "d": "Crea un bolsillo delantero en la costura del paño"
+    },
+    "fullBustAdjustment": {
+      "t": "Ajuste de busto amplio",
+      "d": "Intenta ajustar la chaqueta para que siente mejor en un busto amplio."
+    },
+    "fullBustAdjustmentNo": {
+      "t": "Sin ajuste de busto amplio",
+      "d": "No ajustar la chaqueta para un busto amplio."
+    },
+    "fullBustAdjustmentYes": {
+      "t": "Ajuste de busto amplio",
+      "d": "Ajustar la chaqueta para que siente mejor en un busto amplio."
+    },
+    "hemEase": {
+      "t": "Holgura en el ruedo",
+      "d": "La holgura en el ruedo."
+    },
+    "neckDrop": {
+      "t": "Caída del cuello",
+      "d": "Cuánto baja el cuello en el delantero."
+    },
+    "shoulderShift": {
+      "t": "Desplazamiento del hombro",
+      "d": "Controla cuánto se corre la costura del hombro hacia el delantero."
+    },
+    "waistAdjustment": {
+      "t": "Ajuste de cintura/cadera",
+      "d": "Ajusta la parte de abajo de la chaqueta de jean a la medida de cadera."
+    },
+    "waistAdjustmentNo": {
+      "t": "Sin ajuste de cintura/cadera",
+      "d": "No ajustar la parte de abajo de la chaqueta de jean a la medida de cadera."
+    },
+    "waistAdjustmentYes": {
+      "t": "Ajuste de cintura/cadera",
+      "d": "Ajustar la parte de abajo de la chaqueta de jean a la medida de cadera."
+    },
+    "waistbandWidth": {
+      "t": "Ancho de la pretina",
+      "d": "El ancho de la pretina."
+    },
+    "yokeDrop": {
+      "t": "Caída del canesú",
+      "d": "Cuánto baja el canesú. Porcentaje de la medida de cuello a cintura en la espalda."
+    }
+  }
+}

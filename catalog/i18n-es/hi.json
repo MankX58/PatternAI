@@ -1,0 +1,42 @@
+{
+  "t": "Tiburón de peluche Hi",
+  "d": "El tiburón más amigable del mundo",
+  "p": {
+    "aboveMouth": "Pieza sobre la boca",
+    "belly": "Barriga",
+    "body": "Cuerpo",
+    "bottomOfFin": "Parte inferior de la aleta",
+    "lowerTeeth": "Dientes inferiores",
+    "mouth": "Boca",
+    "tail": "Cola",
+    "topOfFin": "Parte superior de la aleta",
+    "upperTeeth": "Dientes superiores"
+  },
+  "s": {},
+  "o": {
+    "hungry": {
+      "t": "Hambriento",
+      "d": "Cambia la forma de la barriga para mostrar si Hi acaba de comer"
+    },
+    "nosePointiness": {
+      "t": "Punta de la nariz",
+      "d": "Controla qué tan puntiaguda es la nariz de Hi"
+    },
+    "aggressive": {
+      "t": "Agresivo",
+      "d": "Da a Hi dientes puntiagudos, o no"
+    },
+    "aggressiveNo": {
+      "t": "Amigable",
+      "d": "Hi tendrá dientes redondeados"
+    },
+    "aggressiveYes": {
+      "t": "Agresivo",
+      "d": "Hi tendrá dientes puntiagudos"
+    },
+    "size": {
+      "t": "Tamaño",
+      "d": "Hay tiburones de todos los tamaños, y Hi también"
+    }
+  }
+}

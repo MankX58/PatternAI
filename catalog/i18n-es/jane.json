@@ -1,0 +1,44 @@
+{
+  "t": "Camisón Jane de 1790",
+  "d": "Un patrón de FreeSewing para un camisón de la década de 1790",
+  "p": {
+    "body": "Cuerpo",
+    "sleeve": "Manga",
+    "gusset": "Refuerzo"
+  },
+  "s": {},
+  "o": {
+    "bodyEase": {
+      "t": "Holgura del cuerpo",
+      "d": "Controla la holgura en el ancho del cuerpo"
+    },
+    "neckDepthFront": {
+      "t": "Profundidad del escote delantero",
+      "d": "Controla la profundidad del escote delantero"
+    },
+    "neckDepthBack": {
+      "t": "Profundidad del escote de la espalda",
+      "d": "Controla la profundidad del escote de la espalda"
+    },
+    "neckWidth": {
+      "t": "Ancho del escote",
+      "d": "Controla el ancho del escote"
+    },
+    "shiftLength": {
+      "t": "Largo del camisón",
+      "d": "Controla el largo del camisón"
+    },
+    "gussetSize": {
+      "t": "Tamaño del refuerzo",
+      "d": "Controla el tamaño del refuerzo"
+    },
+    "bicepsEase": {
+      "t": "Holgura del bíceps",
+      "d": "Controla la holgura de la manga"
+    },
+    "sleeveLength": {
+      "t": "Largo de la manga",
+      "d": "Controla el largo adicional de la manga"
+    }
+  }
+}

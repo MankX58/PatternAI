@@ -1,0 +1,101 @@
+{
+  "t": "Leggings Lumina",
+  "d": "Un patrón de FreeSewing para unos leggings",
+  "p": {
+    "shape": "Forma",
+    "leg": "Pierna",
+    "panel": "Paño lateral",
+    "pocket": "Bolsillo",
+    "waistband": "Pretina"
+  },
+  "s": {
+    "couldNotLowerWaist.t": "No se pudo bajar la cintura",
+    "cantFitTheWaistPoint.t": "No se puede ajustar el punto de la cintura",
+    "couldNoFitWaistband.t": "No se pudo ajustar la pretina",
+    "couldNotCreatePocket.t": "No se pudo crear el bolsillo",
+    "dimensions.d": "Medidas",
+    "dimensions.t": "La pretina medirá {{{ waistbandlength }}} de largo en total.\nEl largo de la prenda por el costado será {{{ length }}}."
+  },
+  "o": {
+    "ease": {
+      "t": "Holgura",
+      "d": "Controla la holgura. Como los leggings se hacen normalmente en tela con elasticidad, la holgura es negativa: la tela se estira alrededor del cuerpo."
+    },
+    "length": {
+      "t": "Largo de la pierna",
+      "d": "El largo de las piernas. Mira el largo exacto en los mensajes del diseñador."
+    },
+    "waistlowering": {
+      "t": "Bajar la cintura",
+      "d": "Cuánto se baja la cintura. Es un porcentaje de la medida de cintura a cadera."
+    },
+    "waistband": {
+      "t": "Pretina",
+      "d": "Agrega una pretina aparte al diseño."
+    },
+    "waistbandYes": {
+      "t": "Con pretina",
+      "d": "Agregar una pretina aparte."
+    },
+    "waistbandNo": {
+      "t": "Sin pretina",
+      "d": "No agregar una pretina aparte."
+    },
+    "lowerwaistbandback": {
+      "t": "Bajar la pretina",
+      "d": "Baja la pretina en la espalda."
+    },
+    "lowerwaistbandbackYes": {
+      "t": "Bajar la pretina",
+      "d": "Baja la pretina en la espalda y forma una 'V'."
+    },
+    "lowerwaistbandbackNo": {
+      "t": "Pretina recta",
+      "d": "No bajar la pretina en la espalda."
+    },
+    "waistbandsize": {
+      "t": "Tamaño de la pretina",
+      "d": "Tamaño (alto) de la pretina. Es un porcentaje de la medida de cintura a cadera."
+    },
+    "waistreduction": {
+      "t": "Reducción del contorno de cintura",
+      "d": "Cuánto se reduce la cintura. Es un porcentaje del contorno de cintura. Solo disponible con la opción de pretina. Mira la medida exacta en los mensajes del diseñador."
+    },
+    "pocket": {
+      "t": "Bolsillo",
+      "d": "Agrega bolsillos"
+    },
+    "pocketYes": {
+      "t": "Agregar bolsillos",
+      "d": "Agrega bolsillos en el paño lateral"
+    },
+    "pocketNo": {
+      "t": "Sin bolsillos",
+      "d": "No se agregan bolsillos"
+    },
+    "pocketdepth": {
+      "t": "Profundidad del bolsillo",
+      "d": "Profundidad (alto) del bolsillo. Es un porcentaje de la medida de cintura a glúteo."
+    },
+    "fixedsidepanel": {
+      "t": "Paño lateral de ancho fijo",
+      "d": "Paño lateral de ancho fijo o con forma"
+    },
+    "fixedsidepanelYes": {
+      "t": "Paño lateral fijo",
+      "d": "Crea un paño lateral de ancho fijo"
+    },
+    "fixedsidepanelNo": {
+      "t": "Paño lateral con forma",
+      "d": "Crea un paño lateral con forma, como porcentaje del contorno de la pierna"
+    },
+    "sidepanel": {
+      "t": "Tamaño del paño lateral",
+      "d": "Tamaño (ancho) del paño lateral. Es un porcentaje del contorno de cintura."
+    },
+    "smoothing": {
+      "t": "Suavizado",
+      "d": "Controla cuánto se suavizan las costuras de los costados (y la forma general de los leggings)."
+    }
+  }
+}

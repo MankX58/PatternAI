@@ -1,15 +1,20 @@
+// Detalle de un preset con dos pestañas: el molde para coser y la ficha (plano, especificaciones, medidas).
+import { Suspense, lazy } from 'react'
 import { useTranslation } from 'react-i18next'
 import presetsJson from '../catalog/presets.json'
 import type { Preset } from '../catalog/buscar.ts'
 import { MEDIDAS } from '../../catalog/es.ts'
 import PlanoParametrico from '../components/PlanoParametrico.tsx'
 
+const Molde = lazy(() => import('../components/Molde.tsx'))
 const presets = presetsJson as Preset[]
 
-export default function PresetDetalle({ slug }: { slug: string }) {
+export default function PresetDetalle({ slug, pestana }: { slug: string; pestana?: 'molde' | 'ficha' }) {
   const { t } = useTranslation()
   const p = presets.find((x) => x.slug === slug)
   if (!p) return <p className="aviso" data-tipo="error" role="alert">{t('catalogo.noEncontrado')}</p>
+  const tieneMolde = !p.parametrico
+  const activa = pestana ?? (tieneMolde ? 'molde' : 'ficha')
 
   const lista = (ms: string[]) => (
     <ul className="lista-medidas">
@@ -29,45 +34,61 @@ export default function PresetDetalle({ slug }: { slug: string }) {
           dificultad: t('catalogo.dificultad', { n: p.dificultad }),
         })}
       </p>
-      <div className="dos-columnas">
-        {p.parametrico ? (
-          <PlanoParametrico nombre={p.nombre} />
+      <p className="atribucion">
+        {p.attribution} <a href={p.source_url} target="_blank" rel="noopener noreferrer">{t(p.parametrico ? 'catalogo.fuentePropia' : 'catalogo.fuente')}</a>
+      </p>
+
+      <nav className="pestanas" aria-label={t('catalogo.secciones')}>
+        <a href={`#/catalogo/${p.slug}/molde`} aria-current={activa === 'molde' ? 'page' : undefined}>{t('catalogo.pestanaMolde')}</a>
+        <a href={`#/catalogo/${p.slug}/ficha`} aria-current={activa === 'ficha' ? 'page' : undefined}>{t('catalogo.pestanaFicha')}</a>
+      </nav>
+
+      {activa === 'molde' ? (
+        tieneMolde ? (
+          <Suspense fallback={<p role="status">{t('molde.dibujando')}</p>}>
+            <Molde preset={p} />
+          </Suspense>
         ) : (
-          <div>
-            {p.plano && (
-              <figure>
-                <img className="lamina grande" src={`/catalog/planos/${p.slug}.svg`} alt={t('catalogo.planoAlt', { nombre: p.nombre })} />
-                <figcaption className="nota">{t('catalogo.plano')}</figcaption>
-              </figure>
-            )}
-            <figure>
-              <img className="lamina grande" src={`/catalog/${p.slug}.svg`} alt={t('catalogo.piezasAlt', { nombre: p.nombre })} />
-              <figcaption className="nota">{t('catalogo.piezas')}</figcaption>
-            </figure>
-          </div>
-        )}
-        <div>
-          <p>{p.descripcion}</p>
+          <p className="aviso">{t('catalogo.sinPatron')}</p>
+        )
+      ) : (
+        <div className="dos-columnas">
           {p.parametrico ? (
-            <p>{t('catalogo.sinPatron')}</p>
+            <PlanoParametrico nombre={p.nombre} />
           ) : (
-            <>
-              <p>{t('catalogo.opciones', { count: p.opciones })}</p>
-              <h2>{t('catalogo.medidas')}</h2>
-              {p.medidas.length ? lista(p.medidas) : <p>{t('catalogo.sinMedidas')}</p>}
-              {p.medidasOpcionales.length > 0 && (
-                <>
-                  <h3>{t('catalogo.medidasOpcionales')}</h3>
-                  {lista(p.medidasOpcionales)}
-                </>
+            <div>
+              {p.plano && (
+                <figure>
+                  <img className="lamina grande" src={`/catalog/planos/${p.slug}.svg`} alt={t('catalogo.planoAlt', { nombre: p.nombre })} />
+                  <figcaption className="nota">{t('catalogo.plano')}</figcaption>
+                </figure>
               )}
-            </>
+              <figure>
+                <img className="lamina grande" src={`/catalog/${p.slug}.svg`} alt={t('catalogo.piezasAlt', { nombre: p.nombre })} />
+                <figcaption className="nota">{t('catalogo.piezas')}</figcaption>
+              </figure>
+            </div>
           )}
-          <p className="atribucion">
-            {p.attribution} <a href={p.source_url} target="_blank" rel="noopener noreferrer">{t(p.parametrico ? 'catalogo.fuentePropia' : 'catalogo.fuente')}</a>
-          </p>
+          <div>
+            <p>{p.descripcion}</p>
+            {p.parametrico ? (
+              <p>{t('catalogo.sinPatron')}</p>
+            ) : (
+              <>
+                <p>{t('catalogo.opciones', { count: p.opciones })}</p>
+                <h2>{t('catalogo.medidas')}</h2>
+                {p.medidas.length ? lista(p.medidas) : <p>{t('catalogo.sinMedidas')}</p>}
+                {p.medidasOpcionales.length > 0 && (
+                  <>
+                    <h3>{t('catalogo.medidasOpcionales')}</h3>
+                    {lista(p.medidasOpcionales)}
+                  </>
+                )}
+              </>
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </article>
   )
 }

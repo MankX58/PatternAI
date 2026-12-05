@@ -1,0 +1,81 @@
+{
+  "t": "Buzo con capota Huey",
+  "d": "Huey es un buzo con capota y cremallera, con bolsillos delanteros opcionales.",
+  "p": {
+    "back": "Espalda",
+    "cuff": "Puño",
+    "front": "Delantero",
+    "hood": "Capota",
+    "pocket": "Bolsillo",
+    "sleeve": "Manga",
+    "waistband": "Pretina"
+  },
+  "s": {
+    "cutPocket.t": "El bolsillo no se muestra",
+    "cutPocket.d": "El **bolsillo** (4) no se muestra, pero puedes calcarlo de la pieza Delantero (1), que tiene marcado el contorno del bolsillo (sin margen de costura).",
+    "cutCuff.t": "El puño no se muestra",
+    "cutCuff.d": "El **puño** (7) es una pieza rectangular de rib de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "cutWaistband.t": "La pretina no se muestra",
+    "cutWaistband.d": "La **pretina** (6) es una pieza rectangular de rib de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "zipperLength.t": "El largo máximo de la cremallera es {{ length }}",
+    "zipperLength.d": "Necesitas una cremallera de {{ length }} como máximo. Una un poco más corta también sirve.",
+    "ribbingNo.t": "Sin rib",
+    "ribbingNo.d": "No incluir rib",
+    "ribbingYes.t": "Con rib",
+    "ribbingYes.d": "Incluir rib en la manga y la pretina"
+  },
+  "o": {
+    "pocket": {
+      "t": "Bolsillo",
+      "d": "Si se incluye o no un bolsillo delantero"
+    },
+    "pocketHeight": {
+      "t": "Alto del bolsillo",
+      "d": "Controla el alto del bolsillo"
+    },
+    "pocketOpening": {
+      "t": "Abertura del bolsillo",
+      "d": "Controla el tamaño de la abertura del bolsillo"
+    },
+    "hoodHeight": {
+      "t": "Alto de la capota",
+      "d": "Controla el alto de la capota"
+    },
+    "hoodCutback": {
+      "t": "Recorte de la capota",
+      "d": "Controla cuánto se recorta hacia atrás la abertura de la capota"
+    },
+    "hoodClosure": {
+      "t": "Cierre de la capota",
+      "d": "Controla qué parte de la capota forma parte del cierre delantero"
+    },
+    "hoodDepth": {
+      "t": "Profundidad de la capota",
+      "d": "Controla la profundidad de la capota"
+    },
+    "hoodAngle": {
+      "t": "Ángulo de la capota",
+      "d": "Controla el ángulo con que se pega la capota"
+    },
+    "ribbing": {
+      "t": "Rib",
+      "d": "Si se incluye o no rib en el patrón."
+    },
+    "ribbingHeight": {
+      "t": "Alto del rib",
+      "d": "Controla el alto del rib"
+    },
+    "ribbingStretch": {
+      "t": "Elasticidad del rib",
+      "d": "Úsalo para adaptar el patrón a qué tan elástico es el rib que usas."
+    },
+    "hipsEase": {
+      "t": "Holgura de cadera",
+      "d": "Controla la holgura en la cadera"
+    },
+    "pocketWidth": {
+      "t": "Ancho del bolsillo",
+      "d": "Controla el ancho del bolsillo"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "t": "Bóxer Bruce",
+  "d": "Bruce es un bóxer ajustado cómodo y con estilo.",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "inset": "Pieza insertada",
+    "side": "Costado"
+  },
+  "s": {},
+  "o": {
+    "bulge": {
+      "t": "Volumen delantero",
+      "d": "Aumenta el ángulo para dar más espacio a la bolsa delantera."
+    },
+    "legBonus": {
+      "t": "Largo adicional de pierna",
+      "d": "Largo extra que se agrega a las piernas."
+    },
+    "rise": {
+      "t": "Alto de tiro",
+      "d": "Cuánto se sube la cintura. Un valor negativo la baja."
+    },
+    "stretch": {
+      "t": "Elasticidad",
+      "d": "La cantidad de holgura negativa."
+    },
+    "legStretch": {
+      "t": "Elasticidad de la pierna",
+      "d": "Para mejores resultados, ajusta las piernas un poco más ceñidas y así evitas que se abran."
+    },
+    "backRise": {
+      "t": "Alto de tiro trasero",
+      "d": "Porcentaje en que se sube la cintura en la espalda."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "t": "Abrigo Carlita",
+  "d": "La versión con busto de nuestro abrigo Carlton, también conocido como el abrigo de Sherlock Holmes.",
+  "p": {
+    "front": "Delantero",
+    "side": "Costado"
+  },
+  "s": {},
+  "o": {
+    "contour": {
+      "t": "Contorno",
+      "d": "Controla qué tan marcada es la curva del corte princesa."
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "t": "Pantalón corto Shale",
+  "d": "Un patrón de FreeSewing para pantalón corto",
+  "p": {
+    "leg": "Pierna",
+    "front": "Delantero",
+    "back": "Espalda",
+    "waistband": "Pretina",
+    "waistband-front": "Pretina (delantero)",
+    "waistband-back": "Pretina (espalda)",
+    "pocket": "Bolsillo",
+    "pocket-lining": "Forro del bolsillo",
+    "pocket-facing": "Vista del bolsillo"
+  },
+  "s": {
+    "cutWaistband-back.t": "La pretina no se muestra",
+    "cutWaistband-back.d": "La **pretina** (3) es una pieza rectangular de tela de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "cutElasticLength.t": "Cálculo del elástico",
+    "cutElasticLength.d": "Necesitarás cerca de {{{ length }}}, pero seguro menos de {{{ max }}}, de elástico para la pretina. El elástico debe poder estirarse un {{ fac }}% adicional de su largo original.\n\n(No incluye margen de costura)",
+    "waistbandAngle.t": "Ángulo de la cintura",
+    "waistbandAngle.d": "Según nuestro cálculo (muy aproximado), el ángulo ideal de la pretina delantera es {{ angle }}°.",
+    "waistHipsRatio.t": "Cintura más grande que la cadera",
+    "waistHipsRatio.d": "Este patrón supone que tu cintura es más pequeña que tu cadera. Si tu cintura es más grande que la cadera, la pretina puede resbalarse con facilidad; quizá debas bajar la opción Altura de cintura para que la pretina quede sobre la cadera, o hacer otros cambios a mano en el patrón para ajustarlo a tu cuerpo.",
+    "hipsSeatRatio.t": "Cadera más grande que el glúteo",
+    "hipsSeatRatio.d": "Este patrón supone que tu cadera es más pequeña que tu glúteo. Si tu cadera es más grande que el glúteo, la pretina podría no pasar por la cadera y quizá debas hacer cambios a mano en el patrón para ajustarlo a tu cuerpo.",
+    "badWaistbandHeight.t": "No se pudo ajustar la pretina",
+    "badWaistbandHeight.d": "No pudimos ajustar la pretina a lo que pediste. Prueba a aumentar la opción de altura de cintura o a reducir el ancho del elástico de la pretina.",
+    "badCrotchDepth.t": "Profundidad del tiro dudosa",
+    "badCrotchDepth.d": "Usamos la medida de cintura a parte alta de la pierna, la medida de profundidad del tiro y la diferencia entre las medidas de cintura al piso y entrepierna (si las hay) para calcular una profundidad mínima de la costura del tiro. Con tus medidas, nuestros cálculos de la profundidad del tiro varían mucho: de {{ min }} a {{ max }}, y se toma {{ cur }} como valor correcto.\n\nTe recomendamos verificar tus medidas.",
+    "badCrotchDepth2.t": "Se ajustó la profundidad del tiro",
+    "badCrotchDepth2.d": "La profundidad del tiro calculada, {{ cd }}, era menor que tu medida de cintura a glúteo, {{ ws }}.\n\nMide el glúteo en la parte más ancha de la cola, aunque tu cuerpo sea más ancho más abajo. Las medidas de cintura a parte alta de la pierna y de profundidad del tiro deben ser, físicamente, mayores que la de cintura a glúteo.",
+    "legCircumference.t": "Contorno de la pierna",
+    "legCircumference.d": "Las botas de este patrón tienen un contorno de {{ circ }}, que es {{ pct }} más que tu medida de contorno de muslo de {{ measurement }}.",
+    "waistbandAngleNotes": "Este cálculo supone que tu cuerpo tiene una inclinación constante entre la cintura y la cadera. La mayoría de los cuerpos no son así, así que toma esta sugerencia con cautela.",
+    "setWaistAngle": "Usar el ángulo de cintura sugerido"
+  },
+  "o": {
+    "elasticHeight": {
+      "t": "Ancho del elástico",
+      "d": "Ancho del elástico usado en la pretina"
+    },
+    "legBalance": {
+      "t": "Equilibrio de la pierna",
+      "d": "Equilibrio entre el ancho de la pierna delantera y de la espalda"
+    },
+    "inseam": {
+      "t": "Entrepierna",
+      "d": "Largo de la entrepierna desde el tiro hasta el ruedo"
+    },
+    "crotchLower": {
+      "t": "Bajar el tiro",
+      "d": "Baja la profundidad del tiro para un ajuste más holgado"
+    },
+    "ease": {
+      "t": "Holgura",
+      "d": "Holgura agregada en la cintura y la cadera"
+    },
+    "waistReduction": {
+      "t": "Reducción de cintura",
+      "d": "Reduce la holgura alrededor de la cintura"
+    },
+    "crossSeamEase": {
+      "t": "Holgura de la costura del tiro",
+      "d": "Holgura agregada a la costura del tiro para mayor comodidad"
+    },
+    "waistHeight": {
+      "t": "Altura de cintura",
+      "d": "Altura de la pretina respecto a la cintura natural"
+    },
+    "fitLegs": {
+      "t": "Ajuste de las piernas",
+      "d": "Ajusta las piernas de holgadas a ceñidas"
+    },
+    "splitParts": {
+      "t": "Separar piezas",
+      "d": "Separa el delantero y la espalda en piezas de patrón distintas"
+    },
+    "splitPartsYes": {
+      "t": "Separar piezas",
+      "d": "Delantero y espalda son piezas de patrón distintas"
+    },
+    "splitPartsNo": {
+      "t": "No separar piezas",
+      "d": "Delantero y espalda van juntos en una sola pieza de patrón"
+    },
+    "sideSplit": {
+      "t": "Abertura lateral",
+      "d": "Crea una abertura en el costado"
+    },
+    "sideSplitYes": {
+      "t": "Con abertura",
+      "d": "Agrega una abertura en el costado"
+    },
+    "sideSplitNo": {
+      "t": "Sin abertura",
+      "d": "Usa una costura de costado de altura completa"
+    },
+    "sideSplitOffset": {
+      "t": "Altura de la abertura lateral",
+      "d": "Define la altura a la que empieza la abertura"
+    },
+    "pocket": {
+      "t": "Bolsillo",
+      "d": "Qué tipo de bolsillos delanteros quieres"
+    },
+    "pocket.patch": {
+      "t": "Bolsillos de parche",
+      "d": "Agrega bolsillos de parche en el delantero"
+    },
+    "pocket.inset": {
+      "t": "Bolsillos insertados",
+      "d": "Agrega bolsillos insertados en el delantero"
+    },
+    "pocket.none": {
+      "t": "Sin bolsillos",
+      "d": "No agrega bolsillos"
+    },
+    "waistbandFrontAngle": {
+      "t": "Ángulo delantero de la pretina",
+      "d": "Qué tan curva es la pretina en el delantero"
+    },
+    "elasticOnlyOnBack": {
+      "t": "Elástico solo en la espalda",
+      "d": "Deja el delantero sin elástico y usa elástico solo en la espalda"
+    },
+    "waistbandExtraWidth": {
+      "t": "Ancho extra de la pretina",
+      "d": "Hace la jareta de la pretina un poco más ancha que el elástico para coser más fácil"
+    },
+    "stretch": {
+      "t": "Ajuste de cintura (elasticidad)",
+      "d": "Si la abertura de la cintura sigue el contorno del glúteo o se ajusta a tu cuerpo"
+    },
+    "backCoverage": {
+      "t": "Cobertura trasera",
+      "d": "Ajusta el ángulo lateral de la pretina para cubrir más o menos la cola"
+    }
+  }
+}

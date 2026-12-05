@@ -1,0 +1,88 @@
+{
+  "t": "Bloque base de falda Sarah",
+  "d": "Un patrón de FreeSewing de bloque base de falda, basado en Aldrich",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "base": "Base"
+  },
+  "s": {},
+  "o": {
+    "centerFrontSeam": {
+      "t": "Costura en el centro delantero",
+      "d": "Crea una costura en el centro delantero (por ejemplo, para cremallera)."
+    },
+    "centerFrontSeamYes": {
+      "t": "Agregar costura en el centro delantero",
+      "d": "Permite poner una cremallera en el centro delantero."
+    },
+    "centerFrontSeamNo": {
+      "t": "Sin costura en el centro delantero",
+      "d": "Crea un paño delantero entero."
+    },
+    "centerBackSeam": {
+      "t": "Costura en el centro de la espalda",
+      "d": "Desactívala para una espalda de una sola pieza."
+    },
+    "centerBackSeamYes": {
+      "t": "Agregar costura en el centro de la espalda",
+      "d": "Costura en el centro del paño de la espalda (por ejemplo, para cremallera)."
+    },
+    "centerBackSeamNo": {
+      "t": "Espalda de una sola pieza",
+      "d": "Crea un paño de espalda entero."
+    },
+    "waistDrop": {
+      "t": "Bajar la cintura",
+      "d": "Cuánto baja la línea de cintura hacia la cadera"
+    },
+    "seatEase": {
+      "t": "Holgura en el glúteo",
+      "d": "Holgura que se suma a la medida del glúteo"
+    },
+    "waistEaseFront": {
+      "t": "Holgura en la cintura delantera",
+      "d": "Holgura que se suma a la línea de cintura delantera"
+    },
+    "waistEaseBack": {
+      "t": "Holgura en la cintura de la espalda",
+      "d": "Holgura que se suma a la línea de cintura de la espalda."
+    },
+    "extraSeatEase": {
+      "t": "Holgura adicional en el glúteo",
+      "d": "Holgura que se suma a la medida del glúteo según la elasticidad de la tela y el tipo de cierre."
+    },
+    "extraWaistEase": {
+      "t": "Holgura adicional en la cintura",
+      "d": "Holgura que se suma a la línea de cintura"
+    },
+    "waistRise": {
+      "t": "Subida de la cintura",
+      "d": "Cuánto sube la línea de cintura entre el centro delantero/espalda y los costados"
+    },
+    "sideSeamCurveOffset": {
+      "t": "Curva de la costura del costado",
+      "d": "Separación respecto a la línea entre el glúteo en el costado y la parte alta del costado delantero/espalda, para dar forma a la curva de cadera y glúteo"
+    },
+    "backOutsideDartLength": {
+      "t": "Largo de la pinza exterior de la espalda",
+      "d": "Largo de las pinzas exteriores de la espalda"
+    },
+    "backInsideDartLength": {
+      "t": "Largo de la pinza interior de la espalda",
+      "d": "Largo de las pinzas interiores de la espalda"
+    },
+    "frontDartLength": {
+      "t": "Largo de la pinza delantera",
+      "d": "Largo de las pinzas del delantero"
+    },
+    "length": {
+      "t": "Largo",
+      "d": "Largo de la falda"
+    },
+    "hem": {
+      "t": "Ruedo",
+      "d": "Ancho del ruedo"
+    }
+  }
+}

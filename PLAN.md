@@ -340,6 +340,46 @@ E2E de cierre: buscar "vestido de baño" → elegir preset → crear ficha → c
 
 La IA (Fase 5) se apoya en esto: el brief o una foto de referencia eligen y ajustan el preset; no reemplazan el cálculo determinista.
 
+### 7.3 Moldería dentro de la Fase 2 (aprobada el 2026-12-05)
+
+Pedido de la usuaria al cerrar la 2b (2026-12-05): la app tiene dos funciones igual de importantes y bien integradas. Además de la ficha técnica, la modista busca, ve, ajusta, descarga e imprime el **molde** para coser (con selector de tallas, como en FreeSewing) y sigue un **paso a paso** detallado. Desde un mismo preset salen el molde y la ficha.
+
+Esto adelanta a la Fase 2 la vista paramétrica en Worker (Fase 2 original), el patrón a escala con teselado (Fase 7) y una parte de las medidas (Fase 6).
+
+**Lo verificado (2026-12-05):**
+- **Tallas.** `@freesewing/models` (MIT) trae 10 juegos de medidas de muestra de dama y 10 de caballero. Su número es el **contorno de cuello en cm**, no una talla EU: la UI los muestra por busto o pecho, cintura y cadera (p. ej. "busto 103 · cintura 83 · cadera 108 cm"). No hay tallas de niño.
+- **Varias tallas en un solo molde.** El núcleo sabe superponerlas (`sample` con `models`), que es lo que usa un taller para el escalado.
+- **Paso a paso.** Las instrucciones de costura existen para cada diseño, con imágenes por paso, en el monorepo: `sites/org/docs/docs/designs/<diseño>/instructions/readme.mdx`.
+  - Están solo en inglés.
+  - Las cubre el `LICENSE` MIT de la raíz ("software and associated documentation files"), sin excepciones por carpeta.
+  - Las fotos de la web pública siguen descartadas (2a). Las imágenes del monorepo sí se usarían, con atribución.
+- **Textos del molde.** Nombres de piezas, opciones y notas de corte están solo en inglés en v4 (`<diseño>/i18n/en.json`). Hay que traducirlos.
+
+**Subfases propuestas.** Las de ficha (2c a 2e originales) pasan a 2g a 2i, porque la ficha se alimenta del molde: piezas a cortar y consumo.
+
+| Sub | Entregable verificable |
+|---|---|
+| 2c | **Molde en pantalla.** Pestañas "Molde" y "Ficha" en cada preset. El molde se dibuja en un Web Worker (FreeSewing v4, import dinámico por diseño) con: selector de talla de muestra (dama/caballero, rotulada por medidas), **medidas propias** (cm), opciones del diseño en español agrupadas (largo, cuello, manga…), margen de costura sí/no con su ancho, zoom y vista de piezas. Lo que no se puede (tallas de niño) se dice en la UI. |
+| 2d | **Descargar e imprimir.** Impresión **a escala real en mosaico A4 o carta**: cuadro de prueba de 5 cm, números y mapa de hojas, marcas para unir y solape. "Guardar como PDF" desde el diálogo de impresión. También: SVG 1:1 para plóter o copistería, y **varias tallas superpuestas** (escalado) para talleres. Test: la medida impresa del cuadro de prueba coincide (se mide en el SVG/PDF generado). |
+| 2e | **Paso a paso en español.** Instrucciones de cada diseño traducidas a es-CO, con sus imágenes y atribución, más lista de piezas a cortar (cantidad, tela, al hilo, en doblez) sacada del propio molde. Se traducen una vez en el repo (no con Gemini en vivo) y se marcan "por revisar" hasta que las revise la modista. Primero los diseños más útiles (~15: camisetas, buzo, leggings, faldas, pantalones, vestido de baño, ropa interior); los demás muestran el enlace a la fuente original. |
+| 2f | **Molde propio del vestido de baño enterizo clásico.** Diseño FreeSewing v4 propio (MIT), con las mismas opciones del plano de la 2b (escote, tirantes, espalda, pierna) y su paso a paso. Lo revisa la modista. |
+| 2g | Plantillas por tipo de prenda (era la 2c). |
+| 2h | "Crear ficha desde este preset" (era la 2d). Ahora también llena las piezas a cortar y el consumo base desde el molde. |
+| 2i | Personalizar y guardar (era la 2e): un **proyecto** = molde (diseño, talla o medidas, opciones) + ficha. Se guarda por usuaria, aislado por `owner_id`. Las medidas propias son datos personales: no van a Gemini y se pueden exportar y borrar. Duplicar para variantes. |
+
+**E2E de cierre de la Fase 2:**
+1. Buscar "vestido de baño", elegir el preset y una talla de muestra.
+2. Cambiar el escote.
+3. Imprimir el molde en carta y verificar el cuadro de prueba.
+4. Abrir el paso a paso.
+5. Crear la ficha y descargar el xlsx, sin escribir nada a mano.
+
+**Fuera de esta fase:**
+- tallas de niño, porque no hay medidas de muestra con licencia;
+- tabla de tallas propia de la marca (S/M/L o 6–16 mapeadas a medidas): Fase 3, con la modista;
+- PDF de plóter en un solo pliego: si el SVG 1:1 no basta en la copistería;
+- clientas guardadas con su historial: Fase 6.
+
 ## 8. Riesgos
 
 | Riesgo | Mitigación |

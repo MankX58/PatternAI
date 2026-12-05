@@ -1,0 +1,42 @@
+{
+  "t": "Blusa Tamiko",
+  "d": "Tamiko es una blusa de cero desperdicio.",
+  "p": {
+    "top": "Blusa"
+  },
+  "s": {},
+  "o": {
+    "flare": {
+      "t": "Vuelo",
+      "d": "El vuelo de la prenda desde el pecho hacia abajo"
+    },
+    "shoulderseamLength": {
+      "t": "Largo de la costura del hombro",
+      "d": "El largo de la costura del hombro, como factor de tu medida de hombro a hombro"
+    },
+    "armholeDepthFactor": {
+      "t": "Factor de profundidad de la sisa",
+      "d": "Controla la profundidad de la sisa, como factor de tu medida de hombro a hombro."
+    },
+    "chestEase": {
+      "t": "Holgura del pecho",
+      "d": "La holgura en el pecho."
+    },
+    "lengthBonus": {
+      "t": "Largo adicional",
+      "d": "Cuánto más larga que el largo por defecto quieres la blusa."
+    },
+    "draftForHighBust": {
+      "t": "Trazar con el alto busto",
+      "d": "Traza el patrón con la medida de alto busto (si la hay) en vez del pecho completo. Así la prenda queda más ajustada en personas con busto."
+    },
+    "draftForHighBustYes": {
+      "t": "Trazar con la medida de alto busto",
+      "d": "Traza el patrón usando el alto busto como medida de pecho. Recomendado para personas con busto."
+    },
+    "draftForHighBustNo": {
+      "t": "Trazar con la medida de pecho",
+      "d": "Traza el patrón usando la medida de pecho. Recomendado para personas sin busto."
+    }
+  }
+}

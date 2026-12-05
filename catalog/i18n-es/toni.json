@@ -1,0 +1,234 @@
+{
+  "t": "Blusa Toni",
+  "d": "Un patrón de FreeSewing para una blusa ajustada",
+  "p": {
+    "base": "Base",
+    "front": "Delantero",
+    "back": "Espalda",
+    "sleeve": "Manga",
+    "waistband": "Pretina",
+    "cuff": "Puño"
+  },
+  "s": {
+    "cutCuff.t": "El puño no se muestra",
+    "cutCuff.d": "El **Puño** (6) es un rectángulo de rib de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "cutWaistband.t": "La pretina no se muestra",
+    "cutWaistband.d": "La **Pretina** (5) es un rectángulo de rib de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "largeShoulderWidth.t": "Ancho de hombros mayor de lo previsto",
+    "largeShoulderWidth.d": "El patrón no pudo generar una forma de sisa óptima con las medidas y opciones dadas.\n\nTen en cuenta que el patrón generado puede no ser correcto.\n\nVuelve a tomar tus medidas y verifica que estén bien.",
+    "lowArmpit.t": "Axila más baja de lo previsto",
+    "lowArmpit.d": "La ubicación de la axila que calculamos quedó más baja de lo esperado. Verifica tus medidas, sobre todo el largo de talle espalda (hps-to-waist-back) y de cintura a axila (waist-to-armpit).\n\nEsto puede dar un mal ajuste o dejar expuesta la zona del busto.",
+    "highArmpit.t": "Axila más alta de lo previsto",
+    "highArmpit.d": "La ubicación de la axila que calculamos quedó más alta de lo esperado. Verifica tus medidas, sobre todo el largo de talle espalda (hps-to-waist-back) y de cintura a axila (waist-to-armpit).\n\nPuede que te cueste pasar el brazo por la sisa",
+    "neckFittingFailed.t": "No se pudo ajustar el cuello",
+    "neckFittingFailed.d": "El patrón no pudo hacer la abertura del cuello lo bastante grande para el contorno pedido de {{{ circ }}}.",
+    "hipsFittingFailed.t": "No se pudo ajustar la cadera",
+    "hipsFittingFailed.d": "El patrón no pudo lograr una forma óptima de la costura del costado que ajuste a la vez tus medidas de cintura y cadera con las medidas y opciones dadas.\n\nProbablemente tu medida de cintura a cadera es corta y la diferencia entre cintura y cadera es grande.\n\nVuelve a tomar tus medidas y verifica que estén bien.\n\nSi no sirve, sube la holgura de cintura para dar más espacio a la cadera."
+  },
+  "o": {
+    "draftForHighBust": {
+      "t": "Ajuste de busto",
+      "d": "Si el patrón se traza con ajuste de busto (FBA). Así la prenda queda más ajustada en personas con busto."
+    },
+    "draftForHighBustYes": {
+      "t": "Trazar con ajuste de busto",
+      "d": "Recomendado para la mayoría de personas con busto."
+    },
+    "draftForHighBustNo": {
+      "t": "Trazar sin ajuste de busto",
+      "d": "Traza el patrón usando solo la medida de pecho."
+    },
+    "s3Collar": {
+      "t": "Desplazamiento de la costura del hombro: lado del cuello",
+      "d": "Súbelo para correr la costura del hombro hacia adelante en el lado del cuello. Si lo bajas, se corre hacia atrás."
+    },
+    "neckWidth": {
+      "t": "Ancho del cuello",
+      "d": "Hace la abertura del cuello profunda y angosta, o ancha y poco profunda."
+    },
+    "construction": {
+      "t": "Construcción",
+      "d": "Define el tipo de blusa (camiseta, raglán, sin mangas, etc.)"
+    },
+    "construction.set-in": {
+      "t": "Mangas montadas",
+      "d": "Mangas estándar de camiseta"
+    },
+    "construction.dolman": {
+      "t": "Mangas murciélago",
+      "d": "Mangas estilo murciélago"
+    },
+    "construction.raglan": {
+      "t": "Mangas raglán",
+      "d": "Mangas estilo raglán"
+    },
+    "construction.sleeveless": {
+      "t": "Sin mangas",
+      "d": "Blusa sin mangas"
+    },
+    "construction.racerback": {
+      "t": "Espalda nadadora",
+      "d": "Blusa sin mangas con espalda nadadora"
+    },
+    "fitWaist": {
+      "t": "Ajuste de cintura",
+      "d": "Si se ajusta la cintura y cómo"
+    },
+    "fitWaist.side": {
+      "t": "Costura del costado",
+      "d": "Ajusta la cintura con las costuras del costado"
+    },
+    "fitWaist.dart": {
+      "t": "Pinzas",
+      "d": "Ajusta la cintura con pinzas"
+    },
+    "fitWaist.off": {
+      "t": "Desactivado",
+      "d": "No ajustar la cintura"
+    },
+    "neckBasedOn": {
+      "t": "Abertura del cuello según",
+      "d": "Qué medida se usa para la abertura del cuello"
+    },
+    "neckBasedOn.neck": {
+      "t": "Cuello",
+      "d": "Asegura que el cuello pase por la abertura del cuello"
+    },
+    "neckBasedOn.head": {
+      "t": "Cabeza",
+      "d": "Asegura que la cabeza pase por la abertura del cuello"
+    },
+    "neckBasedOn.waist": {
+      "t": "Cintura",
+      "d": "Asegura que la cintura pase por la abertura del cuello"
+    },
+    "neckBasedOn.seat": {
+      "t": "Glúteo",
+      "d": "Asegura que el glúteo pase por la abertura del cuello"
+    },
+    "sleeveLength": {
+      "t": "Largo de la manga",
+      "d": "El largo de la manga como porcentaje de la distancia del hombro a la muñeca"
+    },
+    "dolmanSleeveLength": {
+      "t": "Largo de la manga (murciélago)",
+      "d": "El largo de la manga como porcentaje de la distancia del hombro a la muñeca"
+    },
+    "sleevelessOpeningSize": {
+      "t": "Tamaño de la sisa",
+      "d": "El tamaño de la sisa en los diseños sin mangas"
+    },
+    "sleevelessOpeningPitchBack": {
+      "t": "Curva de la sisa (espalda)",
+      "d": "La curva de la sisa en la espalda en los diseños sin mangas"
+    },
+    "sleevelessOpeningPitchFront": {
+      "t": "Curva de la sisa (delantero)",
+      "d": "La curva de la sisa en el delantero en los diseños sin mangas"
+    },
+    "neckOpeningSize": {
+      "t": "Tamaño de la abertura del cuello",
+      "d": "Determina el contorno de la abertura del cuello"
+    },
+    "fitWaistDartPct": {
+      "t": "Porcentaje de ajuste de cintura con pinza",
+      "d": "Qué parte de la cintura se ajusta con la pinza"
+    },
+    "wristEase": {
+      "t": "Holgura de la muñeca",
+      "d": "La holgura en la muñeca"
+    },
+    "chestEase": {
+      "t": "Holgura del pecho",
+      "d": "La holgura en la parte superior del cuerpo"
+    },
+    "waistEase": {
+      "t": "Holgura de cintura",
+      "d": "La holgura en la cintura"
+    },
+    "seatEase": {
+      "t": "Holgura de glúteo",
+      "d": "La holgura en el glúteo"
+    },
+    "extraBustEase": {
+      "t": "Holgura adicional de busto",
+      "d": "Holgura adicional que se tiene en cuenta al trazar el ajuste de busto. Se suma a la holgura del pecho y, si es negativa, comprime más el busto."
+    },
+    "sleeveWidth": {
+      "t": "Ancho de la manga",
+      "d": "El ancho de la boca de la manga"
+    },
+    "lengthBelowWaist": {
+      "t": "Largo",
+      "d": "El largo de la blusa, medido desde la cintura hacia abajo"
+    },
+    "raglanAngleFront": {
+      "t": "Ángulo raglán (delantero)",
+      "d": "El ángulo de la costura raglán delantera"
+    },
+    "raglanAngleBack": {
+      "t": "Ángulo raglán (espalda)",
+      "d": "El ángulo de la costura raglán de la espalda"
+    },
+    "raglanOffsetFront": {
+      "t": "Desplazamiento raglán (delantero)",
+      "d": "El desplazamiento de la costura raglán delantera"
+    },
+    "raglanOffsetBack": {
+      "t": "Desplazamiento raglán (espalda)",
+      "d": "El desplazamiento de la costura raglán de la espalda"
+    },
+    "backNeckCutout": {
+      "t": "Profundidad del escote de la espalda",
+      "d": "La profundidad del escote de la espalda respecto al delantero"
+    },
+    "hemAllowance": {
+      "t": "Margen del ruedo",
+      "d": "El tamaño del margen del ruedo como porcentaje del margen de costura"
+    },
+    "holeAllowance": {
+      "t": "Margen de costura de las aberturas",
+      "d": "El tamaño del margen de costura del cuello y las sisas como porcentaje del margen de costura"
+    },
+    "shoulderAngle": {
+      "t": "Ángulo de hombro de la abertura del cuello",
+      "d": "Con qué ángulo pasa la abertura del cuello sobre el hombro"
+    },
+    "straightHem": {
+      "t": "Ruedo recto",
+      "d": "Si el ruedo inferior queda recto o en forma de A"
+    },
+    "straightHemYes": {
+      "t": "Ruedo recto",
+      "d": "Deja el ruedo recto."
+    },
+    "straightHemNo": {
+      "t": "Ruedo curvo",
+      "d": "Da vuelo al ruedo en forma de A"
+    },
+    "ribbingHeight": {
+      "t": "Alto del rib",
+      "d": "Ancho del rib; ponlo en 0 para desactivarlo"
+    },
+    "ribbingStretch": {
+      "t": "Estiramiento del rib",
+      "d": "Cuánto se estira el rib respecto a la tela principal"
+    },
+    "frontNeckOpening": {
+      "t": "Forma del escote delantero",
+      "d": "Cambia la forma del escote delantero"
+    },
+    "dart": {
+      "t": "Pinza de busto",
+      "d": "Activa o desactiva una pinza de busto en el delantero"
+    },
+    "dartYes": {
+      "t": "Automática",
+      "d": "Crea una pinza para bustos grandes"
+    },
+    "dartNo": {
+      "t": "Desactivada",
+      "d": "No crear pinza"
+    }
+  }
+}

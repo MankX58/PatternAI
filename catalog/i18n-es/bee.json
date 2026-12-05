@@ -1,0 +1,202 @@
+{
+  "t": "Top de bikini Bee",
+  "d": "Bee es un top de bikini",
+  "p": {
+    "bandTie": "Amarre de la banda",
+    "cup": "Copa",
+    "neckTie": "Amarre del cuello"
+  },
+  "s": {
+    "casingStitchingLine": "Cose aquí la jareta",
+    "cutBandTie.t": "Los amarres de la banda no se muestran",
+    "cutBandTie.d": "Los **amarres de la banda** miden {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutNeckTie.t": "Los amarres del cuello no se muestran",
+    "cutNeckTie.d": "Los **amarres del cuello** miden {{{ width }}} de ancho y {{{ length }}} de largo."
+  },
+  "o": {
+    "chestEase": {
+      "t": "Holgura de pecho",
+      "d": "Controla la holgura de pecho del bloque Bella en el que se basa Bee"
+    },
+    "waistEase": {
+      "t": "Holgura de cintura",
+      "d": "Controla la holgura de cintura del bloque Bella en el que se basa Bee"
+    },
+    "bustSpanEase": {
+      "t": "Holgura de separación de busto",
+      "d": "Controla la holgura de separación de busto del bloque Bella en el que se basa Bee"
+    },
+    "topDepth": {
+      "t": "Altura superior",
+      "d": "Controla cuánto sube la copa del bikini"
+    },
+    "bottomCupDepth": {
+      "t": "Altura inferior",
+      "d": "Controla cuánto baja la copa del bikini"
+    },
+    "sideDepth": {
+      "t": "Extensión lateral",
+      "d": "Controla cuánto se extiende la copa del bikini hacia el costado"
+    },
+    "sideCurve": {
+      "t": "Curva del costado",
+      "d": "Controla la curvatura del costado de la copa del bikini"
+    },
+    "frontCurve": {
+      "t": "Curva delantera",
+      "d": "Controla la curvatura del delantero de la copa del bikini"
+    },
+    "bellaGuide": {
+      "t": "Mostrar contorno de Bella",
+      "d": "¿Quieres que el patrón muestre el contorno del bloque Bella en el que se basa Bee?"
+    },
+    "bellaGuideYes": {
+      "t": "Mostrar Bella",
+      "d": "Muestra el contorno del bloque Bella"
+    },
+    "bellaGuideNo": {
+      "t": "No mostrar Bella",
+      "d": "Muestra solo el patrón final de Bee"
+    },
+    "ties": {
+      "t": "Amarres",
+      "d": "Si el patrón incluye amarres"
+    },
+    "tiesYes": {
+      "t": "Con amarres",
+      "d": "Traza un patrón con amarres"
+    },
+    "tiesNo": {
+      "t": "Sin amarres",
+      "d": "Traza un patrón sin amarres"
+    },
+    "bandTieWidth": {
+      "t": "Ancho del amarre de la banda (pecho)",
+      "d": "Controla el ancho de los amarres alrededor del pecho"
+    },
+    "bandTieLength": {
+      "t": "Largo del amarre de la banda (pecho)",
+      "d": "Controla el largo de los amarres alrededor del pecho"
+    },
+    "pointedBandTieEnds": {
+      "t": "Puntas en los amarres de la banda",
+      "d": "Activa esta opción si prefieres que los extremos de los amarres de la banda terminen en punta y no rectos"
+    },
+    "pointedBandTieEndsYes": {
+      "t": "Amarres de la banda en punta",
+      "d": "Los extremos de los amarres de la banda terminan en punta"
+    },
+    "pointedBandTieEndsNo": {
+      "t": "Amarres de la banda rectos",
+      "d": "Los extremos de los amarres de la banda terminan rectos"
+    },
+    "pointedNeckTieEnds": {
+      "t": "Puntas en los amarres del cuello",
+      "d": "Activa esta opción si prefieres que los extremos de los amarres del cuello terminen en punta y no rectos"
+    },
+    "pointedNeckTieEndsYes": {
+      "t": "Amarres del cuello en punta",
+      "d": "Los extremos de los amarres del cuello terminan en punta"
+    },
+    "pointedNeckTieEndsNo": {
+      "t": "Amarres del cuello rectos",
+      "d": "Los extremos de los amarres del cuello terminan rectos"
+    },
+    "duoBandTieColours": {
+      "t": "Amarres de la banda en dos colores",
+      "d": "Activa esta opción para generar un patrón de banda con amarres de dos colores en vez de uno"
+    },
+    "duoBandTieColoursYes": {
+      "t": "Amarres de la banda en dos colores",
+      "d": "Usa dos colores para los amarres de la banda"
+    },
+    "duoBandTieColoursNo": {
+      "t": "Amarres de la banda en un color",
+      "d": "Usa un solo color para los amarres de la banda"
+    },
+    "duoNeckTieColours": {
+      "t": "Amarres del cuello en dos colores",
+      "d": "Activa esta opción para generar un patrón con amarres del cuello de dos colores en vez de uno"
+    },
+    "duoNeckTieColoursYes": {
+      "t": "Amarres del cuello en dos colores",
+      "d": "Usa dos colores para los amarres del cuello"
+    },
+    "duoNeckTieColoursNo": {
+      "t": "Amarres del cuello en un color",
+      "d": "Usa un solo color para los amarres del cuello"
+    },
+    "neckTieWidth": {
+      "t": "Ancho del amarre del cuello",
+      "d": "Controla el ancho de los amarres del cuello"
+    },
+    "neckTieLength": {
+      "t": "Largo del amarre del cuello",
+      "d": "Controla el largo de los amarres del cuello"
+    },
+    "neckTieEnds": {
+      "t": "Extremos del amarre del cuello",
+      "d": "Si prefieres extremos rectos o en punta en los amarres del cuello"
+    },
+    "neckTieColours": {
+      "t": "Colores del amarre del cuello",
+      "d": "Si quieres los amarres del cuello de un solo color o de dos colores"
+    },
+    "crossBackTies": {
+      "t": "Amarres cruzados en la espalda",
+      "d": "Si quieres usar la variante de Bee con amarres cruzados en la espalda"
+    },
+    "crossBackTiesYes": {
+      "t": "Usar amarres cruzados en la espalda",
+      "d": "Genera un patrón con amarres que se cruzan en la espalda"
+    },
+    "crossBackTiesNo": {
+      "t": "Usar amarres normales",
+      "d": "Genera un patrón con los amarres predeterminados"
+    },
+    "bandLength": {
+      "t": "Largo de la banda (amarres cruzados en la espalda)",
+      "d": "Controla el largo de la banda alrededor del pecho en la variante de Bee con amarres cruzados en la espalda"
+    },
+    "backDartHeight": {
+      "t": "Alto de la pinza de espalda (Bella)",
+      "d": "Controla el alto de la pinza de espalda del bloque Bella en el que se basa Bee"
+    },
+    "armholeDepth": {
+      "t": "Profundidad de sisa (Bella)",
+      "d": "Controla la profundidad de sisa del bloque Bella en el que se basa Bee"
+    },
+    "frontArmholePitchDepth": {
+      "t": "Profundidad del punto de sisa delantera (Bella)",
+      "d": "Controla la profundidad del punto de sisa delantera del bloque Bella en el que se basa Bee"
+    },
+    "frontShoulderWidth": {
+      "t": "Ancho de hombro delantero (Bella)",
+      "d": "Controla el ancho de hombro delantero del bloque Bella en el que se basa Bee"
+    },
+    "fullChestEaseReduction": {
+      "t": "Reducción de pecho completo (Bella)",
+      "d": "Controla la reducción de pecho completo del bloque Bella en el que se basa Bee"
+    },
+    "highBustWidth": {
+      "t": "Ancho de alto busto (Bella)",
+      "d": "Controla el ancho de alto busto del bloque Bella en el que se basa Bee"
+    },
+    "shoulderToShoulderEase": {
+      "t": "Holgura de hombro a hombro (Bella)",
+      "d": "Controla la holgura de hombro a hombro del bloque Bella en el que se basa Bee"
+    },
+    "reversible": {
+      "t": "Reversible",
+      "d": "Si quieres hacer un Bee totalmente reversible"
+    },
+    "reversibleYes": {
+      "t": "Hacerlo reversible",
+      "d": "Crea un Bee que puedes usar por ambos lados, incluso con telas distintas"
+    },
+    "reversibleNo": {
+      "t": "No hacerlo reversible",
+      "d": "Crea un Bee con un solo lado pensado para ir por fuera"
+    }
+  }
+}

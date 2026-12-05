@@ -1,0 +1,136 @@
+{
+  "t": "Ropa interior Umbra",
+  "d": "Umbra es un patrón básico de ropa interior, muy personalizable.",
+  "p": {
+    "back": "Espalda",
+    "elastic": "Elástico",
+    "front": "Delantero",
+    "base": "Base"
+  },
+  "s": {
+    "seat": "Glúteo",
+    "hips": "Cadera",
+    "waist": "Cintura",
+    "legElasticLength.t": "Necesitas 2x {{{ length }}} de elástico para terminar las piernas (opcional)",
+    "legElasticLength.d": "Si quieres poner elástico en las piernas, necesitas dos veces {{{ length }}}.",
+    "legMeasure": "Elástico de piernas: 2x ",
+    "waistbandElasticLength.t": "Necesitas 1x {{{ length }}} de elástico para terminar la pretina",
+    "waistbandElasticLength.d": "Necesitas {{{ length }}} de elástico para terminar la abertura de la pretina.",
+    "waistbandMeasure": "Elástico de pretina: ",
+    "minStretch.t": "Necesitas tela con una elasticidad mínima de {{ pct }}",
+    "minStretch.d": "La pretina y la tela necesitan una elasticidad mínima de {{ pct }} para que pases cómodamente por la abertura de la pretina.",
+    "foldLining": "Doblar el forro",
+    "pocketseam": "Costura del bolsillo",
+    "zipper": "Cremallera"
+  },
+  "o": {
+    "bulge": {
+      "t": "Abultamiento",
+      "d": "Aumenta el ángulo del abultamiento para dar más espacio en la bolsa delantera. No tiene efecto por debajo de 2 grados."
+    },
+    "bulgeFullness": {
+      "t": "Volumen del abultamiento",
+      "d": "Define qué tan redondo es el abultamiento. No tiene efecto si el abultamiento está desactivado."
+    },
+    "splitPosition": {
+      "t": "Costura del tiro",
+      "d": "Define la posición de la costura del tiro"
+    },
+    "gussetPosition": {
+      "t": "Posición del refuerzo",
+      "d": "Mueve el refuerzo (la zona del tiro de menor ancho) hacia adelante o hacia atrás. La posición predeterminada es igual a la medida del tiro delantero."
+    },
+    "gussetWidth": {
+      "t": "Ancho del refuerzo",
+      "d": "Controla el ancho mínimo en la zona del tiro"
+    },
+    "xStretch": {
+      "t": "Elasticidad horizontal de la tela",
+      "d": "Ajústala según qué tanto estire la tela en sentido horizontal"
+    },
+    "yStretch": {
+      "t": "Elasticidad vertical de la tela",
+      "d": "Ajústala según qué tanto estire la tela en sentido vertical"
+    },
+    "elasticStretch": {
+      "t": "Estiramiento del elástico",
+      "d": "Ajusta cuánto se estiran los elásticos con respecto a la tela"
+    },
+    "rise": {
+      "t": "Tiro",
+      "d": "Controla la altura de la cintura. Con 100 % la pretina queda en la línea de cadera medida."
+    },
+    "legRise": {
+      "t": "Altura de la pierna",
+      "d": "Controla qué tan alto es el corte de la pierna"
+    },
+    "frontDip": {
+      "t": "Curva de la cintura delantera",
+      "d": "Controla cuánto se curva la cintura delantera (deja ver más o menos piel)"
+    },
+    "frontDipShape": {
+      "t": "Forma de la curva de la cintura delantera",
+      "d": "Controla la forma de la curva de la cintura delantera. Casi no tiene efecto si esa curva es cero."
+    },
+    "backDip": {
+      "t": "Curva de la cintura de espalda",
+      "d": "Controla cuánto se curva la cintura de espalda (deja ver más o menos piel)"
+    },
+    "backDipShape": {
+      "t": "Forma de la curva de la cintura de espalda",
+      "d": "Controla la forma de la curva de la cintura de espalda. Casi no tiene efecto si esa curva es cero."
+    },
+    "frontExposure": {
+      "t": "Cobertura delantera",
+      "d": "Controla cuánta piel queda descubierta en el delantero"
+    },
+    "frontReduction": {
+      "t": "Angostamiento delantero",
+      "d": "Controla cuánto más angosto es el delantero que la espalda"
+    },
+    "pockets": {
+      "t": "Bolsillos",
+      "d": "Elige si quieres bolsillos"
+    },
+    "pocketHeight": {
+      "t": "Alto del bolsillo",
+      "d": "Controla la posición del ruedo del bolsillo o de las cremalleras. Al aumentar esta opción, los bolsillos quedan más cortos. Solo tiene efecto con los bolsillos activados."
+    },
+    "pocketGap": {
+      "t": "Separación de los bolsillos",
+      "d": "Controla cuánto espacio queda en el delantero entre los dos bolsillos. Solo tiene efecto con los bolsillos activados."
+    },
+    "backExposure": {
+      "t": "Cobertura de espalda",
+      "d": "Controla cuánta piel queda descubierta en la espalda"
+    },
+    "minFabricWidth": {
+      "t": "Ancho mínimo de tela",
+      "d": "Controla el ancho mínimo de la tira de tanga y de la banda del costado. No tiene efecto si la cobertura de espalda y la altura de la pierna son bajas."
+    },
+    "flipBack": {
+      "t": "Voltear la espalda",
+      "d": "Define si la espalda se dibuja al revés"
+    },
+    "flipBackYes": {
+      "t": "Voltear al derecho",
+      "d": "Voltea la espalda, que se construye al revés, para dejarla al derecho"
+    },
+    "flipBackNo": {
+      "t": "Dejar al revés",
+      "d": "Deja la espalda en su orientación original, lo que puede ayudar en la vista del inspector de patrones"
+    },
+    "pockets.none": {
+      "t": "Sin bolsillos",
+      "d": "Crea el diseño sin bolsillos (predeterminado)"
+    },
+    "pockets.inside": {
+      "t": "Bolsillos interiores",
+      "d": "Crea dos bolsillos secretos por dentro y una bolsa en el centro delantero"
+    },
+    "pockets.zipper": {
+      "t": "Bolsillos delanteros con cremallera",
+      "d": "Crea dos bolsillos delanteros con cremallera"
+    }
+  }
+}

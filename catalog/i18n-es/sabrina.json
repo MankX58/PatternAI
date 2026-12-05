@@ -1,0 +1,125 @@
+{
+  "t": "Top Sabrina",
+  "d": "Un patrón de FreeSewing que aún no tiene descripción",
+  "p": {
+    "base": "Base",
+    "front": "Delantero",
+    "side": "Costado",
+    "back": "Espalda",
+    "waistband": "Pretina"
+  },
+  "s": {
+    "cutWaistband.t": "La pretina no se muestra",
+    "cutWaistband.d": "La **pretina** es una pieza rectangular de tela principal de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "badArmpitPosition.t": "Error al ubicar la axila",
+    "badArmpitPosition.d": "No pudimos construir la sisa. Este trazo puede fallar o quedar mal ajustado. Verifica tus medidas, sobre todo hps-to-waist-front y waist-to-armpit.",
+    "frontside": "Costado delantero",
+    "backside": "Costado de la espalda"
+  },
+  "o": {
+    "length": {
+      "t": "Largo",
+      "d": "El largo de la prenda"
+    },
+    "neckHeightFront": {
+      "t": "Profundidad del escote delantero",
+      "d": "La profundidad de la abertura del cuello en el delantero"
+    },
+    "neckHeightBack": {
+      "t": "Profundidad del escote de espalda",
+      "d": "La profundidad de la abertura del cuello en la espalda"
+    },
+    "armpitAdjustment": {
+      "t": "Ajuste de axila",
+      "d": "Sube o baja la axila"
+    },
+    "strapPosition": {
+      "t": "Posición de los tirantes",
+      "d": "Mueve los tirantes hacia los hombros o hacia el cuello"
+    },
+    "strapAngle": {
+      "t": "Ángulo de los tirantes",
+      "d": "El ángulo de los tirantes sobre la línea del hombro"
+    },
+    "strapWidth": {
+      "t": "Ancho de los tirantes",
+      "d": "El ancho de los tirantes"
+    },
+    "backWidth": {
+      "t": "Ancho de espalda",
+      "d": "El ancho de la parte estrecha de la espalda"
+    },
+    "bustPointFocus": {
+      "t": "Enfoque al punto de busto",
+      "d": "Cuánto apuntan las pinzas virtuales de busto al punto de busto"
+    },
+    "backDartAngle": {
+      "t": "Ángulo de la pinza de espalda",
+      "d": "El ángulo de la pinza virtual de la espalda"
+    },
+    "upperBackShape": {
+      "t": "Forma superior de la espalda",
+      "d": "La curva superior de la forma de C en la espalda"
+    },
+    "lowerBackShape": {
+      "t": "Forma inferior de la espalda",
+      "d": "La curva inferior de la forma de C en la espalda"
+    },
+    "strapCurveFront": {
+      "t": "Curva de los tirantes adelante",
+      "d": "Qué tan rectos son los tirantes en el delantero"
+    },
+    "strapCurveBack": {
+      "t": "Curva de los tirantes atrás",
+      "d": "Qué tan rectos son los tirantes en la espalda"
+    },
+    "elasticWidth": {
+      "t": "Ancho del elástico",
+      "d": "El ancho del elástico que usas para la banda bajo el busto"
+    },
+    "verticalStretch": {
+      "t": "Elasticidad vertical",
+      "d": "Cuánto se estira la tela a lo alto al usar la prenda"
+    },
+    "strapStretch": {
+      "t": "Elasticidad de los tirantes",
+      "d": "Cuánto se estira la tela a lo largo de los tirantes al usar la prenda"
+    },
+    "horizontalBustStretch": {
+      "t": "Elasticidad en el busto",
+      "d": "Cuánto se estira la tela a lo largo de la línea de busto al usar la prenda"
+    },
+    "horizontalBandStretch": {
+      "t": "Elasticidad de la banda elástica",
+      "d": "Cuánto se estira la tela a lo largo de la banda elástica al usar la prenda"
+    },
+    "splitOffsetFront": {
+      "t": "Desplazamiento de la costura delantera",
+      "d": "Mueve la costura delantera hacia el costado o hacia el busto"
+    },
+    "splitOffsetBack": {
+      "t": "Desplazamiento de la costura de espalda",
+      "d": "Mueve la costura de la espalda hacia el costado o hacia el centro de la espalda"
+    },
+    "fullSa": {
+      "t": "Margen de costura completo",
+      "d": "Define cómo se genera el margen de costura"
+    },
+    "fullSaNo": {
+      "t": "Predeterminado",
+      "d": "Sin margen de costura en las sisas ni en la abertura del cuello"
+    },
+    "fullSaYes": {
+      "t": "Método burrito",
+      "d": "Margen de costura en todo el contorno de la pieza"
+    },
+    "frontArmholeOpening": {
+      "t": "Abertura de sisa delantera",
+      "d": "Qué tan ancha es la sisa en el delantero"
+    },
+    "useLegacyArmholePosition": {
+      "t": "Usar la posición de sisa antigua",
+      "d": "Usa el cálculo antiguo para la sisa delantera"
+    }
+  }
+}

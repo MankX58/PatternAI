@@ -1,0 +1,31 @@
+{
+  "t": "Corbata Trayvon",
+  "d": "Trayvon es una corbata hecha sin atajos para un resultado profesional.",
+  "p": {
+    "fabricLoop": "Presilla de tela",
+    "fabricTail": "Cola de tela",
+    "fabricTip": "Punta de tela",
+    "interfacingTail": "Cola de entretela",
+    "interfacingTip": "Punta de entretela",
+    "liningTail": "Cola de forro",
+    "liningTip": "Punta de forro"
+  },
+  "s": {
+    "cutLoop.t": "La presilla no se muestra",
+    "cutLoop.d": "La **Presilla** es una pieza rectangular de tela de {{{ width }}} de ancho y {{{ length }}} de largo (esta pieza no lleva margen de costura). No se muestra porque el ajuste general **expand** está desactivado. Actívalo para ver esta pieza del patrón."
+  },
+  "o": {
+    "tipWidth": {
+      "t": "Ancho de la punta",
+      "d": "El ancho de la corbata en la punta"
+    },
+    "knotWidth": {
+      "t": "Ancho del nudo",
+      "d": "El ancho de la corbata en el nudo"
+    },
+    "lengthBonus": {
+      "t": "Largo adicional",
+      "d": "Cuánto más larga que el largo por defecto se hace la corbata."
+    }
+  }
+}

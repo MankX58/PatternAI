@@ -1,0 +1,56 @@
+{
+  "t": "Gorra de cazador Holmes",
+  "d": "Para un disfraz de Sherlock Holmes o simplemente una gorra bonita.",
+  "p": {
+    "ear": "Orejera",
+    "crown": "Copa",
+    "visor": "Visera"
+  },
+  "s": {},
+  "o": {
+    "headEase": {
+      "t": "Holgura de la cabeza",
+      "d": "La holgura alrededor de la cabeza."
+    },
+    "lengthRatio": {
+      "t": "Proporción del largo",
+      "d": "Controla el largo de la copa y de las orejeras"
+    },
+    "gores": {
+      "t": "Número de nesgas",
+      "d": "El número de nesgas con que se arma la copa"
+    },
+    "visorAngle": {
+      "t": "Ángulo de la visera",
+      "d": "El ángulo del arco con que se traza la curva interna de la visera"
+    },
+    "visorWidth": {
+      "t": "Ancho de la visera",
+      "d": "Controla el ancho de la visera"
+    },
+    "earLength": {
+      "t": "Largo de la orejera",
+      "d": "Controla el largo de las orejeras sin afectar las piezas de la copa"
+    },
+    "earWidth": {
+      "t": "Ancho de la orejera",
+      "d": "Controla el ancho de las orejeras"
+    },
+    "buttonhole": {
+      "t": "Guía de ojal",
+      "d": "Agrega un ojal a la orejera para ayudarte a trazar la variante de orejera con ojal"
+    },
+    "buttonholeNo": {
+      "t": "Sin guía de ojal",
+      "d": "No poner un ojal en la orejera"
+    },
+    "buttonholeYes": {
+      "t": "Con guía de ojal",
+      "d": "Poner un ojal en la orejera"
+    },
+    "visorLength": {
+      "t": "Largo de la visera",
+      "d": "Controla el largo de la visera"
+    }
+  }
+}

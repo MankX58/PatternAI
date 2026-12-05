@@ -1,0 +1,97 @@
+{
+  "t": "Bloque base Brian",
+  "d": "Brian es un bloque base de cuerpo para personas sin busto.",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "base": "Base"
+  },
+  "s": {
+    "largeShoulderWidth.t": "Ancho de hombros mayor de lo esperado",
+    "largeShoulderWidth.d": "El patrón no pudo generar una forma de sisa óptima con las medidas y opciones dadas. Ten en cuenta que el patrón generado puede no ser correcto. Vuelve a tomar tus medidas, verifica que estén bien e intenta generar un patrón nuevo con ellas.",
+    "waistLine": "Línea de cintura",
+    "chestLine": "Línea de pecho"
+  },
+  "o": {
+    "acrossBackFactor": {
+      "t": "Factor de ancho de espalda",
+      "d": "Controla el ancho de espalda como factor de tu medida de hombro a hombro."
+    },
+    "armholeDepth": {
+      "t": "Profundidad de sisa",
+      "d": "Controla la profundidad de la sisa. Valores más altos dan una sisa más profunda."
+    },
+    "armholeDepthFactor": {
+      "t": "Factor de profundidad de sisa (antiguo)",
+      "d": "Controla la profundidad de la sisa. Valores más altos dan una sisa más profunda. Esta opción solo aplica al cálculo antiguo (v2) de la profundidad de sisa."
+    },
+    "backNeckCutout": {
+      "t": "Escote de espalda",
+      "d": "Qué tan profundo es el escote en la espalda"
+    },
+    "bicepsEase": {
+      "t": "Holgura de bíceps",
+      "d": "La holgura en la parte superior del brazo. Intentamos respetarla, pero ajustar la manga a la sisa tiene prioridad sobre la holgura exacta."
+    },
+    "collarEase": {
+      "t": "Holgura del cuello",
+      "d": "La holgura alrededor de tu cuello"
+    },
+    "chestEase": {
+      "t": "Holgura de pecho",
+      "d": "La holgura en tu pecho."
+    },
+    "cuffEase": {
+      "t": "Holgura del puño",
+      "d": "La holgura en tu muñeca."
+    },
+    "draftForHighBust": {
+      "t": "Trazar con alto busto",
+      "d": "Traza el patrón con la medida de alto busto, si está disponible, en vez de la de pecho. Puede dar una prenda más ajustada para personas con busto. (No se hacen ajustes ni formas adicionales; si la diferencia entre alto busto y pecho es grande, pueden necesitarse más ajustes a mano)."
+    },
+    "draftForHighBustYes": {
+      "t": "Trazar con la medida de alto busto",
+      "d": "Traza un patrón con la medida de alto busto en vez de la de pecho. Recomendado para la mayoría de personas con busto."
+    },
+    "draftForHighBustNo": {
+      "t": "Trazar con la medida de pecho",
+      "d": "Traza un patrón con la medida de pecho. Recomendado para la mayoría de personas sin busto."
+    },
+    "frontArmholeDeeper": {
+      "t": "Profundidad extra de sisa delantera",
+      "d": "Cuánto más profunda quieres la sisa delantera que la de la espalda."
+    },
+    "legacyArmholeDepth": {
+      "t": "Profundidad de sisa antigua",
+      "d": "Activa esta opción para calcular la profundidad de sisa a la manera antigua (con el contorno de bíceps) en vez de la manera v3 (con la medida de cintura a axila)"
+    },
+    "legacyArmholeDepthNo": {
+      "t": "Calcular la profundidad de sisa a la manera v3",
+      "d": "Usa la medida de cintura a axila para ubicar el fondo de la sisa"
+    },
+    "legacyArmholeDepthYes": {
+      "t": "Calcular la profundidad de sisa a la manera antigua (v2)",
+      "d": "Usa la medida de bíceps para ubicar el fondo de la sisa"
+    },
+    "lengthBonus": {
+      "t": "Largo adicional",
+      "d": "Cuánto se alarga la prenda. Un valor negativo la acorta."
+    },
+    "s3Collar": {
+      "t": "Desplazamiento de la costura de hombro: lado del cuello",
+      "d": "Aumenta esta opción para mover la costura de hombro hacia adelante en el lado del cuello. Al reducirla, se mueve hacia atrás."
+    },
+    "s3Armhole": {
+      "t": "Desplazamiento de la costura de hombro: lado de la sisa",
+      "d": "Aumenta esta opción para mover la costura de hombro hacia adelante en el lado de la sisa. Al reducirla, se mueve hacia atrás."
+    },
+    "shoulderEase": {
+      "t": "Holgura de hombro",
+      "d": "La holgura en tu hombro. Aumenta la distancia de hombro a hombro para dar cabida a capas adicionales o grosor."
+    },
+    "shoulderSlopeReduction": {
+      "t": "Reducción de caída de hombro",
+      "d": "Cuánto se reduce la caída de hombro para dar espacio a hombreras."
+    }
+  }
+}

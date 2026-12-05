@@ -1,0 +1,67 @@
+{
+  "t": "Falda Sunny",
+  "d": "Una falda del siglo XVIII con aberturas en los costados",
+  "p": {
+    "panel": "Paños delantero/espalda de la falda",
+    "binding": "Ribete",
+    "waistband": "Pretina"
+  },
+  "s": {
+    "cutPanel.t": "Los paños delantero/espalda de la falda no se muestran",
+    "cutPanel.d": "Cada **paño** es un rectángulo de tela de {{{ width }}} de ancho y {{{ length }}} de largo",
+    "ribbonLength.t": "Se eligió una cinta para los amarres de la pretina",
+    "ribbonLength.d": "Necesitarás dos tramos de cinta de unos {{{ waistbandLength }}} de largo",
+    "cutWaistband.t": "La pretina no se muestra",
+    "cutWaistband.d": "La **pretina** son dos rectángulos de tela de {{{ width }}} de ancho y {{{ length }}} de largo",
+    "cutBinding.t": "El ribete no se muestra",
+    "cutBinding.d": "Cada **ribete** son dos rectángulos de tela de {{{ width }}} de ancho y {{{ length }}} de largo",
+    "fabricWaistbandSelected.t": "Se eligió una pretina de tela",
+    "fabricWaistbandSelected.d": "Puede necesitarse más largo de pretina según la tela usada y el ancho de la pretina"
+  },
+  "o": {
+    "waistEase": {
+      "t": "Holgura de cintura",
+      "d": "Holgura agregada a la línea de cintura."
+    },
+    "pleatOverlap": {
+      "t": "Superposición de pliegues",
+      "d": "Porcentaje que se superpone con el pliegue anterior."
+    },
+    "sideOpeningLength": {
+      "t": "Largo de la abertura lateral",
+      "d": "Largo de la abertura en las costuras de costado."
+    },
+    "length": {
+      "t": "Largo",
+      "d": "Largo de la falda"
+    },
+    "waistbandWidth": {
+      "t": "Ancho de la pretina",
+      "d": "Ancho de la pretina de tela."
+    },
+    "bindingWidth": {
+      "t": "Ancho del ribete",
+      "d": "Ancho del ribete de tela."
+    },
+    "fabricBinding": {
+      "t": "Ribete de tela",
+      "d": "Usa un ribete de tela para asegurar y terminar los pliegues."
+    },
+    "fabricWaistband": {
+      "t": "Pretina de tela",
+      "d": "Construye una pretina de tela en vez de usar una cinta."
+    },
+    "numPleats": {
+      "t": "Número de pliegues",
+      "d": "Número de pliegues por lado"
+    },
+    "waistbandLength": {
+      "t": "Largo de la pretina",
+      "d": "Largo de la pretina."
+    },
+    "hem": {
+      "t": "Ruedo",
+      "d": "Ancho del ruedo"
+    }
+  }
+}

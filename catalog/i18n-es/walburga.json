@@ -1,0 +1,56 @@
+{
+  "t": "Sobreveste Walburga",
+  "d": "Walburga es un tabardo o sobreveste, una prenda histórica de la Europa medieval",
+  "p": {
+    "base": "Base",
+    "back": "Espalda",
+    "front": "Delantero"
+  },
+  "s": {},
+  "o": {
+    "headRatio": {
+      "t": "Proporción de la cabeza",
+      "d": "Controla el tamaño de la abertura para la cabeza"
+    },
+    "lengthBonus": {
+      "t": "Largo adicional",
+      "d": "Permite variar el largo de la prenda"
+    },
+    "widthBonus": {
+      "t": "Ancho adicional",
+      "d": "Permite variar el ancho de la prenda"
+    },
+    "length": {
+      "t": "Largo",
+      "d": "Controla el largo de la prenda"
+    },
+    "length.toKnee": {
+      "t": "Hasta la rodilla",
+      "d": "Traza una sobreveste que termina en la rodilla"
+    },
+    "length.toMidLeg": {
+      "t": "Hasta la mitad de la pierna",
+      "d": "Traza una sobreveste que termina a mitad de la pierna (debajo de la rodilla)"
+    },
+    "length.toFloor": {
+      "t": "Hasta el piso",
+      "d": "Traza una sobreveste larga hasta el piso"
+    },
+    "neckoRatio": {
+      "t": "Forma de la abertura del cuello",
+      "d": "Controla la forma de la abertura del cuello"
+    },
+    "neckline": {
+      "t": "Escote",
+      "d": "Define si se traza o no una abertura del cuello"
+    },
+    "necklineNo": {
+      "t": "Sin abertura del cuello",
+      "d": "Traza una sobreveste sin abertura del cuello"
+    },
+    "necklineYes": {
+      "t": "Con abertura del cuello",
+      "d": "Traza una sobreveste con abertura del cuello"
+    }
+  }
+}

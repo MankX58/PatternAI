@@ -1,0 +1,118 @@
+{
+  "t": "Muñeco de peluche Polly",
+  "d": "Polly es un muñeco de peluche de forma humana.",
+  "p": {
+    "arm_bottom": "Brazo inferior",
+    "arm_top": "Brazo superior",
+    "body_back": "Espalda del cuerpo",
+    "body_front": "Delantero del cuerpo",
+    "face": "Cara",
+    "foot": "Pie",
+    "head_back": "Parte trasera de la cabeza",
+    "leg": "Pierna",
+    "snout_nose_top": "Parte superior del hocico",
+    "snout_forehead": "Frente del hocico",
+    "snout_head_side": "Costado de la cabeza con hocico",
+    "anthro_leg_inner": "Pierna antropomorfa interior",
+    "anthro_leg_outer": "Pierna antropomorfa exterior",
+    "anthro_foot_sole": "Suela del pie antropomorfo",
+    "anthro_foot_upper": "Empeine del pie antropomorfo",
+    "preview": "Vista previa",
+    "faceForelock": "Cara con nacimiento del pelo",
+    "hairBack": "Pelo de atrás",
+    "neckBack": "Nuca",
+    "hairForelockTriangle": "Pelo de la frente"
+  },
+  "s": {
+    "seamBetweenLegs": "A",
+    "seamLegsFront": "B",
+    "seamLegsBack": "C",
+    "seamArmscye": "D",
+    "seamRaglanFront": "E",
+    "seamRaglanBack": "F",
+    "seamAnthroAnkle": "G",
+    "noseTop": "H",
+    "hairline": "I",
+    "noseEnd": "J",
+    "templeCurve": "K",
+    "openToTurn": "abierto para voltear"
+  },
+  "o": {
+    "footUpperSize": {
+      "t": "Tamaño del pie antropomorfo",
+      "d": "Tamaño del pie en las piernas antropomorfas"
+    },
+    "armLength": {
+      "t": "Largo del brazo",
+      "d": "Alarga o acorta los brazos"
+    },
+    "hipExtraWidth": {
+      "t": "Ancho de cadera",
+      "d": "Ensancha la cadera"
+    },
+    "torsoLength": {
+      "t": "Largo del torso",
+      "d": "Alarga o acorta el torso"
+    },
+    "totalSize": {
+      "t": "Tamaño total",
+      "d": "Escala base de todo el muñeco"
+    },
+    "helpText": {
+      "t": "Mostrar texto de ayuda",
+      "d": "Agrega letras y notas a las curvas que se unen"
+    },
+    "paperlessCurves": {
+      "t": "Medidas adicionales sin papel",
+      "d": "Agrega información adicional a la vista sin papel"
+    },
+    "faceType": {
+      "t": "Tipo de cara",
+      "d": "Cambia entre distintas formas de armar la cara"
+    },
+    "faceType.split": {
+      "t": "Dividida",
+      "d": "Traza una cara con una costura curva por el centro"
+    },
+    "faceType.mirrored": {
+      "t": "En espejo",
+      "d": "Traza una cara simétrica en una sola pieza"
+    },
+    "faceType.snout": {
+      "t": "Hocico",
+      "d": "Traza una cara con hocico saliente para personajes animales"
+    },
+    "faceType.hairline": {
+      "t": "Nacimiento del pelo",
+      "d": "Traza una cara con piezas separadas para pelo de piel sintética"
+    },
+    "headScale": {
+      "t": "Escala de la cabeza",
+      "d": "Cambia la escala de la cabeza"
+    },
+    "legFlare": {
+      "t": "Vuelo de la pierna",
+      "d": "Da vuelo a la parte inferior de las piernas cilíndricas"
+    },
+    "legLength": {
+      "t": "Largo de la pierna",
+      "d": "Alarga o acorta las piernas cilíndricas"
+    },
+    "legType": {
+      "t": "Tipo de pierna",
+      "d": "Cambia entre distintas formas de armar las piernas"
+    },
+    "legType.cylinder": {
+      "t": "Cilindro",
+      "d": "Piernas de tubo básicas, fáciles de coser"
+    },
+    "legType.anthro": {
+      "t": "Antropomorfa",
+      "d": "Piernas digitígradas estilizadas para personajes animales"
+    },
+    "proportionPreview": {
+      "t": "Vista previa de proporciones",
+      "d": "Dibuja una figura digital para mostrarte la escala y las proporciones del muñeco terminado. Nota: las escalas son aproximadas"
+    }
+  }
+}

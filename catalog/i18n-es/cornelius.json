@@ -1,0 +1,72 @@
+{
+  "t": "Bombachos de ciclismo Cornelius",
+  "d": "Cornelius son unos bombachos de ciclismo basados en el método de trazo Keystone.",
+  "p": {
+    "back": "Espalda",
+    "basteHere": "Hilvana aquí",
+    "front": "Delantero",
+    "frontpoints": "Puntos del delantero",
+    "legband": "Banda de la pierna",
+    "legbandKeystone": "Banda de la pierna Keystone",
+    "pocket": "Bolsillo",
+    "pocketFacing": "Vista del bolsillo",
+    "waistband": "Pretina",
+    "zipperguard": "Protector de cremallera"
+  },
+  "s": {
+    "Vent": "Abertura",
+    "PocketFacing": "Vista del bolsillo",
+    "cutWaistband.t": "La pretina no se muestra",
+    "cutWaistband.d": "La **pretina** es una tira de tela de {{{ width }}} de ancho y {{{ length }}} de largo."
+  },
+  "o": {
+    "bandBelowKnee": {
+      "t": "Puño bajo la rodilla",
+      "d": "Controla la distancia del puño a la rodilla"
+    },
+    "cuffStyle": {
+      "t": "Estilo de puño",
+      "d": "Estilo del puño de la pierna"
+    },
+    "cuffStyle.traditional": {
+      "t": "Puño tradicional",
+      "d": "Una banda curva con un botón y borde en punta"
+    },
+    "cuffStyle.elegant": {
+      "t": "Puño elegante",
+      "d": "Una banda recta con un botón y borde en punta"
+    },
+    "cuffStyle.keystone": {
+      "t": "Puño Keystone",
+      "d": "Una banda levemente curva, más ancha que las otras, con 3 botones en vez de 1. Se basa en la del trazo Keystone en el que se basa este patrón."
+    },
+    "cuffWidth": {
+      "t": "Ancho del puño",
+      "d": "Ancho del puño de la pierna"
+    },
+    "flyWidth": {
+      "t": "Ancho del protector de bragueta",
+      "d": "Ancho del protector de bragueta"
+    },
+    "fullness": {
+      "t": "Amplitud de las piernas",
+      "d": "Influye en la holgura de las piernas para un estilo más suelto"
+    },
+    "kneeToBelow": {
+      "t": "Largo del puño",
+      "d": "Controla qué tan ajustado queda el puño con respecto a la rodilla"
+    },
+    "ventLength": {
+      "t": "Largo de la abertura",
+      "d": "Controla el largo de la abertura entre la rodilla y el puño"
+    },
+    "waistbandBelowWaist": {
+      "t": "Pretina más baja",
+      "d": "Porcentaje para bajar la pretina por debajo de la cintura real"
+    },
+    "waistReduction": {
+      "t": "Reducción de cintura",
+      "d": "Porcentaje para reducir la pretina"
+    }
+  }
+}

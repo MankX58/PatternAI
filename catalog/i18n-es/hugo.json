@@ -1,0 +1,46 @@
+{
+  "t": "Buzo con capota Hugo",
+  "d": "Hugo es un buzo con capota y mangas raglán.",
+  "p": {
+    "back": "Espalda",
+    "cuff": "Puño",
+    "front": "Delantero",
+    "hoodCenter": "Centro de la capota",
+    "hoodSide": "Costado de la capota",
+    "neckBinding": "Ribete del cuello",
+    "pocket": "Bolsillo",
+    "pocketFacing": "Vista del bolsillo",
+    "sleeve": "Manga",
+    "waistband": "Pretina"
+  },
+  "s": {
+    "cutPocket.t": "El bolsillo no se muestra",
+    "cutPocket.d": "El **Bolsillo** (4) no se muestra, pero puedes calcarlo de la pieza Delantero (1), que tiene marcado el contorno del bolsillo (sin margen de costura). El doblez de corte y el hilo de la tela del delantero son también los del bolsillo.",
+    "cutCuff.t": "El puño no se muestra",
+    "cutCuff.d": "El **Puño** (9) es una pieza rectangular de rib de {{{ w }}} de ancho y {{{ l }}} de largo, con el hilo de la tela paralelo al ancho.",
+    "cutNeckBinding.t": "El ribete del cuello no se muestra",
+    "cutNeckBinding.d": "El **Ribete del cuello** (10) es una pieza rectangular de tela principal de {{{ w }}} de ancho y {{{ l }}} de largo, con el hilo de la tela paralelo al largo.",
+    "cutWaistband.t": "La pretina no se muestra",
+    "cutWaistband.d": "La **Pretina** (8) es una pieza rectangular de rib de {{{ w }}} de ancho y {{{ l }}} de largo, con el hilo de la tela paralelo al ancho.",
+    "neckCircumference.t": "La abertura del cuello es muy pequeña",
+    "neckCircumference.d": "La abertura del cuello de {{{ opening }}} es menor que el contorno de cabeza de {{{ head }}}.\n\nRevisa y ajusta la opción Holgura del cuello para que la abertura del cuello sea suficiente para pasar la cabeza."
+  },
+  "o": {
+    "ribbingHeight": {
+      "t": "Alto del rib",
+      "d": "Controla el alto del rib"
+    },
+    "ribbingStretch": {
+      "t": "Elasticidad del rib",
+      "d": "Úsala para adaptar el patrón a la elasticidad del rib que vas a usar."
+    },
+    "pocketWidth": {
+      "t": "Ancho del bolsillo",
+      "d": "Define el ancho del bolsillo."
+    },
+    "hipsEase": {
+      "t": "Holgura en la cadera",
+      "d": "La holgura en la cadera."
+    }
+  }
+}

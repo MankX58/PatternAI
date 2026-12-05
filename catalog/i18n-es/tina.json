@@ -1,0 +1,38 @@
+{
+  "t": "Blusa cruzada Tina",
+  "d": "Tina es una blusa cruzada en el delantero",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "frontBottom": "Delantero inferior",
+    "sleeve": "Manga"
+  },
+  "s": {
+    "plotFitHelpersNo.t": "No",
+    "plotFitHelpersNo.d": "Ocultar guías",
+    "plotFitHelpersYes.t": "Sí",
+    "plotFitHelpersYes.d": "Mostrar guías",
+    "splitFrontPartNo.t": "No",
+    "splitFrontPartNo.d": "Mantener los delanteros de largo completo",
+    "splitFrontPartYes.t": "Automático",
+    "splitFrontPartYes.d": "Crea una pieza de delantero inferior si la opción de cobertura delantera es lo bastante alta"
+  },
+  "o": {
+    "frontCoverage": {
+      "t": "Cobertura delantera",
+      "d": "Ajusta el ángulo de corte de la parte cruzada. Un valor más bajo deja más piel al descubierto en el delantero."
+    },
+    "plotFitHelpers": {
+      "t": "Dibujar guías de medidas",
+      "d": "Dibuja sobre el delantero un reflejo del delantero, los puntos de busto, la línea de cintura y el contorno del cuerpo bajo la cintura, para previsualizar el ajuste buscado"
+    },
+    "splitFrontPart": {
+      "t": "Permitir dividir el delantero",
+      "d": "Con cobertura delantera alta, puede convenir dividir el delantero en una pieza cruzada arriba y una pieza de una sola capa abajo para reducir volumen. Elige si quieres permitirlo."
+    },
+    "frontEase": {
+      "t": "Holgura delantera",
+      "d": "Elige un valor más bajo para aumentar la elasticidad a lo largo de las costuras diagonales, girando el lado más corto hacia arriba. Esto evita que se abra."
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "t": "Leggings Lumira",
+  "d": "Un patrón de FreeSewing para unos leggings",
+  "p": {
+    "shape": "Forma",
+    "leg": "Pierna",
+    "gusset": "Refuerzo",
+    "waistband": "Pretina"
+  },
+  "s": {
+    "bulgeToLarge": "El valor del abultamiento es demasiado grande y no se puede ajustar. Se corrige automáticamente.",
+    "couldNotFitCircle": "No se pudo ajustar el círculo",
+    "couldNotFitFrontOutside": "No se pudo ajustar el borde exterior delantero",
+    "couldNotFitFrontGussetPath": "No se pudo ajustar el trazo del refuerzo delantero",
+    "couldNotCreateWaistCircle": "No se pudo crear la curva de la cintura",
+    "couldNotCreateWaistBack": "No se pudo crear la cintura de la espalda",
+    "couldNotReduceWaist": "No se pudo reducir la cintura"
+  },
+  "o": {
+    "waistband": {
+      "t": "Pretina",
+      "d": "Agrega una pretina aparte al diseño"
+    },
+    "waistbandYes": {
+      "t": "Con pretina",
+      "d": "Agregar una pretina aparte"
+    },
+    "waistbandNo": {
+      "t": "Sin pretina",
+      "d": "No agregar una pretina aparte"
+    },
+    "backgusset": {
+      "t": "Refuerzo de la espalda",
+      "d": "Agrega un refuerzo circular en la espalda"
+    },
+    "backgussetYes": {
+      "t": "Agregar refuerzo en la espalda",
+      "d": "Refuerzo en la espalda con opción de levantar glúteo"
+    },
+    "backgussetNo": {
+      "t": "Sin refuerzo circular en la espalda",
+      "d": "Refuerzo central sencillo"
+    },
+    "cyclingchamois": {
+      "t": "Badana de ciclismo",
+      "d": "Permite agregar una badana. Fija algunos porcentajes y activa ciertas funciones automáticamente"
+    },
+    "cyclingchamoisYes": {
+      "t": "Agregar badana de ciclismo",
+      "d": "Se agregó soporte para badana"
+    },
+    "cyclingchamoisNo": {
+      "t": "Sin badana de ciclismo",
+      "d": "Todos los ajustes se pueden definir por separado"
+    },
+    "frontbulge": {
+      "t": "Abultamiento delantero",
+      "d": "Agrega un abultamiento en el delantero"
+    },
+    "frontbulgeYes": {
+      "t": "Agregar abultamiento delantero",
+      "d": "Agrega un abultamiento en el delantero"
+    },
+    "frontbulgeNo": {
+      "t": "Sin abultamiento delantero",
+      "d": "Costura sencilla en el delantero"
+    },
+    "ease": {
+      "t": "Holgura",
+      "d": "Controla la holgura. Como los leggings se hacen normalmente en tela con elasticidad, la holgura es negativa: la tela se estira alrededor del cuerpo."
+    },
+    "leglength": {
+      "t": "Largo de la pierna",
+      "d": "El largo de las piernas. Es un porcentaje de la medida de entrepierna."
+    },
+    "waistlowering": {
+      "t": "Bajar la cintura",
+      "d": "Cuánto se baja la cintura. Es un porcentaje de la medida de cintura a cadera."
+    },
+    "gussetwidth": {
+      "t": "Ancho del refuerzo",
+      "d": "Ancho del refuerzo. Es un porcentaje de la costura de tiro delantera."
+    },
+    "backgussetwidth": {
+      "t": "Ancho del refuerzo de la espalda",
+      "d": "El ancho del refuerzo en la espalda. Es un porcentaje del contorno de cadera."
+    },
+    "frontgussetlength": {
+      "t": "Largo del refuerzo delantero",
+      "d": "Define hasta dónde llega el refuerzo en el delantero. Es un porcentaje de la costura de tiro delantera."
+    },
+    "waistbandsize": {
+      "t": "Tamaño de la pretina",
+      "d": "Tamaño (alto) de la pretina. Es un porcentaje de la medida de cintura a cadera."
+    },
+    "waistreduction": {
+      "t": "Reducción del contorno de cintura",
+      "d": "Cuánto se reduce la cintura. Es un porcentaje del contorno de cintura. Solo disponible con la opción de pretina."
+    },
+    "buttlift": {
+      "t": "Levantar glúteo",
+      "d": "Controla la forma del refuerzo de la espalda para dar más o menos soporte y levantar el glúteo"
+    },
+    "frontbulgesize": {
+      "t": "Tamaño del abultamiento delantero",
+      "d": "El tamaño del abultamiento delantero. Es un porcentaje de la costura de tiro delantera. (Con poco basta; se necesita menos de lo que parece)"
+    }
+  }
+}

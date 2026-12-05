@@ -1,0 +1,116 @@
+{
+  "t": "Patrón base de pantalón Titan",
+  "d": "Titan es un patrón base de pantalón sin pinzas.",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero"
+  },
+  "s": {
+    "crossSeamFitFailedBack.t": "Tiro trasero aproximado",
+    "crossSeamFitFailedBack.d": "No se encontró una solución para ajustar el tiro en la espalda. Como alternativa, se usó la mejor solución disponible.\n\nVerifica tus medidas antes de contactar a soporte.",
+    "crossSeamFitFailedFront.t": "Tiro delantero aproximado",
+    "crossSeamFitFailedFront.d": "No se encontró una solución para ajustar el tiro en el delantero. Como alternativa, se usó la mejor solución disponible.\n\nVerifica tus medidas antes de contactar a soporte.",
+    "lowFrontHeight.t": "Cintura delantera demasiado baja",
+    "lowFrontHeight.d": "Se ajustó la curva del tiro delantero porque la pretina delantera quedó inesperadamente baja.\n\nEs probable que el patrón generado no sea correcto. Verifica tus medidas antes de contactar a soporte.",
+    "lowBackHeight.t": "Cintura de espalda demasiado baja",
+    "lowBackHeight.d": "Se ajustó la curva del tiro trasero porque la pretina de espalda quedó inesperadamente baja.\n\nEs probable que el patrón generado no sea correcto. Verifica tus medidas antes de contactar a soporte."
+  },
+  "o": {
+    "kneeEase": {
+      "t": "Holgura de rodilla",
+      "d": "Controla la holgura en la rodilla"
+    },
+    "waistHeight": {
+      "t": "Altura de cintura",
+      "d": "Controla la altura de la cintura: 100 % = altura de cintura, 0 % = altura de cadera"
+    },
+    "lengthBonus": {
+      "t": "Largo adicional",
+      "d": "Controla el largo del pantalón"
+    },
+    "crotchDrop": {
+      "t": "Caída del tiro",
+      "d": "Baja el tiro para un ajuste más holgado"
+    },
+    "fitKnee": {
+      "t": "Ajustar a la rodilla",
+      "d": "Ajusta las piernas según el contorno de rodilla y no según el contorno de glúteo"
+    },
+    "fitKneeNo": {
+      "t": "No ajustar a la rodilla",
+      "d": "Ignora las medidas de rodilla y traza un patrón que se angosta desde el muslo hasta el tobillo"
+    },
+    "fitKneeYes": {
+      "t": "Ajustar a la rodilla",
+      "d": "Usa la medida de rodilla para trazar un patrón que se angosta desde el muslo hasta la rodilla y luego sigue recto por debajo de ella."
+    },
+    "legBalance": {
+      "t": "Balance de la pierna",
+      "d": "Controla la proporción entre el paño delantero y el de espalda de la pierna"
+    },
+    "crossSeamCurveStart": {
+      "t": "Inicio de la curva del tiro trasero",
+      "d": "Controla en qué punto del tiro trasero empieza la curva"
+    },
+    "crossSeamCurveBend": {
+      "t": "Curvatura del tiro trasero",
+      "d": "Controla la curvatura del tiro trasero"
+    },
+    "crossSeamCurveAngle": {
+      "t": "Ángulo del tiro trasero",
+      "d": "Controla el ángulo del tiro trasero"
+    },
+    "crotchSeamCurveStart": {
+      "t": "Inicio de la curva del tiro delantero",
+      "d": "Controla en qué punto del tiro delantero empieza la curva"
+    },
+    "crotchSeamCurveBend": {
+      "t": "Curvatura del tiro delantero",
+      "d": "Controla la curvatura del tiro delantero"
+    },
+    "crotchSeamCurveAngle": {
+      "t": "Ángulo del tiro delantero",
+      "d": "Controla el ángulo del tiro delantero"
+    },
+    "seatEase": {
+      "t": "Holgura de glúteo",
+      "d": "Controla la holgura en el glúteo"
+    },
+    "waistBalance": {
+      "t": "Balance de cintura",
+      "d": "Controla la posición horizontal de la cintura con respecto al glúteo"
+    },
+    "waistbandWidth": {
+      "t": "Ancho de pretina",
+      "d": "El ancho de la pretina"
+    },
+    "waistEase": {
+      "t": "Holgura de cintura",
+      "d": "Controla la holgura en la cintura"
+    },
+    "waistAngle": {
+      "t": "Ángulo de la pretina",
+      "d": "Cambia el ángulo de la pretina vista de lado"
+    },
+    "useWaistAngleFor": {
+      "t": "Aplicar el ángulo de la pretina a",
+      "d": "Aplica el ángulo de la pretina al delantero, a la espalda o a ambos"
+    },
+    "useWaistAngleFor.both": {
+      "t": "Ambos",
+      "d": "Aplica el ángulo de la pretina al delantero y a la espalda"
+    },
+    "useWaistAngleFor.backOnly": {
+      "t": "Espalda",
+      "d": "Aplica el ángulo de la pretina solo a la espalda"
+    },
+    "useWaistAngleFor.frontOnly": {
+      "t": "Delantero",
+      "d": "Aplica el ángulo de la pretina solo al delantero"
+    },
+    "grainlinePosition": {
+      "t": "Posición del hilo de la tela",
+      "d": "Controla la posición horizontal de la pierna con respecto al glúteo"
+    }
+  }
+}

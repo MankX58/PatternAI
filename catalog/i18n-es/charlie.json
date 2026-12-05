@@ -1,0 +1,105 @@
+{
+  "t": "Pantalón chino Charlie",
+  "d": "Charlie es un patrón de pantalón chino.",
+  "p": {
+    "back": "Espalda",
+    "backPocketBag": "Bolsa del bolsillo trasero",
+    "backPocketFacing": "Vista del bolsillo trasero",
+    "backPocketInterfacing": "Entretela del bolsillo trasero",
+    "backPocketWelt": "Ribete del bolsillo trasero",
+    "beltLoops": "Presillas",
+    "flyExtension": "Extensión de la bragueta",
+    "flyFacing": "Vista de la bragueta",
+    "front": "Delantero",
+    "frontPocketBag": "Bolsa del bolsillo delantero",
+    "frontPocketFacing": "Vista del bolsillo delantero",
+    "waistband": "Pretina",
+    "waistbandCurved": "Pretina curva"
+  },
+  "s": {
+    "cutBeltloops.t": "Las presillas no se muestran",
+    "cutBeltloops.d": "Las **presillas** son {{{ count }}} piezas rectangulares de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutBackPocketInterfacing.t": "La entretela del bolsillo trasero no se muestra",
+    "cutBackPocketInterfacing.d": "La **entretela del bolsillo trasero** es una pieza rectangular de entretela termoadhesiva de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "cutWaistband.t": "La pretina no se muestra",
+    "cutWaistband.d": "La **pretina** es una pieza rectangular de tela de {{{ width }}} de ancho y {{{ length }}} de largo."
+  },
+  "o": {
+    "backPocketHorizontalPlacement": {
+      "t": "Posición horizontal del bolsillo trasero",
+      "d": "Controla la posición horizontal del bolsillo trasero"
+    },
+    "backPocketVerticalPlacement": {
+      "t": "Posición vertical del bolsillo trasero",
+      "d": "Controla la posición vertical del bolsillo trasero"
+    },
+    "backPocketWidth": {
+      "t": "Ancho del bolsillo trasero",
+      "d": "Controla el ancho del bolsillo trasero"
+    },
+    "backPocketDepth": {
+      "t": "Profundidad del bolsillo trasero",
+      "d": "Controla la profundidad del bolsillo trasero"
+    },
+    "backPocketFacing": {
+      "t": "Vista del bolsillo trasero",
+      "d": "Controla si se incluye o no vista en los bolsillos traseros"
+    },
+    "backPocketFacingNo": {
+      "t": "Sin vista en el bolsillo trasero",
+      "d": "Traza un patrón sin vista en los bolsillos traseros; al asomarse por la abertura se ve el forro."
+    },
+    "backPocketFacingYes": {
+      "t": "Con vista en el bolsillo trasero",
+      "d": "Traza un patrón con vista en los bolsillos traseros"
+    },
+    "frontPocketSlantDepth": {
+      "t": "Profundidad de la boca del bolsillo delantero",
+      "d": "Controla la profundidad de la boca inclinada del bolsillo (delantero)"
+    },
+    "frontPocketSlantWidth": {
+      "t": "Ancho de la boca del bolsillo delantero",
+      "d": "Controla el ancho de la boca inclinada del bolsillo (delantero)"
+    },
+    "frontPocketSlantRound": {
+      "t": "Redondeo de la boca del bolsillo delantero",
+      "d": "Controla a qué distancia del final de la boca empieza a redondearse hacia la costura de costado"
+    },
+    "frontPocketSlantBend": {
+      "t": "Curva de la boca del bolsillo delantero",
+      "d": "Controla el radio con que la boca del bolsillo se redondea hacia la costura de costado"
+    },
+    "frontPocketWidth": {
+      "t": "Ancho del bolsillo delantero",
+      "d": "Controla el ancho de la bolsa del bolsillo delantero"
+    },
+    "frontPocketDepth": {
+      "t": "Profundidad del bolsillo delantero",
+      "d": "Controla la profundidad de la bolsa del bolsillo delantero"
+    },
+    "frontPocketFacing": {
+      "t": "Vista del bolsillo delantero",
+      "d": "Controla hasta dónde llega la vista dentro de la bolsa del bolsillo"
+    },
+    "beltLoops": {
+      "t": "Presillas",
+      "d": "Controla la cantidad de presillas"
+    },
+    "flyCurve": {
+      "t": "Curva de la bragueta",
+      "d": "Controla la curvatura del pespunte en J de la bragueta"
+    },
+    "flyLength": {
+      "t": "Largo de la bragueta",
+      "d": "Controla el largo de la bragueta"
+    },
+    "flyWidth": {
+      "t": "Ancho de la bragueta",
+      "d": "Controla a qué distancia del borde de la bragueta va el pespunte en J"
+    },
+    "waistbandCurve": {
+      "t": "Curva de la pretina",
+      "d": "Controla qué tan curva es la pretina."
+    }
+  }
+}

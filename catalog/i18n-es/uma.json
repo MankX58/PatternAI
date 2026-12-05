@@ -1,0 +1,67 @@
+{
+  "t": "Ropa interior Uma",
+  "d": "Uma es un patrón básico de ropa interior, muy personalizable.",
+  "p": {
+    "back": "Espalda",
+    "elastic": "Elástico",
+    "front": "Delantero",
+    "gusset": "Refuerzo",
+    "base": "Base"
+  },
+  "s": {
+    "legElasticLength.t": "Necesitas 2x {{{ length }}} de elástico para terminar las piernas",
+    "legElasticLength.d": "Necesitas dos veces {{{ length }}} de elástico para terminar las piernas.\n\nPara esto se recomienda elástico de doblar (ribeteador).",
+    "waistbandElasticLength.t": "Necesitas 1x {{{ length }}} de elástico para terminar la pretina",
+    "waistbandElasticLength.d": "Necesitas {{{ length }}} de elástico para terminar la abertura de la pierna.\n\nPuedes usar elástico de doblar o elástico normal."
+  },
+  "o": {
+    "bulge": {
+      "t": "Abultamiento",
+      "d": "Aumenta el ángulo del abultamiento para dar más espacio en la bolsa delantera. No tiene efecto por debajo de 2 grados."
+    },
+    "gussetWidth": {
+      "t": "Ancho del refuerzo",
+      "d": "Controla el ancho del refuerzo"
+    },
+    "gussetLength": {
+      "t": "Largo del refuerzo",
+      "d": "Controla el largo del refuerzo"
+    },
+    "gussetPosition": {
+      "t": "Posición del refuerzo",
+      "d": "Te permite mover el refuerzo más hacia adelante o hacia atrás. Se ignora si el abultamiento está activo"
+    },
+    "xStretch": {
+      "t": "Elasticidad horizontal de la tela",
+      "d": "Ajústala según qué tanto estire la tela en sentido horizontal"
+    },
+    "yStretch": {
+      "t": "Elasticidad vertical de la tela",
+      "d": "Ajústala según qué tanto estire la tela en sentido vertical"
+    },
+    "rise": {
+      "t": "Tiro",
+      "d": "Controla la altura de la cintura"
+    },
+    "legRise": {
+      "t": "Altura de la pierna",
+      "d": "Controla qué tan alto es el corte de la pierna"
+    },
+    "frontDip": {
+      "t": "Curva de la cintura delantera",
+      "d": "Controla cuánto se curva la cintura delantera (deja ver más o menos piel)"
+    },
+    "backDip": {
+      "t": "Curva de la cintura de espalda",
+      "d": "Controla cuánto se curva la cintura de espalda (deja ver más o menos piel)"
+    },
+    "frontExposure": {
+      "t": "Cobertura delantera",
+      "d": "Controla cuánta piel queda descubierta en el delantero"
+    },
+    "backExposure": {
+      "t": "Cobertura de espalda",
+      "d": "Controla cuánta piel queda descubierta en la espalda"
+    }
+  }
+}

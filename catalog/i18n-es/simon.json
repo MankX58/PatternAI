@@ -1,0 +1,326 @@
+{
+  "t": "Camisa Simon",
+  "d": "Simon es un patrón de camisa muy adaptable para personas sin busto.",
+  "p": {
+    "back": "Espalda",
+    "buttonholePlacket": "Tapeta de ojales",
+    "buttonPlacket": "Tapeta de botones",
+    "collar": "Cuello",
+    "collarAndUndercollar": "Cuello y bajocuello",
+    "collarStand": "Pie de cuello",
+    "cuff": "Puño",
+    "front": "Delantero",
+    "frontLeft": "Delantero izquierdo",
+    "frontRight": "Delantero derecho",
+    "sleevePlacketOverlap": "Tapeta de manga (encima)",
+    "sleevePlacketUnderlap": "Tapeta de manga (debajo)",
+    "sleeve": "Manga",
+    "yoke": "Canesú"
+  },
+  "s": {
+    "buttonholePlacket": "Tapeta de ojales",
+    "buttonPlacket": "Tapeta de botones",
+    "collarAndUndercollar": "Cuello y bajocuello",
+    "collarStand": "Pie de cuello",
+    "cutUndercollarSlightlySmaller": "Corta el bajocuello un poco más pequeño",
+    "frontLeft": "Delantero izquierdo",
+    "frontRight": "Delantero derecho",
+    "sideOfTheCollarStand": "Costado del pie de cuello",
+    "sleevePlacketOverlap": "Tapeta de manga (encima)",
+    "sleevePlacketUnderlap": "Tapeta de manga (debajo)",
+    "yoke": "Canesú",
+    "matchHere": "Casa la tela a lo largo de esta línea",
+    "cutUndercollarSmaller": "Corta el bajocuello un poquito más pequeño",
+    "flatFelledSeamAllowance": "Margen de costura francesa plana"
+  },
+  "o": {
+    "backDarts": {
+      "t": "Pinzas de espalda",
+      "d": "Si se incluyen o no pinzas en la espalda"
+    },
+    "backDarts.auto": {
+      "t": "Automático",
+      "d": "Agrega pinzas en la espalda (solo) cuando mejoren el ajuste"
+    },
+    "backDarts.never": {
+      "t": "Nunca",
+      "d": "Nunca agrega pinzas en la espalda; la forma se da de otra manera"
+    },
+    "backDarts.always": {
+      "t": "Siempre",
+      "d": "Siempre incluye pinzas en la espalda, aunque la forma sea mínima"
+    },
+    "backDartShaping": {
+      "t": "Forma de las pinzas de espalda",
+      "d": "Cuánta forma dan las pinzas de la espalda"
+    },
+    "barrelCuffNarrowButton": {
+      "t": "Botón para ajustar el puño",
+      "d": "Si se incluye un botón para cerrar el puño más estrecho. Solo aplica a puños sencillos."
+    },
+    "barrelCuffNarrowButtonNo": {
+      "t": "Sin botón de ajuste",
+      "d": "Traza un patrón con un solo botón en los puños"
+    },
+    "barrelCuffNarrowButtonYes": {
+      "t": "Con botón de ajuste",
+      "d": "Traza un patrón con un botón extra en los puños para cerrarlos más estrechos"
+    },
+    "boxPleat": {
+      "t": "Pliegue encontrado",
+      "d": "Si se incluye o no un pliegue encontrado en la espalda"
+    },
+    "boxPleatNo": {
+      "t": "Sin pliegue encontrado",
+      "d": "Traza un patrón sin pliegue encontrado"
+    },
+    "boxPleatYes": {
+      "t": "Con pliegue encontrado",
+      "d": "Traza un patrón con pliegue encontrado"
+    },
+    "boxPleatWidth": {
+      "t": "Ancho del pliegue encontrado",
+      "d": "El ancho total del pliegue encontrado"
+    },
+    "boxPleatFold": {
+      "t": "Doblez del pliegue encontrado",
+      "d": "Cuánto se dobla hacia adentro el pliegue encontrado"
+    },
+    "buttonPlacketStyle": {
+      "t": "Estilo de la tapeta de botones",
+      "d": "Estilo de la tapeta de botones."
+    },
+    "buttonPlacketStyle.classic": {
+      "t": "Tapeta de botones clásica",
+      "d": "Una tapeta de botones clásica"
+    },
+    "buttonPlacketStyle.seamless": {
+      "t": "Tapeta de botones sin costura",
+      "d": "Una tapeta de botones sin costura da un aspecto más moderno"
+    },
+    "buttonPlacketWidth": {
+      "t": "Ancho de la tapeta de botones",
+      "d": "Ancho de la tapeta de botones."
+    },
+    "buttonFreeLength": {
+      "t": "Largo sin botones",
+      "d": "Qué parte inferior del cierre delantero queda sin botones."
+    },
+    "buttonholePlacketFoldWidth": {
+      "t": "Ancho del doblez de la tapeta de ojales",
+      "d": "Ancho del doblez de la tapeta de ojales."
+    },
+    "buttonholePlacketStyle": {
+      "t": "Estilo de la tapeta de ojales",
+      "d": "Estilo de la tapeta de ojales."
+    },
+    "buttonholePlacketStyle.classic": {
+      "t": "Tapeta de ojales clásica",
+      "d": "Una tapeta de ojales clásica con pliegues"
+    },
+    "buttonholePlacketStyle.seamless": {
+      "t": "Tapeta de ojales sin costura",
+      "d": "Una tapeta de ojales sin costura da un aspecto más moderno"
+    },
+    "buttonholePlacketWidth": {
+      "t": "Ancho de la tapeta de ojales",
+      "d": "Ancho de la tapeta de ojales."
+    },
+    "buttons": {
+      "t": "Número de botones",
+      "d": "El número de botones del cierre delantero."
+    },
+    "collarAngle": {
+      "t": "Ángulo del cuello",
+      "d": "El ángulo de las puntas del cuello."
+    },
+    "collarBend": {
+      "t": "Curvatura del cuello",
+      "d": "La curvatura del cuello."
+    },
+    "collarFlare": {
+      "t": "Abertura de las puntas del cuello",
+      "d": "Cuánto se abren las puntas del cuello."
+    },
+    "collarGap": {
+      "t": "Separación del cuello",
+      "d": "La separación entre los dos extremos del cuello."
+    },
+    "collarRoll": {
+      "t": "Vuelta del cuello",
+      "d": "Cuánto más grande es el cuello que el bajocuello."
+    },
+    "collarWidth": {
+      "t": "Ancho del cuello",
+      "d": "Ancho del cuello en relación con el pie de cuello."
+    },
+    "collarStandBend": {
+      "t": "Curvatura del pie de cuello",
+      "d": "La curvatura del pie de cuello."
+    },
+    "collarStandCurve": {
+      "t": "Curva del pie de cuello",
+      "d": "La curva del pie de cuello."
+    },
+    "collarStandWidth": {
+      "t": "Ancho del pie de cuello",
+      "d": "Ancho del pie de cuello."
+    },
+    "cuffButtonRows": {
+      "t": "Filas de botones del puño",
+      "d": "Si se traza una o dos filas de botones en el puño. Solo aplica a puños sencillos."
+    },
+    "cuffDrape": {
+      "t": "Caída sobre el puño",
+      "d": "Cuánto más ancha es la manga que el puño donde se unen."
+    },
+    "cuffLength": {
+      "t": "Largo del puño",
+      "d": "El largo de los puños."
+    },
+    "cuffStyle": {
+      "t": "Estilo de puño",
+      "d": "¿Qué estilo de puño prefieres?"
+    },
+    "cuffStyle.roundedBarrelCuff": {
+      "t": "Puño sencillo redondeado",
+      "d": "Un puño sencillo clásico, pero con esquinas redondeadas"
+    },
+    "cuffStyle.angledBarrelCuff": {
+      "t": "Puño sencillo en ángulo",
+      "d": "Un puño sencillo clásico, pero con esquinas en ángulo (biseladas)"
+    },
+    "cuffStyle.straightBarrelCuff": {
+      "t": "Puño sencillo recto",
+      "d": "Un puño sencillo recto clásico"
+    },
+    "cuffStyle.roundedFrenchCuff": {
+      "t": "Puño doble redondeado",
+      "d": "Un puño doble (el que lleva mancornas) con esquinas redondeadas"
+    },
+    "cuffStyle.angledFrenchCuff": {
+      "t": "Puño doble en ángulo",
+      "d": "Un puño doble (el que lleva mancornas) con esquinas en ángulo (biseladas)"
+    },
+    "cuffStyle.straightFrenchCuff": {
+      "t": "Puño doble recto",
+      "d": "Un puño doble recto (el que lleva mancornas)"
+    },
+    "extraTopButton": {
+      "t": "Botón superior extra",
+      "d": "Si se incluye o no un botón extra entre el botón del cuello y el primer botón del cierre delantero."
+    },
+    "extraTopButtonNo": {
+      "t": "Sin botón superior extra",
+      "d": "Traza un patrón sin botón superior extra"
+    },
+    "extraTopButtonYes": {
+      "t": "Con botón superior extra",
+      "d": "Traza un patrón con botón superior extra"
+    },
+    "ffsa": {
+      "t": "Margen de costura francesa plana",
+      "d": "El margen de costura de las costuras francesas planas, como proporción del margen de costura normal"
+    },
+    "hemCurve": {
+      "t": "Curva del ruedo",
+      "d": "La altura de la curva en un ruedo curvo."
+    },
+    "hemStyle": {
+      "t": "Estilo de ruedo",
+      "d": "El estilo del ruedo de la camisa."
+    },
+    "hemStyle.straight": {
+      "t": "Ruedo recto",
+      "d": "Traza un ruedo recto"
+    },
+    "hemStyle.baseball": {
+      "t": "Ruedo béisbol",
+      "d": "Traza el llamado ruedo béisbol, que sube en curva hacia los costados"
+    },
+    "hemStyle.slashed": {
+      "t": "Ruedo con aberturas",
+      "d": "Traza el llamado ruedo con aberturas, casi recto pero que sube bruscamente en los costados"
+    },
+    "hipsEase": {
+      "t": "Holgura de cadera",
+      "d": "Controla la holgura en la cadera."
+    },
+    "roundBack": {
+      "t": "Espalda redondeada",
+      "d": "Para ajustar una espalda más redondeada, agrega largo en el centro de la espalda (en el canesú) que se reduce hacia los costados."
+    },
+    "separateButtonholePlacket": {
+      "t": "Tapeta de ojales aparte",
+      "d": "Traza la tapeta de ojales como pieza aparte."
+    },
+    "separateButtonholePlacketNo": {
+      "t": "No separar la tapeta de ojales",
+      "d": "Traza un patrón con la tapeta de ojales unida al delantero"
+    },
+    "separateButtonholePlacketYes": {
+      "t": "Separar la tapeta de ojales",
+      "d": "Traza un patrón con la tapeta de ojales separada del delantero, para usar otra tela u otro hilo de la tela en ella"
+    },
+    "separateButtonPlacket": {
+      "t": "Tapeta de botones aparte",
+      "d": "Traza la tapeta de botones como pieza aparte"
+    },
+    "separateButtonPlacketNo": {
+      "t": "No separar la tapeta de botones",
+      "d": "Traza un patrón con la tapeta de botones unida al delantero"
+    },
+    "separateButtonPlacketYes": {
+      "t": "Separar la tapeta de botones",
+      "d": "Traza un patrón con la tapeta de botones separada del delantero, para usar otra tela u otro hilo de la tela en ella"
+    },
+    "sleeveHemShort": {
+      "t": "Margen del ruedo de la manga",
+      "d": "Largo del ruedo"
+    },
+    "sleeveLengthShort": {
+      "t": "Largo de la manga",
+      "d": "Largo de las mangas cortas"
+    },
+    "sleevePlacketLength": {
+      "t": "Largo de la tapeta de manga",
+      "d": "El largo de la tapeta de manga."
+    },
+    "sleevePlacketWidth": {
+      "t": "Ancho de la tapeta de manga",
+      "d": "El ancho de la tapeta de manga."
+    },
+    "sleeveStyle": {
+      "t": "Estilo de manga",
+      "d": "¿Quieres manga larga o corta?"
+    },
+    "sleeveStyle.long": {
+      "t": "Manga larga",
+      "d": "Manga larga normal con todas las opciones de puño"
+    },
+    "sleeveStyle.short": {
+      "t": "Manga corta",
+      "d": "Manga corta para clima cálido"
+    },
+    "splitYoke": {
+      "t": "Canesú partido",
+      "d": "Si se traza un canesú partido o uno normal. El canesú partido se usa para poner el hilo de la tela distinto en cada mitad como efecto visual"
+    },
+    "splitYokeNo": {
+      "t": "Canesú entero",
+      "d": "Traza un patrón con un solo canesú entero"
+    },
+    "splitYokeYes": {
+      "t": "Partir el canesú",
+      "d": "Traza un patrón con el canesú partido por la mitad"
+    },
+    "waistEase": {
+      "t": "Holgura de cintura",
+      "d": "La holgura en tu cintura (natural)."
+    },
+    "yokeHeight": {
+      "t": "Alto del canesú",
+      "d": "Controla el alto del canesú"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "t": "Camisa Simone",
+  "d": "Simone es Simon adaptada para busto.",
+  "p": {
+    "back": "Espalda",
+    "buttonholePlacket": "Tapeta de ojales",
+    "buttonPlacket": "Tapeta de botones",
+    "collar": "Cuello",
+    "collarStand": "Pie de cuello",
+    "cuff": "Puño",
+    "fbaFront": "Delantero con ajuste de busto (FBA)",
+    "front": "Delantero",
+    "frontLeft": "Delantero izquierdo",
+    "frontRight": "Delantero derecho",
+    "sleevePlacketOverlap": "Tapeta de manga (encima)",
+    "sleevePlacketUnderlap": "Tapeta de manga (debajo)",
+    "sleeve": "Manga",
+    "yoke": "Canesú"
+  },
+  "s": {},
+  "o": {
+    "bustAlignedButtons": {
+      "t": "Botones alineados con el busto",
+      "d": "Opciones de espaciado de botones para que quede un botón a la altura del busto"
+    },
+    "bustAlignedButtons.even": {
+      "t": "Espaciado uniforme",
+      "d": "El espaciado se calcula para los botones por encima de la línea del busto y se usa para todos los botones."
+    },
+    "bustAlignedButtons.split": {
+      "t": "Espaciado dividido",
+      "d": "Se calculan y usan espaciados distintos para los botones por encima y por debajo de la línea del busto."
+    },
+    "bustAlignedButtons.disabled": {
+      "t": "Desactivado",
+      "d": "Se usa el mismo espaciado para los botones por encima y por debajo de la línea del busto."
+    },
+    "bustDartAngle": {
+      "t": "Ángulo de la pinza de busto",
+      "d": "Controla el ángulo con que baja la pinza de busto (de costado)"
+    },
+    "bustDartLength": {
+      "t": "Largo de la pinza de busto",
+      "d": "Controla qué tan cerca del punto de busto llega la pinza de busto"
+    },
+    "contour": {
+      "t": "Contorno",
+      "d": "Controla qué tan rápido se quita, debajo del pecho, el espacio adicional para el busto"
+    },
+    "frontDarts": {
+      "t": "Pinzas delanteras",
+      "d": "Si se incluyen pinzas delanteras o no"
+    },
+    "frontDartsNo": {
+      "t": "Sin pinzas delanteras",
+      "d": "No incluir pinzas delanteras"
+    },
+    "frontDartsYes": {
+      "t": "Con pinzas delanteras",
+      "d": "Incluir pinzas delanteras"
+    },
+    "frontDartLength": {
+      "t": "Largo de la pinza delantera",
+      "d": "Controla qué tan cerca del punto de busto llega la pinza delantera"
+    }
+  }
+}

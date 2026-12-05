@@ -1,0 +1,210 @@
+{
+  "t": "Chaqueta Jett",
+  "d": "Un patrón de FreeSewing para chaqueta bomber o universitaria",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "base": "Base",
+    "sleevecap": "Copa de la manga",
+    "sleeve": "Manga",
+    "collar_ribbing": "Rib del cuello",
+    "cuff": "Puño",
+    "yoke": "Canesú",
+    "pocket_welt": "Ribete del bolsillo",
+    "pocket_bag_front": "Bolsa delantera del bolsillo",
+    "waistband": "Pretina",
+    "waistband_ends": "Extensión de la pretina"
+  },
+  "s": {
+    "bustWarning.t": "No se generará la pinza de busto",
+    "bustWarning.d": "El pecho es menor que el alto busto. Si estas medidas son correctas, no necesitas pinza de busto.",
+    "waistWarning.t": "No se generará la pinza de busto",
+    "waistWarning.d": "La medida HPS a cintura delantera es menor que HPS a cintura espalda.\n¿Tomaste la medida HPS a cintura delantera pasando por encima del busto?",
+    "armLiningDistance.t": "El forro de la manga es idéntico a la pieza de la manga.",
+    "armLiningDistance.d": "Por el ángulo del ajuste de la sisa del forro, en este patrón la curva del forro de la manga no tiene largo adicional. Calca la **manga** (3) para cortar el **forro de la manga** (13) en la tela de forro.",
+    "cutFrontLining.t": "El forro delantero no se muestra.",
+    "cutFrontLining.d": "El **forro delantero** (11) no se muestra, pero puedes calcarlo de la pieza Delantero (1), que tiene marcado el límite del forro (sin margen de costura).",
+    "cutBackLining.t": "El forro de la espalda no se muestra.",
+    "cutBackLining.d": "El **forro de la espalda** (12) no se muestra, pero puedes calcarlo de la pieza Espalda (2), que tiene marcado el límite del forro (sin margen de costura). El forro de la espalda se extiende más en el centro que la propia pieza de espalda.",
+    "expandSplitBack.t": "La espalda y el canesú se dibujan juntos.",
+    "expandSplitBack.d": "La **espalda** (3) y el **canesú** (4) se dibujan juntos como una sola pieza. Calca las dos mitades separándolas por el límite horizontal (sin margen de costura). Ten en cuenta que el forro de la espalda (12) se extiende más en el centro de la espalda que la espalda o el canesú."
+  },
+  "o": {
+    "hipsEase": {
+      "t": "Holgura en la cadera",
+      "d": "La holgura en la cadera"
+    },
+    "ribbingHeight": {
+      "t": "Alto del rib",
+      "d": "Controla el alto del rib"
+    },
+    "ribbingStretch": {
+      "t": "Elasticidad del rib",
+      "d": "Úsala para adaptar el patrón a la elasticidad del rib que vas a usar."
+    },
+    "bustDart": {
+      "t": "Pinza de busto (EXPERIMENTAL)",
+      "d": "Traza el patrón con ajuste de busto amplio y pinza de busto. Solo aplica si \"Trazar para alto busto\" está activado.\nEsta opción no garantiza conservar el largo de la sisa ni de la costura del costado. Úsala con cuidado."
+    },
+    "bustDartNo": {
+      "t": "No",
+      "d": "Sin pinza de busto"
+    },
+    "bustDartYes": {
+      "t": "Sí",
+      "d": "Con pinza de busto"
+    },
+    "fullBustEase": {
+      "t": "Holgura en el busto",
+      "d": "Te permite controlar por separado la holgura del ajuste de busto sin afectar la sisa"
+    },
+    "bustDartHeight": {
+      "t": "Altura de la pinza de busto",
+      "d": "Dónde va la pinza de busto en la costura del costado. Solo se usa si el programa no encuentra automáticamente una intersección en el costado"
+    },
+    "sideCutAngle": {
+      "t": "Ángulo del corte lateral",
+      "d": "Ajusta el ángulo de la pinza del ajuste de busto amplio"
+    },
+    "dartLegsTruing": {
+      "t": "Igualar lados de la pinza",
+      "d": "Ajusta la costura del costado para que los dos lados de la pinza de busto tengan el mismo largo."
+    },
+    "dartLegsTruingYes": {
+      "t": "Sí",
+      "d": "Igualar el largo de los lados de la pinza"
+    },
+    "dartLegsTruingNo": {
+      "t": "No",
+      "d": "No igualar el largo de los lados de la pinza"
+    },
+    "bustDartOffset": {
+      "t": "Separación de la pinza de busto",
+      "d": "Qué tan cerca del ápice del busto empieza la pinza"
+    },
+    "pocketCornerOffset": {
+      "t": "Separación de la esquina del bolsillo",
+      "d": "Qué tan cerca de la esquina quieres que empiece el bolsillo"
+    },
+    "ribbing": {
+      "t": "Rib",
+      "d": "Si se genera una pretina y puños de rib elástico"
+    },
+    "ribbingYes": {
+      "t": "Sí",
+      "d": "Usar rib en pretina y puños"
+    },
+    "ribbingNo": {
+      "t": "No",
+      "d": "No usar rib en pretina y puños"
+    },
+    "ribbingEndsPercentage": {
+      "t": "Porcentaje de la extensión de la pretina",
+      "d": "Qué tan ancha es la extensión de la tapeta de botones en los extremos de la pretina"
+    },
+    "neckShiftForward": {
+      "t": "Bajar escote delantero",
+      "d": "Corta el cuello más abajo en el delantero que el escote por defecto de Brian, en este porcentaje de la medida del cuello"
+    },
+    "yokesplit": {
+      "t": "Alto del canesú",
+      "d": "Qué tan alto es el canesú"
+    },
+    "ribbedCollarWidth": {
+      "t": "Ancho del cuello de rib",
+      "d": "Qué tan ancho es el cuello de rib"
+    },
+    "ribbedCollarCurve": {
+      "t": "Curva del cuello de rib",
+      "d": "Cuánto se curvan los extremos del cuello de rib"
+    },
+    "closureCount": {
+      "t": "Número de cierres",
+      "d": "Cuántos botones o broches usar. El último va en la extensión de la pretina"
+    },
+    "yoke": {
+      "t": "Canesú",
+      "d": "Si la espalda se traza con un canesú a lo ancho de los hombros. Por ahora el canesú no da forma adicional, así que no afecta el ajuste."
+    },
+    "waistEase": {
+      "t": "Holgura en la cintura",
+      "d": "La holgura en la cintura"
+    },
+    "yokeYes": {
+      "t": "Sí",
+      "d": "Incluir canesú"
+    },
+    "yokeNo": {
+      "t": "No",
+      "d": "No incluir canesú"
+    },
+    "placketwidth": {
+      "t": "Ancho de la tapeta",
+      "d": "Qué tan ancha es la tapeta de botones, como porcentaje de la medida del pecho"
+    },
+    "useBellyAdjustment": {
+      "t": "Usar ajuste de abdomen",
+      "d": "Ensancha el delantero cuando la cintura es más ancha que la cadera. Para usarlo, toma la medida de cintura en la parte más prominente del abdomen"
+    },
+    "useBellyAdjustmentYes": {
+      "t": "Sí",
+      "d": "Incluir ajuste de abdomen"
+    },
+    "useBellyAdjustmentNo": {
+      "t": "No",
+      "d": "No incluir ajuste de abdomen"
+    },
+    "bellyAdjustmentX": {
+      "t": "Ajuste de abdomen X",
+      "d": "Define la posición horizontal del ajuste de abdomen"
+    },
+    "armCutAngle": {
+      "t": "Ángulo del corte de la sisa",
+      "d": "Solo aplica a la implementación por rotación. Ajústalo si la sisa se ve mal."
+    },
+    "frontWeltPockets": {
+      "t": "Bolsillos de ribete delanteros",
+      "d": "Define si el patrón lleva bolsillos de ribete diagonales en el delantero"
+    },
+    "frontWeltPocketsYes": {
+      "t": "Sí",
+      "d": "Trazar con bolsillos"
+    },
+    "frontWeltPocketsNo": {
+      "t": "No",
+      "d": "Trazar sin bolsillos"
+    },
+    "pocketBottomX": {
+      "t": "Parte baja del bolsillo X",
+      "d": "Posición horizontal de la parte baja del bolsillo"
+    },
+    "pocketBottomY": {
+      "t": "Parte baja del bolsillo Y",
+      "d": "Posición vertical de la parte baja del bolsillo"
+    },
+    "pocketTopX": {
+      "t": "Parte alta del bolsillo X",
+      "d": "Posición horizontal de la parte alta del bolsillo"
+    },
+    "pocketTopY": {
+      "t": "Parte alta del bolsillo Y",
+      "d": "Posición vertical de la parte alta del bolsillo"
+    },
+    "pocketWeltWidth": {
+      "t": "Ancho del ribete del bolsillo",
+      "d": "Qué tan ancha es la pieza del ribete del bolsillo"
+    },
+    "armholeShiftAngle": {
+      "t": "Ángulo de ampliación de la sisa",
+      "d": "El ángulo con el que se agrega espacio adicional a la sisa del forro"
+    },
+    "centerPleatWidth": {
+      "t": "Ancho del pliegue central",
+      "d": "Cuánto espacio adicional se agrega en el centro de la espalda del forro con un pliegue"
+    },
+    "liningArmscyeShift": {
+      "t": "Ampliación de la sisa",
+      "d": "Cuánto espacio adicional se agrega a la sisa del forro"
+    }
+  }
+}

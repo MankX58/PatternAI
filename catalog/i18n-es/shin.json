@@ -1,0 +1,39 @@
+{
+  "t": "Pantaloneta de baño Shin",
+  "d": "Shin es una pantaloneta de baño deportiva.",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "waistband": "Pretina"
+  },
+  "s": {
+    "cutWaistband.t": "La pretina no se muestra",
+    "cutWaistband.d": "La **Pretina** (3) es un rectángulo de tela de {{{ w }}} de ancho y {{{ l }}} de largo."
+  },
+  "o": {
+    "legReduction": {
+      "t": "Reducción de pierna",
+      "d": "Reduce la abertura de la pierna para que no quede abierta"
+    },
+    "elasticWidth": {
+      "t": "Ancho del elástico",
+      "d": "Ancho del elástico en la cintura"
+    },
+    "stretch": {
+      "t": "Elasticidad",
+      "d": "La elasticidad para la que se diseña el patrón."
+    },
+    "bulge": {
+      "t": "Volumen delantero",
+      "d": "Controla cuánto espacio adicional se crea en el delantero de la pantaloneta."
+    },
+    "rise": {
+      "t": "Altura del tiro",
+      "d": "Controla la altura de la cintura."
+    },
+    "backRise": {
+      "t": "Altura del tiro en la espalda",
+      "d": "Controla cuánto más alta queda la cintura en la espalda que en el delantero."
+    }
+  }
+}

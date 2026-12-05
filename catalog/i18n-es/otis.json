@@ -1,0 +1,51 @@
+{
+  "t": "Mameluco Otis",
+  "d": "Un patrón de FreeSewing para un mameluco de bebé",
+  "p": {
+    "back": "Espalda",
+    "front": "Delantero",
+    "shortsleeve": "Manga corta",
+    "longsleeve": "Manga larga",
+    "bindingNeckBack": "Ribete del cuello de espalda",
+    "bindingNeckFront": "Ribete del cuello delantero",
+    "bindingLeg": "Ribete de la pierna"
+  },
+  "s": {
+    "bindingNeckBack.t": "El ribete del cuello de espalda no se muestra",
+    "bindingNeckBack.d": "El **ribete del cuello de espalda** es una pieza rectangular de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "bindingNeckFront.t": "El ribete del cuello delantero no se muestra",
+    "bindingNeckFront.d": "El **ribete del cuello delantero** es una pieza rectangular de tela de {{{ width }}} de ancho y {{{ length }}} de largo.",
+    "bindingLeg.t": "El ribete de la pierna no se muestra",
+    "bindingLeg.d": "El **ribete de la pierna** es una pieza rectangular de tela de {{{ width }}} de ancho y {{{ length }}} de largo."
+  },
+  "o": {
+    "binding": {
+      "t": "Ribete",
+      "d": "Define el tamaño del ribete de las aberturas del cuello y de las piernas."
+    },
+    "ease": {
+      "t": "Holgura",
+      "d": "La holgura es un porcentaje de la medida de cintura. El valor predeterminado es 14%"
+    },
+    "hem": {
+      "t": "Ruedo",
+      "d": "Define el tamaño del ruedo de las mangas."
+    },
+    "sleeveType": {
+      "t": "Tipo de manga",
+      "d": "Otis se puede hacer con manga corta o larga."
+    },
+    "sleeveType.long": {
+      "t": "Manga larga",
+      "d": "Mangas largas, hasta la muñeca."
+    },
+    "sleeveType.short": {
+      "t": "Manga corta",
+      "d": "Mangas cortas, hasta el bíceps."
+    },
+    "snapPlacket": {
+      "t": "Tapeta de broches",
+      "d": "Controla la profundidad de la tapeta que lleva los broches. "
+    }
+  }
+}

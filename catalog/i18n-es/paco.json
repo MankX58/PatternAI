@@ -1,0 +1,76 @@
+{
+  "t": "Pantalón Paco",
+  "d": "Paco es un pantalón de verano cómodo y con estilo.",
+  "p": {
+    "back": "Espalda",
+    "backPocketBag": "Bolsa del bolsillo trasero",
+    "backPocketWelt": "Ribete del bolsillo trasero",
+    "backPocketWeltInterfacing": "Entretela del ribete del bolsillo trasero",
+    "cuff": "Puño",
+    "front": "Delantero",
+    "frontPocketBag": "Bolsa del bolsillo delantero",
+    "waistband": "Pretina"
+  },
+  "s": {
+    "cutCuff.t": "El puño no se muestra",
+    "cutCuff.d": "El **puño** (4) es una pieza rectangular de forro de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "cutWaistband.t": "La pretina no se muestra",
+    "cutWaistband.d": "La **pretina** (3) es una pieza rectangular de forro de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "cutBackPocketBag.t": "La bolsa del bolsillo trasero no se muestra",
+    "cutBackPocketBag.d": "La **bolsa del bolsillo trasero** (6) es una pieza rectangular de forro de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "cutBackPocketWelt.t": "El ribete del bolsillo trasero no se muestra",
+    "cutBackPocketWelt.d": "El **ribete del bolsillo trasero** (7) es una pieza rectangular de forro de {{{ w }}} de ancho y {{{ l }}} de largo.",
+    "cutBackPocketWeltInterfacing.t": "La entretela del ribete del bolsillo trasero no se muestra",
+    "cutBackPocketWeltInterfacing.d": "La **entretela del ribete del bolsillo trasero** (8) es una pieza rectangular de entretela termoadhesiva de {{{ w }}} de ancho y {{{ l }}} de largo."
+  },
+  "o": {
+    "heelEase": {
+      "t": "Holgura de talón",
+      "d": "Holgura en el talón (al meter el pie en la pierna)"
+    },
+    "frontPockets": {
+      "t": "Bolsillos delanteros",
+      "d": "Si se agregan o no bolsillos delanteros en la costura del costado"
+    },
+    "frontPocketsNo": {
+      "t": "Sin bolsillos delanteros",
+      "d": "Traza un patrón sin bolsillos delanteros"
+    },
+    "frontPocketsYes": {
+      "t": "Con bolsillos delanteros",
+      "d": "Traza un patrón con bolsillos delanteros"
+    },
+    "frontPocketFlapSize": {
+      "t": "Tamaño de la solapa del bolsillo delantero",
+      "d": "Controla el tamaño de la solapa del bolsillo delantero"
+    },
+    "backPockets": {
+      "t": "Bolsillos traseros",
+      "d": "Si se agregan o no bolsillos de ribete en la espalda"
+    },
+    "backPocketsNo": {
+      "t": "Sin bolsillos traseros",
+      "d": "Traza un patrón sin bolsillos traseros"
+    },
+    "backPocketsYes": {
+      "t": "Con bolsillos traseros",
+      "d": "Traza un patrón con bolsillos traseros"
+    },
+    "elasticatedCuff": {
+      "t": "Puño con elástico",
+      "d": "Si quieres un puño con elástico en las piernas o prefieres un acabado clásico con ruedo"
+    },
+    "elasticatedCuffNo": {
+      "t": "Sin puños con elástico",
+      "d": "Traza un patrón sin puños con elástico"
+    },
+    "elasticatedCuffYes": {
+      "t": "Con puños con elástico",
+      "d": "Traza un patrón con puños con elástico"
+    },
+    "ankleElastic": {
+      "t": "Ancho del elástico del tobillo/ruedo",
+      "d": "Ancho del elástico (opcional) en el tobillo/ruedo"
+    }
+  }
+}

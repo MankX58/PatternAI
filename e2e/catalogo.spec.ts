@@ -24,6 +24,7 @@ test('buscar vestido de baño, filtrar y ver la atribución del preset', async (
   await page.getByRole('searchbox', { name: 'Buscar patrón' }).fill('vestido de baño')
   await onyx.click()
   await expect(page.getByRole('heading', { level: 1, name: 'Enterizo de baño Onyx' })).toBeVisible()
+  await page.getByRole('link', { name: 'Ficha y plano' }).click()
   await expect(page.getByRole('img', { name: /Contorno de las piezas/ })).toBeVisible()
   await expect(page.getByText('Contorno de cadera')).toBeVisible() // medidas en español
   await expect(page.getByRole('link', { name: 'Ver el diseño original' })).toHaveAttribute('href', 'https://freesewing.eu/designs/onyx/')

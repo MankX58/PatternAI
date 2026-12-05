@@ -1,0 +1,4043 @@
+{
+ "acrossBackFactor": {
+  "t": "Factor de ancho de espalda",
+  "d": "Controla el ancho de espalda como factor de tu medida de hombro a hombro."
+ },
+ "adjustmentRibbon": {
+  "t": "Cinta de ajuste",
+  "d": "Si se incluye o no una cinta de ajuste"
+ },
+ "adjustmentRibbonNo": {
+  "t": "Sin cinta de ajuste",
+  "d": "Genera un patrón sin cinta de ajuste"
+ },
+ "adjustmentRibbonYes": {
+  "t": "Incluir cinta de ajuste",
+  "d": "Genera un patrón que incluye una cinta de ajuste"
+ },
+ "aggressive": {
+  "t": "Agresivo",
+  "d": "Da a Hi dientes puntiagudos, o no"
+ },
+ "aggressiveNo": {
+  "t": "Amigable",
+  "d": "Hi tendrá dientes redondeados"
+ },
+ "aggressiveYes": {
+  "t": "Agresivo",
+  "d": "Hi tendrá dientes puntiagudos"
+ },
+ "ankleElastic": {
+  "t": "Ancho del elástico del tobillo/ruedo",
+  "d": "Ancho del elástico (opcional) en el tobillo/ruedo"
+ },
+ "armCutAngle": {
+  "t": "Ángulo del corte de la sisa",
+  "d": "Solo aplica a la implementación por rotación. Ajústalo si la sisa se ve mal."
+ },
+ "armholeCurveBack": {
+  "t": "Curva de la sisa de la espalda",
+  "d": "Qué tan redonda es la curva de la sisa en la espalda. Valores más altos dejan libres los omóplatos."
+ },
+ "armholeCurveFront": {
+  "t": "Curva de la sisa delantera",
+  "d": "Qué tan redonda es la curva de la sisa en el delantero. Valores más altos descubren más piel."
+ },
+ "armholeDartCurved": {
+  "t": "Curvatura del corte princesa",
+  "d": "Controla la curvatura del corte princesa"
+ },
+ "armholeDartCurvedNo": {
+  "t": "Corte princesa más recto",
+  "d": "El corte princesa tendrá la curvatura de la v2"
+ },
+ "armholeDartCurvedYes": {
+  "t": "Corte princesa curvo",
+  "d": "El corte princesa tendrá la curvatura de la v1"
+ },
+ "armholeDartCurvePoint": {
+  "t": "Punto de curva del corte princesa en la sisa",
+  "d": "Controla dónde (en vertical) empieza la curva del corte princesa"
+ },
+ "armholeDartCurveWidth": {
+  "t": "Ancho de curva del corte princesa en la sisa",
+  "d": "Controla el radio de la curva del corte princesa"
+ },
+ "armholeDartPosition": {
+  "t": "Posición de la pinza de sisa",
+  "d": "Controla la posición de la pinza de sisa"
+ },
+ "armholeDartPositionBackOffset": {
+  "t": "Desplazamiento de la pinza de sisa en la espalda",
+  "d": "Controla la posición de la pinza de sisa de la espalda respecto a la del delantero"
+ },
+ "armholeDepth": {
+  "t": "Profundidad de sisa (Bella)",
+  "d": "Controla la profundidad de sisa del bloque Bella en el que se basa Bee"
+ },
+ "armholeDepthFactor": {
+  "t": "Factor de profundidad de sisa",
+  "d": "Controla la profundidad de la sisa. Valores más altos dan una sisa más profunda."
+ },
+ "armholeDrop": {
+  "t": "Caída de la sisa",
+  "d": "Baja la sisa en esta cantidad. Los valores negativos la suben."
+ },
+ "armholeDropBack": {
+  "t": "Caída de la sisa de la espalda",
+  "d": "Cuánto se curva hacia abajo la sisa de la espalda."
+ },
+ "armholeShiftAngle": {
+  "t": "Ángulo de ampliación de la sisa",
+  "d": "El ángulo con el que se agrega espacio adicional a la sisa del forro"
+ },
+ "armholeWidthBack": {
+  "t": "Ancho de la sisa de la espalda",
+  "d": "Cuánto se extiende la sisa hacia el centro de la espalda"
+ },
+ "armholeWidthFront": {
+  "t": "Ancho de la sisa delantera",
+  "d": "Cuánto se extiende la sisa hacia el centro del pecho"
+ },
+ "armLength": {
+  "t": "Largo del brazo",
+  "d": "Controla el largo de los brazos"
+ },
+ "armpitAdjustment": {
+  "t": "Ajuste de axila",
+  "d": "Sube o baja la axila"
+ },
+ "armpitEase": {
+  "t": "Holgura en la axila",
+  "d": "Da más espacio en la axila bajando la manga sobre el cuerpo."
+ },
+ "armTaper": {
+  "t": "Angostamiento del brazo",
+  "d": "Controla cuánto se angostan los brazos"
+ },
+ "armWidth": {
+  "t": "Ancho del brazo",
+  "d": "Controla el ancho de los brazos"
+ },
+ "articulatedKnee": {
+  "t": "Rodilla articulada",
+  "d": "Tipo de bota del pantalón"
+ },
+ "articulatedKneeNo": {
+  "t": "Bota estándar",
+  "d": "No hace la rodilla articulada"
+ },
+ "articulatedKneeYes": {
+  "t": "Rodilla articulada",
+  "d": "Hace la rodilla articulada"
+ },
+ "backArmholeCurvature": {
+  "t": "Curvatura de la sisa de la espalda",
+  "d": "Controla qué tan honda es la curva de la sisa en la parte baja de la espalda"
+ },
+ "backArmholePitchDepth": {
+  "t": "Profundidad del aplome de la sisa de la espalda",
+  "d": "Ajusta la ubicación horizontal del punto de aplome de la sisa de la espalda"
+ },
+ "backArmholeSlant": {
+  "t": "Inclinación de la sisa de la espalda",
+  "d": "Gira un poco la sisa alrededor de su punto de aplome"
+ },
+ "backBibBaseAngle": {
+  "t": "Ángulo de la base del peto de espalda",
+  "d": "Controla el ángulo con el que sube el peto de espalda desde la costura del costado."
+ },
+ "backBibBaseCurve": {
+  "t": "Curva de la base del peto de espalda",
+  "d": "Controla qué tan curvo es el peto de espalda al subir desde la costura del costado."
+ },
+ "backBibHexagonHeight": {
+  "t": "Alto del hexágono del peto de espalda",
+  "d": "Controla qué tan alto es el hexágono que forman los tirantes al cruzarse."
+ },
+ "backBibHexagonSideHeight": {
+  "t": "Alto de los lados del hexágono del peto de espalda",
+  "d": "Controla qué tan altos son los lados izquierdo y derecho del hexágono que forman los tirantes al cruzarse."
+ },
+ "backBibHexagonVerticalPosition": {
+  "t": "Posición vertical del hexágono del peto de espalda",
+  "d": "Controla a qué altura queda el hexágono que forman los tirantes al cruzarse."
+ },
+ "backBibHexagonWidth": {
+  "t": "Ancho del hexágono del peto de espalda",
+  "d": "Controla qué tan ancho es el hexágono que forman los tirantes al cruzarse."
+ },
+ "backCoverage": {
+  "t": "Cobertura trasera",
+  "d": "Ajusta el ángulo lateral de la pretina para cubrir más o menos la cola"
+ },
+ "backDartAngle": {
+  "t": "Ángulo de la pinza de espalda",
+  "d": "El ángulo de la pinza virtual de la espalda"
+ },
+ "backDartDepthFactor": {
+  "t": "Factor de largo de la pinza de espalda",
+  "d": "Cuánto baja la pinza de espalda desde la pretina. Es un factor de la medida de cintura natural a glúteo."
+ },
+ "backDartHeight": {
+  "t": "Alto de la pinza de espalda (Bella)",
+  "d": "Controla el alto de la pinza de espalda del bloque Bella en el que se basa Bee"
+ },
+ "backDarts": {
+  "t": "Pinzas de espalda",
+  "d": "Si se incluyen o no pinzas en la espalda"
+ },
+ "backDarts.always": {
+  "t": "Siempre",
+  "d": "Siempre incluye pinzas en la espalda, aunque la forma sea mínima"
+ },
+ "backDarts.auto": {
+  "t": "Automático",
+  "d": "Agrega pinzas en la espalda (solo) cuando mejoren el ajuste"
+ },
+ "backDarts.never": {
+  "t": "Nunca",
+  "d": "Nunca agrega pinzas en la espalda; la forma se da de otra manera"
+ },
+ "backDartShaping": {
+  "t": "Forma de las pinzas de espalda",
+  "d": "Cuánta forma dan las pinzas de la espalda"
+ },
+ "backDip": {
+  "t": "Curva de la cintura de espalda",
+  "d": "Controla cuánto se curva la cintura de espalda (deja ver más o menos piel)"
+ },
+ "backDipShape": {
+  "t": "Forma de la curva de la cintura de espalda",
+  "d": "Controla la forma de la curva de la cintura de espalda. Casi no tiene efecto si esa curva es cero."
+ },
+ "backDrop": {
+  "t": "Caída de la espalda",
+  "d": "Cuánto bajan los paños de la espalda desde la cadera hacia el centro de la espalda. Los valores negativos suben la espalda."
+ },
+ "backExposure": {
+  "t": "Cobertura de espalda",
+  "d": "Controla cuánta piel queda descubierta en la espalda"
+ },
+ "backgusset": {
+  "t": "Refuerzo de la espalda",
+  "d": "Agrega un refuerzo circular en la espalda"
+ },
+ "backgussetNo": {
+  "t": "Sin refuerzo circular en la espalda",
+  "d": "Refuerzo central sencillo"
+ },
+ "backgussetwidth": {
+  "t": "Ancho del refuerzo de la espalda",
+  "d": "El ancho del refuerzo en la espalda. Es un porcentaje del contorno de cadera."
+ },
+ "backgussetYes": {
+  "t": "Agregar refuerzo en la espalda",
+  "d": "Refuerzo en la espalda con opción de levantar glúteo"
+ },
+ "backHemSlope": {
+  "t": "Inclinación del ruedo de la espalda",
+  "d": "Controla la inclinación del ruedo en la espalda"
+ },
+ "backInset": {
+  "t": "Entrada de la sisa en la espalda",
+  "d": "Cuánto se recorta hacia adentro la sisa en la espalda"
+ },
+ "backInsideDartLength": {
+  "t": "Largo de la pinza interior de la espalda",
+  "d": "Largo de las pinzas interiores de la espalda"
+ },
+ "backlineBend": {
+  "t": "Forma de la sisa de la espalda",
+  "d": "Define la forma/curva de la sisa en la espalda."
+ },
+ "backNeckBend": {
+  "t": "Curva del escote de la espalda",
+  "d": "Controla la curva del escote de la espalda."
+ },
+ "backNeckCutout": {
+  "t": "Escote de la espalda",
+  "d": "Controla qué tan honda es la abertura del cuello en la espalda"
+ },
+ "backOnFold": {
+  "t": "Espalda al doblez",
+  "d": "Actívala para hacer la espalda en una sola pieza, o desactívala para hacerla en dos piezas simétricas unidas por una costura. Se recomienda desactivarla si pones cremallera en la espalda y activarla en los demás casos."
+ },
+ "backOnFoldNo": {
+  "t": "Cortar por separado",
+  "d": "Corta dos piezas de espalda simétricas por separado"
+ },
+ "backOnFoldYes": {
+  "t": "Cortar al doblez",
+  "d": "Corta la espalda en una sola pieza, al doblez"
+ },
+ "backOpening": {
+  "t": "Abertura trasera",
+  "d": "Controla la abertura en la parte de atrás del delantal"
+ },
+ "backOutsideDartLength": {
+  "t": "Largo de la pinza exterior de la espalda",
+  "d": "Largo de las pinzas exteriores de la espalda"
+ },
+ "backPocket": {
+  "t": "Bolsillo trasero",
+  "d": "Si se incluye o no un bolsillo trasero"
+ },
+ "backPocketCargo": {
+  "t": "Bolsillo trasero cargo",
+  "d": "Agrega espacio extra"
+ },
+ "backPocketCargoNo": {
+  "t": "Bolsillo de parche normal",
+  "d": "Sin tela extra"
+ },
+ "backPocketCargoWidth": {
+  "t": "Ancho cargo del bolsillo trasero",
+  "d": "Ajusta el ancho de la tira de tela extra"
+ },
+ "backPocketCargoYes": {
+  "t": "Bolsillo trasero cargo",
+  "d": "Agrega una tira de tela para dar profundidad al bolsillo trasero"
+ },
+ "backPocketDepth": {
+  "t": "Profundidad del bolsillo trasero",
+  "d": "La profundidad (vertical) del bolsillo trasero"
+ },
+ "backPocketFacing": {
+  "t": "Vista del bolsillo trasero",
+  "d": "Controla si se incluye o no vista en los bolsillos traseros"
+ },
+ "backPocketFacingNo": {
+  "t": "Sin vista en el bolsillo trasero",
+  "d": "Traza un patrón sin vista en los bolsillos traseros; al asomarse por la abertura se ve el forro."
+ },
+ "backPocketFacingYes": {
+  "t": "Con vista en el bolsillo trasero",
+  "d": "Traza un patrón con vista en los bolsillos traseros"
+ },
+ "backPocketHorizontalPlacement": {
+  "t": "Posición horizontal del bolsillo trasero",
+  "d": "Controla la posición horizontal del bolsillo trasero"
+ },
+ "backPocketInside": {
+  "t": "Bolsillo trasero por dentro",
+  "d": "Invierte el bolsillo trasero"
+ },
+ "backPocketInsideNo": {
+  "t": "Bolsillo de parche normal",
+  "d": "El bolsillo va por fuera"
+ },
+ "backPocketInsideYes": {
+  "t": "Pasar el bolsillo por dentro",
+  "d": "El bolsillo de parche pasa a ser un bolsillo interno"
+ },
+ "backPocketNo": {
+  "t": "Sin bolsillo trasero",
+  "d": "El patrón se traza sin bolsillo trasero"
+ },
+ "backPockets": {
+  "t": "Bolsillos traseros",
+  "d": "Si se agregan o no bolsillos de ribete en la espalda"
+ },
+ "backPocketsNo": {
+  "t": "Sin bolsillos traseros",
+  "d": "Traza un patrón sin bolsillos traseros"
+ },
+ "backPocketsYes": {
+  "t": "Con bolsillos traseros",
+  "d": "Traza un patrón con bolsillos traseros"
+ },
+ "backPocketTopHemAllowance": {
+  "t": "Margen del ruedo del bolsillo trasero",
+  "d": "Cuánta tela adicional se dobla en la parte de arriba del bolsillo trasero"
+ },
+ "backPocketType": {
+  "t": "Tipo de bolsillo trasero",
+  "d": "El tipo de bolsillo trasero"
+ },
+ "backPocketType.diamond": {
+  "t": "Rombo",
+  "d": "Bolsillo trasero con abertura en forma de rombo"
+ },
+ "backPocketType.hole": {
+  "t": "Con abertura",
+  "d": "Bolsillo trasero curvo con abertura"
+ },
+ "backPocketType.square": {
+  "t": "Cuadrado",
+  "d": "Bolsillo trasero cuadrado"
+ },
+ "backPocketType.standard": {
+  "t": "Estándar",
+  "d": "Bolsillo trasero curvo"
+ },
+ "backPocketVerticalPlacement": {
+  "t": "Posición vertical del bolsillo trasero",
+  "d": "Controla la posición vertical del bolsillo trasero"
+ },
+ "backPocketWidth": {
+  "t": "Ancho del bolsillo trasero",
+  "d": "El ancho del bolsillo trasero"
+ },
+ "backPocketYes": {
+  "t": "Bolsillo trasero",
+  "d": "Se incluye el bolsillo trasero"
+ },
+ "backRaise": {
+  "t": "Subir espalda",
+  "d": "Sube la cintura en la espalda. La cintura no es horizontal: sube hacia atrás. Este ajuste te permite subirla en la espalda si lo necesitas para un buen ajuste."
+ },
+ "backRise": {
+  "t": "Alto de tiro trasero",
+  "d": "Porcentaje en que se sube la cintura en la espalda."
+ },
+ "backScyeDart": {
+  "t": "Pinza de sisa en la espalda",
+  "d": "Cuánto se recoge con una pinza en la parte de atrás de la sisa."
+ },
+ "backVent": {
+  "t": "Abertura de la espalda",
+  "d": "El número de aberturas en la espalda"
+ },
+ "backVentLength": {
+  "t": "Largo de la abertura de la espalda",
+  "d": "El largo de la(s) abertura(s) de la espalda"
+ },
+ "backVentNo": {
+  "t": "Sin abertura en la espalda",
+  "d": "Caminar será todo un reto."
+ },
+ "backVentYes": {
+  "t": "Abertura en la espalda",
+  "d": "Facilita caminar."
+ },
+ "backWidth": {
+  "t": "Ancho de espalda",
+  "d": "El ancho de la parte estrecha de la espalda"
+ },
+ "bandBelowKnee": {
+  "t": "Puño bajo la rodilla",
+  "d": "Controla la distancia del puño a la rodilla"
+ },
+ "bandLength": {
+  "t": "Largo de la banda (amarres cruzados en la espalda)",
+  "d": "Controla el largo de la banda alrededor del pecho en la variante de Bee con amarres cruzados en la espalda"
+ },
+ "bandTieLength": {
+  "t": "Largo del amarre de la banda (pecho)",
+  "d": "Controla el largo de los amarres alrededor del pecho"
+ },
+ "bandTieWidth": {
+  "t": "Ancho del amarre de la banda (pecho)",
+  "d": "Controla el ancho de los amarres alrededor del pecho"
+ },
+ "barrelCuffNarrowButton": {
+  "t": "Botón para ajustar el puño",
+  "d": "Si se incluye un botón para cerrar el puño más estrecho. Solo aplica a puños sencillos."
+ },
+ "barrelCuffNarrowButtonNo": {
+  "t": "Sin botón de ajuste",
+  "d": "Traza un patrón con un solo botón en los puños"
+ },
+ "barrelCuffNarrowButtonYes": {
+  "t": "Con botón de ajuste",
+  "d": "Traza un patrón con un botón extra en los puños para cerrarlos más estrechos"
+ },
+ "bellaGuide": {
+  "t": "Mostrar contorno de Bella",
+  "d": "¿Quieres que el patrón muestre el contorno del bloque Bella en el que se basa Bee?"
+ },
+ "bellaGuideNo": {
+  "t": "No mostrar Bella",
+  "d": "Muestra solo el patrón final de Bee"
+ },
+ "bellaGuideYes": {
+  "t": "Mostrar Bella",
+  "d": "Muestra el contorno del bloque Bella"
+ },
+ "bellaSleeve": {
+  "t": "Manga",
+  "d": "Agrega mangas a la prenda"
+ },
+ "bellyAdjustmentX": {
+  "t": "Ajuste de abdomen X",
+  "d": "Define la posición horizontal del ajuste de abdomen"
+ },
+ "beltLoops": {
+  "t": "Pasadores",
+  "d": "Controla la cantidad de pasadores"
+ },
+ "beltWidth": {
+  "t": "Ancho del cinturón",
+  "d": "Ancho del cinturón"
+ },
+ "bibHeight": {
+  "t": "Alto del peto",
+  "d": "Controla qué tan alto es el peto delantero."
+ },
+ "bibLength": {
+  "t": "Largo del peto",
+  "d": "Controla el largo del peto"
+ },
+ "bibPlacketLayers": {
+  "t": "Capas de la tapeta del peto",
+  "d": "Define cuántas capas de tela lleva la tapeta en la parte superior del peto delantero."
+ },
+ "bibPlacketWidth": {
+  "t": "Ancho de la tapeta del peto",
+  "d": "Controla qué tan ancha es la tapeta en la parte superior del peto delantero."
+ },
+ "bibPocketOnFold": {
+  "t": "Bolsillo del peto al doblez",
+  "d": "Define si el bolsillo del peto se traza para cortar al doblez o como pieza completa."
+ },
+ "bibPocketOnFoldNo": {
+  "t": "Pieza completa",
+  "d": "Traza el bolsillo del peto como pieza completa."
+ },
+ "bibPocketOnFoldYes": {
+  "t": "Al doblez",
+  "d": "Traza el bolsillo del peto para cortar al doblez."
+ },
+ "bibWaistDrop": {
+  "t": "Caída de cintura",
+  "d": "Agrega tela en el centro de la cintura para que la prenda envuelva mejor el abdomen."
+ },
+ "bibWidth": {
+  "t": "Ancho del peto",
+  "d": "Controla el ancho del peto"
+ },
+ "bicepsEase": {
+  "t": "Holgura de bíceps",
+  "d": "La holgura en la parte superior del brazo. Intentamos respetarla, pero ajustar la manga a la sisa tiene prioridad sobre la holgura exacta."
+ },
+ "binding": {
+  "t": "Ribete",
+  "d": "Define el tamaño del ribete de las aberturas del cuello y de las piernas."
+ },
+ "bindingHeight": {
+  "t": "Alto del ribete de punto",
+  "d": "Controla el alto del ribete de punto del cuello y la sisa."
+ },
+ "bindingWidth": {
+  "t": "Ancho del ribete",
+  "d": "Ancho del ribete de tela."
+ },
+ "bodyEase": {
+  "t": "Holgura del cuerpo",
+  "d": "Controla la holgura en el ancho del cuerpo"
+ },
+ "bodyLength": {
+  "t": "Largo del cuerpo",
+  "d": "Controla el largo de la camiseta."
+ },
+ "bottomArmReduction": {
+  "t": "Reducción inferior del brazo",
+  "d": "Cambia qué tan larga es la tela inferior de los brazos frente a la superior. Hace que los brazos se enrosquen más"
+ },
+ "bottomArmReductionPlushy": {
+  "t": "Reducción inferior del brazo (peluche)",
+  "d": "Cambia qué tan larga es la tela inferior de los brazos frente a la superior. Hace que los brazos se enrosquen más"
+ },
+ "bottomCupDepth": {
+  "t": "Altura inferior",
+  "d": "Controla cuánto baja la copa del bikini"
+ },
+ "bottomTopArmRatio": {
+  "t": "Proporción inferior/superior del brazo",
+  "d": "Cambia la proporción entre la tela de la parte superior de los brazos y la de la parte inferior"
+ },
+ "bottomWidthBonus": {
+  "t": "Ancho adicional abajo",
+  "d": "Cuánto espacio queda alrededor de las piernas en la parte de abajo del vestido"
+ },
+ "bowLength": {
+  "t": "Largo del moño",
+  "d": "Largo del moño (ya anudado)"
+ },
+ "bowStyle": {
+  "t": "Estilo del moño",
+  "d": "Estilo del moño"
+ },
+ "bowStyle.butterfly": {
+  "t": "Mariposa",
+  "d": "Usa un moño tipo mariposa"
+ },
+ "bowStyle.diamond": {
+  "t": "Diamante",
+  "d": "Usa un moño en forma de diamante"
+ },
+ "bowStyle.square": {
+  "t": "Cuadrado",
+  "d": "Usa un moño cuadrado"
+ },
+ "bowStyle.widesquare": {
+  "t": "Cuadrado ancho",
+  "d": "Usa un moño cuadrado ancho"
+ },
+ "boxPleat": {
+  "t": "Pliegue encontrado",
+  "d": "Si se incluye o no un pliegue encontrado en la espalda"
+ },
+ "boxPleatFold": {
+  "t": "Doblez del pliegue encontrado",
+  "d": "Cuánto se dobla hacia adentro el pliegue encontrado"
+ },
+ "boxPleatNo": {
+  "t": "Sin pliegue encontrado",
+  "d": "Traza un patrón sin pliegue encontrado"
+ },
+ "boxPleatWidth": {
+  "t": "Ancho del pliegue encontrado",
+  "d": "El ancho total del pliegue encontrado"
+ },
+ "boxPleatYes": {
+  "t": "Con pliegue encontrado",
+  "d": "Traza un patrón con pliegue encontrado"
+ },
+ "bulge": {
+  "t": "Volumen delantero",
+  "d": "Aumenta el ángulo para dar más espacio a la bolsa delantera."
+ },
+ "bulgeFullness": {
+  "t": "Volumen del abultamiento",
+  "d": "Define qué tan redondo es el abultamiento. No tiene efecto si el abultamiento está desactivado."
+ },
+ "bustAlignedButtons": {
+  "t": "Botones alineados con el busto",
+  "d": "Opciones de espaciado de botones para que quede un botón a la altura del busto"
+ },
+ "bustAlignedButtons.disabled": {
+  "t": "Desactivado",
+  "d": "Se usa el mismo espaciado para los botones por encima y por debajo de la línea del busto."
+ },
+ "bustAlignedButtons.even": {
+  "t": "Espaciado uniforme",
+  "d": "El espaciado se calcula para los botones por encima de la línea del busto y se usa para todos los botones."
+ },
+ "bustAlignedButtons.split": {
+  "t": "Espaciado dividido",
+  "d": "Se calculan y usan espaciados distintos para los botones por encima y por debajo de la línea del busto."
+ },
+ "bustDart": {
+  "t": "Pinza de busto (EXPERIMENTAL)",
+  "d": "Traza el patrón con ajuste de busto amplio y pinza de busto. Solo aplica si \"Trazar para alto busto\" está activado.\nEsta opción no garantiza conservar el largo de la sisa ni de la costura del costado. Úsala con cuidado."
+ },
+ "bustDartAngle": {
+  "t": "Ángulo de la pinza de busto",
+  "d": "El ángulo de la pinza de busto"
+ },
+ "bustDartCurve": {
+  "t": "Curva de la pinza de busto",
+  "d": "Controla la curvatura de la pinza de busto"
+ },
+ "bustDartHeight": {
+  "t": "Altura de la pinza de busto",
+  "d": "Dónde va la pinza de busto en la costura del costado. Solo se usa si el programa no encuentra automáticamente una intersección en el costado"
+ },
+ "bustDartLength": {
+  "t": "Largo de la pinza de busto",
+  "d": "Controla el largo de la pinza de busto"
+ },
+ "bustDartMinimumFabric": {
+  "t": "Tela mínima alrededor de la pinza de busto",
+  "d": "El largo mínimo de costura del costado por encima y por debajo de la pinza de busto"
+ },
+ "bustDartNo": {
+  "t": "No",
+  "d": "Sin pinza de busto"
+ },
+ "bustDartOffset": {
+  "t": "Separación de la pinza de busto",
+  "d": "Qué tan cerca del ápice del busto empieza la pinza"
+ },
+ "bustDartYes": {
+  "t": "Sí",
+  "d": "Con pinza de busto"
+ },
+ "bustEase": {
+  "t": "Holgura en el busto",
+  "d": "Holgura en el busto. Solo aplica con el ajuste de busto activado."
+ },
+ "bustPointFocus": {
+  "t": "Enfoque al punto de busto",
+  "d": "Cuánto apuntan las pinzas virtuales de busto al punto de busto"
+ },
+ "bustSpanEase": {
+  "t": "Holgura de separación de busto",
+  "d": "Controla la holgura de separación de busto del bloque Bella en el que se basa Bee"
+ },
+ "buttlift": {
+  "t": "Levantar glúteo",
+  "d": "Controla la forma del refuerzo de la espalda para dar más o menos soporte y levantar el glúteo"
+ },
+ "buttonFreeLength": {
+  "t": "Largo sin botones",
+  "d": "Qué parte inferior del cierre delantero queda sin botones."
+ },
+ "buttonhole": {
+  "t": "Guía de ojal",
+  "d": "Agrega un ojal a la orejera para ayudarte a trazar la variante de orejera con ojal"
+ },
+ "buttonholeNo": {
+  "t": "Sin guía de ojal",
+  "d": "No poner un ojal en la orejera"
+ },
+ "buttonholePlacketFoldWidth": {
+  "t": "Ancho del doblez de la tapeta de ojales",
+  "d": "Ancho del doblez de la tapeta de ojales."
+ },
+ "buttonholePlacketStyle": {
+  "t": "Estilo de la tapeta de ojales",
+  "d": "Estilo de la tapeta de ojales."
+ },
+ "buttonholePlacketStyle.classic": {
+  "t": "Tapeta de ojales clásica",
+  "d": "Una tapeta de ojales clásica con pliegues"
+ },
+ "buttonholePlacketStyle.seamless": {
+  "t": "Tapeta de ojales sin costura",
+  "d": "Una tapeta de ojales sin costura da un aspecto más moderno"
+ },
+ "buttonholePlacketWidth": {
+  "t": "Ancho de la tapeta de ojales",
+  "d": "Ancho de la tapeta de ojales."
+ },
+ "buttonholeYes": {
+  "t": "Con guía de ojal",
+  "d": "Poner un ojal en la orejera"
+ },
+ "buttonLength": {
+  "t": "Largo de abotonadura",
+  "d": "La distancia en la que se reparten los botones"
+ },
+ "buttonPlacketStyle": {
+  "t": "Estilo de la tapeta de botones",
+  "d": "Estilo de la tapeta de botones."
+ },
+ "buttonPlacketStyle.classic": {
+  "t": "Tapeta de botones clásica",
+  "d": "Una tapeta de botones clásica"
+ },
+ "buttonPlacketStyle.seamless": {
+  "t": "Tapeta de botones sin costura",
+  "d": "Una tapeta de botones sin costura da un aspecto más moderno"
+ },
+ "buttonPlacketWidth": {
+  "t": "Ancho de la tapeta de botones",
+  "d": "Ancho de la tapeta de botones."
+ },
+ "buttons": {
+  "t": "Número de botones",
+  "d": "Controla el número de botones"
+ },
+ "buttons.1": {
+  "t": "Un botón",
+  "d": "Traza un patrón con un solo botón"
+ },
+ "buttons.2": {
+  "t": "Dos botones",
+  "d": "Traza un patrón con dos botones"
+ },
+ "buttons.3": {
+  "t": "Tres botones",
+  "d": "Traza un patrón con tres botones"
+ },
+ "buttonSpacingHorizontal": {
+  "t": "Separación horizontal de los botones",
+  "d": "Separación horizontal de los botones; también define el cruce del cierre delantero"
+ },
+ "centerBackDart": {
+  "t": "Pinza del centro de la espalda",
+  "d": "Pinza en el centro de la espalda, a la altura del cuello, para una espalda redondeada"
+ },
+ "centerBackSeam": {
+  "t": "Costura en el centro de la espalda",
+  "d": "Desactívala para una espalda de una sola pieza."
+ },
+ "centerBackSeamNo": {
+  "t": "Espalda de una sola pieza",
+  "d": "Crea un paño de espalda entero."
+ },
+ "centerBackSeamYes": {
+  "t": "Agregar costura en el centro de la espalda",
+  "d": "Costura en el centro del paño de la espalda (por ejemplo, para cremallera)."
+ },
+ "centerFrontHemDrop": {
+  "t": "Caída del ruedo en el centro delantero",
+  "d": "Cuánto se baja el ruedo hacia el centro delantero"
+ },
+ "centerFrontSeam": {
+  "t": "Costura en el centro delantero",
+  "d": "Crea una costura en el centro delantero (por ejemplo, para cremallera)."
+ },
+ "centerFrontSeamNo": {
+  "t": "Sin costura en el centro delantero",
+  "d": "Crea un paño delantero entero."
+ },
+ "centerFrontSeamYes": {
+  "t": "Agregar costura en el centro delantero",
+  "d": "Permite poner una cremallera en el centro delantero."
+ },
+ "centerPleatWidth": {
+  "t": "Ancho del pliegue central",
+  "d": "Cuánto espacio adicional se agrega en el centro de la espalda del forro con un pliegue"
+ },
+ "centerSeamEase": {
+  "t": "Holgura de la costura central",
+  "d": "Controla el largo de la costura central y, por tanto, qué tan bajo queda el tiro de la prenda."
+ },
+ "chestDepth": {
+  "t": "Largo del tirante",
+  "d": "Controla el largo de los tirantes"
+ },
+ "chestEase": {
+  "t": "Holgura de pecho",
+  "d": "Controla la holgura de pecho del bloque Bella en el que se basa Bee"
+ },
+ "chestPocketAngle": {
+  "t": "Ángulo del bolsillo del pecho",
+  "d": "Controla la inclinación del bolsillo del pecho."
+ },
+ "chestPocketDepth": {
+  "t": "Profundidad del bolsillo del pecho",
+  "d": "La profundidad del bolsillo del pecho"
+ },
+ "chestPocketHeight": {
+  "t": "Alto del bolsillo del pecho",
+  "d": "Alto del bolsillo del pecho"
+ },
+ "chestPocketPlacement": {
+  "t": "Ubicación del bolsillo del pecho",
+  "d": "Controla la ubicación del bolsillo del pecho."
+ },
+ "chestPocketWeltSize": {
+  "t": "Tamaño del ribete del bolsillo del pecho",
+  "d": "El tamaño del ribete del bolsillo del pecho"
+ },
+ "chestPocketWidth": {
+  "t": "Ancho del bolsillo del pecho",
+  "d": "Controla el ancho del bolsillo del pecho."
+ },
+ "chestShaping": {
+  "t": "Forma del pecho",
+  "d": "Cuánta forma se da para acomodar la curva del pecho"
+ },
+ "circleRatio": {
+  "t": "Proporción del círculo",
+  "d": "El porcentaje de círculo que quieres para la falda."
+ },
+ "clavi": {
+  "t": "Clavi",
+  "d": "Si se incluyen o no guías para los clavi (franjas decorativas)"
+ },
+ "claviNo": {
+  "t": "Sin clavi",
+  "d": "No incluye clavi en el patrón"
+ },
+ "claviYes": {
+  "t": "Incluir clavi",
+  "d": "Incluye clavi en el patrón"
+ },
+ "clavusLocation": {
+  "t": "Ubicación del clavus",
+  "d": "Controla la ubicación de los clavi"
+ },
+ "clavusWidth": {
+  "t": "Ancho del clavus",
+  "d": "Controla el ancho de los clavi"
+ },
+ "closureCount": {
+  "t": "Número de cierres",
+  "d": "Cuántos botones o broches usar. El último va en la extensión de la pretina"
+ },
+ "collarAngle": {
+  "t": "Ángulo del cuello",
+  "d": "El ángulo de las puntas del cuello."
+ },
+ "collarBandHeight": {
+  "t": "Alto de la banda del cuello",
+  "d": "El alto (o ancho, si prefieres) de la banda del cuello"
+ },
+ "collarBend": {
+  "t": "Curvatura del cuello",
+  "d": "La curvatura del cuello."
+ },
+ "collarEase": {
+  "t": "Holgura del cuello",
+  "d": "La holgura alrededor del cuello"
+ },
+ "collarFlare": {
+  "t": "Vuelo del cuello",
+  "d": "Controla el vuelo del cuello cambiando el largo de caída (entre el cuello y las puntas) del cuello."
+ },
+ "collarGap": {
+  "t": "Separación del cuello",
+  "d": "La separación entre los dos extremos del cuello."
+ },
+ "collarHeight": {
+  "t": "Alto del cuello",
+  "d": "Alto del cuello"
+ },
+ "collarNotchAngle": {
+  "t": "Ángulo de la muesca del cuello",
+  "d": "Ángulo de la muesca del cuello"
+ },
+ "collarNotchDepth": {
+  "t": "Profundidad de la muesca del cuello",
+  "d": "Profundidad de la muesca del cuello"
+ },
+ "collarNotchReturn": {
+  "t": "Retorno de la muesca del cuello",
+  "d": "Cuánto se devuelve el cuello desde la muesca, comparado con la solapa"
+ },
+ "collarRoll": {
+  "t": "Vuelta del cuello",
+  "d": "Controla cuánto se voltea el cuello: cuánto más alto queda el cuello superior que el bajocuello."
+ },
+ "collarSpread": {
+  "t": "Apertura del cuello",
+  "d": "Controla qué tan pegado al cuello queda el cuello de la prenda."
+ },
+ "collarStandBend": {
+  "t": "Curvatura del pie de cuello",
+  "d": "La curvatura del pie de cuello."
+ },
+ "collarStandCurve": {
+  "t": "Curva del pie de cuello",
+  "d": "La curva del pie de cuello."
+ },
+ "collarStandWidth": {
+  "t": "Ancho del pie de cuello",
+  "d": "Ancho del pie de cuello."
+ },
+ "collarWidth": {
+  "t": "Ancho del cuello",
+  "d": "Ancho del cuello en relación con el pie de cuello."
+ },
+ "construction": {
+  "t": "Construcción",
+  "d": "Define el tipo de blusa (camiseta, raglán, sin mangas, etc.)"
+ },
+ "construction.dolman": {
+  "t": "Mangas murciélago",
+  "d": "Mangas estilo murciélago"
+ },
+ "construction.racerback": {
+  "t": "Espalda nadadora",
+  "d": "Blusa sin mangas con espalda nadadora"
+ },
+ "construction.raglan": {
+  "t": "Mangas raglán",
+  "d": "Mangas estilo raglán"
+ },
+ "construction.set-in": {
+  "t": "Mangas montadas",
+  "d": "Mangas estándar de camiseta"
+ },
+ "construction.sleeveless": {
+  "t": "Sin mangas",
+  "d": "Blusa sin mangas"
+ },
+ "contour": {
+  "t": "Contorno",
+  "d": "Controla qué tan marcada es la curva del corte princesa."
+ },
+ "crossBackTies": {
+  "t": "Amarres cruzados en la espalda",
+  "d": "Si quieres usar la variante de Bee con amarres cruzados en la espalda"
+ },
+ "crossBackTiesNo": {
+  "t": "Usar amarres normales",
+  "d": "Genera un patrón con los amarres predeterminados"
+ },
+ "crossBackTiesYes": {
+  "t": "Usar amarres cruzados en la espalda",
+  "d": "Genera un patrón con amarres que se cruzan en la espalda"
+ },
+ "crossSeamCurveAngle": {
+  "t": "Ángulo del tiro",
+  "d": "Controla el ángulo de la costura del tiro"
+ },
+ "crossSeamCurveBend": {
+  "t": "Curvatura del tiro",
+  "d": "Controla la curvatura de la costura del tiro"
+ },
+ "crossSeamCurveStart": {
+  "t": "Inicio de la curva del tiro",
+  "d": "Controla en qué punto de la costura del tiro empieza la curva"
+ },
+ "crossSeamEase": {
+  "t": "Holgura de la costura del tiro",
+  "d": "Holgura agregada a la costura del tiro para mayor comodidad"
+ },
+ "crotchBack": {
+  "t": "Tiro trasero",
+  "d": "Porcentaje del contorno de glúteo que debe ocupar el tiro trasero. Da más o menos espacio entre la costura del costado y la espalda."
+ },
+ "crotchDrop": {
+  "t": "Caída del tiro",
+  "d": "Baja el tiro para un ajuste más holgado"
+ },
+ "crotchEase": {
+  "t": "Holgura del tiro",
+  "d": "Controla la holgura horizontal en la horquilla del tiro."
+ },
+ "crotchFactorBackHor": {
+  "t": "Factor horizontal del tiro trasero",
+  "d": "Sirve para mover horizontalmente la curva del tiro en la espalda"
+ },
+ "crotchFactorBackVer": {
+  "t": "Factor vertical del tiro trasero",
+  "d": "Sirve para mover verticalmente la curva del tiro en la espalda"
+ },
+ "crotchFactorFrontHor": {
+  "t": "Factor horizontal del tiro delantero",
+  "d": "Sirve para mover horizontalmente la curva del tiro en el delantero"
+ },
+ "crotchFactorFrontVer": {
+  "t": "Factor vertical del tiro delantero",
+  "d": "Sirve para mover verticalmente la curva del tiro en el delantero"
+ },
+ "crotchForkBalance": {
+  "t": "Balance de la horquilla del tiro",
+  "d": "Controla qué tan atrás o adelante queda la horquilla del tiro."
+ },
+ "crotchFront": {
+  "t": "Tiro delantero",
+  "d": "Porcentaje del contorno de glúteo que debe ocupar el tiro delantero. Da más o menos espacio entre la costura del costado y el delantero."
+ },
+ "crotchGussetWidth": {
+  "t": "Ancho del refuerzo de entrepierna",
+  "d": "Controla el ancho del refuerzo de entrepierna. Ajústalo para que el delantero y la espalda queden lisos alrededor del tiro y la parte alta de las piernas. Muslos y abdomen más profundos piden un valor mayor; más anchos, uno menor."
+ },
+ "crotchLower": {
+  "t": "Bajar el tiro",
+  "d": "Baja la profundidad del tiro para un ajuste más holgado"
+ },
+ "crotchSeamCurveAngle": {
+  "t": "Ángulo de la entrepierna",
+  "d": "Controla el ángulo de la costura de la entrepierna"
+ },
+ "crotchSeamCurveBend": {
+  "t": "Curvatura de la entrepierna",
+  "d": "Controla la curvatura de la costura de la entrepierna"
+ },
+ "crotchSeamCurveStart": {
+  "t": "Inicio de la curva de la entrepierna",
+  "d": "Controla en qué punto de la costura de la entrepierna empieza la curva"
+ },
+ "cuffButtonRows": {
+  "t": "Filas de botones del puño",
+  "d": "Si se traza una o dos filas de botones en el puño. Solo aplica a puños sencillos."
+ },
+ "cuffDrape": {
+  "t": "Caída sobre el puño",
+  "d": "Cuánto más ancha es la manga que el puño donde se unen."
+ },
+ "cuffEase": {
+  "t": "Amplitud de la manga",
+  "d": "Controla qué tan anchas son las mangas."
+ },
+ "cuffLength": {
+  "t": "Largo del puño",
+  "d": "Controla el largo (o alto, si prefieres) de los puños."
+ },
+ "cuffStyle": {
+  "t": "Estilo de puño",
+  "d": "Estilo del puño de la pierna"
+ },
+ "cuffStyle.angledBarrelCuff": {
+  "t": "Puño sencillo en ángulo",
+  "d": "Un puño sencillo clásico, pero con esquinas en ángulo (biseladas)"
+ },
+ "cuffStyle.angledFrenchCuff": {
+  "t": "Puño doble en ángulo",
+  "d": "Un puño doble (el que lleva mancornas) con esquinas en ángulo (biseladas)"
+ },
+ "cuffStyle.elegant": {
+  "t": "Puño elegante",
+  "d": "Una banda recta con un botón y borde en punta"
+ },
+ "cuffStyle.keystone": {
+  "t": "Puño Keystone",
+  "d": "Una banda levemente curva, más ancha que las otras, con 3 botones en vez de 1. Se basa en la del trazo Keystone en el que se basa este patrón."
+ },
+ "cuffStyle.roundedBarrelCuff": {
+  "t": "Puño sencillo redondeado",
+  "d": "Un puño sencillo clásico, pero con esquinas redondeadas"
+ },
+ "cuffStyle.roundedFrenchCuff": {
+  "t": "Puño doble redondeado",
+  "d": "Un puño doble (el que lleva mancornas) con esquinas redondeadas"
+ },
+ "cuffStyle.straightBarrelCuff": {
+  "t": "Puño sencillo recto",
+  "d": "Un puño sencillo recto clásico"
+ },
+ "cuffStyle.straightFrenchCuff": {
+  "t": "Puño doble recto",
+  "d": "Un puño doble recto (el que lleva mancornas)"
+ },
+ "cuffStyle.traditional": {
+  "t": "Puño tradicional",
+  "d": "Una banda curva con un botón y borde en punta"
+ },
+ "cuffWidth": {
+  "t": "Ancho del puño",
+  "d": "Ancho del puño de la pierna"
+ },
+ "curvatureAdjustment": {
+  "t": "Ajuste de curvatura",
+  "d": "Controla qué tan recta es la costura del costado por encima del ruedo."
+ },
+ "curve": {
+  "t": "Curva",
+  "d": "Controla la curvatura del borde superior del tapabocas"
+ },
+ "curvedDarts": {
+  "t": "Pinzas curvas",
+  "d": "Tipo de pinzas"
+ },
+ "curvedDartsNo": {
+  "t": "Pinzas rectas",
+  "d": "Usa pinzas rectas"
+ },
+ "curvedDartsYes": {
+  "t": "Pinzas curvas",
+  "d": "Usa pinzas curvas"
+ },
+ "cutDepthBack": {
+  "t": "Profundidad del escote de espalda",
+  "d": "Controla la profundidad del escote en la espalda"
+ },
+ "cutDepthFront": {
+  "t": "Profundidad del escote delantero",
+  "d": "Controla la profundidad del escote en el delantero"
+ },
+ "cutRoundnessBack": {
+  "t": "Redondez del escote de espalda",
+  "d": "Controla qué tan 'redondo' es el escote de espalda: en V, redondo o cuadrado"
+ },
+ "cutRoundnessFront": {
+  "t": "Redondez del escote delantero",
+  "d": "Controla qué tan 'redondo' es el escote delantero: en V, redondo o cuadrado"
+ },
+ "cyclingchamois": {
+  "t": "Badana de ciclismo",
+  "d": "Permite agregar una badana. Fija algunos porcentajes y activa ciertas funciones automáticamente"
+ },
+ "cyclingchamoisNo": {
+  "t": "Sin badana de ciclismo",
+  "d": "Todos los ajustes se pueden definir por separado"
+ },
+ "cyclingchamoisYes": {
+  "t": "Agregar badana de ciclismo",
+  "d": "Se agregó soporte para badana"
+ },
+ "dart": {
+  "t": "Permitir pinza de busto",
+  "d": "Permite crear una pinza de busto si hace falta"
+ },
+ "dartLegsTruing": {
+  "t": "Igualar lados de la pinza",
+  "d": "Ajusta la costura del costado para que los dos lados de la pinza de busto tengan el mismo largo."
+ },
+ "dartLegsTruingNo": {
+  "t": "No",
+  "d": "No igualar el largo de los lados de la pinza"
+ },
+ "dartLegsTruingYes": {
+  "t": "Sí",
+  "d": "Igualar el largo de los lados de la pinza"
+ },
+ "dartNo": {
+  "t": "Desactivada",
+  "d": "No crear pinza"
+ },
+ "dartPosition": {
+  "t": "Posición de la pinza",
+  "d": "Controla si el corte sale del hombro o de la sisa"
+ },
+ "dartPosition.armhole": {
+  "t": "Pinza en la sisa",
+  "d": "Lleva el corte princesa a la sisa"
+ },
+ "dartPosition.shoulder": {
+  "t": "Pinza en el hombro",
+  "d": "Lleva el corte princesa al hombro"
+ },
+ "dartToSideSeamFactor": {
+  "t": "Reparto entre pinzas y costado",
+  "d": "Porcentaje de la diferencia entre cadera y cintura que se toma en las pinzas frente a la costura del costado."
+ },
+ "dartYes": {
+  "t": "Automática",
+  "d": "Crea una pinza para bustos grandes"
+ },
+ "dolmanSleeveLength": {
+  "t": "Largo de la manga (murciélago)",
+  "d": "El largo de la manga como porcentaje de la distancia del hombro a la muñeca"
+ },
+ "draftForHighBust": {
+  "t": "Ajuste de busto",
+  "d": "Si el patrón se traza con un ajuste básico de busto amplio (FBA). Da una prenda más ajustada para personas con busto."
+ },
+ "draftForHighBustNo": {
+  "t": "Trazar sin ajuste de busto",
+  "d": "Traza el patrón solo con la medida del pecho."
+ },
+ "draftForHighBustYes": {
+  "t": "Trazar con ajuste de busto",
+  "d": "Recomendado para la mayoría de personas con busto. Solo tiene efecto si están las medidas opcionales de busto."
+ },
+ "drapeAngle": {
+  "t": "Ángulo del drapeado",
+  "d": "Controla la cantidad de drapeado"
+ },
+ "duoBandTieColours": {
+  "t": "Amarres de la banda en dos colores",
+  "d": "Activa esta opción para generar un patrón de banda con amarres de dos colores en vez de uno"
+ },
+ "duoBandTieColoursNo": {
+  "t": "Amarres de la banda en un color",
+  "d": "Usa un solo color para los amarres de la banda"
+ },
+ "duoBandTieColoursYes": {
+  "t": "Amarres de la banda en dos colores",
+  "d": "Usa dos colores para los amarres de la banda"
+ },
+ "duoNeckTieColours": {
+  "t": "Amarres del cuello en dos colores",
+  "d": "Activa esta opción para generar un patrón con amarres del cuello de dos colores en vez de uno"
+ },
+ "duoNeckTieColoursNo": {
+  "t": "Amarres del cuello en un color",
+  "d": "Usa un solo color para los amarres del cuello"
+ },
+ "duoNeckTieColoursYes": {
+  "t": "Amarres del cuello en dos colores",
+  "d": "Usa dos colores para los amarres del cuello"
+ },
+ "earLength": {
+  "t": "Largo de la orejera",
+  "d": "Controla el largo de las orejeras sin afectar las piezas de la copa"
+ },
+ "earWidth": {
+  "t": "Ancho de la orejera",
+  "d": "Controla el ancho de las orejeras"
+ },
+ "ease": {
+  "t": "Holgura",
+  "d": "Controla la holgura. Como los leggings se hacen normalmente en tela con elasticidad, la holgura es negativa: la tela se estira alrededor del cuerpo."
+ },
+ "edge": {
+  "t": "Estrechamiento",
+  "d": "Controla cuánto se estrecha hacia adentro la boca del bolsillo"
+ },
+ "elasticatedCuff": {
+  "t": "Puño con elástico",
+  "d": "Si quieres un puño con elástico en las piernas o prefieres un acabado clásico con ruedo"
+ },
+ "elasticatedCuffNo": {
+  "t": "Sin puños con elástico",
+  "d": "Traza un patrón sin puños con elástico"
+ },
+ "elasticatedCuffYes": {
+  "t": "Con puños con elástico",
+  "d": "Traza un patrón con puños con elástico"
+ },
+ "elasticHeight": {
+  "t": "Ancho del elástico",
+  "d": "Ancho del elástico usado en la pretina"
+ },
+ "elasticOnlyOnBack": {
+  "t": "Elástico solo en la espalda",
+  "d": "Deja el delantero sin elástico y usa elástico solo en la espalda"
+ },
+ "elasticStretch": {
+  "t": "Estiramiento del elástico",
+  "d": "Ajusta cuánto se estiran los elásticos con respecto a la tela"
+ },
+ "elasticWidth": {
+  "t": "Ancho del elástico",
+  "d": "El ancho del elástico que usas para la banda bajo el busto"
+ },
+ "endStyle": {
+  "t": "Estilo de las puntas",
+  "d": "Estilo de las puntas del moño"
+ },
+ "endStyle.pointed": {
+  "t": "En punta",
+  "d": "Usa puntas en pico en el moño"
+ },
+ "endStyle.rounded": {
+  "t": "Redondeadas",
+  "d": "Usa puntas redondeadas en el moño"
+ },
+ "endStyle.straight": {
+  "t": "Rectas",
+  "d": "Usa puntas rectas en el moño"
+ },
+ "extraBustEase": {
+  "t": "Holgura adicional de busto",
+  "d": "Holgura adicional que se tiene en cuenta al trazar el ajuste de busto. Se suma a la holgura del pecho y, si es negativa, comprime más el busto."
+ },
+ "extraSeatEase": {
+  "t": "Holgura adicional en el glúteo",
+  "d": "Holgura que se suma a la medida del glúteo según la elasticidad de la tela y el tipo de cierre."
+ },
+ "extraTopButton": {
+  "t": "Botón superior extra",
+  "d": "Si se incluye o no un botón extra entre el botón del cuello y el primer botón del cierre delantero."
+ },
+ "extraTopButtonNo": {
+  "t": "Sin botón superior extra",
+  "d": "Traza un patrón sin botón superior extra"
+ },
+ "extraTopButtonYes": {
+  "t": "Con botón superior extra",
+  "d": "Traza un patrón con botón superior extra"
+ },
+ "extraWaistEase": {
+  "t": "Holgura adicional en la cintura",
+  "d": "Holgura que se suma a la línea de cintura"
+ },
+ "fabricBinding": {
+  "t": "Ribete de tela",
+  "d": "Usa un ribete de tela para asegurar y terminar los pliegues."
+ },
+ "fabricStretch": {
+  "t": "Elasticidad de la tela",
+  "d": "Cuánto se puede estirar la tela a lo ancho; se usa para calcular la holgura"
+ },
+ "fabricWaistband": {
+  "t": "Pretina de tela",
+  "d": "Construye una pretina de tela en vez de usar una cinta."
+ },
+ "faceType": {
+  "t": "Tipo de cara",
+  "d": "Cambia entre distintas formas de armar la cara"
+ },
+ "faceType.hairline": {
+  "t": "Nacimiento del pelo",
+  "d": "Traza una cara con piezas separadas para pelo de piel sintética"
+ },
+ "faceType.mirrored": {
+  "t": "En espejo",
+  "d": "Traza una cara simétrica en una sola pieza"
+ },
+ "faceType.snout": {
+  "t": "Hocico",
+  "d": "Traza una cara con hocico saliente para personajes animales"
+ },
+ "faceType.split": {
+  "t": "Dividida",
+  "d": "Traza una cara con una costura curva por el centro"
+ },
+ "ffsa": {
+  "t": "Margen de costura francesa plana",
+  "d": "El margen de costura de las costuras francesas planas, como proporción del margen de costura normal"
+ },
+ "fitGuides": {
+  "t": "Mostrar guías de medidas",
+  "d": "Muestra guías para las medidas horizontales"
+ },
+ "fitKnee": {
+  "t": "Ajustar a la rodilla",
+  "d": "Ajusta las piernas según el contorno de rodilla y no según el contorno de glúteo"
+ },
+ "fitKneeNo": {
+  "t": "No ajustar a la rodilla",
+  "d": "Ignora las medidas de rodilla y traza un patrón que se angosta desde el muslo hasta el tobillo"
+ },
+ "fitKneeYes": {
+  "t": "Ajustar a la rodilla",
+  "d": "Usa la medida de rodilla para trazar un patrón que se angosta desde el muslo hasta la rodilla y luego sigue recto por debajo de ella."
+ },
+ "fitLegs": {
+  "t": "Ajuste de las piernas",
+  "d": "Ajusta las piernas de holgadas a ceñidas"
+ },
+ "fitWaist": {
+  "t": "Ajustar la cintura",
+  "d": "Si se ajusta o no la cintura."
+ },
+ "fitWaist.dart": {
+  "t": "Pinzas",
+  "d": "Ajusta la cintura con pinzas"
+ },
+ "fitWaist.off": {
+  "t": "Desactivado",
+  "d": "No ajustar la cintura"
+ },
+ "fitWaist.side": {
+  "t": "Costura del costado",
+  "d": "Ajusta la cintura con las costuras del costado"
+ },
+ "fitWaistDartPct": {
+  "t": "Porcentaje de ajuste de cintura con pinza",
+  "d": "Qué parte de la cintura se ajusta con la pinza"
+ },
+ "fitWaistNo": {
+  "t": "No ajustar la cintura",
+  "d": "Traza un patrón que pasa suavemente del pecho a la cadera, sin tener en cuenta la medida de cintura"
+ },
+ "fitWaistYes": {
+  "t": "Ajustar la cintura",
+  "d": "Traza un patrón ajustado en pecho, cintura y cadera (poco común en una camiseta)"
+ },
+ "fixedsidepanel": {
+  "t": "Paño lateral de ancho fijo",
+  "d": "Paño lateral de ancho fijo o con forma"
+ },
+ "fixedsidepanelNo": {
+  "t": "Paño lateral con forma",
+  "d": "Crea un paño lateral con forma, como porcentaje del contorno de la pierna"
+ },
+ "fixedsidepanelYes": {
+  "t": "Paño lateral fijo",
+  "d": "Crea un paño lateral de ancho fijo"
+ },
+ "flare": {
+  "t": "Vuelo",
+  "d": "Cuánta tela lleva el ruedo del diseño. Solo aplica cuando el diseño pasa de la cintura."
+ },
+ "flipBack": {
+  "t": "Voltear la espalda",
+  "d": "Define si la espalda se dibuja al revés"
+ },
+ "flipBackNo": {
+  "t": "Dejar al revés",
+  "d": "Deja la espalda en su orientación original, lo que puede ayudar en la vista del inspector de patrones"
+ },
+ "flipBackYes": {
+  "t": "Voltear al derecho",
+  "d": "Voltea la espalda, que se construye al revés, para dejarla al derecho"
+ },
+ "flyCurve": {
+  "t": "Curva de la bragueta",
+  "d": "Controla la curva del pespunte en J de la bragueta"
+ },
+ "flyLength": {
+  "t": "Largo de la bragueta",
+  "d": "Controla el largo de la bragueta"
+ },
+ "flyWidth": {
+  "t": "Ancho de la bragueta",
+  "d": "Controla qué tan separado está el pespunte en J del borde de la bragueta"
+ },
+ "footUpperSize": {
+  "t": "Tamaño del pie antropomorfo",
+  "d": "Tamaño del pie en las piernas antropomorfas"
+ },
+ "forceWidth": {
+  "t": "Forzar ancho",
+  "d": "Aplica el ancho sin tener en cuenta las restricciones"
+ },
+ "frontArmholeCurvature": {
+  "t": "Curvatura de la sisa delantera",
+  "d": "Controla qué tan honda es la curva de la sisa en la parte baja del delantero"
+ },
+ "frontArmholeDeeper": {
+  "t": "Profundidad extra de sisa delantera",
+  "d": "Cuánto más profunda quieres la sisa delantera que la de la espalda."
+ },
+ "frontArmholeOpening": {
+  "t": "Abertura de sisa delantera",
+  "d": "Qué tan ancha es la sisa en el delantero"
+ },
+ "frontArmholePitchDepth": {
+  "t": "Profundidad del punto de sisa delantera (Bella)",
+  "d": "Controla la profundidad del punto de sisa delantera del bloque Bella en el que se basa Bee"
+ },
+ "frontbulge": {
+  "t": "Abultamiento delantero",
+  "d": "Agrega un abultamiento en el delantero"
+ },
+ "frontbulgeNo": {
+  "t": "Sin abultamiento delantero",
+  "d": "Costura sencilla en el delantero"
+ },
+ "frontbulgesize": {
+  "t": "Tamaño del abultamiento delantero",
+  "d": "El tamaño del abultamiento delantero. Es un porcentaje de la costura de tiro delantera. (Con poco basta; se necesita menos de lo que parece)"
+ },
+ "frontbulgeYes": {
+  "t": "Agregar abultamiento delantero",
+  "d": "Agrega un abultamiento en el delantero"
+ },
+ "frontCoverage": {
+  "t": "Cobertura delantera",
+  "d": "Ajusta el ángulo de corte de la parte cruzada. Un valor más bajo deja más piel al descubierto en el delantero."
+ },
+ "frontCurve": {
+  "t": "Curva delantera",
+  "d": "Controla la curvatura del delantero de la copa del bikini"
+ },
+ "frontCutawayAngle": {
+  "t": "Ángulo del corte delantero",
+  "d": "El ángulo con que el delantero se recorta hacia el ruedo"
+ },
+ "frontCutawayEnd": {
+  "t": "Fin del corte delantero",
+  "d": "Si lo subes, el corte delantero queda más cerca del centro delantero"
+ },
+ "frontCutawayStart": {
+  "t": "Inicio del corte delantero",
+  "d": "El punto donde el delantero empieza a abrirse hacia el ruedo"
+ },
+ "frontDartDepthFactor": {
+  "t": "Factor de largo de la pinza delantera",
+  "d": "Cuánto baja la pinza delantera desde la pretina. Es un factor de la medida de cintura natural a glúteo."
+ },
+ "frontDartLength": {
+  "t": "Largo de la pinza delantera",
+  "d": "Largo de las pinzas del delantero"
+ },
+ "frontDartPlacement": {
+  "t": "Ubicación de la pinza delantera",
+  "d": "Ubicación de las pinzas delanteras"
+ },
+ "frontDarts": {
+  "t": "Pinzas delanteras",
+  "d": "Si se incluyen pinzas delanteras o no"
+ },
+ "frontDartsNo": {
+  "t": "Sin pinzas delanteras",
+  "d": "No incluir pinzas delanteras"
+ },
+ "frontDartsYes": {
+  "t": "Con pinzas delanteras",
+  "d": "Incluir pinzas delanteras"
+ },
+ "frontDip": {
+  "t": "Curva de la cintura delantera",
+  "d": "Controla cuánto se curva la cintura delantera (deja ver más o menos piel)"
+ },
+ "frontDipShape": {
+  "t": "Forma de la curva de la cintura delantera",
+  "d": "Controla la forma de la curva de la cintura delantera. Casi no tiene efecto si esa curva es cero."
+ },
+ "frontDrop": {
+  "t": "Caída del delantero",
+  "d": "Cuánto bajan los paños delanteros desde la cadera hacia el centro delantero."
+ },
+ "frontEase": {
+  "t": "Holgura delantera",
+  "d": "Elige un valor más bajo para aumentar la elasticidad a lo largo de las costuras diagonales, girando el lado más corto hacia arriba. Esto evita que se abra."
+ },
+ "frontExposure": {
+  "t": "Cobertura delantera",
+  "d": "Controla cuánta piel queda descubierta en el delantero"
+ },
+ "frontgussetlength": {
+  "t": "Largo del refuerzo delantero",
+  "d": "Define hasta dónde llega el refuerzo en el delantero. Es un porcentaje de la costura de tiro delantera."
+ },
+ "frontInset": {
+  "t": "Entrada de la sisa en el delantero",
+  "d": "Cuánto se recorta hacia adentro la sisa en el delantero"
+ },
+ "frontNeckOpening": {
+  "t": "Forma del escote delantero",
+  "d": "Cambia la forma del escote delantero"
+ },
+ "frontOnFold": {
+  "t": "Delantero al doblez",
+  "d": "Actívala para hacer el delantero en una sola pieza, o desactívala para hacerlo en dos piezas simétricas unidas por una costura. Se recomienda desactivarla si pones cremallera delantera y activarla en los demás casos."
+ },
+ "frontOnFoldNo": {
+  "t": "Cortar por separado",
+  "d": "Corta dos piezas de delantero simétricas por separado"
+ },
+ "frontOnFoldYes": {
+  "t": "Cortar al doblez",
+  "d": "Corta el delantero en una sola pieza, al doblez"
+ },
+ "frontOverlap": {
+  "t": "Cruce delantero",
+  "d": "Controla cuánto se cruzan el delantero derecho y el izquierdo en el centro delantero."
+ },
+ "frontPanelPercentage": {
+  "t": "Ancho de la boca del bolsillo",
+  "d": "Qué tan ancha se traza la boca del bolsillo delantero"
+ },
+ "frontPleat": {
+  "t": "Pliegue delantero",
+  "d": "Si se genera un pliegue en el paño delantero."
+ },
+ "frontPleatDisplayLength": {
+  "t": "Largo de la vista previa del pliegue delantero",
+  "d": "Hasta dónde se dibujan las líneas de vista previa del pliegue. No cambia la forma en absoluto."
+ },
+ "frontPleatNo": {
+  "t": "No",
+  "d": "No generar un pliegue en el paño delantero."
+ },
+ "frontPleatPosition": {
+  "t": "Posición del pliegue delantero",
+  "d": "Dónde se genera el pliegue en el paño delantero."
+ },
+ "frontPleatWidth": {
+  "t": "Ancho del pliegue delantero",
+  "d": "Qué tan grande es el pliegue en el paño delantero."
+ },
+ "frontPleatYes": {
+  "t": "Sí",
+  "d": "Generar un pliegue en el paño delantero."
+ },
+ "frontPocket": {
+  "t": "Bolsillo delantero",
+  "d": "Actívala para crear un bolsillo delantero"
+ },
+ "frontPocketCargo": {
+  "t": "Bolsillo delantero cargo",
+  "d": "Agrega espacio extra"
+ },
+ "frontPocketCargoNo": {
+  "t": "Bolsillo de parche normal",
+  "d": "Sin tela extra"
+ },
+ "frontPocketCargoWidth": {
+  "t": "Ancho cargo del bolsillo delantero",
+  "d": "Ajusta el ancho de la tira de tela extra"
+ },
+ "frontPocketCargoYes": {
+  "t": "Bolsillo delantero cargo",
+  "d": "Agrega una tira de tela para dar profundidad al bolsillo delantero"
+ },
+ "frontPocketDepth": {
+  "t": "Profundidad del bolsillo delantero",
+  "d": "Controla la profundidad de la bolsa del bolsillo delantero"
+ },
+ "frontPocketFacing": {
+  "t": "Vista del bolsillo delantero",
+  "d": "Controla hasta dónde llega la vista dentro de la bolsa del bolsillo"
+ },
+ "frontPocketFlapSize": {
+  "t": "Tamaño de la solapa del bolsillo delantero",
+  "d": "Controla el tamaño de la solapa del bolsillo delantero"
+ },
+ "frontPocketInside": {
+  "t": "Bolsillo delantero por dentro",
+  "d": "Invierte el bolsillo delantero"
+ },
+ "frontPocketInsideNo": {
+  "t": "Bolsillo de parche normal",
+  "d": "El bolsillo va por fuera"
+ },
+ "frontPocketInsideYes": {
+  "t": "Pasar el bolsillo por dentro",
+  "d": "El bolsillo de parche pasa a ser un bolsillo interno"
+ },
+ "frontPocketNo": {
+  "t": "Sin bolsillo delantero",
+  "d": "No poner bolsillo delantero en la costura del paño"
+ },
+ "frontPocketPlacement": {
+  "t": "Ubicación del bolsillo delantero",
+  "d": "Ubicación del bolsillo delantero"
+ },
+ "frontPocketRadius": {
+  "t": "Radio del bolsillo delantero",
+  "d": "El radio con que se redondea el bolsillo delantero"
+ },
+ "frontPockets": {
+  "t": "Bolsillos delanteros",
+  "d": "Si se agregan o no bolsillos delanteros en la costura del costado"
+ },
+ "frontPocketSlantBend": {
+  "t": "Curva de la boca del bolsillo delantero",
+  "d": "Controla el radio con que la boca del bolsillo se redondea hacia la costura de costado"
+ },
+ "frontPocketSlantDepth": {
+  "t": "Profundidad de la boca del bolsillo delantero",
+  "d": "Controla la profundidad de la boca inclinada del bolsillo (delantero)"
+ },
+ "frontPocketSlantRound": {
+  "t": "Redondeo de la boca del bolsillo delantero",
+  "d": "Controla a qué distancia del final de la boca empieza a redondearse hacia la costura de costado"
+ },
+ "frontPocketSlantWidth": {
+  "t": "Ancho de la boca del bolsillo delantero",
+  "d": "Controla el ancho de la boca inclinada del bolsillo (delantero)"
+ },
+ "frontPocketsNo": {
+  "t": "Sin bolsillos delanteros",
+  "d": "Traza un patrón sin bolsillos delanteros"
+ },
+ "frontPocketStyle": {
+  "t": "Estilo del bolsillo delantero",
+  "d": "Bolsillo de ribete o bolsillo escondido en la pretina."
+ },
+ "frontPocketStyle.waistband": {
+  "t": "Bolsillo delantero en la pretina",
+  "d": "El bolsillo delantero quedará escondido en la costura de la pretina."
+ },
+ "frontPocketStyle.welt": {
+  "t": "Bolsillo delantero de ribete",
+  "d": "El bolsillo delantero será de ribete, inclinado y oculto por el cruce."
+ },
+ "frontPocketsYes": {
+  "t": "Con bolsillos delanteros",
+  "d": "Traza un patrón con bolsillos delanteros"
+ },
+ "frontPocketType": {
+  "t": "Tipo de bolsillo delantero",
+  "d": "El tipo de bolsillo delantero"
+ },
+ "frontPocketType.diamond": {
+  "t": "Rombo",
+  "d": "Bolsillo delantero con abertura en forma de rombo"
+ },
+ "frontPocketType.hole": {
+  "t": "Con abertura",
+  "d": "Bolsillo delantero curvo con abertura"
+ },
+ "frontPocketType.square": {
+  "t": "Cuadrado",
+  "d": "Bolsillo delantero cuadrado"
+ },
+ "frontPocketType.standard": {
+  "t": "Estándar",
+  "d": "Bolsillo delantero curvo"
+ },
+ "frontPocketWidth": {
+  "t": "Ancho del bolsillo delantero",
+  "d": "Controla el ancho de la bolsa del bolsillo delantero"
+ },
+ "frontPocketYes": {
+  "t": "Crear bolsillo delantero",
+  "d": "Crea un bolsillo delantero en la costura del paño"
+ },
+ "frontReduction": {
+  "t": "Angostamiento delantero",
+  "d": "Controla cuánto más angosto es el delantero que la espalda"
+ },
+ "frontRise": {
+  "t": "Subida del delantero",
+  "d": "Subida de los paños delanteros en el centro delantero, entre los senos. Los valores negativos los bajan."
+ },
+ "frontScyeDart": {
+  "t": "Pinza de sisa delantera",
+  "d": "Controla la pinza en la parte delantera de la sisa. Ayuda a evitar que la sisa se abra."
+ },
+ "frontShoulderWidth": {
+  "t": "Ancho de hombro delantero (Bella)",
+  "d": "Controla el ancho de hombro delantero del bloque Bella en el que se basa Bee"
+ },
+ "frontStyle": {
+  "t": "Estilo de la abertura del cuello",
+  "d": "Estilo de la abertura del cuello"
+ },
+ "frontStyle.classic": {
+  "t": "Clásico",
+  "d": "Chaleco con abertura del cuello clásica en V"
+ },
+ "frontStyle.rounded": {
+  "t": "Redondeado",
+  "d": "Chaleco con abertura del cuello en V redondeada"
+ },
+ "frontWeltPockets": {
+  "t": "Bolsillos de ribete delanteros",
+  "d": "Define si el patrón lleva bolsillos de ribete diagonales en el delantero"
+ },
+ "frontWeltPocketsNo": {
+  "t": "No",
+  "d": "Trazar sin bolsillos"
+ },
+ "frontWeltPocketsYes": {
+  "t": "Sí",
+  "d": "Trazar con bolsillos"
+ },
+ "fullBustAdjustment": {
+  "t": "Ajuste de busto amplio",
+  "d": "Intenta ajustar la chaqueta para que siente mejor en un busto amplio."
+ },
+ "fullBustAdjustmentNo": {
+  "t": "Sin ajuste de busto amplio",
+  "d": "No ajustar la chaqueta para un busto amplio."
+ },
+ "fullBustAdjustmentYes": {
+  "t": "Ajuste de busto amplio",
+  "d": "Ajustar la chaqueta para que siente mejor en un busto amplio."
+ },
+ "fullBustEase": {
+  "t": "Holgura en el busto",
+  "d": "Te permite controlar por separado la holgura del ajuste de busto sin afectar la sisa"
+ },
+ "fullChestEaseReduction": {
+  "t": "Reducción de pecho completo (Bella)",
+  "d": "Controla la reducción de pecho completo del bloque Bella en el que se basa Bee"
+ },
+ "fullness": {
+  "t": "Amplitud de las piernas",
+  "d": "Influye en la holgura de las piernas para un estilo más suelto"
+ },
+ "fullSa": {
+  "t": "Margen de costura completo",
+  "d": "Define cómo se genera el margen de costura"
+ },
+ "fullSaNo": {
+  "t": "Predeterminado",
+  "d": "Sin margen de costura en las sisas ni en la abertura del cuello"
+ },
+ "fullSaYes": {
+  "t": "Método burrito",
+  "d": "Margen de costura en todo el contorno de la pieza"
+ },
+ "gathering": {
+  "t": "Frunces",
+  "d": "El porcentaje en que el borde superior de la falda es más largo que el borde inferior de la pretina."
+ },
+ "gores": {
+  "t": "Número de nesgas",
+  "d": "El número de nesgas con que se arma la copa"
+ },
+ "grainlinePosition": {
+  "t": "Posición del hilo de la tela",
+  "d": "Controla la posición horizontal de la pierna respecto al glúteo"
+ },
+ "gussetDepth": {
+  "t": "Profundidad del refuerzo",
+  "d": "Hasta dónde baja el refuerzo por la pierna"
+ },
+ "gussetExtraSpace": {
+  "t": "Espacio extra del refuerzo",
+  "d": "Agrega espacio extra entre el delantero y la espalda en el refuerzo"
+ },
+ "gussetLength": {
+  "t": "Largo del refuerzo",
+  "d": "Controla el largo del refuerzo"
+ },
+ "gussetPosition": {
+  "t": "Posición del refuerzo",
+  "d": "Te permite mover el refuerzo más hacia adelante o hacia atrás. Se ignora si el abultamiento está activo"
+ },
+ "gussetSize": {
+  "t": "Tamaño del refuerzo",
+  "d": "Controla el tamaño del refuerzo"
+ },
+ "gussetwidth": {
+  "t": "Ancho del refuerzo",
+  "d": "Ancho del refuerzo. Es un porcentaje de la costura de tiro delantera."
+ },
+ "gussetWidth": {
+  "t": "Ancho del refuerzo",
+  "d": "Controla el ancho del refuerzo"
+ },
+ "gussetWidthBack": {
+  "t": "Ancho del refuerzo atrás",
+  "d": "Hasta dónde sube el refuerzo por la costura de la espalda"
+ },
+ "gussetWidthFront": {
+  "t": "Ancho del refuerzo adelante",
+  "d": "Hasta dónde sube el refuerzo por la costura delantera"
+ },
+ "hammerLoop": {
+  "t": "Presilla para martillo",
+  "d": "Activa o desactiva una presilla para martillo debajo del bolsillo trasero izquierdo."
+ },
+ "hammerLoopCornerX": {
+  "t": "Posición horizontal de la esquina de la presilla para martillo",
+  "d": "Controla hacia dónde se curva la presilla para martillo. Se usa para calcular su largo."
+ },
+ "hammerLoopCornerY": {
+  "t": "Posición vertical de la esquina de la presilla para martillo",
+  "d": "Controla hacia dónde se curva la presilla para martillo. Se usa para calcular su largo."
+ },
+ "hammerLoopCurve": {
+  "t": "Curva de la presilla para martillo",
+  "d": "Controla qué tan curva es la presilla para martillo. Se usa para calcular su largo."
+ },
+ "hammerLoopFirstFold": {
+  "t": "Primer doblez de la presilla para martillo",
+  "d": "Controla qué tan ancho es el primer doblez de la presilla para martillo."
+ },
+ "hammerLoopOutseam": {
+  "t": "Presilla para martillo en la costura del costado",
+  "d": "Controla qué tan abajo en la costura del costado se inserta la presilla para martillo. Se usa para calcular su largo."
+ },
+ "hammerLoopSecondFold": {
+  "t": "Segundo doblez de la presilla para martillo",
+  "d": "Controla qué tan ancho es el segundo doblez de la presilla para martillo."
+ },
+ "hammerLoopWidth": {
+  "t": "Ancho de la presilla para martillo",
+  "d": "Qué tan ancha es la presilla para martillo."
+ },
+ "handleWidth": {
+  "t": "Ancho del asa",
+  "d": "Controla el ancho del asa"
+ },
+ "headEase": {
+  "t": "Holgura de la cabeza",
+  "d": "La holgura alrededor de la cabeza"
+ },
+ "headRatio": {
+  "t": "Proporción de la cabeza",
+  "d": "Controla el tamaño de la abertura para la cabeza"
+ },
+ "headScale": {
+  "t": "Escala de la cabeza",
+  "d": "Cambia la escala de la cabeza"
+ },
+ "headSize": {
+  "t": "Contorno de cabeza",
+  "d": "El contorno de cabeza que debe admitir el babero"
+ },
+ "heelEase": {
+  "t": "Holgura de talón",
+  "d": "Holgura en el talón (al meter el pie en la pierna)"
+ },
+ "height": {
+  "t": "Alto",
+  "d": "Controla el alto del tapabocas"
+ },
+ "helpText": {
+  "t": "Mostrar texto de ayuda",
+  "d": "Agrega letras y notas a las curvas que se unen"
+ },
+ "hem": {
+  "t": "Ruedo",
+  "d": "Define el tamaño del ruedo de las mangas."
+ },
+ "hemAllowance": {
+  "t": "Margen del ruedo",
+  "d": "Define el ancho de los ruedos alrededor de los petos delantero y de espalda y de los tirantes, como porcentaje del margen de costura."
+ },
+ "hemBonus": {
+  "t": "Ajuste del ruedo",
+  "d": "Reduce el contorno de la falda en el ruedo. Porcentaje de la medida de glúteo."
+ },
+ "hemCurve": {
+  "t": "Curva del ruedo",
+  "d": "La altura de la curva en un ruedo curvo."
+ },
+ "hemEase": {
+  "t": "Holgura en el ruedo",
+  "d": "La holgura en el ruedo."
+ },
+ "hemExtraSeamAllowance": {
+  "t": "Margen del ruedo",
+  "d": "Cuánto espacio se deja abajo en las piernas para el ruedo, como porcentaje del margen de costura del resto"
+ },
+ "hemLength": {
+  "t": "Largo del ruedo",
+  "d": "Largo/ancho del ruedo"
+ },
+ "hemNo": {
+  "t": "Sin ruedo",
+  "d": "No agrega ruedo en la cintura"
+ },
+ "hemRadius": {
+  "t": "Radio del ruedo",
+  "d": "Cuánto se redondea el ruedo"
+ },
+ "hemRatio": {
+  "t": "Proporción del ruedo",
+  "d": "Cuánto vuelo tiene el ruedo, comparado con la misma altura en un Titan básico. Es muy aproximado. El vuelo no pasa de 90 grados en total."
+ },
+ "hemSize": {
+  "t": "Tamaño del ruedo",
+  "d": "Tamaño del ruedo, como porcentaje de la distancia entre el escote y la cintura"
+ },
+ "hemStyle": {
+  "t": "Estilo de ruedo",
+  "d": "El estilo del ruedo de la camisa."
+ },
+ "hemStyle.baseball": {
+  "t": "Ruedo béisbol",
+  "d": "Traza el llamado ruedo béisbol, que sube en curva hacia los costados"
+ },
+ "hemStyle.classic": {
+  "t": "clásico",
+  "d": "Chaleco con ruedo clásico en punta"
+ },
+ "hemStyle.rounded": {
+  "t": "Redondeado",
+  "d": "Chaleco con ruedo redondeado"
+ },
+ "hemStyle.slashed": {
+  "t": "Ruedo con aberturas",
+  "d": "Traza el llamado ruedo con aberturas, casi recto pero que sube bruscamente en los costados"
+ },
+ "hemStyle.square": {
+  "t": "Recto",
+  "d": "Chaleco con ruedo recto"
+ },
+ "hemStyle.straight": {
+  "t": "Ruedo recto",
+  "d": "Traza un ruedo recto"
+ },
+ "hemType": {
+  "t": "Tipo de ruedo",
+  "d": "El tipo de ruedo"
+ },
+ "hemType.hem": {
+  "t": "Ruedo tradicional",
+  "d": "Ruedo doblado hacia adentro"
+ },
+ "hemType.ribknit": {
+  "t": "Ruedo en rib",
+  "d": "El ruedo se reemplaza por rib"
+ },
+ "hemWidth": {
+  "t": "Ancho del ruedo",
+  "d": "Ancho del ruedo"
+ },
+ "hemYes": {
+  "t": "Agregar ruedo",
+  "d": "Agrega un ruedo en la cintura"
+ },
+ "highBustWidth": {
+  "t": "Ancho de alto busto (Bella)",
+  "d": "Controla el ancho de alto busto del bloque Bella en el que se basa Bee"
+ },
+ "hipExtraWidth": {
+  "t": "Ancho de cadera",
+  "d": "Ensancha la cadera"
+ },
+ "hipRise": {
+  "t": "Subida en la cadera",
+  "d": "Cuánto suben los paños laterales sobre la cadera."
+ },
+ "hipsEase": {
+  "t": "Holgura de cadera",
+  "d": "La holgura en tu cadera."
+ },
+ "hipsShift": {
+  "t": "Desplazamiento de cadera",
+  "d": "Pasa tela del delantero a la espalda. Sirve para compensar si necesitas más espacio en la cadera atrás o adelante. Los números negativos la mueven hacia la espalda."
+ },
+ "holeAllowance": {
+  "t": "Margen de costura de las aberturas",
+  "d": "El tamaño del margen de costura del cuello y las sisas como porcentaje del margen de costura"
+ },
+ "hoodAngle": {
+  "t": "Ángulo de la capota",
+  "d": "Controla el ángulo con que se pega la capota"
+ },
+ "hoodClosure": {
+  "t": "Cierre de la capota",
+  "d": "Controla qué parte de la capota forma parte del cierre delantero"
+ },
+ "hoodCutback": {
+  "t": "Recorte de la capota",
+  "d": "Qué tan abierta queda la capota en el delantero"
+ },
+ "hoodDepth": {
+  "t": "Profundidad de la capota",
+  "d": "Qué tan profunda es la capota"
+ },
+ "hoodFrontBonus": {
+  "t": "Avance de la capota",
+  "d": "Controla cuánto avanza la capota sobre la frente."
+ },
+ "hoodFrontDip": {
+  "t": "Caída delantera de la capota",
+  "d": "Controla cuánto baja el frente de la capota sobre la frente."
+ },
+ "hoodFrontPieceSize": {
+  "t": "Tamaño de la pieza delantera de la capota",
+  "d": "Controla si se usa una pieza delantera en la capota y qué tan ancha es."
+ },
+ "hoodHeight": {
+  "t": "Alto de la capota",
+  "d": "Qué tan alta es la capota"
+ },
+ "hoodHem": {
+  "t": "Ruedo de la capota",
+  "d": "Define el margen del ruedo en el borde delantero de la capota, como múltiplo del margen de costura."
+ },
+ "hoodOverlap": {
+  "t": "Cruce de la capota",
+  "d": "Cuánto se cruza la capota en el delantero"
+ },
+ "hoodShape": {
+  "t": "Forma de la capota",
+  "d": "Cómo se une la capota al cuerpo"
+ },
+ "horizontalBandStretch": {
+  "t": "Elasticidad de la banda elástica",
+  "d": "Cuánto se estira la tela a lo largo de la banda elástica al usar la prenda"
+ },
+ "horizontalBustStretch": {
+  "t": "Elasticidad en el busto",
+  "d": "Cuánto se estira la tela a lo largo de la línea de busto al usar la prenda"
+ },
+ "hungry": {
+  "t": "Hambriento",
+  "d": "Cambia la forma de la barriga para mostrar si Hi acaba de comer"
+ },
+ "innerPocketDepth": {
+  "t": "Profundidad del bolsillo interior",
+  "d": "Controla la profundidad del bolsillo interior."
+ },
+ "innerPocketPlacement": {
+  "t": "Ubicación del bolsillo interior",
+  "d": "Controla la ubicación del bolsillo interior."
+ },
+ "innerPocketWeltHeight": {
+  "t": "Alto del ribete del bolsillo interior",
+  "d": "Controla el alto de los ribetes del bolsillo interior."
+ },
+ "innerPocketWidth": {
+  "t": "Ancho del bolsillo interior",
+  "d": "Controla el ancho del bolsillo interior."
+ },
+ "inseam": {
+  "t": "Entrepierna",
+  "d": "Largo de la entrepierna desde el tiro hasta el ruedo"
+ },
+ "inseamAngle": {
+  "t": "Ángulo de la entrepierna",
+  "d": "Cuánto se gira la costura de la entrepierna"
+ },
+ "kneeEase": {
+  "t": "Holgura de rodilla",
+  "d": "Controla la holgura en la rodilla"
+ },
+ "kneeToBelow": {
+  "t": "Largo del puño",
+  "d": "Controla qué tan ajustado queda el puño con respecto a la rodilla"
+ },
+ "knitBindingWidth": {
+  "t": "Ancho del ribete de punto",
+  "d": "Controla el ancho del ribete de punto como porcentaje del margen de costura elegido, o de 1cm si no se usa margen de costura."
+ },
+ "knotPlacement": {
+  "t": "Ubicación del nudo o nudos",
+  "d": "El nudo de los amarres puede ir adelante, atrás o adelante y atrás (tradicional)."
+ },
+ "knotPlacement.back": {
+  "t": "Nudo atrás",
+  "d": "El nudo de los amarres quedará atrás."
+ },
+ "knotPlacement.front": {
+  "t": "Nudo adelante",
+  "d": "El nudo de los amarres quedará adelante."
+ },
+ "knotPlacement.traditional": {
+  "t": "Nudo adelante y atrás",
+  "d": "El nudo de los amarres quedará adelante y atrás."
+ },
+ "knotWidth": {
+  "t": "Ancho del nudo",
+  "d": "Ancho del nudo"
+ },
+ "lacing": {
+  "t": "Opción de encordado",
+  "d": "Quita parte de la costura para crear una abertura para encordar"
+ },
+ "lacingLocation": {
+  "t": "Ubicación del encordado",
+  "d": "Encordado en el delantero o en la espalda"
+ },
+ "lacingLocation.back": {
+  "t": "Encordado en la espalda",
+  "d": "El encordado irá en la espalda"
+ },
+ "lacingLocation.front": {
+  "t": "Encordado en el delantero",
+  "d": "El encordado irá en el delantero"
+ },
+ "lacingNo": {
+  "t": "Sin encordado",
+  "d": "Cierra las costuras de forma normal"
+ },
+ "lacingWidth": {
+  "t": "Ancho del encordado",
+  "d": "Ancho de la abertura del encordado"
+ },
+ "lacingYes": {
+  "t": "Agregar encordado",
+  "d": "Quita parte de la costura para crear una abertura para encordar"
+ },
+ "lapelReduction": {
+  "t": "Reducción de la solapa",
+  "d": "Controla cuánto se mete hacia adentro la punta de la solapa."
+ },
+ "lapelStart": {
+  "t": "Inicio de la solapa",
+  "d": "Punto donde el centro delantero pasa a ser la solapa"
+ },
+ "legacyArmholeDepth": {
+  "t": "Profundidad de sisa antigua",
+  "d": "Activa esta opción para calcular la profundidad de sisa a la manera antigua (con el contorno de bíceps) en vez de la manera v3 (con la medida de cintura a axila)"
+ },
+ "legacyArmholeDepthNo": {
+  "t": "Calcular la profundidad de sisa a la manera v3",
+  "d": "Usa la medida de cintura a axila para ubicar el fondo de la sisa"
+ },
+ "legacyArmholeDepthYes": {
+  "t": "Calcular la profundidad de sisa a la manera antigua (v2)",
+  "d": "Usa la medida de bíceps para ubicar el fondo de la sisa"
+ },
+ "legacyWaistHips": {
+  "t": "Anchos de cintura y cadera heredados",
+  "d": "Actívala para calcular los anchos de cintura y cadera a la manera antigua (v3), con el contorno de pecho, en lugar de la nueva (con las medidas de cintura y cadera)."
+ },
+ "legacyWaistHipsNo": {
+  "t": "Calcular anchos de cintura y cadera a la manera nueva",
+  "d": "Usa las medidas de cintura y cadera para calcular sus anchos"
+ },
+ "legacyWaistHipsYes": {
+  "t": "Calcular anchos de cintura y cadera a la manera antigua (v3)",
+  "d": "Usa la medida del pecho para aproximar los anchos de cintura y cadera"
+ },
+ "legBalance": {
+  "t": "Balance de la pierna",
+  "d": "Los valores positivos pasan más tela a la espalda; los negativos, al delantero."
+ },
+ "legBonus": {
+  "t": "Largo adicional de pierna",
+  "d": "Largo extra que se agrega a las piernas."
+ },
+ "legFlare": {
+  "t": "Vuelo de la pierna",
+  "d": "Da vuelo a la parte inferior de las piernas cilíndricas"
+ },
+ "legHem": {
+  "t": "Ruedo de la pierna",
+  "d": "Define el margen del ruedo en la parte de abajo de las piernas, como múltiplo del margen de costura."
+ },
+ "legHemAllowance": {
+  "t": "Margen del ruedo de las piernas",
+  "d": "Define el ancho de los ruedos de las piernas, como porcentaje del margen de costura."
+ },
+ "legHemEase": {
+  "t": "Holgura en el ruedo de la pierna",
+  "d": "Controla el ancho de la parte de abajo de las piernas."
+ },
+ "leglength": {
+  "t": "Largo de la pierna",
+  "d": "El largo de las piernas. Es un porcentaje de la medida de entrepierna."
+ },
+ "legLength": {
+  "t": "Largo de la pierna",
+  "d": "Tipo de largo de la pierna"
+ },
+ "legLength.capris": {
+  "t": "Capri",
+  "d": "Bota justo debajo de la rodilla"
+ },
+ "legLength.custom": {
+  "t": "Personalizado",
+  "d": "Define tu propio largo de pierna"
+ },
+ "legLength.long": {
+  "t": "Largo",
+  "d": "Pantalón largo estándar"
+ },
+ "legLength.shorts": {
+  "t": "Corto",
+  "d": "Pantalón corto, justo encima de la rodilla"
+ },
+ "legLengthCustom": {
+  "t": "Largo de pierna personalizado",
+  "d": "Define tu propio largo de pierna"
+ },
+ "legReduction": {
+  "t": "Reducción de pierna",
+  "d": "Reduce la abertura de la pierna para que no quede abierta"
+ },
+ "legRibbing": {
+  "t": "Rib de la pierna",
+  "d": "Elige si las piernas terminan en puños de rib o en ruedo."
+ },
+ "legRibbingLength": {
+  "t": "Largo del rib de la pierna",
+  "d": "Controla el largo del rib alrededor de la pierna, como porcentaje del contorno de la pierna."
+ },
+ "legRibbingNo": {
+  "t": "Ruedo",
+  "d": "Termina las piernas con ruedo."
+ },
+ "legRibbingWidth": {
+  "t": "Ancho del rib de la pierna",
+  "d": "Controla el ancho del rib alrededor de la pierna."
+ },
+ "legRibbingYes": {
+  "t": "Rib",
+  "d": "Termina las piernas con una pieza de rib."
+ },
+ "legRise": {
+  "t": "Altura de la pierna",
+  "d": "Controla qué tan alto es el corte de la pierna"
+ },
+ "legSize": {
+  "t": "Largo de pierna",
+  "d": "Define qué tan largo queda el pantalón. Es un factor de la medida de entrepierna: cuanto mayor el valor, más largo el pantalón."
+ },
+ "legStretch": {
+  "t": "Elasticidad de la pierna",
+  "d": "Para mejores resultados, ajusta las piernas un poco más ceñidas y así evitas que se abran."
+ },
+ "legTaperPosition": {
+  "t": "Posición del entallado de la pierna",
+  "d": "Controla cómo se ubica la parte baja de las piernas en el patrón."
+ },
+ "legType": {
+  "t": "Tipo de pierna",
+  "d": "Cambia entre distintas formas de armar las piernas"
+ },
+ "legType.anthro": {
+  "t": "Antropomorfa",
+  "d": "Piernas digitígradas estilizadas para personajes animales"
+ },
+ "legType.cylinder": {
+  "t": "Cilindro",
+  "d": "Piernas de tubo básicas, fáciles de coser"
+ },
+ "length": {
+  "t": "Largo",
+  "d": "Qué línea de medida se usa para el ruedo. Puedes afinar con la opción de largo adicional."
+ },
+ "length.floor": {
+  "t": "Al piso"
+ },
+ "length.hips": {
+  "t": "Cadera"
+ },
+ "length.knee": {
+  "t": "Rodilla"
+ },
+ "length.seat": {
+  "t": "Glúteo"
+ },
+ "length.toBelowKnee": {
+  "t": "Debajo de la rodilla",
+  "d": "Traza una lacerna que llega debajo de la rodilla"
+ },
+ "length.toFloor": {
+  "t": "Al piso",
+  "d": "Traza una lacerna larga hasta el piso"
+ },
+ "length.toHips": {
+  "t": "A la cadera",
+  "d": "Traza una lacerna que llega a la cadera"
+ },
+ "length.toKnee": {
+  "t": "A la rodilla",
+  "d": "Traza una lacerna que llega a la rodilla"
+ },
+ "length.toMidLeg": {
+  "t": "Hasta la mitad de la pierna",
+  "d": "Traza una sobreveste que termina a mitad de la pierna (debajo de la rodilla)"
+ },
+ "length.toUpperLeg": {
+  "t": "A la parte alta de la pierna",
+  "d": "Traza una lacerna que llega a la parte alta de la pierna o al muslo"
+ },
+ "length.underbust": {
+  "t": "Bajo busto"
+ },
+ "length.waist": {
+  "t": "Cintura"
+ },
+ "lengthAdjustment": {
+  "t": "Ajuste de largo",
+  "d": "Controla cuánto se alarga el delantero para compensar la curva del busto. Tiene poco efecto en bustos pequeños."
+ },
+ "lengthBelowWaist": {
+  "t": "Largo",
+  "d": "El largo de la blusa, medido desde la cintura hacia abajo"
+ },
+ "lengthBonus": {
+  "t": "Largo adicional",
+  "d": "Controla el largo del delantal"
+ },
+ "lengthInseam": {
+  "t": "Largo en la entrepierna",
+  "d": "Controla el largo total del short en la entrepierna, respecto a la medida total de entrepierna"
+ },
+ "lengthRatio": {
+  "t": "Largo",
+  "d": "Controla el largo del babero"
+ },
+ "lengthReduction": {
+  "t": "Reducción de largo",
+  "d": "Controla cuánto se acortan los leggings respecto al largo hasta el tobillo"
+ },
+ "liningArmscyeShift": {
+  "t": "Ampliación de la sisa",
+  "d": "Cuánto espacio adicional se agrega a la sisa del forro"
+ },
+ "lowerBackShape": {
+  "t": "Forma inferior de la espalda",
+  "d": "La curva inferior de la forma de C en la espalda"
+ },
+ "lowerwaistbandback": {
+  "t": "Bajar la pretina",
+  "d": "Baja la pretina en la espalda."
+ },
+ "lowerwaistbandbackNo": {
+  "t": "Pretina recta",
+  "d": "No bajar la pretina en la espalda."
+ },
+ "lowerwaistbandbackYes": {
+  "t": "Bajar la pretina",
+  "d": "Baja la pretina en la espalda y forma una 'V'."
+ },
+ "minFabricWidth": {
+  "t": "Ancho mínimo de tela",
+  "d": "Controla el ancho mínimo de la tira de tanga y de la banda del costado. No tiene efecto si la cobertura de espalda y la altura de la pierna son bajas."
+ },
+ "neckBalance": {
+  "t": "Posición del cuello",
+  "d": "Controla dónde queda la abertura del cuello en la prenda."
+ },
+ "neckbandLength": {
+  "t": "Largo de la tira del cuello",
+  "d": "Controla el largo de la tira del cuello, como porcentaje del contorno del escote."
+ },
+ "neckbandWidth": {
+  "t": "Ancho de la tira del cuello",
+  "d": "Controla el ancho terminado de la tira del cuello."
+ },
+ "neckBasedOn": {
+  "t": "Abertura del cuello según",
+  "d": "Qué medida se usa para la abertura del cuello"
+ },
+ "neckBasedOn.head": {
+  "t": "Cabeza",
+  "d": "Asegura que la cabeza pase por la abertura del cuello"
+ },
+ "neckBasedOn.neck": {
+  "t": "Cuello",
+  "d": "Asegura que el cuello pase por la abertura del cuello"
+ },
+ "neckBasedOn.seat": {
+  "t": "Glúteo",
+  "d": "Asegura que el glúteo pase por la abertura del cuello"
+ },
+ "neckBasedOn.waist": {
+  "t": "Cintura",
+  "d": "Asegura que la cintura pase por la abertura del cuello"
+ },
+ "neckDepthBack": {
+  "t": "Profundidad del escote de la espalda",
+  "d": "Controla la profundidad del escote de la espalda"
+ },
+ "neckDepthFront": {
+  "t": "Profundidad del escote delantero",
+  "d": "Controla la profundidad del escote delantero"
+ },
+ "neckDrop": {
+  "t": "Caída del cuello",
+  "d": "Cuánto baja el cuello en el delantero."
+ },
+ "neckEase": {
+  "t": "Holgura del cuello",
+  "d": "Controla qué tan grande es la abertura del cuello."
+ },
+ "neckGuardLength": {
+  "t": "Largo del protector en el cuello",
+  "d": "Cuánto sobresale el protector de cremallera por encima del final de la cremallera."
+ },
+ "neckHeightBack": {
+  "t": "Profundidad del escote de espalda",
+  "d": "La profundidad de la abertura del cuello en la espalda"
+ },
+ "neckHeightFront": {
+  "t": "Profundidad del escote delantero",
+  "d": "La profundidad de la abertura del cuello en el delantero"
+ },
+ "neckInset": {
+  "t": "Entrada en el cuello",
+  "d": "Cuánto se recorta hacia adentro la costura del hombro junto al cuello"
+ },
+ "neckline": {
+  "t": "Escote",
+  "d": "Define si se traza o no una abertura del cuello"
+ },
+ "necklineBend": {
+  "t": "Forma del escote",
+  "d": "Define la forma/curva del escote en el delantero."
+ },
+ "necklineCoverage": {
+  "t": "Cobertura del escote",
+  "d": "Hasta qué altura cubre el escote"
+ },
+ "necklineDepth": {
+  "t": "Profundidad del escote delantero",
+  "d": "Controla qué tan profunda es la abertura del cuello en el delantero."
+ },
+ "necklineDrop": {
+  "t": "Caída del escote",
+  "d": "Cuánto se recorta el escote en el delantero."
+ },
+ "necklineNo": {
+  "t": "Sin abertura del cuello",
+  "d": "Traza una sobreveste sin abertura del cuello"
+ },
+ "necklineWidth": {
+  "t": "Ancho del escote",
+  "d": "Controla el ancho de la abertura del cuello."
+ },
+ "necklineYes": {
+  "t": "Con abertura del cuello",
+  "d": "Traza una sobreveste con abertura del cuello"
+ },
+ "neckOpeningSize": {
+  "t": "Tamaño de la abertura del cuello",
+  "d": "Determina el contorno de la abertura del cuello"
+ },
+ "neckoRatio": {
+  "t": "Forma de la abertura del cuello",
+  "d": "Controla la forma de la abertura del cuello"
+ },
+ "neckRatio": {
+  "t": "Abertura del cuello",
+  "d": "Controla el tamaño de la abertura del cuello con respecto al tamaño del babero"
+ },
+ "neckShiftForward": {
+  "t": "Bajar escote delantero",
+  "d": "Corta el cuello más abajo en el delantero que el escote por defecto de Brian, en este porcentaje de la medida del cuello"
+ },
+ "neckStyle": {
+  "t": "Estilo del cuello",
+  "d": "Elige si agregas una capota a la prenda o terminas el cuello con una tira."
+ },
+ "neckStyle.hood": {
+  "t": "Capota",
+  "d": "Genera una capota para la prenda."
+ },
+ "neckStyle.neckband": {
+  "t": "Tira del cuello",
+  "d": "Termina el cuello con una tira."
+ },
+ "neckTieColours": {
+  "t": "Colores del amarre del cuello",
+  "d": "Si quieres los amarres del cuello de un solo color o de dos colores"
+ },
+ "neckTieEnds": {
+  "t": "Extremos del amarre del cuello",
+  "d": "Si prefieres extremos rectos o en punta en los amarres del cuello"
+ },
+ "neckTieLength": {
+  "t": "Largo del amarre del cuello",
+  "d": "Controla el largo de los amarres del cuello"
+ },
+ "neckTieWidth": {
+  "t": "Ancho del amarre del cuello",
+  "d": "Controla el ancho de los amarres del cuello"
+ },
+ "neckWidth": {
+  "t": "Ancho del escote",
+  "d": "Controla el ancho del escote"
+ },
+ "nosePointiness": {
+  "t": "Punta de la nariz",
+  "d": "Controla qué tan puntiaguda es la nariz de Hi"
+ },
+ "nrOfDarts": {
+  "t": "Número de pinzas",
+  "d": "Número de pinzas del patrón. El máximo es 2. El patrón puede reducirlo si los cálculos dan pinzas demasiado pequeñas."
+ },
+ "numPleats": {
+  "t": "Número de pliegues",
+  "d": "Número de pliegues por lado"
+ },
+ "outseamAngle": {
+  "t": "Ángulo de la costura exterior",
+  "d": "Cuánto se gira la costura exterior"
+ },
+ "outseamEase": {
+  "t": "Holgura de la costura exterior",
+  "d": "Controla qué tan abajo quedan en la costura exterior los puntos de cintura, cadera, glúteo y parte alta de la pierna."
+ },
+ "outseamHeight": {
+  "t": "Altura de la costura del costado",
+  "d": "Controla cuánto sube la costura del costado por encima de la cintura y, por tanto, desde qué altura se separan los petos delantero y de espalda."
+ },
+ "outseamShorter": {
+  "t": "Acortar la costura exterior",
+  "d": "Acorta la costura exterior para crear un ángulo en el ruedo"
+ },
+ "panels": {
+  "t": "Número de paños",
+  "d": "El número de paños a trazar. Más paños ajustan mejor un cuerpo con más curvas."
+ },
+ "panels.11": {
+  "t": "11 paños",
+  "d": "Traza un patrón de corsé de 11 paños."
+ },
+ "panels.13": {
+  "t": "13 paños",
+  "d": "Traza un patrón de corsé de 13 paños."
+ },
+ "paperlessCurves": {
+  "t": "Medidas adicionales sin papel",
+  "d": "Agrega información adicional a la vista sin papel"
+ },
+ "peplum": {
+  "t": "Peplum",
+  "d": "Agrega un peplum"
+ },
+ "peplumFullness": {
+  "t": "Vuelo del peplum",
+  "d": "Controla el 'vuelo' del peplum: de medio círculo a círculo completo."
+ },
+ "peplumNo": {
+  "t": "Sin peplum",
+  "d": "El patrón se genera sin peplum"
+ },
+ "peplumSize": {
+  "t": "Tamaño del peplum",
+  "d": "Controla el tamaño del peplum"
+ },
+ "peplumYes": {
+  "t": "Agregar peplum",
+  "d": "Genera la pieza del peplum."
+ },
+ "placketwidth": {
+  "t": "Ancho de la tapeta",
+  "d": "Qué tan ancha es la tapeta de botones, como porcentaje de la medida del pecho"
+ },
+ "pleatOverlap": {
+  "t": "Superposición de pliegues",
+  "d": "Porcentaje que se superpone con el pliegue anterior."
+ },
+ "plotFitHelpers": {
+  "t": "Dibujar guías de medidas",
+  "d": "Dibuja sobre el delantero un reflejo del delantero, los puntos de busto, la línea de cintura y el contorno del cuerpo bajo la cintura, para previsualizar el ajuste buscado"
+ },
+ "pocket": {
+  "t": "Bolsillo",
+  "d": "Si se incluye o no un bolsillo delantero"
+ },
+ "pocket.inset": {
+  "t": "Bolsillos insertados",
+  "d": "Agrega bolsillos insertados en el delantero"
+ },
+ "pocket.none": {
+  "t": "Sin bolsillos",
+  "d": "No agrega bolsillos"
+ },
+ "pocket.patch": {
+  "t": "Bolsillos de parche",
+  "d": "Agrega bolsillos de parche en el delantero"
+ },
+ "pocketAngle": {
+  "t": "Ángulo del bolsillo",
+  "d": "Ángulo de inclinación del bolsillo"
+ },
+ "pocketBack": {
+  "t": "Bolsillo trasero",
+  "d": "Activa o desactiva los bolsillos traseros en el patrón."
+ },
+ "pocketBackCornerHeight": {
+  "t": "Alto de la esquina del bolsillo trasero",
+  "d": "Controla qué tan altas son las esquinas inferiores izquierda y derecha del bolsillo trasero."
+ },
+ "pocketBackCornerWidth": {
+  "t": "Ancho de la esquina del bolsillo trasero",
+  "d": "Controla qué tan anchas son las esquinas inferiores izquierda y derecha del bolsillo trasero."
+ },
+ "pocketBackHeight": {
+  "t": "Alto del bolsillo trasero",
+  "d": "Controla qué tan altos son los bolsillos traseros."
+ },
+ "pocketBackPositionX": {
+  "t": "Posición horizontal del bolsillo trasero",
+  "d": "Controla dónde quedan los bolsillos traseros en sentido horizontal."
+ },
+ "pocketBackPositionY": {
+  "t": "Posición vertical del bolsillo trasero",
+  "d": "Controla dónde quedan los bolsillos traseros en sentido vertical."
+ },
+ "pocketBackWidth": {
+  "t": "Ancho del bolsillo trasero",
+  "d": "Controla qué tan anchos son los bolsillos traseros."
+ },
+ "pocketBib": {
+  "t": "Bolsillo del peto",
+  "d": "Activa o desactiva el bolsillo del peto en el patrón."
+ },
+ "pocketBibFeatureCurve": {
+  "t": "Curva del detalle del bolsillo del peto",
+  "d": "El efecto exacto de esta opción depende del estilo de bolsillo del peto elegido."
+ },
+ "pocketBibFeatureHeight": {
+  "t": "Alto del detalle del bolsillo del peto",
+  "d": "El efecto exacto de esta opción depende del estilo de bolsillo del peto elegido."
+ },
+ "pocketBibFeatureWidth": {
+  "t": "Ancho del detalle del bolsillo del peto",
+  "d": "El efecto exacto de esta opción depende del estilo de bolsillo del peto elegido."
+ },
+ "pocketBibHeight": {
+  "t": "Alto del bolsillo del peto",
+  "d": "Controla qué tan alto es el bolsillo del peto."
+ },
+ "pocketBibStyle": {
+  "t": "Estilo del bolsillo del peto",
+  "d": "Elige entre los tipos o estilos de bolsillo del peto disponibles."
+ },
+ "pocketBibStyle.curvedBottom": {
+  "t": "Fondo curvo"
+ },
+ "pocketBibStyle.hexagon": {
+  "t": "Hexágono"
+ },
+ "pocketBibStyle.pentagon": {
+  "t": "Pentágono"
+ },
+ "pocketBibStyle.rectangle": {
+  "t": "Rectángulo"
+ },
+ "pocketBibVerticalPosition": {
+  "t": "Posición vertical del bolsillo del peto",
+  "d": "Controla a qué altura del peto queda el bolsillo."
+ },
+ "pocketBibWidth": {
+  "t": "Ancho del bolsillo del peto",
+  "d": "Controla qué tan ancha es la parte superior del bolsillo del peto."
+ },
+ "pocketBottomCurve": {
+  "t": "Curva inferior de la boca del bolsillo",
+  "d": "Ajusta la curva de la parte de abajo de la boca del bolsillo"
+ },
+ "pocketBottomX": {
+  "t": "Parte baja del bolsillo X",
+  "d": "Posición horizontal de la parte baja del bolsillo"
+ },
+ "pocketBottomY": {
+  "t": "Parte baja del bolsillo Y",
+  "d": "Posición vertical de la parte baja del bolsillo"
+ },
+ "pocketCarpenter": {
+  "t": "Bolsillo de carpintero",
+  "d": "Activa o desactiva un bolsillo de carpintero debajo del bolsillo trasero derecho."
+ },
+ "pocketCarpenterAnchorWidth": {
+  "t": "Ancho del anclaje del bolsillo de carpintero",
+  "d": "Controla qué tan ancha es la parte del bolsillo de carpintero que va anclada debajo del bolsillo trasero."
+ },
+ "pocketCarpenterAnchorX": {
+  "t": "Posición horizontal del anclaje del bolsillo de carpintero",
+  "d": "Controla dónde se ancla horizontalmente el bolsillo de carpintero debajo del bolsillo trasero."
+ },
+ "pocketCarpenterAnchorY": {
+  "t": "Posición vertical del anclaje del bolsillo de carpintero",
+  "d": "Controla dónde se ancla verticalmente el bolsillo de carpintero debajo del bolsillo trasero."
+ },
+ "pocketCarpenterExtra": {
+  "t": "Bolsillo de carpintero adicional",
+  "d": "Activa o desactiva un segundo bolsillo sobre la parte inferior del bolsillo de carpintero."
+ },
+ "pocketCarpenterExtraHeight": {
+  "t": "Alto del bolsillo de carpintero adicional",
+  "d": "Controla qué tan alto es el segundo bolsillo de carpintero."
+ },
+ "pocketCarpenterHeight": {
+  "t": "Alto del bolsillo de carpintero",
+  "d": "Controla qué tan alto es el bolsillo de carpintero."
+ },
+ "pocketCarpenterOpeningHeight": {
+  "t": "Alto de la boca del bolsillo de carpintero",
+  "d": "Controla qué tan alta es la boca del bolsillo de carpintero."
+ },
+ "pocketCornerOffset": {
+  "t": "Separación de la esquina del bolsillo",
+  "d": "Qué tan cerca de la esquina quieres que empiece el bolsillo"
+ },
+ "pocketCurve": {
+  "t": "Curva de la boca del bolsillo",
+  "d": "Controla la curvatura de la boca del bolsillo"
+ },
+ "pocketCurveControl": {
+  "t": "Curva de la bolsa del bolsillo",
+  "d": "Ajusta la curva de la parte de abajo de la bolsa del bolsillo"
+ },
+ "pocketdepth": {
+  "t": "Profundidad del bolsillo",
+  "d": "Profundidad (alto) del bolsillo. Es un porcentaje de la medida de cintura a glúteo."
+ },
+ "pocketDepth": {
+  "t": "Profundidad del bolsillo",
+  "d": "Qué tan abajo de la cintura terminan los bolsillos. Mide desde la cintura hasta donde llegan las puntas de los dedos al costado."
+ },
+ "pocketFacingUnderlap": {
+  "t": "Ancho interior de la bolsa del bolsillo",
+  "d": "Cuánto se extiende la bolsa del bolsillo a lo ancho más allá de la boca, por dentro del short."
+ },
+ "pocketFlapRadius": {
+  "t": "Radio de la tapa del bolsillo",
+  "d": "Cuánto se redondea la tapa del bolsillo"
+ },
+ "pocketFoldover": {
+  "t": "Doblez del bolsillo",
+  "d": "Cuánto se dobla la tela principal hacia adentro del bolsillo"
+ },
+ "pocketGap": {
+  "t": "Separación de los bolsillos",
+  "d": "Controla cuánto espacio queda en el delantero entre los dos bolsillos. Solo tiene efecto con los bolsillos activados."
+ },
+ "pocketHeight": {
+  "t": "Alto del bolsillo",
+  "d": "Controla el alto de los bolsillos delanteros"
+ },
+ "pocketLocation": {
+  "t": "Ubicación del bolsillo",
+  "d": "Define dónde va el bolsillo"
+ },
+ "pocketNo": {
+  "t": "Sin bolsillos",
+  "d": "No se agregan bolsillos"
+ },
+ "pocketOpening": {
+  "t": "Abertura del bolsillo",
+  "d": "Controla el tamaño de la abertura del bolsillo"
+ },
+ "pocketOpeningDepth": {
+  "t": "Profundidad de la boca del bolsillo",
+  "d": "Qué tan profunda es la boca de los bolsillos. No puede ser menor que la abertura delantera necesaria."
+ },
+ "pocketOpeningHeight": {
+  "t": "Alto de la boca del bolsillo",
+  "d": "Controla la medida vertical de la boca del bolsillo"
+ },
+ "pocketPlacementHorizontal": {
+  "t": "Ubicación horizontal del bolsillo",
+  "d": "La ubicación (horizontal) de los bolsillos"
+ },
+ "pocketPlacementVertical": {
+  "t": "Ubicación vertical del bolsillo",
+  "d": "La ubicación (vertical) de los bolsillos"
+ },
+ "pocketRadius": {
+  "t": "Radio del bolsillo",
+  "d": "Cuánto se redondea el bolsillo"
+ },
+ "pockets": {
+  "t": "Bolsillos",
+  "d": "Elige si quieres bolsillos"
+ },
+ "pockets.inside": {
+  "t": "Bolsillos interiores",
+  "d": "Crea dos bolsillos secretos por dentro y una bolsa en el centro delantero"
+ },
+ "pockets.none": {
+  "t": "Sin bolsillos",
+  "d": "Crea el diseño sin bolsillos (predeterminado)"
+ },
+ "pockets.zipper": {
+  "t": "Bolsillos delanteros con cremallera",
+  "d": "Crea dos bolsillos delanteros con cremallera"
+ },
+ "pocketSlash": {
+  "t": "Bolsillo sesgado",
+  "d": "Activa o desactiva los bolsillos sesgados (delanteros) en el patrón."
+ },
+ "pocketSlashHeight": {
+  "t": "Alto del bolsillo sesgado",
+  "d": "Controla qué tan profundas son las bolsas de los bolsillos sesgados."
+ },
+ "pocketSlashOpeningCurve": {
+  "t": "Curva del bolsillo sesgado",
+  "d": "Controla la forma de las bocas de los bolsillos sesgados. 0 es una boca recta; los valores mayores la curvan más."
+ },
+ "pocketSlashOpeningHeight": {
+  "t": "Alto de la boca del bolsillo sesgado",
+  "d": "Controla qué tan altas son las bocas de los bolsillos sesgados."
+ },
+ "pocketSlashOpeningWidth": {
+  "t": "Ancho de la boca del bolsillo sesgado",
+  "d": "Controla qué tan anchas son las bocas de los bolsillos sesgados."
+ },
+ "pocketSlashShieldOverlap": {
+  "t": "Sobreposición del fondo de bolsillo",
+  "d": "Controla cuánto sobrepasa el fondo de bolsillo la boca de los bolsillos sesgados."
+ },
+ "pocketSlashWidth": {
+  "t": "Ancho del bolsillo sesgado",
+  "d": "Controla qué tan anchas son las bolsas de los bolsillos sesgados."
+ },
+ "pocketTopX": {
+  "t": "Parte alta del bolsillo X",
+  "d": "Posición horizontal de la parte alta del bolsillo"
+ },
+ "pocketTopY": {
+  "t": "Parte alta del bolsillo Y",
+  "d": "Posición vertical de la parte alta del bolsillo"
+ },
+ "pocketWeltWidth": {
+  "t": "Ancho del ribete del bolsillo",
+  "d": "Qué tan ancha es la pieza del ribete del bolsillo"
+ },
+ "pocketWidth": {
+  "t": "Ancho del bolsillo",
+  "d": "Controla el ancho de los bolsillos delanteros"
+ },
+ "pocketYes": {
+  "t": "Agregar bolsillos",
+  "d": "Agrega bolsillos en el paño lateral"
+ },
+ "pointedBandTieEnds": {
+  "t": "Puntas en los amarres de la banda",
+  "d": "Activa esta opción si prefieres que los extremos de los amarres de la banda terminen en punta y no rectos"
+ },
+ "pointedBandTieEndsNo": {
+  "t": "Amarres de la banda rectos",
+  "d": "Los extremos de los amarres de la banda terminan rectos"
+ },
+ "pointedBandTieEndsYes": {
+  "t": "Amarres de la banda en punta",
+  "d": "Los extremos de los amarres de la banda terminan en punta"
+ },
+ "pointedNeckTieEnds": {
+  "t": "Puntas en los amarres del cuello",
+  "d": "Activa esta opción si prefieres que los extremos de los amarres del cuello terminen en punta y no rectos"
+ },
+ "pointedNeckTieEndsNo": {
+  "t": "Amarres del cuello rectos",
+  "d": "Los extremos de los amarres del cuello terminan rectos"
+ },
+ "pointedNeckTieEndsYes": {
+  "t": "Amarres del cuello en punta",
+  "d": "Los extremos de los amarres del cuello terminan en punta"
+ },
+ "primaryBustDart": {
+  "t": "Pinza de busto",
+  "d": "Dónde ubicar la pinza de busto para dar forma al pecho"
+ },
+ "primaryBustDartLength": {
+  "t": "Largo de la pinza de busto",
+  "d": "El largo de la pinza de busto"
+ },
+ "primaryBustDartShaping": {
+  "t": "Forma de las pinzas de busto",
+  "d": "Controla el equilibrio entre la pinza de busto principal y la secundaria"
+ },
+ "proportionPreview": {
+  "t": "Vista previa de proporciones",
+  "d": "Dibuja una figura digital para mostrarte la escala y las proporciones del muñeco terminado. Nota: las escalas son aproximadas"
+ },
+ "raglanAngleBack": {
+  "t": "Ángulo raglán (espalda)",
+  "d": "El ángulo de la costura raglán de la espalda"
+ },
+ "raglanAngleFront": {
+  "t": "Ángulo raglán (delantero)",
+  "d": "El ángulo de la costura raglán delantera"
+ },
+ "raglanOffsetBack": {
+  "t": "Desplazamiento raglán (espalda)",
+  "d": "El desplazamiento de la costura raglán de la espalda"
+ },
+ "raglanOffsetFront": {
+  "t": "Desplazamiento raglán (delantero)",
+  "d": "El desplazamiento de la costura raglán delantera"
+ },
+ "raglanScoopLength": {
+  "t": "Largo de la curva raglán",
+  "d": "Controla a qué distancia de la sisa empieza a curvarse la costura raglán."
+ },
+ "raglanScoopMagnitude": {
+  "t": "Profundidad de la curva raglán",
+  "d": "Controla cuánta tela adicional va debajo de las axilas."
+ },
+ "reversible": {
+  "t": "Reversible",
+  "d": "Si quieres hacer un Bee totalmente reversible"
+ },
+ "reversibleNo": {
+  "t": "No hacerlo reversible",
+  "d": "Crea un Bee con un solo lado pensado para ir por fuera"
+ },
+ "reversibleYes": {
+  "t": "Hacerlo reversible",
+  "d": "Crea un Bee que puedes usar por ambos lados, incluso con telas distintas"
+ },
+ "ribbedCollarCurve": {
+  "t": "Curva del cuello de rib",
+  "d": "Cuánto se curvan los extremos del cuello de rib"
+ },
+ "ribbedCollarWidth": {
+  "t": "Ancho del cuello de rib",
+  "d": "Qué tan ancho es el cuello de rib"
+ },
+ "ribbing": {
+  "t": "Rib",
+  "d": "Si se incluye o no rib en el patrón."
+ },
+ "ribbingEndsPercentage": {
+  "t": "Porcentaje de la extensión de la pretina",
+  "d": "Qué tan ancha es la extensión de la tapeta de botones en los extremos de la pretina"
+ },
+ "ribbingHeight": {
+  "t": "Alto del rib",
+  "d": "Controla el alto del rib"
+ },
+ "ribbingNo": {
+  "t": "No",
+  "d": "No usar rib en pretina y puños"
+ },
+ "ribbingStretch": {
+  "t": "Elasticidad del rib",
+  "d": "Úsala para adaptar el patrón a la elasticidad del rib que vas a usar."
+ },
+ "ribbingYes": {
+  "t": "Sí",
+  "d": "Usar rib en pretina y puños"
+ },
+ "rise": {
+  "t": "Alto de tiro",
+  "d": "Cuánto se sube la cintura. Un valor negativo la baja."
+ },
+ "rollLineCollarHeight": {
+  "t": "Alto del cuello en la línea de quiebre",
+  "d": "Qué tan pegada al cuello va la línea de quiebre"
+ },
+ "roundBack": {
+  "t": "Espalda redondeada",
+  "d": "Para ajustar una espalda más redondeada, agrega largo en el centro de la espalda (en el canesú) que se reduce hacia los costados."
+ },
+ "s3Armhole": {
+  "t": "Desplazamiento de la costura de hombro: lado de la sisa",
+  "d": "Aumenta esta opción para mover la costura de hombro hacia adelante en el lado de la sisa. Al reducirla, se mueve hacia atrás."
+ },
+ "s3Collar": {
+  "t": "Desplazamiento de la costura de hombro: lado del cuello",
+  "d": "Aumenta esta opción para mover la costura de hombro hacia adelante en el lado del cuello. Al reducirla, se mueve hacia atrás."
+ },
+ "seamlessFullCircle": {
+  "t": "Círculo completo sin costuras",
+  "d": "Permite una falda de círculo completo sin costuras."
+ },
+ "seamlessFullCircleNo": {
+  "t": "Trazar menos de un círculo completo",
+  "d": "Traza un patrón con la proporción de círculo exacta que pides"
+ },
+ "seamlessFullCircleYes": {
+  "t": "Trazar una falda de círculo completo",
+  "d": "Así puedes cortar la falda con la tela doblada dos veces"
+ },
+ "seatBackAdjustment": {
+  "t": "Ajuste del glúteo en la espalda",
+  "d": "Controla la influencia de la medida del glúteo en la espalda."
+ },
+ "seatBalance": {
+  "t": "Balance de glúteo",
+  "d": "Controla qué parte del glúteo queda en el delantero y qué parte en la espalda."
+ },
+ "seatEase": {
+  "t": "Holgura en el glúteo",
+  "d": "Holgura en el glúteo."
+ },
+ "secondaryBustDart": {
+  "t": "Pinza de busto secundaria",
+  "d": "Opcionalmente, incluye una pinza de busto secundaria para repartir la forma del pecho"
+ },
+ "secondaryBustDart.none": {
+  "t": "Ninguna"
+ },
+ "secondaryBustDartLength": {
+  "t": "Largo de la pinza de busto secundaria",
+  "d": "El largo de la pinza de busto secundaria"
+ },
+ "separateButtonholePlacket": {
+  "t": "Tapeta de ojales aparte",
+  "d": "Traza la tapeta de ojales como pieza aparte."
+ },
+ "separateButtonholePlacketNo": {
+  "t": "No separar la tapeta de ojales",
+  "d": "Traza un patrón con la tapeta de ojales unida al delantero"
+ },
+ "separateButtonholePlacketYes": {
+  "t": "Separar la tapeta de ojales",
+  "d": "Traza un patrón con la tapeta de ojales separada del delantero, para usar otra tela u otro hilo de la tela en ella"
+ },
+ "separateButtonPlacket": {
+  "t": "Tapeta de botones aparte",
+  "d": "Traza la tapeta de botones como pieza aparte"
+ },
+ "separateButtonPlacketNo": {
+  "t": "No separar la tapeta de botones",
+  "d": "Traza un patrón con la tapeta de botones unida al delantero"
+ },
+ "separateButtonPlacketYes": {
+  "t": "Separar la tapeta de botones",
+  "d": "Traza un patrón con la tapeta de botones separada del delantero, para usar otra tela u otro hilo de la tela en ella"
+ },
+ "separateWaistband": {
+  "t": "Pretina aparte",
+  "d": "Crea una pretina aparte o un ruedo del ancho de la pretina."
+ },
+ "separateWaistbandNo": {
+  "t": "Sin pretina aparte",
+  "d": "La pretina se forma con un ruedo doblado."
+ },
+ "separateWaistbandYes": {
+  "t": "Pretina aparte",
+  "d": "La pretina es una pieza aparte que se cose al pantalón."
+ },
+ "shiftLength": {
+  "t": "Largo del camisón",
+  "d": "Controla el largo del camisón"
+ },
+ "shoulderAngle": {
+  "t": "Ángulo de hombro de la abertura del cuello",
+  "d": "Con qué ángulo pasa la abertura del cuello sobre el hombro"
+ },
+ "shoulderDart": {
+  "t": "Pinza de hombro",
+  "d": "Si se incluye o no una pinza en el hombro para redondear la espalda"
+ },
+ "shoulderDartCurvature": {
+  "t": "Curvatura de la pinza del hombro",
+  "d": "Controla la curvatura de la parte superior de la pinza del hombro"
+ },
+ "shoulderDartLength": {
+  "t": "Largo de la pinza de hombro",
+  "d": "El largo de la pinza de hombro"
+ },
+ "shoulderDartNo": {
+  "t": "Sin pinza de hombro",
+  "d": "Traza un patrón sin pinzas de hombro"
+ },
+ "shoulderDartPosition": {
+  "t": "Posición de la pinza del hombro",
+  "d": "Controla la posición de la pinza del hombro"
+ },
+ "shoulderDartSize": {
+  "t": "Tamaño de la pinza de hombro",
+  "d": "El tamaño de la pinza de hombro"
+ },
+ "shoulderDartYes": {
+  "t": "Con pinza de hombro",
+  "d": "Traza un patrón con pinzas de hombro"
+ },
+ "shoulderEase": {
+  "t": "Holgura de hombro",
+  "d": "La holgura en tu hombro. Aumenta la distancia de hombro a hombro para dar cabida a capas adicionales o grosor."
+ },
+ "shoulderInset": {
+  "t": "Entrada en el hombro",
+  "d": "Cuánto se recorta hacia adentro la costura del hombro en el extremo del hombro"
+ },
+ "shoulderseamLength": {
+  "t": "Largo de la costura del hombro",
+  "d": "El largo de la costura del hombro, como factor de tu medida de hombro a hombro"
+ },
+ "shoulderSeamLength": {
+  "t": "Largo de la costura del hombro",
+  "d": "Controla el largo de la costura del hombro"
+ },
+ "shoulderShift": {
+  "t": "Desplazamiento del hombro",
+  "d": "Controla cuánto se corre la costura del hombro hacia el delantero."
+ },
+ "shoulderSlopeReduction": {
+  "t": "Reducción de caída de hombro",
+  "d": "Cuánto se reduce la caída de hombro para dar espacio a hombreras."
+ },
+ "shoulderStrapPlacement": {
+  "t": "Posición del tirante",
+  "d": "Define si el tirante queda más cerca del cuello (números más bajos) o del hombro (números más altos)."
+ },
+ "shoulderStrapWidth": {
+  "t": "Ancho del tirante",
+  "d": "El ancho de los tirantes."
+ },
+ "shoulderToShoulderEase": {
+  "t": "Holgura de hombro a hombro (Bella)",
+  "d": "Controla la holgura de hombro a hombro del bloque Bella en el que se basa Bee"
+ },
+ "sideCornerDrop": {
+  "t": "Caída de la esquina lateral",
+  "d": "Qué tan abajo llegan las copas en el costado, entre el bajo busto y la cintura"
+ },
+ "sideCurve": {
+  "t": "Curva del costado",
+  "d": "Controla la curvatura del costado de la copa del bikini"
+ },
+ "sideCutAngle": {
+  "t": "Ángulo del corte lateral",
+  "d": "Ajusta el ángulo de la pinza del ajuste de busto amplio"
+ },
+ "sideDepth": {
+  "t": "Extensión lateral",
+  "d": "Controla cuánto se extiende la copa del bikini hacia el costado"
+ },
+ "sideFrontPlacement": {
+  "t": "Ubicación costado/delantero",
+  "d": "La ubicación del límite entre el costado y el delantero"
+ },
+ "sideOpeningLength": {
+  "t": "Largo de la abertura lateral",
+  "d": "Largo de la abertura en las costuras de costado."
+ },
+ "sidepanel": {
+  "t": "Tamaño del paño lateral",
+  "d": "Tamaño (ancho) del paño lateral. Es un porcentaje del contorno de cintura."
+ },
+ "sideSeamCurveOffset": {
+  "t": "Curva de la costura del costado",
+  "d": "Separación respecto a la línea entre el glúteo en el costado y la parte alta del costado delantero/espalda, para dar forma a la curva de cadera y glúteo"
+ },
+ "sideShape": {
+  "t": "Forma del cuerpo",
+  "d": "Controla la curva de la costura del costado. Se ignora si la opción de costados rectos está activada."
+ },
+ "sideSplit": {
+  "t": "Abertura lateral",
+  "d": "Crea una abertura en el costado"
+ },
+ "sideSplitNo": {
+  "t": "Sin abertura",
+  "d": "Usa una costura de costado de altura completa"
+ },
+ "sideSplitOffset": {
+  "t": "Altura de la abertura lateral",
+  "d": "Define la altura a la que empieza la abertura"
+ },
+ "sideSplitYes": {
+  "t": "Con abertura",
+  "d": "Agrega una abertura en el costado"
+ },
+ "size": {
+  "t": "Tamaño",
+  "d": "Hay tiburones de todos los tamaños, y Hi también"
+ },
+ "skirt": {
+  "t": "Falda",
+  "d": "Elige si agregas una falda sencilla con frunces en la cintura de la prenda."
+ },
+ "skirtHem": {
+  "t": "Ruedo de la falda",
+  "d": "Define el margen del ruedo en la parte de abajo de la falda, como múltiplo del margen de costura."
+ },
+ "skirtLength": {
+  "t": "Largo de la falda",
+  "d": "Controla el largo de la falda, como porcentaje de la medida de cintura a parte alta de la pierna."
+ },
+ "skirtNo": {
+  "t": "Nada",
+  "d": "No se genera falda."
+ },
+ "skirtWaistband": {
+  "t": "Pretina de la falda",
+  "d": "Define el ancho de la pretina en la parte de arriba de la falda, como múltiplo del margen de costura."
+ },
+ "skirtWidth": {
+  "t": "Ancho de la falda",
+  "d": "Controla el ancho de la falda abajo, como porcentaje de la medida de cintura."
+ },
+ "skirtWidthBonus": {
+  "t": "Ancho adicional de la falda",
+  "d": "Aumenta o reduce el ancho adicional de la falda respecto al contorno de cadera"
+ },
+ "skirtYes": {
+  "t": "Falda",
+  "d": "Se genera una falda."
+ },
+ "slashIterations": {
+  "t": "Número de cortes",
+  "d": "Cuántos cortes se hacen para abrir los paños del cuerpo. Súbelo si se ve dentado."
+ },
+ "sleeveBend": {
+  "t": "Curvatura de la manga",
+  "d": "El ángulo de la manga en el codo."
+ },
+ "sleevecapBackFactorX": {
+  "t": "Copa de la manga espalda X",
+  "d": "Controla la posición del punto de referencia de la espalda en la copa de la manga sobre el eje X (horizontal)"
+ },
+ "sleevecapBackFactorY": {
+  "t": "Copa de la manga espalda Y",
+  "d": "Controla la posición del punto de referencia de la espalda en la copa de la manga sobre el eje Y (vertical)"
+ },
+ "sleevecapEase": {
+  "t": "Holgura de la copa de la manga",
+  "d": "Cuánto más larga es la costura de la copa de la manga que la costura de la sisa."
+ },
+ "sleevecapFrontFactorX": {
+  "t": "Copa de la manga delantero X",
+  "d": "Controla la posición del punto de referencia del delantero en la copa de la manga sobre el eje X (horizontal)"
+ },
+ "sleevecapFrontFactorY": {
+  "t": "Copa de la manga delantero Y",
+  "d": "Controla la posición del punto de referencia del delantero en la copa de la manga sobre el eje Y (vertical)"
+ },
+ "sleevecapHeight": {
+  "t": "Alto de la copa de la manga",
+  "d": "Controla el alto de la copa de la manga."
+ },
+ "sleevecapQ1Offset": {
+  "t": "Desplazamiento Q1 de la copa",
+  "d": "Controla la curvatura de la copa de la manga en el primer cuadrante (sisa delantera)"
+ },
+ "sleevecapQ1Spread1": {
+  "t": "Extensión Q1 de la copa hacia abajo",
+  "d": "Controla cuánto se extiende la curvatura del primer cuadrante de la copa hacia la sisa"
+ },
+ "sleevecapQ1Spread2": {
+  "t": "Extensión Q1 de la copa hacia arriba",
+  "d": "Controla cuánto se extiende la curvatura del primer cuadrante de la copa hacia el hombro"
+ },
+ "sleevecapQ2Offset": {
+  "t": "Desplazamiento Q2 de la copa",
+  "d": "Controla la curvatura de la copa de la manga en el segundo cuadrante (hombro delantero)"
+ },
+ "sleevecapQ2Spread1": {
+  "t": "Extensión Q2 de la copa hacia abajo",
+  "d": "Controla cuánto se extiende la curvatura del segundo cuadrante de la copa hacia la sisa"
+ },
+ "sleevecapQ2Spread2": {
+  "t": "Extensión Q2 de la copa hacia arriba",
+  "d": "Controla cuánto se extiende la curvatura del segundo cuadrante de la copa hacia el hombro"
+ },
+ "sleevecapQ3Offset": {
+  "t": "Desplazamiento Q3 de la copa",
+  "d": "Controla la curvatura de la copa de la manga en el tercer cuadrante (hombro de la espalda)"
+ },
+ "sleevecapQ3Spread1": {
+  "t": "Extensión Q3 de la copa hacia arriba",
+  "d": "Controla cuánto se extiende la curvatura del tercer cuadrante de la copa hacia el hombro"
+ },
+ "sleevecapQ3Spread2": {
+  "t": "Extensión Q3 de la copa hacia abajo",
+  "d": "Controla cuánto se extiende la curvatura del tercer cuadrante de la copa hacia la sisa"
+ },
+ "sleevecapQ4Offset": {
+  "t": "Desplazamiento Q4 de la copa",
+  "d": "Controla la curvatura de la copa de la manga en el cuarto cuadrante (sisa de la espalda)"
+ },
+ "sleevecapQ4Spread1": {
+  "t": "Extensión Q4 de la copa hacia arriba",
+  "d": "Controla cuánto se extiende la curvatura del cuarto cuadrante de la copa hacia el hombro"
+ },
+ "sleevecapQ4Spread2": {
+  "t": "Extensión Q4 de la copa hacia abajo",
+  "d": "Controla cuánto se extiende la curvatura del cuarto cuadrante de la copa hacia la sisa"
+ },
+ "sleevecapTopFactorX": {
+  "t": "Punto alto de la copa X",
+  "d": "Controla la posición horizontal del punto más alto de la copa de la manga."
+ },
+ "sleevecapTopFactorY": {
+  "t": "Punto alto de la copa Y",
+  "d": "Controla la altura de la copa de la manga. Un valor más alto da una copa más alta y estrecha."
+ },
+ "sleeveEase": {
+  "t": "Holgura de la manga",
+  "d": "Afecta el ancho de la manga en la sisa en todas las prendas, y en parte el ancho del ruedo en las de manga corta."
+ },
+ "sleeveHem": {
+  "t": "Ruedo de la manga",
+  "d": "Define el margen del ruedo al final de las mangas, como múltiplo del margen de costura."
+ },
+ "sleeveHemShort": {
+  "t": "Margen del ruedo de la manga",
+  "d": "Largo del ruedo"
+ },
+ "sleeveLength": {
+  "t": "Largo de la manga",
+  "d": "Controla el largo de las mangas"
+ },
+ "sleeveLengthBonus": {
+  "t": "Largo adicional de manga",
+  "d": "Cuánto se alarga la manga. Un valor negativo la acorta."
+ },
+ "sleeveLengthShort": {
+  "t": "Largo de la manga",
+  "d": "Largo de las mangas cortas"
+ },
+ "sleevelessOpeningPitchBack": {
+  "t": "Curva de la sisa (espalda)",
+  "d": "La curva de la sisa en la espalda en los diseños sin mangas"
+ },
+ "sleevelessOpeningPitchFront": {
+  "t": "Curva de la sisa (delantero)",
+  "d": "La curva de la sisa en el delantero en los diseños sin mangas"
+ },
+ "sleevelessOpeningSize": {
+  "t": "Tamaño de la sisa",
+  "d": "El tamaño de la sisa en los diseños sin mangas"
+ },
+ "sleevePlacketLength": {
+  "t": "Largo de la tapeta de manga",
+  "d": "El largo de la tapeta de manga."
+ },
+ "sleevePlacketWidth": {
+  "t": "Ancho de la tapeta de manga",
+  "d": "El ancho de la tapeta de manga."
+ },
+ "sleeveRibbing": {
+  "t": "Rib de la manga",
+  "d": "Elige si las mangas terminan en puños de rib o en ruedo."
+ },
+ "sleeveRibbingLength": {
+  "t": "Largo del rib de la manga",
+  "d": "Controla el largo del rib alrededor de la manga, como porcentaje del contorno de la manga."
+ },
+ "sleeveRibbingNo": {
+  "t": "Ruedo",
+  "d": "Termina las mangas con ruedo."
+ },
+ "sleeveRibbingWidth": {
+  "t": "Ancho del rib de la manga",
+  "d": "Controla el ancho del rib alrededor de la manga."
+ },
+ "sleeveRibbingYes": {
+  "t": "Rib",
+  "d": "Termina las mangas con una pieza de rib."
+ },
+ "sleeves": {
+  "t": "Mangas",
+  "d": "Traza el patrón con mangas"
+ },
+ "sleeveStyle": {
+  "t": "Estilo de manga",
+  "d": "¿Quieres manga larga o corta?"
+ },
+ "sleeveStyle.long": {
+  "t": "Manga larga",
+  "d": "Manga larga normal con todas las opciones de puño"
+ },
+ "sleeveStyle.short": {
+  "t": "Manga corta",
+  "d": "Manga corta para clima cálido"
+ },
+ "sleeveType": {
+  "t": "Tipo de manga",
+  "d": "Otis se puede hacer con manga corta o larga."
+ },
+ "sleeveType.long": {
+  "t": "Manga larga",
+  "d": "Mangas largas, hasta la muñeca."
+ },
+ "sleeveType.short": {
+  "t": "Manga corta",
+  "d": "Mangas cortas, hasta el bíceps."
+ },
+ "sleeveVentLength": {
+  "t": "Largo de la abertura de la manga",
+  "d": "Largo de la abertura de la manga"
+ },
+ "sleeveVentWidth": {
+  "t": "Ancho de la abertura de la manga",
+  "d": "Ancho de la abertura de la manga"
+ },
+ "sleeveWidth": {
+  "t": "Ancho de la manga",
+  "d": "El ancho de la boca de la manga"
+ },
+ "sleeveWidthGuarantee": {
+  "t": "Ancho de manga garantizado",
+  "d": "Controla qué parte del ancho de la manga se garantiza. Esto define cuánto podemos cambiar el ancho de la manga para acomodarla en la sisa."
+ },
+ "smoothing": {
+  "t": "Suavizado",
+  "d": "Controla cuánto se suavizan las costuras de los costados (y la forma general de los leggings)."
+ },
+ "snapPlacket": {
+  "t": "Tapeta de broches",
+  "d": "Controla la profundidad de la tapeta que lleva los broches. "
+ },
+ "splitFrontPart": {
+  "t": "Permitir dividir el delantero",
+  "d": "Con cobertura delantera alta, puede convenir dividir el delantero en una pieza cruzada arriba y una pieza de una sola capa abajo para reducir volumen. Elige si quieres permitirlo."
+ },
+ "splitOffsetBack": {
+  "t": "Desplazamiento de la costura de espalda",
+  "d": "Mueve la costura de la espalda hacia el costado o hacia el centro de la espalda"
+ },
+ "splitOffsetFront": {
+  "t": "Desplazamiento de la costura delantera",
+  "d": "Mueve la costura delantera hacia el costado o hacia el busto"
+ },
+ "splitParts": {
+  "t": "Separar piezas",
+  "d": "Separa el delantero y la espalda en piezas de patrón distintas"
+ },
+ "splitPartsNo": {
+  "t": "No separar piezas",
+  "d": "Delantero y espalda van juntos en una sola pieza de patrón"
+ },
+ "splitPartsYes": {
+  "t": "Separar piezas",
+  "d": "Delantero y espalda son piezas de patrón distintas"
+ },
+ "splitPosition": {
+  "t": "Costura del tiro",
+  "d": "Define la posición de la costura del tiro"
+ },
+ "splitYoke": {
+  "t": "Canesú partido",
+  "d": "Si se traza un canesú partido o uno normal. El canesú partido se usa para poner el hilo de la tela distinto en cada mitad como efecto visual"
+ },
+ "splitYokeNo": {
+  "t": "Canesú entero",
+  "d": "Traza un patrón con un solo canesú entero"
+ },
+ "splitYokeYes": {
+  "t": "Partir el canesú",
+  "d": "Traza un patrón con el canesú partido por la mitad"
+ },
+ "spread": {
+  "t": "Abrir",
+  "d": "Si se cortan y abren los paños del cuerpo."
+ },
+ "spreadNo": {
+  "t": "No",
+  "d": "No cortar ni abrir los paños del cuerpo."
+ },
+ "spreadYes": {
+  "t": "Sí",
+  "d": "Cortar y abrir los paños del cuerpo."
+ },
+ "straightHem": {
+  "t": "Ruedo recto",
+  "d": "Si el ruedo inferior queda recto o en forma de A"
+ },
+ "straightHemNo": {
+  "t": "Ruedo curvo",
+  "d": "Da vuelo al ruedo en forma de A"
+ },
+ "straightHemYes": {
+  "t": "Ruedo recto",
+  "d": "Deja el ruedo recto."
+ },
+ "straightSides": {
+  "t": "Costados rectos",
+  "d": "Forma una camiseta tubular: la cadera y el pecho tienen el mismo ancho y se unen con una costura recta."
+ },
+ "strapAngle": {
+  "t": "Ángulo de los tirantes",
+  "d": "El ángulo de los tirantes sobre la línea del hombro"
+ },
+ "strapCurveBack": {
+  "t": "Curva de los tirantes atrás",
+  "d": "Qué tan rectos son los tirantes en la espalda"
+ },
+ "strapCurveFront": {
+  "t": "Curva de los tirantes adelante",
+  "d": "Qué tan rectos son los tirantes en el delantero"
+ },
+ "strapLength": {
+  "t": "Largo del asa",
+  "d": "Controla el largo del asa"
+ },
+ "strapPosition": {
+  "t": "Posición del tirante",
+  "d": "Controla dónde quedan los tirantes con respecto al hexágono."
+ },
+ "strapStretch": {
+  "t": "Elasticidad de los tirantes",
+  "d": "Cuánto se estira la tela a lo largo de los tirantes al usar la prenda"
+ },
+ "strapTaperCurve": {
+  "t": "Curva del angostamiento del tirante",
+  "d": "Controla qué tan curvo es el angostamiento de los tirantes."
+ },
+ "strapTaperPosition": {
+  "t": "Posición del angostamiento del tirante",
+  "d": "Controla qué tan larga es la parte angostada de los tirantes."
+ },
+ "strapWidth": {
+  "t": "Ancho del tirante",
+  "d": "Controla el ancho del tirante"
+ },
+ "stretch": {
+  "t": "Elasticidad",
+  "d": "La cantidad de holgura negativa."
+ },
+ "stretchFactor": {
+  "t": "Elasticidad",
+  "d": "Define la holgura negativa horizontal."
+ },
+ "thighShape": {
+  "t": "Forma del muslo",
+  "d": "Controla qué tan alargados son los muslos de la prenda. Los valores altos dan muslos más profundos pero más angostos."
+ },
+ "ties": {
+  "t": "Amarres",
+  "d": "Si el patrón incluye amarres"
+ },
+ "tiesNo": {
+  "t": "Sin amarres",
+  "d": "Traza un patrón sin amarres"
+ },
+ "tiesYes": {
+  "t": "Con amarres",
+  "d": "Traza un patrón con amarres"
+ },
+ "tipWidth": {
+  "t": "Ancho de las puntas",
+  "d": "Ancho de las puntas"
+ },
+ "topDepth": {
+  "t": "Altura superior",
+  "d": "Controla cuánto sube la copa del bikini"
+ },
+ "torsoLength": {
+  "t": "Largo del torso",
+  "d": "Alarga o acorta el torso"
+ },
+ "totalSize": {
+  "t": "Tamaño total",
+  "d": "Escala base de todo el muñeco"
+ },
+ "type": {
+  "t": "Tipo",
+  "d": "Te permite elegir una de las variantes de este diseño"
+ },
+ "type.octoplushy": {
+  "t": "Octoplushy",
+  "d": "Traza la variante Octoplushy"
+ },
+ "type.octopus": {
+  "t": "Pulpo",
+  "d": "Traza la variante pulpo"
+ },
+ "type.squid": {
+  "t": "Calamar",
+  "d": "Traza la variante calamar"
+ },
+ "underbustEase": {
+  "t": "Holgura en el bajo busto",
+  "d": "¿Cuánto espacio quieres alrededor del bajo busto?"
+ },
+ "upperBackShape": {
+  "t": "Forma superior de la espalda",
+  "d": "La curva superior de la forma de C en la espalda"
+ },
+ "upperDartLength": {
+  "t": "Largo de la pinza superior",
+  "d": "Controla el largo de la pinza superior"
+ },
+ "upperLegEase": {
+  "t": "Holgura en la parte alta de la pierna",
+  "d": "Controla el ancho de la prenda en la parte alta de las piernas."
+ },
+ "useBellyAdjustment": {
+  "t": "Usar ajuste de abdomen",
+  "d": "Ensancha el delantero cuando la cintura es más ancha que la cadera. Para usarlo, toma la medida de cintura en la parte más prominente del abdomen"
+ },
+ "useBellyAdjustmentNo": {
+  "t": "No",
+  "d": "No incluir ajuste de abdomen"
+ },
+ "useBellyAdjustmentYes": {
+  "t": "Sí",
+  "d": "Incluir ajuste de abdomen"
+ },
+ "useCuffRibbing": {
+  "t": "Rib en el puño",
+  "d": "Incluir rib en la manga"
+ },
+ "useLegacyArmholePosition": {
+  "t": "Usar la posición de sisa antigua",
+  "d": "Usa el cálculo antiguo para la sisa delantera"
+ },
+ "useWaistAngleFor": {
+  "t": "Aplicar el ángulo de la pretina en",
+  "d": "Aplica el ángulo de la pretina al delantero, a la espalda o a ambos"
+ },
+ "useWaistAngleFor.backOnly": {
+  "t": "Espalda",
+  "d": "Aplica el ángulo de la pretina solo a la espalda"
+ },
+ "useWaistAngleFor.both": {
+  "t": "Ambos",
+  "d": "Aplica el ángulo de la pretina al delantero y a la espalda"
+ },
+ "useWaistAngleFor.frontOnly": {
+  "t": "Delantero",
+  "d": "Aplica el ángulo de la pretina solo al delantero"
+ },
+ "useWaistRibbing": {
+  "t": "Rib en la pretina",
+  "d": "Incluir rib en la pretina"
+ },
+ "ventLength": {
+  "t": "Largo de la abertura",
+  "d": "Controla el largo de la abertura entre la rodilla y el puño"
+ },
+ "verticalEase": {
+  "t": "Holgura vertical",
+  "d": "La holgura que se reparte a lo largo de la prenda"
+ },
+ "verticalStretch": {
+  "t": "Elasticidad vertical",
+  "d": "Cuánto se estira la tela a lo alto al usar la prenda"
+ },
+ "visorAngle": {
+  "t": "Ángulo de la visera",
+  "d": "El ángulo del arco con que se traza la curva interna de la visera"
+ },
+ "visorLength": {
+  "t": "Largo de la visera",
+  "d": "Controla el largo de la visera"
+ },
+ "visorWidth": {
+  "t": "Ancho de la visera",
+  "d": "Controla el ancho de la visera"
+ },
+ "waistAdjustment": {
+  "t": "Ajuste de cintura",
+  "d": "Controla el ancho mínimo en la cintura para evitar una forma de reloj de arena exagerada."
+ },
+ "waistAdjustmentNo": {
+  "t": "Sin ajuste de cintura/cadera",
+  "d": "No ajustar la parte de abajo de la chaqueta de jean a la medida de cadera."
+ },
+ "waistAdjustmentYes": {
+  "t": "Ajuste de cintura/cadera",
+  "d": "Ajustar la parte de abajo de la chaqueta de jean a la medida de cadera."
+ },
+ "waistAngle": {
+  "t": "Ángulo de la pretina",
+  "d": "Cambia el ángulo de la pretina vista de lado"
+ },
+ "waistBalance": {
+  "t": "Balance de cintura",
+  "d": "Controla qué parte de la cintura queda en el delantero y qué parte en la espalda."
+ },
+ "waistband": {
+  "t": "Pretina",
+  "d": "Agrega una pretina aparte al diseño."
+ },
+ "waistbandAngleAutomatic": {
+  "t": "Ángulo automático de la pretina",
+  "d": "Cómo se define el ángulo de la pretina"
+ },
+ "waistbandAngleAutomaticNo": {
+  "t": "Manual",
+  "d": "Definir el ángulo de la pretina a mano"
+ },
+ "waistbandAngleAutomaticYes": {
+  "t": "Automático",
+  "d": "Definir el ángulo de la pretina automáticamente"
+ },
+ "waistbandBelowWaist": {
+  "t": "Pretina más baja",
+  "d": "Porcentaje para bajar la pretina por debajo de la cintura real"
+ },
+ "waistbandCurve": {
+  "t": "Curva de la pretina",
+  "d": "Controla qué tan curva es la pretina, si no se define automáticamente"
+ },
+ "waistbandExtraWidth": {
+  "t": "Ancho extra de la pretina",
+  "d": "Hace la jareta de la pretina un poco más ancha que el elástico para coser más fácil"
+ },
+ "waistbandFrontAngle": {
+  "t": "Ángulo delantero de la pretina",
+  "d": "Qué tan curva es la pretina en el delantero"
+ },
+ "waistbandLayers": {
+  "t": "Capas de la pretina",
+  "d": "Define en cuántas capas se dobla la pretina delantera."
+ },
+ "waistbandLength": {
+  "t": "Largo de la pretina",
+  "d": "Largo de la pretina."
+ },
+ "waistbandLower": {
+  "t": "Posición de la pretina",
+  "d": "Porcentaje entre la cintura y la cadera"
+ },
+ "waistbandNo": {
+  "t": "Sin pretina",
+  "d": "No agregar una pretina aparte."
+ },
+ "waistbandOverlap": {
+  "t": "Cruce de la pretina",
+  "d": "Cuánto se cruza la pretina en el delantero."
+ },
+ "waistbandPosition": {
+  "t": "Posición de la pretina",
+  "d": "Controla la posición de la pretina."
+ },
+ "waistbandShape": {
+  "t": "Forma de la pretina",
+  "d": "Si quieres una pretina recta o con forma."
+ },
+ "waistbandShape.curved": {
+  "t": "Pretina curva",
+  "d": "Traza un patrón con pretina curva"
+ },
+ "waistbandShape.straight": {
+  "t": "Pretina recta",
+  "d": "Traza un patrón con pretina recta"
+ },
+ "waistbandsize": {
+  "t": "Tamaño de la pretina",
+  "d": "Tamaño (alto) de la pretina. Es un porcentaje de la medida de cintura a cadera."
+ },
+ "waistbandType": {
+  "t": "Tipo de pretina",
+  "d": "El tipo de pretina"
+ },
+ "waistbandType.elastic": {
+  "t": "Pretina con elástico",
+  "d": "Pretina con elástico por dentro"
+ },
+ "waistbandType.ribknit": {
+  "t": "Pretina en rib",
+  "d": "La pretina se reemplaza por rib"
+ },
+ "waistbandType.standard": {
+  "t": "Pretina estándar",
+  "d": "Pretina en tela principal"
+ },
+ "waistbandWidth": {
+  "t": "Ancho de la pretina",
+  "d": "El ancho de la pretina."
+ },
+ "waistBandWidth": {
+  "t": "Ancho de la pretina",
+  "d": "El ancho de la pretina"
+ },
+ "waistbandYes": {
+  "t": "Con pretina",
+  "d": "Agregar una pretina aparte."
+ },
+ "waistDart": {
+  "t": "Pinza de cintura",
+  "d": "Si se incluye o no una pinza en la cintura para redondear la espalda"
+ },
+ "waistDartCurve": {
+  "t": "Curva de la pinza de cintura",
+  "d": "Controla la curvatura de la pinza de cintura"
+ },
+ "waistDartLength": {
+  "t": "Largo de la pinza de cintura",
+  "d": "Controla el largo de la pinza de cintura"
+ },
+ "waistDartNo": {
+  "t": "Sin pinza de cintura",
+  "d": "Traza un patrón sin pinzas de cintura"
+ },
+ "waistdartposition": {
+  "t": "Posición de la pinza de cintura",
+  "d": "Controla la posición de la 'pinza' de cintura: la mueve hacia el centro (negativo) o hacia el costado (positivo)"
+ },
+ "waistDartSize": {
+  "t": "Tamaño de la pinza de cintura",
+  "d": "El tamaño de la pinza de cintura"
+ },
+ "waistDartYes": {
+  "t": "Con pinza de cintura",
+  "d": "Traza un patrón con pinzas de cintura"
+ },
+ "waistDrop": {
+  "t": "Bajar la cintura",
+  "d": "Cuánto baja la línea de cintura hacia la cadera"
+ },
+ "waistEase": {
+  "t": "Holgura de cintura",
+  "d": "Controla la holgura de cintura del bloque Bella en el que se basa Bee"
+ },
+ "waistEaseBack": {
+  "t": "Holgura en la cintura de la espalda",
+  "d": "Holgura que se suma a la línea de cintura de la espalda."
+ },
+ "waistEaseFront": {
+  "t": "Holgura en la cintura delantera",
+  "d": "Holgura que se suma a la línea de cintura delantera"
+ },
+ "waistHeight": {
+  "t": "Altura de cintura",
+  "d": "Controla la altura de la cintura: 100% = altura de cintura, 0% = altura de cadera"
+ },
+ "waistlowering": {
+  "t": "Bajar la cintura",
+  "d": "Cuánto se baja la cintura. Es un porcentaje de la medida de cintura a cadera."
+ },
+ "waistOverlap": {
+  "t": "Cruce en la cintura",
+  "d": "Define cuánto se cruzan las solapas de las piernas en la cintura. Con 0 se encuentran en la costura del costado y con 100, en el centro delantero o de espalda."
+ },
+ "waistPosition": {
+  "t": "Posición de la cintura",
+  "d": "Controla dónde queda la pretina en el delantero del overol. 0 es la cintura natural y -100 es el glúteo."
+ },
+ "waistRaise": {
+  "t": "Subir cintura",
+  "d": "Cuánto subir la cintura respecto a la medida de altura del glúteo. Influye en la profundidad del recorte del tiro."
+ },
+ "waistreduction": {
+  "t": "Reducción del contorno de cintura",
+  "d": "Cuánto se reduce la cintura. Es un porcentaje del contorno de cintura. Solo disponible con la opción de pretina. Mira la medida exacta en los mensajes del diseñador."
+ },
+ "waistReduction": {
+  "t": "Reducción de cintura",
+  "d": "Cuánto quieres que el corsé ciña la cintura."
+ },
+ "waistRise": {
+  "t": "Subida de la cintura",
+  "d": "Cuánto sube la línea de cintura entre el centro delantero/espalda y los costados"
+ },
+ "weltHeight": {
+  "t": "Alto del ribete",
+  "d": "Define el alto del ribete"
+ },
+ "width": {
+  "t": "Ancho",
+  "d": "Ancho del bolsillo"
+ },
+ "width.toElbow": {
+  "t": "Hasta el codo",
+  "d": "Traza una túnica hasta el codo"
+ },
+ "width.toMidArm": {
+  "t": "Hasta la mitad del brazo/bíceps",
+  "d": "Traza una túnica hasta la mitad del brazo (bíceps)"
+ },
+ "width.toShoulder": {
+  "t": "Hasta el hombro",
+  "d": "Traza una túnica hasta el hombro"
+ },
+ "widthBonus": {
+  "t": "Ancho adicional",
+  "d": "Permite variar el ancho de la prenda"
+ },
+ "widthRatio": {
+  "t": "Ancho",
+  "d": "Controla el ancho del babero"
+ },
+ "withPocket": {
+  "t": "Con bolsillo",
+  "d": "Divide el delantero exterior para agregar un bolsillo"
+ },
+ "wristEase": {
+  "t": "Holgura en la muñeca",
+  "d": "Afecta el ancho del final de la manga cuando pasa del bíceps. El efecto es mayor en mangas más largas."
+ },
+ "xStretch": {
+  "t": "Elasticidad horizontal de la tela",
+  "d": "Ajústala según qué tanto estire la tela en sentido horizontal"
+ },
+ "yoke": {
+  "t": "Canesú",
+  "d": "Si la espalda se traza con un canesú a lo ancho de los hombros. Por ahora el canesú no da forma adicional, así que no afecta el ajuste."
+ },
+ "yokeAngle": {
+  "t": "Ángulo del canesú",
+  "d": "Cuánto se curva el canesú para dar forma al glúteo"
+ },
+ "yokeDepth": {
+  "t": "Profundidad del canesú",
+  "d": "Qué tan profundo es el canesú en el centro de la espalda"
+ },
+ "yokeDrop": {
+  "t": "Caída del canesú",
+  "d": "Cuánto baja el canesú. Porcentaje de la medida de cuello a cintura en la espalda."
+ },
+ "yokeHeight": {
+  "t": "Alto del canesú",
+  "d": "Controla el alto del canesú"
+ },
+ "yokeNo": {
+  "t": "No",
+  "d": "No incluir canesú"
+ },
+ "yokeRecoveryShift": {
+  "t": "Corrección del canesú",
+  "d": "Ajústalo si las esquinas de arriba del canesú se alejan mucho del ángulo recto"
+ },
+ "yokesplit": {
+  "t": "Alto del canesú",
+  "d": "Qué tan alto es el canesú"
+ },
+ "yokeYes": {
+  "t": "Sí",
+  "d": "Incluir canesú"
+ },
+ "yStretch": {
+  "t": "Elasticidad vertical de la tela",
+  "d": "Ajústala según qué tanto estire la tela en sentido vertical"
+ },
+ "zipperGuardWidth": {
+  "t": "Ancho del protector de cremallera",
+  "d": "Qué tan ancho es el protector de cremallera."
+ },
+ "zipperLength": {
+  "t": "Largo de la cremallera",
+  "d": "El largo de la cremallera, como porcentaje del tronco vertical. Se recomienda que este largo (abajo en cm/in) coincida con el de tu cremallera, medido de tope a tope."
+ },
+ "zipperLocation": {
+  "t": "Ubicación de la cremallera",
+  "d": "Dónde va la cremallera."
+ },
+ "zipperLocation.back": {
+  "t": "Cremallera en la espalda",
+  "d": "La cremallera irá en la espalda"
+ },
+ "zipperLocation.backSeam": {
+  "t": "Cremallera en la costura de la espalda",
+  "d": "Buena opción si llevas abertura de espalda."
+ },
+ "zipperLocation.front": {
+  "t": "Cremallera en el delantero",
+  "d": "La cremallera irá en el delantero"
+ },
+ "zipperLocation.side": {
+  "t": "Cremallera en el costado",
+  "d": "La cremallera irá en el costado"
+ },
+ "zipperLocation.sideSeam": {
+  "t": "Cremallera en la costura del costado",
+  "d": "Permite cortar la espalda al doblez y eliminar la costura de la espalda."
+ },
+ "zipperPosition": {
+  "t": "Posición de la cremallera",
+  "d": "Elige dónde va la cremallera."
+ },
+ "zipperPosition.back": {
+  "t": "Espalda",
+  "d": "Pon la cremallera en la espalda."
+ },
+ "zipperPosition.front": {
+  "t": "Delantero",
+  "d": "Pon la cremallera en el delantero."
+ },
+ "zipperPosition.none": {
+  "t": "Ninguna",
+  "d": "Sin cremallera."
+ },
+ "zipperSize": {
+  "t": "Tamaño de la cremallera",
+  "d": "Qué tamaño de cremallera usar"
+ },
+ "zipperSize.#10": {
+  "t": "Cremallera #10",
+  "d": "Las cremalleras #10 tienen dientes de 10mm de ancho."
+ },
+ "zipperSize.#3": {
+  "t": "Cremallera #3",
+  "d": "Las cremalleras #3 tienen dientes de 3mm de ancho"
+ },
+ "zipperSize.#4": {
+  "t": "Cremallera #4",
+  "d": "Las cremalleras #4 tienen dientes de 4mm de ancho."
+ },
+ "zipperSize.#4.5": {
+  "t": "Cremallera #4.5",
+  "d": "Las cremalleras #4.5 tienen dientes de 4.5mm de ancho."
+ },
+ "zipperSize.#5": {
+  "t": "Cremallera #5",
+  "d": "Las cremalleras #5 tienen dientes de 5mm de ancho."
+ },
+ "zipperSize.#6": {
+  "t": "Cremallera #6",
+  "d": "Las cremalleras #6 tienen dientes de 6mm de ancho."
+ },
+ "zipperSize.#8": {
+  "t": "Cremallera #8",
+  "d": "Las cremalleras #8 tienen dientes de 8mm de ancho."
+ },
+ "zipperSize.invisible": {
+  "t": "Cremallera invisible",
+  "d": "Una cremallera invisible se pega de forma que los dientes no se ven."
+ }
+}

@@ -1,0 +1,84 @@
+{
+  "t": "Camiseta de baño Shelly",
+  "d": "Shelly es una camiseta raglán, ideal como camiseta de baño o licra de surf",
+  "p": {
+    "base": "Base",
+    "back": "Espalda",
+    "front": "Delantero",
+    "neckband": "Ribete del cuello",
+    "raglanSleeve": "Manga"
+  },
+  "s": {
+    "foldLine": "Línea de doblez"
+  },
+  "o": {
+    "hemWidth": {
+      "t": "Ancho del ruedo",
+      "d": "Define el margen del ruedo en la parte inferior del cuerpo de la camiseta, como múltiplo del margen de costura."
+    },
+    "sleeveHem": {
+      "t": "Ruedo de la manga",
+      "d": "Define el margen del ruedo en el extremo de las mangas, como múltiplo del margen de costura."
+    },
+    "chestEase": {
+      "t": "Holgura del pecho",
+      "d": "Controla qué tan ancha queda la camiseta en el pecho."
+    },
+    "neckBalance": {
+      "t": "Posición del cuello",
+      "d": "Controla dónde queda la abertura del cuello en la camiseta."
+    },
+    "neckEase": {
+      "t": "Holgura del cuello",
+      "d": "Controla qué tan grande es la abertura del cuello."
+    },
+    "neckbandLength": {
+      "t": "Largo del ribete del cuello",
+      "d": "Controla el largo del ribete del cuello, como porcentaje del contorno del escote."
+    },
+    "neckbandWidth": {
+      "t": "Ancho del ribete del cuello",
+      "d": "Controla el ancho terminado del ribete del cuello, como porcentaje del contorno del escote."
+    },
+    "sleeveEase": {
+      "t": "Holgura de la manga",
+      "d": "Afecta el ancho de la manga en la sisa en todas las camisetas, y en parte el ancho del ruedo en las de manga corta."
+    },
+    "wristEase": {
+      "t": "Holgura de la muñeca",
+      "d": "Afecta el ancho del extremo de la manga cuando pasa del bíceps. El efecto es mayor en mangas más largas."
+    },
+    "armpitEase": {
+      "t": "Holgura de la axila",
+      "d": "Da más espacio en la axila bajando la manga en el cuerpo."
+    },
+    "bodyLength": {
+      "t": "Largo del cuerpo",
+      "d": "Controla el largo de la camiseta."
+    },
+    "sleeveLength": {
+      "t": "Largo de la manga",
+      "d": "Controla el largo de las mangas de la camiseta."
+    },
+    "hipsEase": {
+      "t": "Holgura de cadera",
+      "d": "Controla qué tan ancha queda la camiseta en el ruedo. Solo se usa si la opción de costados rectos está desactivada."
+    },
+    "raglanScoopLength": {
+      "t": "Largo de la curva raglán",
+      "d": "Controla a qué distancia de la sisa empieza a curvarse la costura raglán."
+    },
+    "raglanScoopMagnitude": {
+      "t": "Profundidad de la curva raglán",
+      "d": "Controla cuánta tela adicional se pone debajo de las axilas."
+    },
+    "sideShape": {
+      "t": "Forma del cuerpo",
+      "d": "Controla la curva de la costura del costado. Se ignora si la opción de costados rectos está activada."
+    },
+    "straightSides": {
+      "t": "Costados rectos",
+      "d": "Forma una camiseta tubular: la cadera y el pecho tienen el mismo ancho y se unen con una costura recta."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "t": "Tapabocas Florence",
+  "d": "Florence es un tapabocas.",
+  "p": {
+    "mask": "Tapabocas"
+  },
+  "s": {},
+  "o": {
+    "height": {
+      "t": "Alto",
+      "d": "Controla el alto del tapabocas"
+    },
+    "length": {
+      "t": "Largo",
+      "d": "Controla el largo del tapabocas"
+    },
+    "curve": {
+      "t": "Curva",
+      "d": "Controla la curvatura del borde superior del tapabocas"
+    }
+  }
+}

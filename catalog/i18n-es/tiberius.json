@@ -1,0 +1,72 @@
+{
+  "t": "Túnica Tiberius",
+  "d": "Tiberius es una túnica romana histórica",
+  "p": {
+    "tunica": "Túnica"
+  },
+  "s": {
+    "biasTape": "Sesgo"
+  },
+  "o": {
+    "headRatio": {
+      "t": "Proporción de la cabeza",
+      "d": "Controla el tamaño de la abertura para la cabeza"
+    },
+    "armholeDrop": {
+      "t": "Caída de sisa",
+      "d": "Controla la profundidad de la sisa"
+    },
+    "lengthBonus": {
+      "t": "Largo adicional",
+      "d": "Permite variar el largo de la prenda"
+    },
+    "widthBonus": {
+      "t": "Ancho adicional",
+      "d": "Permite variar el ancho de la prenda"
+    },
+    "clavi": {
+      "t": "Clavi",
+      "d": "Si se incluyen o no guías para los clavi (franjas decorativas)"
+    },
+    "claviNo": {
+      "t": "Sin clavi",
+      "d": "No incluye clavi en el patrón"
+    },
+    "claviYes": {
+      "t": "Incluir clavi",
+      "d": "Incluye clavi en el patrón"
+    },
+    "clavusLocation": {
+      "t": "Ubicación del clavus",
+      "d": "Controla la ubicación de los clavi"
+    },
+    "clavusWidth": {
+      "t": "Ancho del clavus",
+      "d": "Controla el ancho de los clavi"
+    },
+    "length": {
+      "t": "Largo",
+      "d": "Controla el largo de la prenda"
+    },
+    "width": {
+      "t": "Ancho",
+      "d": "Controla el ancho de la prenda"
+    },
+    "width.toElbow": {
+      "t": "Hasta el codo",
+      "d": "Traza una túnica hasta el codo"
+    },
+    "width.toShoulder": {
+      "t": "Hasta el hombro",
+      "d": "Traza una túnica hasta el hombro"
+    },
+    "width.toMidArm": {
+      "t": "Hasta la mitad del brazo/bíceps",
+      "d": "Traza una túnica hasta la mitad del brazo (bíceps)"
+    },
+    "forceWidth": {
+      "t": "Forzar ancho",
+      "d": "Aplica el ancho sin tener en cuenta las restricciones"
+    }
+  }
+}

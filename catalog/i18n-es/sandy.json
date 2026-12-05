@@ -1,0 +1,70 @@
+{
+  "t": "Falda circular Sandy",
+  "d": "Sandy es un patrón de falda circular adaptable.",
+  "p": {
+    "skirt": "Falda",
+    "waistband": "Pretina"
+  },
+  "s": {
+    "cutWaistband.t": "La pretina no se muestra",
+    "cutWaistband.d": "La **Pretina** (2) es un rectángulo de tela de {{{ w }}} de ancho y {{{ l }}} de largo."
+  },
+  "o": {
+    "waistbandWidth": {
+      "t": "Ancho de la pretina",
+      "d": "Controla el ancho de la pretina."
+    },
+    "waistbandPosition": {
+      "t": "Posición de la pretina",
+      "d": "Controla la posición de la pretina."
+    },
+    "waistbandShape": {
+      "t": "Forma de la pretina",
+      "d": "Si quieres una pretina recta o con forma."
+    },
+    "waistbandShape.straight": {
+      "t": "Pretina recta",
+      "d": "Traza un patrón con pretina recta"
+    },
+    "waistbandShape.curved": {
+      "t": "Pretina curva",
+      "d": "Traza un patrón con pretina curva"
+    },
+    "circleRatio": {
+      "t": "Proporción del círculo",
+      "d": "El porcentaje de círculo que quieres para la falda."
+    },
+    "waistbandOverlap": {
+      "t": "Cruce de la pretina",
+      "d": "Cuánto se cruza la pretina."
+    },
+    "gathering": {
+      "t": "Frunces",
+      "d": "El porcentaje en que el borde superior de la falda es más largo que el borde inferior de la pretina."
+    },
+    "lengthBonus": {
+      "t": "Largo adicional",
+      "d": "Determina el largo de la falda."
+    },
+    "seamlessFullCircle": {
+      "t": "Círculo completo sin costuras",
+      "d": "Permite una falda de círculo completo sin costuras."
+    },
+    "seamlessFullCircleNo": {
+      "t": "Trazar menos de un círculo completo",
+      "d": "Traza un patrón con la proporción de círculo exacta que pides"
+    },
+    "seamlessFullCircleYes": {
+      "t": "Trazar una falda de círculo completo",
+      "d": "Así puedes cortar la falda con la tela doblada dos veces"
+    },
+    "hemWidth": {
+      "t": "Ancho del ruedo",
+      "d": "Ancho del ruedo"
+    },
+    "panels": {
+      "t": "Paños",
+      "d": "Número de paños"
+    }
+  }
+}

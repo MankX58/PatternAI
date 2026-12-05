@@ -1,0 +1,69 @@
+{
+  "t": "Vestido lencero Sophie",
+  "d": "Sophie es un vestido lencero con frunces en el busto.",
+  "p": {
+    "cup": "copa",
+    "backStrap": "tirante de la espalda",
+    "backPanel": "paño de la espalda",
+    "frontPanel": "paño delantero"
+  },
+  "s": {},
+  "o": {
+    "strapWidth": {
+      "t": "Ancho del tirante",
+      "d": "¿Qué tan anchos quieres los tirantes?"
+    },
+    "necklineCoverage": {
+      "t": "Cobertura del escote",
+      "d": "Hasta qué altura cubre el escote"
+    },
+    "backCoverage": {
+      "t": "Cobertura de la espalda",
+      "d": "Controla hasta qué altura cubre la espalda"
+    },
+    "sideCornerDrop": {
+      "t": "Caída de la esquina lateral",
+      "d": "Qué tan abajo llegan las copas en el costado, entre el bajo busto y la cintura"
+    },
+    "lengthBonus": {
+      "t": "Largo adicional",
+      "d": "Controla el largo del vestido como porcentaje de la medida de cintura natural a rodilla"
+    },
+    "bottomWidthBonus": {
+      "t": "Ancho adicional abajo",
+      "d": "Cuánto espacio queda alrededor de las piernas en la parte de abajo del vestido"
+    },
+    "armholeDrop": {
+      "t": "Bajar la sisa",
+      "d": "Cuánto se baja la sisa"
+    },
+    "armholeWidthFront": {
+      "t": "Ancho de la sisa delantera",
+      "d": "Cuánto se extiende la sisa hacia el centro del pecho"
+    },
+    "armholeWidthBack": {
+      "t": "Ancho de la sisa de la espalda",
+      "d": "Cuánto se extiende la sisa hacia el centro de la espalda"
+    },
+    "bustEase": {
+      "t": "Holgura en el busto",
+      "d": "¿Cuánto espacio quieres alrededor del busto?"
+    },
+    "underbustEase": {
+      "t": "Holgura en el bajo busto",
+      "d": "¿Cuánto espacio quieres alrededor del bajo busto?"
+    },
+    "waistEase": {
+      "t": "Holgura en la cintura",
+      "d": "¿Cuánto espacio quieres alrededor de la cintura?"
+    },
+    "hipsEase": {
+      "t": "Holgura en la cadera",
+      "d": "¿Cuánto espacio quieres alrededor de la cadera?"
+    },
+    "seatEase": {
+      "t": "Holgura en el glúteo",
+      "d": "¿Cuánto espacio quieres alrededor del glúteo?"
+    }
+  }
+}

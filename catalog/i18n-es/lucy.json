@@ -1,0 +1,22 @@
+{
+  "t": "Bolsillo de amarrar Lucy",
+  "d": "Lucy es un bolsillo histórico que se amarra a la cintura.",
+  "p": {
+    "pocket": "Bolsillo"
+  },
+  "s": {},
+  "o": {
+    "width": {
+      "t": "Ancho",
+      "d": "Ancho del bolsillo"
+    },
+    "length": {
+      "t": "Largo",
+      "d": "Largo (profundidad) del bolsillo"
+    },
+    "edge": {
+      "t": "Estrechamiento",
+      "d": "Controla cuánto se estrecha hacia adentro la boca del bolsillo"
+    }
+  }
+}

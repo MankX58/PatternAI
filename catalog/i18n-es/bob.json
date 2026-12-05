@@ -1,0 +1,31 @@
+{
+  "t": "Babero Bob",
+  "d": "Este es el babero que puedes crear siguiendo nuestro tutorial de diseño",
+  "p": {
+    "bib": "Babero"
+  },
+  "s": {
+    "biasTapeLength.t": "Sesgo: {{{ l }}}",
+    "biasTapeLength.d": "Para terminar el borde necesitas {{{ l }}} de [sesgo](/docs/sewing/bias-tape)",
+    "fabricNeeded": "Necesitas una pieza de {{{ w }}} por {{{ h }}} de [tela adecuada](/docs/designs/bob/fabric) para hacer este babero",
+    "finishWithBiasTape": "Termina el borde sin acabado con sesgo"
+  },
+  "o": {
+    "neckRatio": {
+      "t": "Abertura del cuello",
+      "d": "Controla el tamaño de la abertura del cuello con respecto al tamaño del babero"
+    },
+    "widthRatio": {
+      "t": "Ancho",
+      "d": "Controla el ancho del babero"
+    },
+    "lengthRatio": {
+      "t": "Largo",
+      "d": "Controla el largo del babero"
+    },
+    "headSize": {
+      "t": "Contorno de cabeza",
+      "d": "El contorno de cabeza que debe admitir el babero"
+    }
+  }
+}

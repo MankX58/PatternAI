@@ -1,0 +1,48 @@
+{
+  "t": "Peluche Skully",
+  "d": "Un patrón de FreeSewing para Skully, nuestro logo, en forma de peluche.",
+  "p": {
+    "backOfMouth": "Fondo de la boca",
+    "cheek": "Mejilla",
+    "cheekbone": "Pómulo",
+    "eye": "Ojo",
+    "forehead": "Frente",
+    "head1": "Cabeza, parte 1",
+    "head2": "Cabeza, parte 2",
+    "head3": "Cabeza, parte 3",
+    "jawfloor": "Piso de la mandíbula",
+    "lowerjaw": "Mandíbula inferior",
+    "lowermouth": "Boca inferior",
+    "nose": "Nariz",
+    "upperjaw": "Mandíbula superior",
+    "mouthTop": "Parte de arriba de la boca",
+    "uppermouth": "Boca superior"
+  },
+  "s": {
+    "backOfMouth": "Fondo de la boca",
+    "cheek": "Mejilla",
+    "cheekbone": "Pómulo",
+    "eye": "Ojo",
+    "eyeBottom": "Parte de abajo del ojo",
+    "eyeTop": "Parte de arriba del ojo",
+    "forehead": "Frente",
+    "head1": "Cabeza, parte 1",
+    "head2": "Cabeza, parte 2",
+    "head3": "Cabeza, parte 3",
+    "jawBottom": "Mandíbula de abajo",
+    "jawfloor": "Piso de la mandíbula",
+    "lowerjaw": "Mandíbula inferior",
+    "lowermouth": "Boca inferior",
+    "mouthBottom": "Parte de abajo de la boca",
+    "mouthTop": "Parte de arriba de la boca",
+    "nose": "Nariz",
+    "upperJaw": "Mandíbula superior",
+    "uppermouth": "Boca superior"
+  },
+  "o": {
+    "size": {
+      "t": "Tamaño",
+      "d": "Controla el tamaño general (el valor que se muestra es la altura final de Skully)"
+    }
+  }
+}

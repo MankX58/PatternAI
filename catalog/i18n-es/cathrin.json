@@ -1,0 +1,61 @@
+{
+  "t": "Corsé Cathrin",
+  "d": "Cathrin es un corsé bajo busto o faja reductora de cintura.",
+  "p": {
+    "base": "Base",
+    "panel1": "Paño 1",
+    "panel1a": "Paño 1a",
+    "panel1b": "Paño 1b",
+    "panel2": "Paño 2",
+    "panel3": "Paño 3",
+    "panel4": "Paño 4",
+    "panel5": "Paño 5",
+    "panel6": "Paño 6",
+    "panels": "Paños"
+  },
+  "s": {
+    "waistLine": "línea de cintura"
+  },
+  "o": {
+    "panels": {
+      "t": "Número de paños",
+      "d": "El número de paños a trazar. Más paños ajustan mejor un cuerpo con más curvas."
+    },
+    "panels.11": {
+      "t": "11 paños",
+      "d": "Traza un patrón de corsé de 11 paños."
+    },
+    "panels.13": {
+      "t": "13 paños",
+      "d": "Traza un patrón de corsé de 13 paños."
+    },
+    "waistReduction": {
+      "t": "Reducción de cintura",
+      "d": "Cuánto quieres que el corsé ciña la cintura."
+    },
+    "backOpening": {
+      "t": "Abertura de la espalda",
+      "d": "Abertura en el cierre del centro de la espalda."
+    },
+    "backRise": {
+      "t": "Subida de la espalda",
+      "d": "Cuánto suben los paños de la espalda desde los brazos hasta el centro de la espalda."
+    },
+    "backDrop": {
+      "t": "Caída de la espalda",
+      "d": "Cuánto bajan los paños de la espalda desde la cadera hacia el centro de la espalda. Los valores negativos suben la espalda."
+    },
+    "frontRise": {
+      "t": "Subida del delantero",
+      "d": "Subida de los paños delanteros en el centro delantero, entre los senos. Los valores negativos los bajan."
+    },
+    "frontDrop": {
+      "t": "Caída del delantero",
+      "d": "Cuánto bajan los paños delanteros desde la cadera hacia el centro delantero."
+    },
+    "hipRise": {
+      "t": "Subida en la cadera",
+      "d": "Cuánto suben los paños laterales sobre la cadera."
+    }
+  }
+}
