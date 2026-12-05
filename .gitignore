@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Fichas reales de la usuaria (datos personales; repo público)
+reference/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
