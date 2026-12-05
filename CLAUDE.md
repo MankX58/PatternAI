@@ -34,7 +34,7 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
 - `node scripts/overflow-report.ts <xlsx…>`: tabla de celdas del mapping donde el texto no cabe (mismo criterio que el aviso del exportador).
 - `python scripts/verify-xlsx.py <xlsx…>`: relectura con openpyxl.
 - `node scripts/render-compare.mjs tmp/export/*.xlsx`: LibreOffice → PDF → PNG comparado con `tests/visual/` (tolerancia 1 %). `UPDATE_BASELINE=1` regenera las referencias. Solo corre en CI (LibreOffice 24.2 fijado por la imagen ubuntu-24.04). Las referencias se crean con la primera captura aprobada del artefacto `capturas-libreoffice`.
-- `npm run db:generate`: crea la migración SQL desde `server/db/schema.ts`, sin conexión. `npm run db:migrate` la aplica en la base de `DATABASE_URL`, que lee de `.env.local`.
+- `npm run db:generate`: crea la migración SQL desde `server/db/schema.ts`, sin conexión. `npm run db:migrate` la aplica en la base de `DATABASE_URL`, que lee de `.env` y `.env.local` (este último gana).
 - Previsto: `npm run catalog`.
 
 ## Notas técnicas del backend (1c)

@@ -15,7 +15,7 @@
     "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:secrets",
     "check:secrets": "node scripts/check-secrets.mjs",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "node --env-file-if-exists=.env.local ./node_modules/drizzle-kit/bin.cjs migrate"
+    "db:migrate": "node --env-file-if-exists=.env --env-file-if-exists=.env.local ./node_modules/drizzle-kit/bin.cjs migrate"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.29",
