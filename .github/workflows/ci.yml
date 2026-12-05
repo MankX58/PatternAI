@@ -18,7 +18,7 @@ jobs:
     name: Lint, tipos, tests, build y secretos
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -27,11 +27,14 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run check:secrets
+      # ubuntu-24.04 no deja instalar con pip en el Python del sistema (PEP 668): se usa setup-python.
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
       - name: Verificar los xlsx exportados con openpyxl
         run: |
-          pip install openpyxl==3.1.5
+          python -m pip install openpyxl==3.1.5
           npx vitest run tests/xlsx-patch --reporter=dot
-          python3 -I scripts/verify-xlsx.py tmp/export/*.xlsx
+          python -I scripts/verify-xlsx.py tmp/export/*.xlsx
       - uses: actions/upload-artifact@v4
         with: { name: xlsx-exportados, path: tmp/export/, if-no-files-found: ignore }
 
@@ -39,7 +42,7 @@ jobs:
     name: Secretos en el historial
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with: { fetch-depth: 0 }
       - uses: gitleaks/gitleaks-action@v2
         env:
@@ -49,7 +52,7 @@ jobs:
     name: Playwright (móvil y escritorio)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -65,7 +68,7 @@ jobs:
     env:
       LO_EXPECTED_VERSION: '24.2' # si cambia, regenerar tests/visual/*.png y subir este valor en el mismo PR
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
