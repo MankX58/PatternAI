@@ -19,7 +19,7 @@ test('ver y ajustar el molde de un preset', async ({ page }) => {
   const antes = await papel(page)
 
   // Talla más grande → molde más grande.
-  await page.getByLabel('Talla de muestra').selectOption('dama-46')
+  await page.getByRole('combobox', { name: 'Talla', exact: true }).selectOption('dama-3XL')
   await expect.poll(() => papel(page).then((p) => p.ancho)).toBeGreaterThan(antes.ancho)
 
   // Opción en español: más largo.

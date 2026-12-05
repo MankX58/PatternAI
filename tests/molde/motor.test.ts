@@ -40,7 +40,7 @@ describe('traducciones del molde', () => {
 describe('motor del molde', () => {
   it('dibuja todos los diseños en una talla de muestra, en español y sin claves sueltas', () => {
     for (const s of slugs) {
-      const r = dibujar(D(s), s, { measurements: talla('dama-36'), options: {}, sa: 10 }, dic(s))
+      const r = dibujar(D(s), s, { measurements: talla('dama-M'), options: {}, sa: 10 }, dic(s))
       expect(r.ancho, s).toBeGreaterThan(10)
       expect(r.svg, s).not.toMatch(new RegExp(`>[^<]*\\b(${s}|plugin-annotations):[A-Za-z]`))
       expect(r.svg, s).toContain('xml:lang="es"')
@@ -48,7 +48,7 @@ describe('motor del molde', () => {
   }, 120_000)
 
   it('las opciones y el margen cambian el molde; las opciones vienen agrupadas', () => {
-    const base = { measurements: talla('dama-36'), options: {}, sa: 10 }
+    const base = { measurements: talla('dama-M'), options: {}, sa: 10 }
     const a = dibujar(D('aaron'), 'aaron', base, dic('aaron'))
     const sinMargen = dibujar(D('aaron'), 'aaron', { ...base, sa: 0 }, dic('aaron'))
     const largo = dibujar(D('aaron'), 'aaron', { ...base, options: { lengthBonus: 0.5 } }, dic('aaron'))
@@ -65,13 +65,13 @@ describe('motor del molde', () => {
   })
 
   it('una talla más grande da un molde más grande', () => {
-    const chica = dibujar(D('aaron'), 'aaron', { measurements: talla('dama-28'), options: {}, sa: 10 }, dic('aaron'))
-    const grande = dibujar(D('aaron'), 'aaron', { measurements: talla('dama-46'), options: {}, sa: 10 }, dic('aaron'))
+    const chica = dibujar(D('aaron'), 'aaron', { measurements: talla('dama-XS'), options: {}, sa: 10 }, dic('aaron'))
+    const grande = dibujar(D('aaron'), 'aaron', { measurements: talla('dama-3XL'), options: {}, sa: 10 }, dic('aaron'))
     expect(grande.ancho).toBeGreaterThan(chica.ancho)
   })
 
   it('las opciones con menú condicional aparecen según otras opciones', () => {
-    const base = { measurements: talla('dama-36'), sa: 10 }
+    const base = { measurements: talla('dama-M'), sa: 10 }
     const conRib = dibujar(D('onyx'), 'onyx', { ...base, options: { legRibbing: true } }, dic('onyx')).opciones.map((o) => o.nombre)
     const sinRib = dibujar(D('onyx'), 'onyx', { ...base, options: { legRibbing: false } }, dic('onyx')).opciones.map((o) => o.nombre)
     expect(conRib).not.toContain('legHem')
@@ -82,7 +82,7 @@ describe('motor del molde', () => {
 describe('tallas estándar', () => {
   it('de XS a 3XL, cada letra es igual o más grande que la anterior y todas tienen medidas', () => {
     for (const g of ['dama', 'caballero']) {
-      const ls = TALLAS.filter((t) => t.grupo === g && t.letra)
+      const ls = TALLAS.filter((t) => t.grupo === g)
       expect(ls.map((t) => t.letra)).toEqual(['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'])
       const pechos = ls.map((t) => t.medidas.chest ?? 0)
       expect(pechos.every((p, i) => p > 0 && (i === 0 || p >= pechos[i - 1]!))).toBe(true)

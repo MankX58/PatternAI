@@ -8,8 +8,8 @@ import * as modelos from '@freesewing/models'
 export interface Talla {
   id: string
   grupo: 'dama' | 'caballero'
-  /** Talla estándar (S, M, L…) si es una equivalencia; sin letra = juego de muestra de FreeSewing. */
-  letra?: string
+  /** Talla estándar (S, M, L…). */
+  letra: string
   /** Medidas en mm. */
   medidas: Record<string, number>
 }
@@ -40,18 +40,15 @@ const estandar = (grupo: 'dama' | 'caballero'): Talla[] =>
     medidas: (grupo === 'dama' ? dama : caballero)(masCercano(grupo, cm)),
   }))
 
-export const TALLAS: Talla[] = [
-  ...estandar('dama'),
-  ...estandar('caballero'),
-  ...NUM_DAMA.map((n) => ({ id: `dama-${n}`, grupo: 'dama' as const, medidas: dama(n) })),
-  ...NUM_CABALLERO.map((n) => ({ id: `caballero-${n}`, grupo: 'caballero' as const, medidas: caballero(n) })),
-]
+// Solo las tallas estándar: mostrar también los juegos de muestra repetiría las mismas medidas con otro nombre.
+// Para otra talla, la usuaria cambia las medidas (medidas propias).
+export const TALLAS: Talla[] = [...estandar('dama'), ...estandar('caballero')]
 
 export const tallaPorDefecto = (publico: string) => (publico === 'hombre' ? 'caballero-M' : 'dama-M')
 
 /** Medidas que rotulan cada talla, en cm. */
 export const rotulo = (t: Talla) => ({
-  letra: t.letra ?? '',
+  letra: t.letra,
   pecho: Math.round((t.medidas.chest ?? 0) / 10),
   cintura: Math.round((t.medidas.waist ?? 0) / 10),
   cadera: Math.round((t.medidas.seat ?? 0) / 10),

@@ -101,17 +101,13 @@ export default function Molde({ preset }: { preset: Preset }) {
         <label className="campo">
           <span>{t('molde.talla')}</span>
           <select value={tallaId} onChange={(e) => { setTallaId(e.target.value); setPropias({}) }}>
-            {(['estandar', 'muestra'] as const).flatMap((tipo) =>
-              (['dama', 'caballero'] as const).map((g) => (
-                <optgroup key={`${tipo}-${g}`} label={t(`molde.grupoTallas.${tipo}`, { grupo: t(`molde.${g}`) })}>
-                  {TALLAS.filter((x) => x.grupo === g && Boolean(x.letra) === (tipo === 'estandar')).map((x) => (
-                    <option key={x.id} value={x.id}>
-                      {(x.letra ? `${x.letra} · ` : '') + t(g === 'dama' ? 'molde.rotuloDama' : 'molde.rotuloCaballero', rotulo(x))}
-                    </option>
-                  ))}
-                </optgroup>
-              )),
-            )}
+            {(['dama', 'caballero'] as const).map((g) => (
+              <optgroup key={g} label={t(`molde.${g}`)}>
+                {TALLAS.filter((x) => x.grupo === g).map((x) => (
+                  <option key={x.id} value={x.id}>{`${x.letra} · ${t(g === 'dama' ? 'molde.rotuloDama' : 'molde.rotuloCaballero', rotulo(x))}`}</option>
+                ))}
+              </optgroup>
+            ))}
           </select>
         </label>
         <p className="nota">{t('molde.tallasNota')}</p>
