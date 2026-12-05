@@ -1,0 +1,83 @@
+// Router de la API: una sola función de Vercel (api/index.ts) atiende todas las rutas /api/*.
+// Las dependencias se inyectan y se crean bajo demanda: los tests usan PGlite y una auth de prueba.
+import { timingSafeEqual } from 'node:crypto'
+import { eq } from 'drizzle-orm'
+import { z } from 'zod'
+import type { Auth } from './auth.ts'
+import type { Db } from './db/client.ts'
+import { brand } from './db/schema.ts'
+import type { AiEnv } from './env.ts'
+import { checkAi, type GenAiLike } from './health-ai.ts'
+import { HttpError, errorResponse, json, parseJson, requireUser } from './http.ts'
+import { consume } from './rate-limit.ts'
+
+export interface Deps {
+  db: () => Db
+  auth: () => Auth
+  aiEnv: () => AiEnv
+  genai?: (apiKey: string) => GenAiLike
+}
+
+const brandBody = z.object({ nombre: z.string().trim().min(1).max(80) }).strict()
+
+function bearerMatches(req: Request, token: string): boolean {
+  const got = Buffer.from((req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, ''))
+  const want = Buffer.from(token)
+  return got.length === want.length && timingSafeEqual(got, want)
+}
+
+export function createApp(deps: Deps) {
+  return async function handle(req: Request): Promise<Response> {
+    const path = new URL(req.url).pathname.replace(/\/+$/, '')
+    const method = req.method
+    try {
+      if (path.startsWith('/api/auth/') || path === '/api/auth') return await deps.auth().handler(req)
+
+      if (path === '/api/health' && method === 'GET') {
+        try {
+          await deps.db().execute('select 1')
+          return json({ ok: true, db: 'ok' })
+        } catch {
+          return json({ ok: false, db: 'error' }, { status: 503 })
+        }
+      }
+
+      if (path === '/api/health/ai' && method === 'GET') {
+        let env: AiEnv
+        try {
+          env = deps.aiEnv()
+        } catch {
+          // Sin detalles para quien llama: los nombres de las variables quedan en el log del servidor.
+          console.error('IA sin configurar')
+          return json({ ok: false, error: 'ai_not_configured' }, { status: 503 })
+        }
+        if (!bearerMatches(req, env.HEALTH_TOKEN)) throw new HttpError(401, 'unauthorized', 'Token inválido.')
+        const health = await checkAi(env, deps.genai)
+        return json(health, { status: health.ok ? 200 : 503 })
+      }
+
+      if (path === '/api/brand') {
+        const user = await requireUser(deps.auth(), req)
+        const db = deps.db()
+        if (method === 'GET') {
+          const [row] = await db.select({ nombre: brand.nombre }).from(brand).where(eq(brand.ownerId, user.id)).limit(1)
+          return json({ brand: row ?? null })
+        }
+        if (method === 'PUT') {
+          await consume(db, user.id, 'write')
+          const body = await parseJson(req, brandBody)
+          await db
+            .insert(brand)
+            .values({ ownerId: user.id, nombre: body.nombre })
+            .onConflictDoUpdate({ target: brand.ownerId, set: { nombre: body.nombre } })
+          return json({ brand: { nombre: body.nombre } })
+        }
+        throw new HttpError(405, 'method_not_allowed', 'Método no permitido.')
+      }
+
+      throw new HttpError(404, 'not_found', 'Ruta no encontrada.')
+    } catch (e) {
+      return errorResponse(e)
+    }
+  }
+}

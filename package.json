@@ -13,22 +13,31 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:secrets",
-    "check:secrets": "node scripts/check-secrets.mjs"
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env.local ./node_modules/drizzle-kit/bin.cjs migrate"
   },
   "dependencies": {
     "@auth0/auth0-react": "^2.17.0",
+    "@better-auth/drizzle-adapter": "^1.7.29",
     "@formkit/auto-animate": "^0.9.0",
     "@freesewing/collection": "^4.10.2",
     "@freesewing/config": "^4.10.2",
     "@freesewing/i18n": "^4.10.2",
     "@freesewing/plugin-transform": "^4.10.2",
+    "@google/genai": "^3.7.0",
+    "@neondatabase/serverless": "^1.2.2",
     "@xmldom/xmldom": "^0.9.12",
+    "better-auth": "^1.7.29",
     "canvas-confetti": "^1.9.4",
+    "drizzle-orm": "^0.45.4",
     "jszip": "^3.10.2",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "react-dom": "^19.2.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
@@ -36,6 +45,7 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^10.3.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
