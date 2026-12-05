@@ -1,0 +1,70 @@
+{
+  "slug": "uma",
+  "titulo": "Panty Uma: instrucciones de costura",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/uma/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "",
+  "secciones": [
+    {
+      "titulo": "Paso 1: Prende con alfileres o hilvana el delantero a la primera pieza del refuerzo",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Pon una de las piezas del refuerzo sobre el delantero, <em>derecho con derecho</em>, de modo que las costuras de la entrepierna queden alineadas. Prende con alfileres o hilvana sobre el margen de costura.</p><figure><img src=\"/catalog/pasos/uma/step01.webp\" alt=\"Cose el delantero a la primera pieza del refuerzo\" loading=\"lazy\"><figcaption>Cose el delantero a la primera pieza del refuerzo</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 2: Abre en plano",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Abre en plano. Puedes planchar si quieres, pero ¿quién plancha ropa interior?</p><figure><img src=\"/catalog/pasos/uma/step02.webp\" alt=\"Abre en plano\" loading=\"lazy\"><figcaption>Abre en plano</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 3: Prende con alfileres o hilvana la espalda a la primera pieza del refuerzo",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Pon la espalda sobre el refuerzo, derecho con derecho. Prende con alfileres o hilvana sobre el margen de costura.</p><figure><img src=\"/catalog/pasos/uma/step03.webp\" alt=\"Cose la espalda a la primera pieza del refuerzo\" loading=\"lazy\"><figcaption>Cose la espalda a la primera pieza del refuerzo</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 4: Abre en plano",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Abre en plano.</p><figure><img src=\"/catalog/pasos/uma/step04.webp\" alt=\"Abre en plano\" loading=\"lazy\"><figcaption>Abre en plano</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 5: Pega la segunda pieza del refuerzo",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Quita del camino el delantero y la espalda enrollándolos hacia el centro.</p><p>Pon la segunda pieza del refuerzo encima, derecho con derecho, de modo que coincida con la primera pieza del refuerzo. El delantero y la espalda enrollados deben quedar en medio de las dos piezas del refuerzo, como un sándwich.</p><p>Cose las costuras delantera y trasera del refuerzo al margen de costura, con fileteadora o con puntada zigzag.</p><figure><img src=\"/catalog/pasos/uma/step05.webp\" alt=\"Pega la segunda pieza del refuerzo\" loading=\"lazy\"><figcaption>Pega la segunda pieza del refuerzo</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 6: Voltea al derecho",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Voltea el panty al derecho. Todas las costuras del refuerzo deben quedar encerradas.</p><figure><img src=\"/catalog/pasos/uma/step06.webp\" alt=\"Voltea al derecho\" loading=\"lazy\"><figcaption>Voltea al derecho</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 7: Cose las costuras de los costados",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Prende con alfileres las costuras de los costados, derecho con derecho. Cose las costuras de los costados al margen de costura, con fileteadora o con puntada zigzag.</p><figure><img src=\"/catalog/pasos/uma/step07.webp\" alt=\"Cose las costuras de los costados\" loading=\"lazy\"><figcaption>Cose las costuras de los costados</figcaption></figure><aside class=\"nota-paso\" data-tipo=\"nota\"><p>¡Buen trabajo! Técnicamente podrías dejar los bordes sin terminar, porque el tejido de punto no se deshilacha, pero para que el panty no se escurra, lo mejor es ponerle resorte en las piernas y la cintura. Sigue.</p></aside>"
+    },
+    {
+      "titulo": "Paso 8: Prepara el resorte",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Superpón las puntas de cada pedazo de resorte en una medida igual al margen de costura y cóselas. Debes tener tres pedazos de resorte: uno para la cintura y dos para las piernas.</p><p>Para estirar el resorte de forma pareja, divídelo en cuatro partes iguales y marca los puntos con alfileres o tiza. Haz lo mismo en la abertura de la cintura y en las aberturas de las piernas, marcando las cuartas partes.</p><figure><img src=\"/catalog/pasos/uma/step08.webp\" alt=\"Prepara el resorte\" loading=\"lazy\"><figcaption>Prepara el resorte</figcaption></figure><figure><img src=\"/catalog/pasos/uma/step08b.webp\" alt=\"Divide las aberturas en cuartos\" loading=\"lazy\"><figcaption>Divide las aberturas en cuartos</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 9: Cose el resorte por el derecho de la prenda",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Prende con alfileres el resorte a la abertura de la cintura y a las aberturas de las piernas, por el derecho de la tela, haciendo coincidir las marcas de los cuartos. Si el resorte tiene un borde decorativo, alinea el borde liso del resorte (no el decorativo) con el borde de la tela. El borde decorativo debe apuntar hacia la prenda, no hacia afuera.</p><p>Cose el resorte a la prenda con puntada zigzag. Tienes que estirar un poco el resorte mientras coses para que quede plano sobre la tela. No estires la tela.</p><figure><img src=\"/catalog/pasos/uma/step09.webp\" alt=\"Cose el resorte por el derecho de la prenda\" loading=\"lazy\"><figcaption>Cose el resorte por el derecho de la prenda</figcaption></figure><p>Recorta la tela que sobre y haga bulto o se salga del resorte.</p>"
+    },
+    {
+      "titulo": "Paso 10: Dobla el resorte hacia adentro y vuelve a coserlo",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Dobla el resorte y la tela hacia el revés, encerrando el borde sin terminar de la tela debajo del resorte. Mirando el panty por fuera, debes ver un borde doblado con un poquito del resorte asomándose. Cose con puntada zigzag.</p><figure><img src=\"/catalog/pasos/uma/step10.webp\" alt=\"Dobla el resorte hacia adentro y vuelve a coserlo\" loading=\"lazy\"><figcaption>Dobla el resorte hacia adentro y vuelve a coserlo</figcaption></figure><p>Repite estos pasos en la abertura de la cintura y en cada abertura de la pierna.</p><p>¡Lo lograste!</p>"
+    }
+  ]
+}

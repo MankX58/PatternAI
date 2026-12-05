@@ -546,3 +546,36 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .chip:active { transform: scale(0.96); }
 .pestanas a { transition: color 0.2s, border-color 0.25s; }
 .pestanas a:hover { color: var(--texto); border-bottom-color: var(--borde); }
+
+/* ── Paso a paso ─────────────────────────────────────────────────────
+   La lista de corte va en tabla sin ornamento; cada paso es una tarjeta que se marca como hecha. */
+.paso-a-paso { display: grid; gap: var(--sp-5); max-width: 860px; }
+.paso-a-paso h2 { margin-bottom: var(--sp-2); }
+.corte .tabla th[scope='row'] { font-weight: 600; color: var(--texto); }
+.pasos-cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2) var(--sp-4); }
+.avance { display: flex; align-items: center; gap: var(--sp-2); margin: 0; color: var(--texto-suave); font-size: var(--t-s); }
+.avance-barra { display: inline-block; width: 140px; height: 8px; border-radius: 999px; background: var(--pieza); overflow: hidden; }
+.avance-barra span { display: block; height: 100%; background: var(--brand-primario); transition: width 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pasos-costura { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-3); }
+.paso-costura { padding: var(--sp-3) var(--sp-4); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); transition: border-color 0.25s, opacity 0.25s; }
+.paso-costura[data-hecho] { border-color: var(--brand-primario); opacity: 0.72; }
+.paso-costura h3 { margin: 0 0 var(--sp-2); font-size: var(--t-l); }
+.paso-check { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--toque); cursor: pointer; }
+.paso-check input { flex: none; width: 24px; height: 24px; accent-color: var(--brand-primario); }
+.paso-costura[data-hecho] .paso-check input { animation: pop 0.25s; }
+.paso-seccion > h3, .paso-seccion > h4 { margin: var(--sp-3) 0 var(--sp-1); }
+.paso-texto { max-width: 68ch; }
+.paso-texto p, .paso-texto li { line-height: 1.6; }
+.paso-texto figure { margin: var(--sp-3) 0; }
+.paso-texto img { display: block; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); }
+.paso-texto figcaption { color: var(--texto-suave); font-size: var(--t-s); margin-top: var(--sp-1); }
+.paso-texto h4 { font: 600 var(--t-m) / 1.3 var(--f-ui); margin: var(--sp-2) 0 var(--sp-1); }
+.paso-texto blockquote { margin: var(--sp-2) 0; padding-left: var(--sp-3); border-left: 3px solid var(--borde); color: var(--texto-suave); }
+.paso-texto code { font-family: var(--f-medida); }
+.nota-paso { margin: var(--sp-3) 0; padding: var(--sp-2) var(--sp-3); border-left: 4px solid var(--enlace); background: var(--fondo); border-radius: 0 var(--radio) var(--radio) 0; }
+.nota-paso[data-tipo='consejo'] { border-color: var(--exito); }
+.nota-paso[data-tipo='cuidado'] { border-color: var(--acento); }
+.nota-paso[data-tipo='pendiente'] { border-color: var(--borde); color: var(--texto-suave); }
+.nota-paso > :first-child { margin-top: 0; }
+.nota-paso > :last-child { margin-bottom: 0; }
+.video a { font-weight: 600; }

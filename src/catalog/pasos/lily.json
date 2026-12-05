@@ -1,0 +1,34 @@
+{
+  "slug": "lily",
+  "titulo": "Leggings Lily: instrucciones de costura",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/lily/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"nota\"><p>Esta prenda se hace en tela elástica. Así que usa costuras adecuadas. La fileteadora es una buena opción, igual que las puntadas especiales que traen algunas máquinas de coser. Si solo tienes puntada zigzag, sirve.</p><p>Ten en cuenta que estas costuras siempre están en tensión, así que puede ser buena idea hacerlas dobles o coser un zigzag además de filetear la costura.</p></aside>",
+  "secciones": [
+    {
+      "titulo": "Paso 1: Arma las piernas",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li><em>Derecho con derecho</em>, cose el tiro de los delanteros.</li><li><em>Derecho con derecho</em>, cose el tiro de las espaldas.</li><li><em>Derecho con derecho</em>, cose el delantero a la espalda por la costura de entrepierna.</li><li><em>Derecho con derecho</em>, cose el delantero a la espalda por las costuras del costado.</li></ul><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Después de coser el tiro delantero y el trasero, abre las piernas para que sea fácil coser la costura de entrepierna y las costuras del costado.</p></aside>"
+    },
+    {
+      "titulo": "Paso 2: La pretina",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li><em>Derecho con derecho</em>, cose la pretina por los bordes cortos para formar un aro.</li><li>Dobla la pretina a lo largo por la mitad, <em>revés con revés</em>.</li><li>Prende con alfileres la pretina a las piernas, <em>derecho con derecho</em>, haciendo coincidir la costura de la pretina con la costura del centro de la espalda.</li><li>Cose la pretina a las piernas.</li><li>Plancha la pretina hacia arriba, lejos de las piernas.</li></ul>"
+    },
+    {
+      "titulo": "Paso 3: El ruedo",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Haz el ruedo de las piernas. Se recomienda coser dos líneas paralelas de puntadas para asegurar el ruedo.</li></ul>"
+    },
+    {
+      "titulo": "Paso 4: ¡A disfrutar!",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Para descansar, hacer deporte o solo por gusto, ¡ve y disfruta tus leggings nuevos!</li></ul>"
+    }
+  ]
+}

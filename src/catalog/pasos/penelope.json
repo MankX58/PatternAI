@@ -1,0 +1,99 @@
+{
+  "slug": "penelope",
+  "titulo": "Falda lápiz Penelope: instrucciones de costura",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/penelope/instructions/en.md",
+  "revisado": false,
+  "dudas": [
+    "probablemente quiere decir pasos 1 a 3 (este es el paso 4).",
+    "el original dice \"Face\" (poner vista); por el contexto parece \"Interface\" (entretelar).",
+    "el original dice \"admit the need\"; se entiende \"omit the need\" (evita tener que coser a mano).",
+    "la frase del original está incompleta (\"and/or the fabric press under\"); se interpreta así."
+  ],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"nota\"><p>Como Penelope tiene distintos estilos y configuraciones, primero repasamos algunos consejos sobre los elementos que forman una falda lápiz.</p></aside>",
+  "secciones": [
+    {
+      "titulo": "Notas y consejos",
+      "nivel": 2,
+      "paso": false,
+      "html": ""
+    },
+    {
+      "titulo": "Forro",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Las faldas lápiz son ajustadas. Eso limita bastante el movimiento. Además, cuando te sientas, la falda puede tender a bajarse de la cintura o, cuando te levantas, quedarse bastante subida en la cola. Forrar la falda hace que se deslice mucho más fácil sobre tus curvas y así te puedes mover con más comodidad.</p><p>Para el forro puedes cortar un Delantero y una Espalda un poco más cortos, con algo de tela extra en el centro. Esa tela extra le da movimiento al forro. Con 2,5 cm en cada pieza, delantero y espalda, es suficiente. Puedes hacer un prense encontrado en el delantero y la espalda, o agregar la tela extra donde van las pinzas. No hace falta coser pinzas en el forro. Basta con un prense donde iría la pinza.</p>"
+    },
+    {
+      "titulo": "Pretina",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>En Penelope la pretina es opcional. Si no la pones, la parte de arriba de la cremallera va a recibir bastante tensión. Asegúrate de que la cremallera aguante. En ese caso, una cremallera invisible quizás no sea la mejor opción, porque no siempre resiste tanta tensión.</p>"
+    },
+    {
+      "titulo": "Cremallera",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Sin la cremallera es imposible ponerse y quitarse la falda. Por eso debe medir, como mínimo, desde la cintura hasta la parte más ancha de la cola. Si es más larga, la falda se pone y se quita más fácil. No uses una demasiado larga, porque la parte de la costura donde va la cremallera se comporta distinto a la parte sin ella, y la idea es que no se note, tampoco en movimiento.</p><p>Tradicionalmente, la falda lápiz lleva cremallera invisible, pero una cremallera normal funciona igual de bien. Incluso puedes usar una cremallera que contraste con la tela si se te antoja. Escoge lo que te funcione a ti y al estilo que buscas. ¡Sé creativa (o no), tú decides! Eso sí, si tu tela es más bien pesada, quizás te convenga otro tipo de cierre.</p>"
+    },
+    {
+      "titulo": "Abertura",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>La abertura en la espalda es opcional en Penelope. Te permite caminar mucho más fácil que si haces la falda sin ella. La abertura también define dónde va la cremallera. Si no llevas abertura, la cremallera va por defecto en la costura del costado y la Espalda se corta al doblez. Con abertura, la Espalda tiene que llevar una costura, y la cremallera va en esa costura.</p>"
+    },
+    {
+      "titulo": "Pinzas",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Las pinzas compensan la diferencia entre tu medida de cintura y la de cadera (glúteo). Según esa diferencia, puede haber dos pinzas, una o ninguna. Más pinzas pueden dar un mejor ajuste. Pero si la tela que recoge cada pinza queda muy poca, se reduce el número de pinzas. Si no, sería muy difícil coserlas y probablemente se verían feas. Parte de la diferencia la recoge la costura del costado y, si la diferencia es pequeña, el Delantero y la Espalda no llevan pinzas.</p>"
+    },
+    {
+      "titulo": "Armado",
+      "nivel": 2,
+      "paso": false,
+      "html": "<aside class=\"nota-paso\" data-tipo=\"cuidado\"><p>No vamos a explicar en detalle cómo hacer cada uno de los elementos que forman una falda lápiz. Estas instrucciones dan por hecho que sabes coser una pinza, pegar una cremallera invisible, hacer una abertura, etc. Si no, en internet hay muchísimos artículos excelentes, tanto escritos como en video. Si te quedas atascada, siempre puedes escribirles a <a href=\"https://discord.freesewing.org/\" target=\"_blank\" rel=\"noopener noreferrer\">otras personas de FreeSewing</a> en nuestro Discord.</p></aside>"
+    },
+    {
+      "titulo": "Paso 1: Pinzas",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Cose todas las pinzas.</li><li>Plancha las pinzas hacia la espalda.</li><li>En la(s) pieza(s) de Espalda, eso significa planchar las pinzas una hacia la otra.</li><li>En el Delantero, eso significa planchar las pinzas hacia las costuras de los costados.</li></ul>"
+    },
+    {
+      "titulo": "Paso 2: La cremallera",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li><em>Derecho con derecho</em>, cose la costura que lleva la cremallera y deja abierta la parte de arriba para la cremallera.</li><li>Pega la cremallera en la costura siguiendo el procedimiento adecuado para el tipo de cremallera que estés usando.</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Si usas otro tipo de cierre, hazlo en este paso.</p></aside>"
+    },
+    {
+      "titulo": "Paso 3: Cose las costuras de los costados",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li><em>Derecho con derecho</em>, cose las dos costuras de los costados.</li><li><em>Derecho con derecho</em>, si no es la costura de la cremallera, cose la costura del centro de la espalda completa o hasta la abertura, si la lleva.</li></ul>"
+    },
+    {
+      "titulo": "Paso 4: El forro (opcional)",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Puedes saltarte este paso si no vas a forrar la falda.</p><ul><li>Sigue los pasos 1 a 4 para armar el forro, con estos cambios:</li><li>Ajusta las pinzas para compensar la 'holgura' extra de las piezas del forro.</li><li>No pongas cremallera, pero deja la abertura en la costura de la cremallera.</li><li>Une el forro al cuerpo de la falda como prefieras. Durante esto tendrás que armar la abertura y unir el forro a la cremallera.</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Cómo repartir la 'holgura' extra depende de ti. Puedes sumarla a las pinzas haciéndolas más grandes. O puedes agregar otra pinza o un prense encontrado en el centro.</p></aside><aside class=\"nota-paso\" data-tipo=\"cuidado\"><p>Si prefieres pegar la cremallera con la tela principal y el forro como una sola pieza, tendrás que esperar hasta este paso para pegarla.</p></aside>"
+    },
+    {
+      "titulo": "Paso 5: La pretina",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Pon entretela en la mitad de la pretina, a lo largo.</li><li>Plancha la pretina doblada por la mitad a lo largo.</li><li><em>Derecho con derecho</em>, cose la mitad con entretela de la pretina al borde de arriba de la falda. Parte de la pretina debe sobresalir de la costura de la cremallera.</li><li>Plancha la pretina hacia arriba, alejándola de la falda.</li><li>Plancha hacia adentro de la pretina los márgenes de costura que quedan.</li><li>Dobla y plancha la pretina hacia adentro por la línea de doblez.</li><li>Fija la pretina con un <em>pespunte en la zanja</em> (sobre la costura).</li><li>Cierra con <em>puntada invisible</em> o <em>puntada de sobrehilado a mano</em> la abertura de la pretina que queda sobre la costura de la cremallera.</li><li>Haz el cierre que prefieras donde se cruza la pretina.</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Otra opción es fijar la pretina con un <em>pespunte al borde</em>, así no tienes que cerrar la abertura a mano, pero la costura queda a la vista. El cierre puede ser botón y ojal, broches de presión o simples ganchos de modistería. Tú decides.</p></aside>"
+    },
+    {
+      "titulo": "Paso 6: El ruedo y las aberturas",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Este paso solo hace falta si no forraste la falda, porque en ese caso el ruedo y las aberturas ya quedaron listos en ese paso.</p><ul><li>Si quieres, pon vista en el ruedo y en las aberturas.</li><li>Arma las aberturas con el método que prefieras.</li><li>Plancha hacia adentro los márgenes del ruedo de la falda.</li><li>Si el ruedo es lo bastante ancho y/o la tela lo permite, dobla y plancha hacia adentro un poquito el borde de arriba; esto ayuda a que no se deshilache.</li><li>Fija el ruedo con el método que prefieras. Por ejemplo, puedes coser por fuera o con <em>puntada invisible</em> por dentro. Depende de cómo quieras que se vea la prenda terminada.</li></ul><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Si los márgenes de costura son lo bastante anchos, puedes hacer los ruedos como ruedos angostos. Esto sirve sobre todo si tu tela se deshilacha fácil.</p></aside>"
+    },
+    {
+      "titulo": "Paso 7: ¡A disfrutar!",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>¡Ahora solo te queda disfrutar tu nueva falda!</li></ul>"
+    }
+  ]
+}

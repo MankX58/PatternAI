@@ -1,0 +1,94 @@
+{
+  "slug": "aaron",
+  "titulo": "Camiseta esqueleto Aaron: instrucciones de costura",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/aaron/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "",
+  "secciones": [
+    {
+      "titulo": "Paso 1: Cierra las costuras",
+      "nivel": 2,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/aaron/step01.webp\" alt=\"Cierra las costuras de los costados y de los hombros\" loading=\"lazy\"><figcaption>Cierra las costuras de los costados y de los hombros</figcaption></figure><p>Pon el delantero y la espalda uno sobre otro, <em>derecho con derecho</em>. Cose las costuras de los costados y las costuras cortas de los tirantes en los hombros. Si tienes fileteadora, este es buen momento para usarla. Si no, termina las costuras de otra forma.</p>"
+    },
+    {
+      "titulo": "Paso 2: Haz el ruedo",
+      "nivel": 2,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/aaron/step02.webp\" alt=\"Haz el ruedo\" loading=\"lazy\"><figcaption>Haz el ruedo</figcaption></figure><p>Dobla el ruedo hacia arriba y cóselo. Si tienes recubridora, úsala. Si no, usa <em>aguja doble</em> o <em>puntada zigzag</em> para que la costura siga elástica.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><h4>Dobla una sola vez, para no hacer bulto</h4><p>El tejido de punto no se deshilacha, así que puedes doblarlo una sola vez y coserlo, y luego recortar la tela con cuidado.</p></aside>"
+    },
+    {
+      "titulo": "Paso 3: Cose el ribete de tejido de punto por el derecho",
+      "nivel": 2,
+      "paso": true,
+      "html": "<aside class=\"nota-paso\" data-tipo=\"nota\"><h4>Sobre el ribete de tejido de punto</h4><p>Si es tu primera vez con el <a href=\"https://freesewing.org/docs/sewing/knit-binding\" target=\"_blank\" rel=\"noopener noreferrer\">ribete de tejido de punto</a>, te sirve leer <a href=\"https://freesewing.org/docs/sewing/knit-binding\" target=\"_blank\" rel=\"noopener noreferrer\">esta página sobre el tema</a>.</p><h4>Repite los pasos 3 y 4 en las dos sisas y en la abertura del cuello</h4><p>El procedimiento de abajo aplica a las dos sisas y a la abertura del cuello. Es decir, lo vas a hacer tres veces.</p><h4>Empieza por la abertura más sencilla</h4><p>Te aconsejo empezar por la abertura que tenga la curva más pareja. Por defecto son las sisas, pero si cambiaste las opciones del molde (por ejemplo, espalda nadadora) puede que no sea así.</p><p>En todo caso, entre menos curvas cerradas tenga, más fácil. Así que empieza por ahí para calentar antes de hacer las curvas más difíciles.</p></aside><p>Vamos a terminar la sisa y el cuello con <a href=\"https://freesewing.org/docs/sewing/knit-binding\" target=\"_blank\" rel=\"noopener noreferrer\">ribete de tejido de punto</a> (ojo: no es una banda de tejido de punto. Hay una diferencia, y está explicada <a href=\"https://freesewing.org/docs/sewing/knit-binding\" target=\"_blank\" rel=\"noopener noreferrer\">aquí</a>).</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Esta es la única parte de esta camiseta esqueleto que pide un poco de práctica. Tranquila: con hacer un par ya te sale como a una experta.</p></aside>"
+    },
+    {
+      "titulo": "Escoge el punto de inicio",
+      "nivel": 3,
+      "paso": false,
+      "html": "<figure><img src=\"/catalog/pasos/aaron/step03a.webp\" alt=\"Cómo poner el ribete de tejido de punto\" loading=\"lazy\"><figcaption>Cómo poner el ribete de tejido de punto</figcaption></figure><p>Lo primero es decidir dónde empieza y termina el ribete. Esto es lo que sugiero:</p><ul><li>En las sisas: en la costura del costado. Así la unión queda escondida debajo del brazo</li><li>En la abertura del cuello: en el centro de la espalda del cuello. Puedes marcarlo con un alfiler</li></ul>"
+    },
+    {
+      "titulo": "Ubica (el inicio de) el ribete",
+      "nivel": 3,
+      "paso": false,
+      "html": "<figure><img src=\"/catalog/pasos/aaron/step03b.webp\" alt=\"Ubica (el inicio de) el ribete\" loading=\"lazy\"><figcaption>Ubica (el inicio de) el ribete</figcaption></figure><p>Pon la camiseta esqueleto con el derecho de la tela hacia arriba, y pon la tira del ribete encima con el derecho hacia abajo (o sea, derecho con derecho).</p><p>Alinea el borde largo de la tira con el borde de la tela, de modo que la tira quede sobre la tela (no en la abertura). Pon la esquina en el punto de inicio.</p><p>Ahora corre la tira del ribete 1 cm más allá del punto de inicio. Ese poquito de más asegura que después puedas unir las dos puntas.</p>"
+    },
+    {
+      "titulo": "Ten claro por dónde coser",
+      "nivel": 3,
+      "paso": false,
+      "html": "<figure><img src=\"/catalog/pasos/aaron/step03c.webp\" alt=\"Ten claro por dónde coser\" loading=\"lazy\"><figcaption>Ten claro por dónde coser</figcaption></figure><p>Vamos a coser a 1,5 cm del borde. Cuidado, porque este no es el margen de costura estándar.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>La forma fácil de mantener esa distancia de 1,5 cm es usar una regla de costura. O haz como yo: pega un pedazo de cinta de enmascarar en la máquina y marca en ella una línea a 1,5 cm de la aguja. Así solo tienes que mantener el borde de la tela alineado con esa línea.</p></aside><p>Además, no empezamos en el punto de inicio: nos saltamos los primeros 3 cm. Ese espacio lo necesitamos después para unir las puntas del ribete.</p>"
+    },
+    {
+      "titulo": "Cose el ribete",
+      "nivel": 3,
+      "paso": false,
+      "html": "<figure><img src=\"/catalog/pasos/aaron/step03d.webp\" alt=\"Cose el ribete\" loading=\"lazy\"><figcaption>Cose el ribete</figcaption></figure><p>Cose el ribete estirándolo suavemente, pero sin estirar la tela. No cosas los últimos 3 cm: déjalos sueltos, igual que al principio.</p><p>Puede que necesites practicar un poco para cogerle el tiro.</p><blockquote><p>Estira más el ribete cuando vayas por una curva más cerrada. Lee mis notas sobre el <a href=\"https://freesewing.org/docs/sewing/knit-binding\" target=\"_blank\" rel=\"noopener noreferrer\">ribete de tejido de punto</a> para más información.</p></blockquote>"
+    },
+    {
+      "titulo": "Marca las puntas del ribete",
+      "nivel": 3,
+      "paso": false,
+      "html": "<figure><img src=\"/catalog/pasos/aaron/step03e.webp\" alt=\"Cómo unir las puntas del ribete\" loading=\"lazy\"><figcaption>Cómo unir las puntas del ribete</figcaption></figure><p>Cuando falten unos 6 cm para cerrar el círculo, toca coser entre sí las puntas del ribete.</p><figure><img src=\"/catalog/pasos/aaron/step03f.webp\" alt=\"Marca las puntas del ribete\" loading=\"lazy\"><figcaption>Marca las puntas del ribete</figcaption></figure><p>Toma una de las puntas y estírala sobre los 3 cm que la separan del punto de inicio, como lo harías al coser.</p><p>Marca el ribete donde llega al punto de inicio. Haz lo mismo con la otra punta.</p>"
+    },
+    {
+      "titulo": "Cose las puntas del ribete",
+      "nivel": 3,
+      "paso": false,
+      "html": "<figure><img src=\"/catalog/pasos/aaron/step03g.webp\" alt=\"Une las puntas del ribete\" loading=\"lazy\"><figcaption>Une las puntas del ribete</figcaption></figure><p>Dobla la camiseta esqueleto como te quede más fácil para poner las dos puntas del ribete derecho con derecho, alineando las marcas. Cóselas sobre la marca.</p><blockquote><p>6 cm no es mucho, pero debe alcanzar para meter cómodamente los dos bordes debajo de la máquina y coserlos.</p></blockquote>"
+    },
+    {
+      "titulo": "Termina los últimos 6 cm de ribete",
+      "nivel": 3,
+      "paso": false,
+      "html": "<figure><img src=\"/catalog/pasos/aaron/step03h.webp\" alt=\"Cose las puntas del ribete\" loading=\"lazy\"><figcaption>Cose las puntas del ribete</figcaption></figure><p>Ahora que las puntas del ribete están unidas, termina los últimos 6 cm de ribete. Cóselo a 1,5 cm del borde, como antes.</p>"
+    },
+    {
+      "titulo": "Paso 4: Dobla el ribete de tejido de punto hacia atrás y cóselo",
+      "nivel": 2,
+      "paso": true,
+      "html": ""
+    },
+    {
+      "titulo": "Dobla el ribete sobre el borde de la tela, hacia atrás",
+      "nivel": 3,
+      "paso": false,
+      "html": "<figure><img src=\"/catalog/pasos/aaron/step04a.webp\" alt=\"Dobla el ribete de tejido de punto hacia atrás\" loading=\"lazy\"><figcaption>Dobla el ribete de tejido de punto hacia atrás</figcaption></figure><p>Dobla la tela del ribete alrededor de la tela de la camiseta esqueleto, hacia atrás. Así es como lo vas a coser.</p><blockquote><p>Por delante la tela queda doble (y esconde el borde), pero por detrás no hace falta. Como el tejido de punto no se deshilacha, después solo se recorta el borde. Si también la doblaras por detrás, solo agregarías bulto.</p></blockquote>"
+    },
+    {
+      "titulo": "Cose el ribete",
+      "nivel": 3,
+      "paso": false,
+      "html": "<figure><img src=\"/catalog/pasos/aaron/step04b.webp\" alt=\"Cose el ribete de tejido de punto\" loading=\"lazy\"><figcaption>Cose el ribete de tejido de punto</figcaption></figure><p>Por el derecho de la tela, cose por el borde interno del ribete (el más lejano al borde), asegurándote de agarrar el ribete por detrás.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Si tienes recubridora, es perfecta para esta costura</p></aside><p>Otra vez vas a tener que estirar un poco el ribete mientras coses. Pero esta vez hay un detalle más que vigilar.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><h4>Cuidado con el arrastre desigual</h4><p>Al pasar el ribete por la máquina, los dientes arrastran hacia adelante la capa de abajo (la parte de atrás del ribete).</p><p>Lo ideal es que todas las capas avancen parejo. Pero casi siempre la capa de arriba (el frente del ribete) se queda un poco atrás. Eso hace que el ribete no se doble limpio alrededor del borde de la tela y se formen arrugas feas.</p><p>Así que estate pendiente y, si ves que pasa, estira un poco más la capa de abajo para compensar.</p></aside>"
+    },
+    {
+      "titulo": "Paso 5: Recorta el ribete de tejido de punto por el revés",
+      "nivel": 2,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/aaron/step05.webp\" alt=\"Recorta el ribete de tejido de punto por el revés\" loading=\"lazy\"><figcaption>Recorta el ribete de tejido de punto por el revés</figcaption></figure><p>Por el revés de la camiseta esqueleto, recorta el ribete de tejido de punto pegado a la costura para terminar.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Cuidado con no abrirle un hueco a la camiseta. En serio, a mí me ha pasado más de una vez.</p></aside><figure><img src=\"/catalog/pasos/aaron/finished.webp\" alt=\"Listo, terminaste 👍\" loading=\"lazy\"><figcaption>Listo, terminaste 👍</figcaption></figure>"
+    }
+  ]
+}

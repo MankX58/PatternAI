@@ -1,0 +1,290 @@
+{
+  "slug": "charlie",
+  "titulo": "Pantalón chino Charlie: instrucciones de costura",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/charlie/instructions/en.md",
+  "revisado": false,
+  "dudas": [
+    "el original dice \"At the place the leg down\"; se entiende \"Lay the leg down\" (pon la pierna).",
+    "el original es confuso (\"align the leg left on the right center front\" y luego habla del lado derecho y del izquierdo de la cinta); se tradujo literal.",
+    "el original dice \"so there's no room for belt buckles\"; por el sentido debe ser \"para que quede espacio para la hebilla\"."
+  ],
+  "intro": "",
+  "secciones": [
+    {
+      "titulo": "Paso 1: Cierra la pinza de la espalda",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Lo primero que vamos a hacer es cerrar la pinza de cintura de la espalda.</p><p>Para eso, dobla la espalda <em>derecho con derecho</em> y pon un lado de la pinza exactamente encima del otro.</p><p>Ahora cose la pinza con una puntada corta, y cose hasta el final de la pinza, incluso un par de puntadas por fuera de la tela.</p><figure><img src=\"/catalog/pasos/charlie/step01.svg\" alt=\"Pinzas cerradas\" loading=\"lazy\"><figcaption>Pinzas cerradas</figcaption></figure><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Las dos pinzas de la espalda deben quedar del mismo largo. Cóselas con precisión.</p></aside>"
+    },
+    {
+      "titulo": "Paso 2: Arma los bolsillos traseros",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Sigue <a href=\"https://freesewing.org/docs/sewing/double-welt-pockets/\" target=\"_blank\" rel=\"noopener noreferrer\">nuestras instrucciones del bolsillo de doble ribete</a> para hacer los bolsillos de ribete traseros.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Como es un pantalón chino, puedes (y conviene) hacer un pespunte al borde alrededor de la boca del bolsillo. No es obligatorio en los bolsillos de ribete, y normalmente no se hace en el pantalón clásico (por eso no aparece en las instrucciones), pero es un acabado muy típico del chino y ayuda a que todo quede en su sitio.</p></aside>"
+    },
+    {
+      "titulo": "Une la vista del bolsillo trasero a la bolsa del bolsillo",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Une la vista del bolsillo trasero a la bolsa del bolsillo: ponlas <em>derecho con derecho</em> y cose por el más largo de los bordes rectos de la vista.</p><p>Cuando termines, plancha el margen de costura hacia el lado de la bolsa del bolsillo.</p>"
+    },
+    {
+      "titulo": "Une la bolsa del bolsillo trasero",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Cose la parte de abajo de la bolsa del bolsillo al ribete inferior. Al terminar, plánchala hacia abajo.</p><p>Ahora alinea la parte de arriba de la bolsa del bolsillo con la cintura y cósela dentro del margen de costura de la cintura.</p>"
+    },
+    {
+      "titulo": "Cierra la bolsa del bolsillo trasero",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Retira la espalda del pantalón hacia un lado para poder cerrar los dos costados de la bolsa del bolsillo.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Cose también los ribetes del bolsillo a la bolsa del bolsillo.</p></aside><p>Pasa por la fileteadora los costados de la bolsa del bolsillo para que no se deshilachen.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Si no tienes <em>fileteadora</em>, siempre puedes usar una puntada zigzag.</p></aside>"
+    },
+    {
+      "titulo": "Paso 3: Filetea los bordes del delantero y la espalda",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Antes de seguir, vamos a pasar por la fileteadora los bordes del delantero y la espalda de las piernas. Al hacer las espaldas, agarra también la parte de arriba de la bolsa del bolsillo.</p><p>Lo que queremos es evitar que estos bordes se deshilachen cuando el pantalón ya esté terminado, y este es el mejor momento para hacerlo.</p><figure><img src=\"/catalog/pasos/charlie/step03.svg\" alt=\"Piernas fileteadas\" loading=\"lazy\"><figcaption>Piernas fileteadas</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 4: Arma la boca del bolsillo delantero",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Los bolsillos delanteros son un poco especiales: se ven como bolsillos sesgados clásicos, pero se arman sobre la costura del costado.</p>"
+    },
+    {
+      "titulo": "Une las vistas del bolsillo delantero a las bolsas del bolsillo",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Tenemos dos bolsas del bolsillo delantero, y a cada una se le unen dos piezas de vista.</p><p>Ponlas <em>derecho con derecho</em> (\\*) y cose la vista en su lugar.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>(\\*) En una bolsa de bolsillo no es tan obvio cuál debe ser el derecho.</p><p>¿Quieres que el derecho sea lo que sientes al meter la mano en el bolsillo? ¿O lo que ves cuando el pantalón está en el piso con el revés hacia fuera?</p><p>No hay respuesta correcta ni incorrecta. Haz lo que prefieras.</p><p>(Las imágenes de estas instrucciones suponen que el derecho de la tela queda por dentro del bolsillo.)</p></aside><figure><img src=\"/catalog/pasos/charlie/step04a.svg\" alt=\"Bolsas del bolsillo cosidas a las vistas\" loading=\"lazy\"><figcaption>Bolsas del bolsillo cosidas a las vistas</figcaption></figure>"
+    },
+    {
+      "titulo": "Marca el piquete del bolsillo en la vista del bolsillo y en el delantero y la espalda",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Tanto el delantero como la espalda tienen un piquete que indica hasta qué punto va unida la vista del bolsillo a la costura del costado.</p><p>Pasa este piquete al (borde de la) vista del bolsillo y al delantero del pantalón, porque es importante que coincidan.</p><figure><img src=\"/catalog/pasos/charlie/step04b.svg\" alt=\"Vistas del bolsillo con piquetes\" loading=\"lazy\"><figcaption>Vistas del bolsillo con piquetes</figcaption></figure>"
+    },
+    {
+      "titulo": "Prende con alfileres o hilvana el bolsillo al delantero y a la espalda",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Vamos a coser la vista del bolsillo a la costura del costado, tanto en el delantero como en la espalda.</p><p>Esto tiene que quedar preciso, así que asegúrate de prenderlo con alfileres o hilvanarlo en su lugar.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Empieza por el delantero, que es la costura más fácil. Cuando ya tengas algo de práctica, haz la espalda.</p></aside><figure><img src=\"/catalog/pasos/charlie/step04c.svg\" alt=\"Bolsas del bolsillo cosidas a las piernas del pantalón\" loading=\"lazy\"><figcaption>Bolsas del bolsillo cosidas a las piernas del pantalón</figcaption></figure>"
+    },
+    {
+      "titulo": "Cose el bolsillo delantero en su lugar",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Cose desde la cintura hacia abajo, justo hasta el piquete que indica dónde parar.</p>"
+    },
+    {
+      "titulo": "Plancha la boca sesgada del bolsillo delantero",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Ahora plancha la boca sesgada del bolsillo delantero, tanto en la espalda como en el delantero, para que quede un quiebre bien marcado.</p><figure><img src=\"/catalog/pasos/charlie/step04d.svg\" alt=\"Boca sesgada del bolsillo delantero planchada\" loading=\"lazy\"><figcaption>Boca sesgada del bolsillo delantero planchada</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 5: Cierra la costura del costado",
+      "nivel": 2,
+      "paso": true,
+      "html": ""
+    },
+    {
+      "titulo": "Hilvana los bolsillos delanteros cerrados",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Te recomiendo mucho hilvanar el bolsillo cerrado, en su lugar, antes de coser esta costura, para asegurarte de que quede preciso.</p><p>Cerrar la costura del costado es poner el delantero y la espalda derecho con derecho y coser la costura exterior. En las piernas es fácil, pero arriba está el bolsillo, que complica las cosas.</p>"
+    },
+    {
+      "titulo": "Cose la parte de arriba de la costura del costado hasta el piquete superior de la boca del bolsillo",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Asegúrate de que todo esté bien alineado. Luego cose desde el borde de la cintura hacia abajo hasta el piquete superior (un poco más de 1 cm o media pulgada).</p><figure><img src=\"/catalog/pasos/charlie/step05a.svg\" alt=\"Costura del costado cosida hasta el piquete superior\" loading=\"lazy\"><figcaption>Costura del costado cosida hasta el piquete superior</figcaption></figure>"
+    },
+    {
+      "titulo": "Cose la parte de abajo de la costura del costado desde el piquete inferior de la boca del bolsillo",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Ahora pasa al piquete inferior de la boca del bolsillo y cose desde ahí hasta el final de la pierna.</p><figure><img src=\"/catalog/pasos/charlie/step05b.svg\" alt=\"Costura del costado cosida desde el piquete inferior del bolsillo hacia abajo\" loading=\"lazy\"><figcaption>Costura del costado cosida desde el piquete inferior del bolsillo hacia abajo</figcaption></figure>"
+    },
+    {
+      "titulo": "Plancha abierta la costura del costado",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Al terminar, plancha abierto el margen de costura a lo largo de la pierna. No planches el bolsillo, eso ya lo hicimos.</p>"
+    },
+    {
+      "titulo": "Paso 6: Termina la bolsa del bolsillo delantero",
+      "nivel": 2,
+      "paso": true,
+      "html": ""
+    },
+    {
+      "titulo": "Cierra la bolsa del bolsillo por el revés",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Con la boca del bolsillo armada y la costura del costado cerrada, ahora hay que terminar la bolsa del bolsillo.</p><p>Saca la bolsa del bolsillo para que cuelgue por fuera de la pierna del pantalón. Luego junta las dos mitades y filetea el borde, o cose muy cerca del borde.</p><p>Asegúrate de terminar en el punto donde empieza la parte de abajo de la costura del costado.</p><figure><img src=\"/catalog/pasos/charlie/step06a.svg\" alt=\"Bolsa del bolsillo cerrada\" loading=\"lazy\"><figcaption>Bolsa del bolsillo cerrada</figcaption></figure>"
+    },
+    {
+      "titulo": "Termina el borde de la bolsa del bolsillo",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Al terminar, puedes voltear la bolsa del bolsillo otra vez hacia el interior de la pierna del pantalón.</p><p>La bolsa del bolsillo ya está cerrada, pero al meter la mano se siente el borde crudo del margen de costura. Para evitarlo, haz un pespunte a lo largo del borde de la bolsa del bolsillo que atrape el margen de costura.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Si el margen de costura es ancho, quizás quieras recortarlo primero.</p></aside><figure><img src=\"/catalog/pasos/charlie/step06b.svg\" alt=\"Bolsa del bolsillo terminada\" loading=\"lazy\"><figcaption>Bolsa del bolsillo terminada</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 7: Haz atraques en la boca del bolsillo",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Pon la pierna con el derecho hacia arriba, y cuida que la bolsa del bolsillo quede plana y hacia el delantero.</p><p>Ahora, arriba y abajo de la boca del bolsillo, haz un atraque perpendicular a la costura del costado.</p><figure><img src=\"/catalog/pasos/charlie/step07.svg\" alt=\"Atraques en las bocas de los bolsillos\" loading=\"lazy\"><figcaption>Atraques en las bocas de los bolsillos</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 8: Cierra la costura de entrepierna",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Con los bolsillos delanteros terminados, cierra la costura de entrepierna de las dos piernas.</p><p>Al terminar, plancha abierta la costura de entrepierna.</p><figure><img src=\"/catalog/pasos/charlie/step08.svg\" alt=\"Costuras de entrepierna cerradas\" loading=\"lazy\"><figcaption>Costuras de entrepierna cerradas</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 9: Cierra el tiro",
+      "nivel": 2,
+      "paso": true,
+      "html": "<aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Revisa que las piernas derecha e izquierda coincidan con las marcas del patrón. El tiro de la pierna derecha debe sobresalir un poco más que el de la izquierda. Guíate por el patrón y recorta lo que sobre en la pierna izquierda si hace falta.</p><p>Puede servir marcar con tiza o con un hilván el <strong>centro del delantero</strong> en cada pierna. Así te aseguras de que las piezas queden en su lugar al armar la bragueta.</p></aside><p>Voltea una pierna con el derecho hacia fuera y deja la otra con el derecho hacia dentro.</p><p>Ahora mete la pierna que tiene el derecho hacia fuera dentro de la que tiene el derecho hacia dentro. Así quedan derecho con derecho.</p><p>Alinea el tiro empezando por la cintura de la espalda, prendiendo con alfileres las dos mitades a medida que avanzas hacia la bragueta. <strong>Para en el piquete de la bragueta</strong> y remata.</p><p>Cuando termines, hazlo otra vez. El tiro siempre se cose dos veces. Es una de esas buenas prácticas que ignoras bajo tu propio riesgo.</p><figure><img src=\"/catalog/pasos/charlie/CloseCrossseam.svg\" alt=\"Cerrar el tiro\" loading=\"lazy\"><figcaption>Cerrar el tiro</figcaption></figure><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Pon especial cuidado en alinear bien las costuras donde se unen la espalda y el delantero de cada pierna. Así el tiro te queda con una <em>cruz</em> perfectamente alineada, donde 4 piezas del patrón se encuentran en un solo punto.</p><p>Que quede justo así es de esas cosas que vas a disfrutar cada vez que te lo pongas.</p></aside>"
+    },
+    {
+      "titulo": "Paso 10: Arma la bragueta",
+      "nivel": 2,
+      "paso": true,
+      "html": ""
+    },
+    {
+      "titulo": "Cierra la extensión de la bragueta y filetéala",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Dobla la extensión de la bragueta por su línea de doblez, derecho con derecho.</p><p>Ahora cose por la parte de abajo para cerrar la extensión de la bragueta.</p><p>Recorta la mitad del margen de costura para quitar volumen antes de voltearla al derecho y plancharla.</p><h4>Filetea la extensión de la bragueta y la vista de la bragueta</h4><p>Pasa la fileteadora (o una puntada zigzag) por el lado abierto de la extensión de la bragueta. No hace falta filetear la parte de arriba, porque queda atrapada en la pretina.</p><p>Ya que estás en esas, filetea también todo el borde en forma de J de las vistas de la bragueta.</p><figure><img src=\"/catalog/pasos/charlie/CloseExtensionAndSerge.svg\" alt=\"Cerrar la extensión y filetear\" loading=\"lazy\"><figcaption>Cerrar la extensión y filetear</figcaption></figure>"
+    },
+    {
+      "titulo": "Une la vista de la bragueta",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Cose la vista de la bragueta a la pierna izquierda. Vas a coser un poco más allá del punto del tiro, así que ten cuidado de mantener apartado el margen de costura de la pierna derecha y procura coser justo encima de la línea del tiro.</p><figure><img src=\"/catalog/pasos/charlie/AttachFacing.svg\" alt=\"Unir la vista\" loading=\"lazy\"><figcaption>Unir la vista</figcaption></figure>"
+    },
+    {
+      "titulo": "Termina la vista de la bragueta",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Recorta el margen de la vista de la bragueta a la mitad. Dobla hacia dentro la punta de la vista de la bragueta y asegúrala con unas puntadas. Haz un pespunte al borde que una la vista de la bragueta al margen de costura. Plancha el margen de costura hacia la vista y haz un pespunte de fijación en la vista para un acabado limpio. De nuevo, mantén apartado el margen de costura de la pierna derecha.</p><figure><img src=\"/catalog/pasos/charlie/FinishFacing.svg\" alt=\"Terminar la vista\" loading=\"lazy\"><figcaption>Terminar la vista</figcaption></figure>"
+    },
+    {
+      "titulo": "Une la cremallera a la extensión de la bragueta con un pespunte al borde",
+      "nivel": 3,
+      "paso": false,
+      "html": "<aside class=\"nota-paso\" data-tipo=\"consejo\"><p><strong>Largo de la cremallera</strong></p><p>Conviene que el tope de la cremallera termine antes de la línea de costura que indica el patrón. Así no coses encima del tope y la parte de abajo de la bragueta queda con menos tensión. Si la cremallera es muy larga, puedes hacer una puntada zigzag de largo 0 para crear un tope nuevo (solo sobre la cremallera).</p></aside><p>Haz un pespunte al borde por el lado izquierdo de la cremallera sobre el borde fileteado de la extensión de la bragueta para fijarla en su lugar.</p><figure><img src=\"/catalog/pasos/charlie/BasteZipper.svg\" alt=\"Hilvanar la cremallera\" loading=\"lazy\"><figcaption>Hilvanar la cremallera</figcaption></figure>"
+    },
+    {
+      "titulo": "Pespuntea la pierna derecha a la cremallera",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Empieza planchando hacia atrás el margen de costura de la pierna derecha.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Recuerda que el margen de costura empieza un poco a la derecha del centro del delantero; en la imagen el centro del delantero está marcado en morado. Cuida de no doblar por la línea del centro del delantero por error.</p></aside><p>Pon el borde doblado de la pierna derecha justo a la izquierda de los dientes de la cremallera, para que la tela no se enrede en la cremallera.</p><p>Deja de coser en el piquete superior de la &quot;extensión de la bragueta&quot;, un poco por encima del tiro, y remata. Si no lo haces, no vas a poder mantener apartada la extensión al coser el pespunte en J.</p><figure><img src=\"/catalog/pasos/charlie/AttachExtensionToRightLeg.svg\" alt=\"Unir la extensión a la pierna derecha\" loading=\"lazy\"><figcaption>Unir la extensión a la pierna derecha</figcaption></figure>"
+    },
+    {
+      "titulo": "Une la cremallera a la vista de la bragueta",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Ten cuidado de alinear la pierna izquierda sobre el centro del delantero derecho. Puede servir prender con alfileres o hilvanar a través de la vista y el lado derecho de la cinta de la cremallera. (Tenemos que coser el lado izquierdo de la cinta de la cremallera a la pierna izquierda).</p><p>Con todo bien alineado, cose la vista de la bragueta al lado izquierdo de la cremallera. Procura coser cerca de la cremallera, pero no demasiado.</p><figure><img src=\"/catalog/pasos/charlie/AttachFacingToZipper.svg\" alt=\"Unir la vista a la cremallera\" loading=\"lazy\"><figcaption>Unir la vista a la cremallera</figcaption></figure>"
+    },
+    {
+      "titulo": "Cose el pespunte en J de la bragueta",
+      "nivel": 3,
+      "paso": false,
+      "html": "<aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Usa un pedazo de papel como guía para coser el pespunte en J; puedes recortarlo del patrón siguiendo la línea de costura indicada.</p></aside><p>Ahora haz el llamado pespunte en J de la bragueta. Mantén apartada la extensión de la bragueta. Como no cosiste a lo largo de toda la extensión de la bragueta, deberías poder prenderla aparte con un alfiler.</p><h4>Haz un atraque en la parte de abajo de la bragueta</h4><p>Ahora haz un atraque en el extremo de abajo del pespunte en J (la parte horizontal), pero esta vez agarra también la extensión de la bragueta. Si quieres, puedes hacer otro atraque a lo largo del pespunte en J (en morado en la imagen).</p><figure><img src=\"/catalog/pasos/charlie/SewTheJSeam.svg\" alt=\"Coser el pespunte en J\" loading=\"lazy\"><figcaption>Coser el pespunte en J</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 11: Une las presillas",
+      "nivel": 2,
+      "paso": true,
+      "html": ""
+    },
+    {
+      "titulo": "Arma las presillas",
+      "nivel": 3,
+      "paso": false,
+      "html": "<aside class=\"nota-paso\" data-tipo=\"nota\"><p>Para ahorrar tiempo, vamos a hacer una sola tira larga de presilla y la vamos a dividir en 8 partes.</p></aside><p>Corta una tira de 80 cm de largo (32 pulgadas) y 2,8 cm de ancho (1 1/8 pulgadas).</p><p>Filetea (o pasa zigzag por) los dos bordes largos de la tira.</p><figure><img src=\"/catalog/pasos/charlie/FinishLoopEdges.svg\" alt=\"Terminar los bordes de las presillas\" loading=\"lazy\"><figcaption>Terminar los bordes de las presillas</figcaption></figure><p>Dobla un lado hacia dentro y el otro encima. Luego plancha. Debe quedar una tira larga de más o menos 1 cm de ancho.</p><p>Ahora cose a lo largo de toda la tira, justo por la mitad. Usa un largo de puntada generoso.</p><p>Por último, corta la tira de presillas en 8 partes iguales para tener 8 presillas.</p><figure><img src=\"/catalog/pasos/charlie/StitchAndCutLoops.svg\" alt=\"Coser y cortar las presillas\" loading=\"lazy\"><figcaption>Coser y cortar las presillas</figcaption></figure>"
+    },
+    {
+      "titulo": "Une las presillas",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Vamos a repartir las presillas a lo largo de la cintura:</p><ul><li>2 en el centro de la espalda, cada una un poco separada del centro para que quede un pequeño espacio entre ellas.</li><li>1 encima de la pinza de la espalda a cada lado</li><li>1 a cada lado, más o menos donde la costura del costado llegaría a la cintura si subiera derecho</li><li>1 a cada lado del centro del delantero. No muy cerca una de la otra, para que quede espacio para la hebilla del cinturón, pero tampoco muy lejos, para que no se vea raro</li></ul><p>Pon las presillas en esos puntos con el derecho hacia abajo (contra el derecho de la tela del pantalón, y con la punta de arriba alineada con la cintura). Cóselas dentro del margen de costura de la cintura, cuidando que queden perpendiculares a la pretina.</p>"
+    },
+    {
+      "titulo": "Paso 12: Une la pretina",
+      "nivel": 2,
+      "paso": true,
+      "html": ""
+    },
+    {
+      "titulo": "Arma la pretina curva",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Si estás haciendo la pretina recta, pasa directo a unir la pretina por fuera.</p><p>Pon las dos pretinas derecho con derecho y cose por la parte de arriba de la pretina (el borde más corto).</p><p>Recorta el margen de costura de la pretina interior y plancha todos los márgenes de costura hacia la pretina interior.</p><p>Ahora puedes tratar la pretina armada como una sola pieza y seguir igual que con la pretina recta.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Para que la pretina interior no se asome, puedes hacer un <em>pespunte de fijación</em>. Cose una línea de puntadas en la pretina interior, cerca del borde, atravesando la pretina interior y los márgenes de costura (¡pero no la pretina exterior!).</p></aside>"
+    },
+    {
+      "titulo": "Une la pretina por fuera",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Pon la pretina derecho con derecho a lo largo de la cintura. Con la pretina recta, cuida que el lado con el margen de costura normal quede alineado con la cintura, y no el lado con el margen de costura doble.</p><p>Deja también suficiente margen de costura antes del comienzo y después del final de la pretina.</p><p>Cose a lo largo de toda la cintura: así unes la pretina y coses las presillas de una sola vez.</p>"
+    },
+    {
+      "titulo": "Plancha la costura de la pretina y dobla la pretina",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Plancha la costura que acabas de hacer, con el margen de costura hacia arriba, dentro de la pretina.</p><p>Ahora dobla la pretina al ancho correcto y plancha el doblez.</p>"
+    },
+    {
+      "titulo": "Cierra el comienzo y el final de la pretina",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>En el comienzo y en el final, dobla la pretina para que quede derecho con derecho.</p><p>Ahora cierra el extremo cosiendo de arriba hacia abajo, justo hasta el punto donde termina la costura de la pretina.</p><p>Recorta un poco el margen de costura para poder meterlo todo dentro de la pretina después.</p>"
+    },
+    {
+      "titulo": "Hilvana la pretina en su lugar",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Aquí la pretina tiene margen de costura de más, y lo vamos a aprovechar.</p><p>Dobla la pretina por el doblez que planchaste. Luego, por dentro, dobla el margen de costura hacia dentro, dejándolo unos milímetros más abajo de la costura de la pretina.</p><p>Hilvánalo para que no se mueva mientras avanzas alrededor de la pretina.</p><p>En el comienzo y en el final de la pretina tendrás que meter un poco más de margen de costura. Tómate un momento para que quede bien.</p>"
+    },
+    {
+      "titulo": "Cierra la pretina",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Ahora, con el derecho hacia arriba, cose exactamente sobre la costura que hiciste antes (lo que se llama <em>coser en la zanja</em>).</p><p>Así agarras la parte de atrás de la pretina, que dejamos un poco más larga, y encierras todo el margen de costura.</p>"
+    },
+    {
+      "titulo": "Paso 13: Termina las presillas",
+      "nivel": 2,
+      "paso": true,
+      "html": ""
+    },
+    {
+      "titulo": "Cose las presillas hacia abajo para hacerlas más anchas",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Lo mejor es dejar las presillas un poco más anchas que la pretina, para que quepan cinturones más anchos.</p><p>Para eso, deja la pretina plana y cose la presilla con un atraque a 1,5 cm más o menos (media pulgada) por debajo de la pretina.</p>"
+    },
+    {
+      "titulo": "Dóblala hacia arriba, otra vez hacia abajo y cósela",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Ahora dobla las presillas hacia arriba (tapando el atraque que acabas de hacer).</p><p>Van a sobresalir por encima de la pretina. Dobla otra vez hacia abajo lo que sobra. No lo dobles por encima ni alrededor de la pretina: dóblalo doble sobre sí mismo.</p><p>Ahora haz un atraque en el borde de arriba de la pretina para fijar la presilla.</p><p>Al terminar, gira con cuidado la parte de atrás de la presilla hacia delante y corta lo que sobra justo al lado del atraque.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Ten cuidado de no hacer el atraque uniendo el delantero del pantalón con la espalda.</p><p>Revisa que no tengas capas de más bajo la aguja, porque descoser un atraque no tiene nada de divertido.</p></aside>"
+    },
+    {
+      "titulo": "Paso 14: Haz el ruedo del pantalón",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Dobla hacia arriba la mitad del margen del ruedo y plancha. Luego dóblalo otra vez y vuelve a planchar.</p><p>Termina el pantalón con un ruedo invisible a mano.</p>"
+    },
+    {
+      "titulo": "Paso 15: Botón y ojal",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Haz un ojal, a mano (vale la pena practicar) o a máquina.</p><p>Por último, cose el botón.</p><p>Ahora tómate un momento para valorar todo el trabajo que hiciste. Esperamos que le saques mucho provecho.</p>"
+    }
+  ]
+}

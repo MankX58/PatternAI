@@ -1,0 +1,46 @@
+{
+  "slug": "lumina",
+  "titulo": "Leggings Lumina: instrucciones de costura",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/lumina/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"nota\"><p>Esta prenda se hace en tela elástica. Así que usa costuras adecuadas. La fileteadora es una buena opción, igual que las puntadas especiales que traen algunas máquinas de coser. Si solo tienes puntada zigzag, sirve.</p><p>Ten en cuenta que estas costuras siempre están en tensión, así que puede ser buena idea hacerlas dobles o coser un zigzag además de filetear la costura.</p></aside>",
+  "secciones": [
+    {
+      "titulo": "Paso 1: La pretina (opcional)",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Cose las dos piezas entre sí, derecho con derecho, por la costura de arriba.</li><li>Plancha abierta la costura</li><li>Cose la costura de atrás, derecho con derecho. Así se forma un aro.</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Si quieres ponerle resorte a la pretina, este es un buen momento. Debes agregarlo en la costura que acabas de hacer.</p></aside>"
+    },
+    {
+      "titulo": "Paso 2: El tiro",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Cose las dos piernas por el tiro.</li></ul>"
+    },
+    {
+      "titulo": "Paso 3: Bolsillos",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Filetea el borde de arriba de los dos paños laterales.</li><li>Dobla ese borde sobre sí mismo y cóselo. Una buena forma de hacerlo es con aguja doble.</li></ul><p>El zigzag también sirve. Dobla un poco más que el margen de costura.</p><ul><li>Pon el paño lateral con el derecho hacia abajo.</li><li>Pon encima la pieza del bolsillo, con el derecho hacia abajo, haciendo coincidir los piquetes. Prende con alfileres</li><li>Cose la parte de abajo del bolsillo al paño lateral. De nuevo, la aguja doble o el zigzag funcionan bien.</li></ul>"
+    },
+    {
+      "titulo": "Paso 4: Paños laterales",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Haz coincidir todos los piquetes delanteros del paño lateral con el delantero de la pierna, derecho con derecho.</li></ul><p>Si incluiste la opción de bolsillo, trata el bolsillo y el paño lateral como una sola pieza.</p><ul><li>Cose esta costura en las dos piernas.</li><li>Repite con el lado de atrás del paño lateral y las piernas</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>La cantidad de piquetes y la distancia entre ellos son distintas en la costura delantera y en la trasera.</p></aside>"
+    },
+    {
+      "titulo": "Paso 5: Une la pretina",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Haz coincidir la costura de la pretina con la costura de atrás. Haz coincidir los piquetes con las costuras de los paños laterales.</li><li>Cose alrededor de toda la pieza para unir la pretina a las piernas. Cose las dos capas de la pretina</li></ul><p>en esta costura. Esta costura une tres capas: las dos capas de la pretina y una capa de las piernas.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Si incluiste la opción de bolsillo, ten especial cuidado de no coser la parte doblada del paño lateral en la costura de la pretina.</p></aside>"
+    },
+    {
+      "titulo": "Paso 6: Terminado",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Ahora puedes ponerles resorte a las bocas de las piernas. Si no, termínalas como prefieras.</p><p>¡Listo! ¡Disfruta tus leggings Lumina!</p>"
+    }
+  ]
+}

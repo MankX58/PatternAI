@@ -7,9 +7,10 @@ import { MEDIDAS } from '../../catalog/es.ts'
 import PlanoParametrico from '../components/PlanoParametrico.tsx'
 
 const Molde = lazy(() => import('../components/Molde.tsx'))
+const PasoAPaso = lazy(() => import('../components/PasoAPaso.tsx'))
 const presets = presetsJson as Preset[]
 
-export default function PresetDetalle({ slug, pestana }: { slug: string; pestana?: 'molde' | 'ficha' }) {
+export default function PresetDetalle({ slug, pestana }: { slug: string; pestana?: 'molde' | 'ficha' | 'pasos' }) {
   const { t } = useTranslation()
   const p = presets.find((x) => x.slug === slug)
   if (!p) return <p className="aviso" data-tipo="error" role="alert">{t('catalogo.noEncontrado')}</p>
@@ -40,10 +41,15 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
 
       <nav className="pestanas" aria-label={t('catalogo.secciones')}>
         <a href={`#/catalogo/${p.slug}/molde`} aria-current={activa === 'molde' ? 'page' : undefined}>{t('catalogo.pestanaMolde')}</a>
+        {tieneMolde && <a href={`#/catalogo/${p.slug}/pasos`} aria-current={activa === 'pasos' ? 'page' : undefined}>{t('catalogo.pestanaPasos')}</a>}
         <a href={`#/catalogo/${p.slug}/ficha`} aria-current={activa === 'ficha' ? 'page' : undefined}>{t('catalogo.pestanaFicha')}</a>
       </nav>
 
-      {activa === 'molde' ? (
+      {activa === 'pasos' && tieneMolde ? (
+        <Suspense fallback={<p role="status">{t('pasos.cargando')}</p>}>
+          <PasoAPaso preset={p} />
+        </Suspense>
+      ) : activa === 'molde' ? (
         tieneMolde ? (
           <Suspense fallback={<p role="status">{t('molde.dibujando')}</p>}>
             <Molde preset={p} />

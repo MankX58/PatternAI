@@ -3,16 +3,16 @@
   "d": "Uma es un patrón básico de ropa interior, muy personalizable.",
   "p": {
     "back": "Espalda",
-    "elastic": "Elástico",
+    "elastic": "Resorte",
     "front": "Delantero",
     "gusset": "Refuerzo",
     "base": "Base"
   },
   "s": {
-    "legElasticLength.t": "Necesitas 2x {{{ length }}} de elástico para terminar las piernas",
-    "legElasticLength.d": "Necesitas dos veces {{{ length }}} de elástico para terminar las piernas.\n\nPara esto se recomienda elástico de doblar (ribeteador).",
-    "waistbandElasticLength.t": "Necesitas 1x {{{ length }}} de elástico para terminar la pretina",
-    "waistbandElasticLength.d": "Necesitas {{{ length }}} de elástico para terminar la abertura de la pierna.\n\nPuedes usar elástico de doblar o elástico normal."
+    "legElasticLength.t": "Necesitas 2x {{{ length }}} de resorte para terminar las piernas",
+    "legElasticLength.d": "Necesitas dos veces {{{ length }}} de resorte para terminar las piernas.\n\nPara esto se recomienda resorte de doblar (ribeteador).",
+    "waistbandElasticLength.t": "Necesitas 1x {{{ length }}} de resorte para terminar la pretina",
+    "waistbandElasticLength.d": "Necesitas {{{ length }}} de resorte para terminar la pretina.\n\nPuedes usar resorte de doblar o resorte normal."
   },
   "o": {
     "bulge": {

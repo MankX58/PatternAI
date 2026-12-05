@@ -42,7 +42,22 @@ export interface Resultado {
   opciones: OpcionMeta[]
   /** Cada pieza (stack de FreeSewing) con su caja en mm dentro del molde, para imprimirla entera. */
   piezas: Pieza[]
+  /** Lista de corte de cada pieza, sacada del propio molde (cutlist de FreeSewing). */
+  corte: Corte[]
 }
+
+export interface Corte {
+  pieza: string
+  materiales: { material: string; cantidad: number; espejo: boolean; doblez: boolean; sesgo: boolean }[]
+  /** Lleva línea de hilo marcada en el molde. */
+  hilo: boolean
+}
+
+type CutlistFS = Record<string, {
+  materials?: Record<string, { cut?: number; identical?: boolean; onBias?: boolean; onFold?: boolean | number }[]>
+  cutOnFold?: unknown
+  grain?: number
+}>
 
 export interface Pieza {
   /** id del grupo <g> de la pieza en el SVG. */
@@ -89,7 +104,7 @@ export interface Disenho {
   new (settings: object): {
     draft(): { render(): string }
     stacks?: Record<string, { topLeft?: { x: number; y: number }; width?: number; height?: number }>
-    setStores?: { logs: { error: unknown[] } }[]
+    setStores?: { logs: { error: unknown[] }; cutlist?: CutlistFS }[]
     store: { logs: { error: unknown[] } }
   }
   patternConfig: { options?: Record<string, unknown>; measurements?: string[]; optionalMeasurements?: string[] }
@@ -231,7 +246,30 @@ export function dibujar(D: Disenho, slug: string, ajustes: Ajustes, dic: Diccion
   const alto = Number(/height="([\d.]+)mm"/.exec(svg)?.[1] ?? 0)
   svg = traducirSvg(svg.replace(/<style[^>]*>[\s\S]*?<\/style>/, `<style>${CSS}</style>`), slug, dic).replace(/xml:lang="en"/, 'xml:lang="es"')
   if (varias) svg = colorearTallas(svg, tallas.length)
-  return { svg, ancho, alto, errores, opciones: opcionesVisibles(D, ajustes, dic), piezas: piezasDe(svg, pattern.stacks ?? {}, slug, dic) }
+  const piezas = piezasDe(svg, pattern.stacks ?? {}, slug, dic)
+  return { svg, ancho, alto, errores, opciones: opcionesVisibles(D, ajustes, dic), piezas, corte: corteDe(piezas, pattern.setStores?.[0]?.cutlist ?? {}, dic) }
+}
+
+/** Para cada pieza a la vista: cuántas cortar y de qué tela, si van en espejo, al doblez o al sesgo. */
+function corteDe(piezas: Pieza[], cutlist: CutlistFS, dic: Diccionario): Corte[] {
+  const material = (k: string) => dic.anotaciones[`plugin-annotations:${k}`] ?? legible(k).toLowerCase()
+  return piezas.flatMap((p) => {
+    const c = cutlist[p.id.replace(/^.*?stack-/, '')]
+    if (!c?.materials) return []
+    return [{
+      pieza: p.nombre,
+      materiales: Object.entries(c.materials).flatMap(([k, lista]) =>
+        lista.map((m) => ({
+          material: material(k),
+          cantidad: m.cut ?? 1,
+          espejo: !m.identical && (m.cut ?? 1) % 2 === 0,
+          doblez: Boolean(m.onFold) || Boolean(c.cutOnFold),
+          sesgo: Boolean(m.onBias),
+        })),
+      ),
+      hilo: c.grain !== undefined,
+    }]
+  })
 }
 
 /** La caja de cada pieza: su tamaño sale de FreeSewing y su posición, del translate del grupo en el SVG. */

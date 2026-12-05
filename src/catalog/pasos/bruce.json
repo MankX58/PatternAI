@@ -1,0 +1,102 @@
+{
+  "slug": "bruce",
+  "titulo": "Bóxer Bruce: instrucciones de costura",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/bruce/instructions/en.md",
+  "revisado": false,
+  "dudas": [
+    "el original dice \"make be careful\" (error de tipeo); se traduce el sentido."
+  ],
+  "intro": "<p class=\"video\"><a href=\"https://www.youtube.com/playlist?list=PL1gv5yv3DoZME1xe5fBEHd0rKPW_xNpF3\" target=\"_blank\" rel=\"noopener noreferrer\">Ver el video (en inglés)</a></p>",
+  "secciones": [
+    {
+      "titulo": "Paso 1: Une la Espalda al primer Costado",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/bruce/step01.webp\" alt=\"Une la Espalda al primer Costado\" loading=\"lazy\"><figcaption>Une la Espalda al primer Costado</figcaption></figure><p>Alinea el lado de la Espalda (pieza 1) con el Costado (pieza 3), con el derecho de la tela con derecho. El Costado (pieza 3) no es simétrico, así que ten cuidado de casarlos bien.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Si pones la pieza 3 (el Costado) de modo que puedas leer el texto, el lado izquierdo es el que se une a la Espalda, y el lado derecho se une al Delantero y a la Pieza insertada. Los piquetes también te ayudan a ubicarte.</p></aside><p>Únelas con fileteadora, teniendo en cuenta que el margen de costura es de 1 cm. Así que pon la aguja de afuera de la fileteadora a 1 cm del borde de la tela.</p><blockquote><p>Si no te manejas con el sistema métrico, 1 cm son 3/8 de pulgada.</p></blockquote><blockquote><p>Algunas fileteadoras tienen una palanca para escoger entre costuras planas o costuras recogidas. Si piensas pespuntear después (ver el paso 6), escoge costuras planas.</p></blockquote>"
+    },
+    {
+      "titulo": "Paso 2: Une la Espalda al segundo Costado",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/bruce/step02.webp\" alt=\"Une la Espalda al segundo Costado\" loading=\"lazy\"><figcaption>Une la Espalda al segundo Costado</figcaption></figure><p>Alinea el otro lado de la Espalda (pieza 1) con el segundo Costado (pieza 3), derecho con derecho. De nuevo, como el Costado (pieza 3) no es simétrico, ten cuidado de casarlos bien.</p><p>Únelas con fileteadora, igual que del otro lado.</p><blockquote><p>La Espalda y los Costados ya quedaron unidos. Déjalos a un lado un momento mientras trabajamos con las otras piezas.</p></blockquote>"
+    },
+    {
+      "titulo": "Paso 3: Une la primera Pieza insertada y los Delanteros",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/bruce/step03-a.webp\" alt=\"Empieza por una punta\" loading=\"lazy\"><figcaption>Empieza por una punta</figcaption></figure><figure><img src=\"/catalog/pasos/bruce/step03-b.webp\" alt=\"Sigue alineando las piezas a medida que avanzas\" loading=\"lazy\"><figcaption>Sigue alineando las piezas a medida que avanzas</figcaption></figure><figure><img src=\"/catalog/pasos/bruce/step03-c.webp\" alt=\"Hasta llegar a la otra punta\" loading=\"lazy\"><figcaption>Hasta llegar a la otra punta</figcaption></figure><p>Para unir la Pieza insertada (pieza 4) con los Delanteros (pieza 2) tienes que coserlas con fileteadora por sus bordes curvos.</p><blockquote><p>Recuerda que tienes dos Delanteros. Ponlos uno encima del otro y trátalos como un solo Delantero de doble capa.</p></blockquote><p>Ante una costura difícil como esta, puede que quieras usar alfileres o hilván, pero no lo hagas. Prender con alfileres o hilvanar aquí hace más difícil coser.</p><p>En cambio, empieza por la parte de arriba de la costura curva, alinea las piezas como se ve en la imagen y une despacio unos pocos centímetros con la fileteadora.</p><p>A medida que avanzas, acomoda la tela para que los dos bordes queden uno sobre otro mientras pasan por la fileteadora.</p><p>Al acomodar la tela para alinearla bien, es fácil estirar una parte más que la otra. El piquete del borde curvo te ayuda a mantener todo parejo.</p><p>Una vez pases el piquete, todo se vuelve más fácil. Este también es buen momento para comparar el largo que falta de las costuras curvas. Si una es un poco más larga que la otra, simplemente estira la más corta hasta que coincidan.</p><p>Pero si la diferencia es demasiado grande, déjala así. Se va a cortar cuando hagamos la costura de la entrepierna.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Esta es probablemente la costura más difícil del patrón. Hazla despacio y te va a quedar bien.</p></aside><aside class=\"nota-paso\" data-tipo=\"consejo\"><h4>O encierra estas costuras entre los Delanteros</h4><p>Aunque es un poco más trabajo, puedes encerrar esta costura si primero hilvanas las Piezas insertadas a uno solo de los Delanteros, y luego coses los Delanteros entre sí con las Piezas insertadas en medio.</p><p>Cose las pinzas del Delantero por separado y voltea todo al derecho, y tendrás una bolsa delantera limpia, sin costuras a la vista.</p></aside>"
+    },
+    {
+      "titulo": "Paso 4: Une la segunda Pieza insertada y los Delanteros",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/bruce/step03-d.webp\" alt=\"Une la segunda Pieza insertada y los Delanteros\" loading=\"lazy\"><figcaption>Une la segunda Pieza insertada y los Delanteros</figcaption></figure><p>Después de unir la primera Pieza insertada y los Delanteros, sigue con la segunda.</p><p>Con los Delanteros y las Piezas insertadas unidos, te quedan 3 partes:</p><ul><li>Las Piezas insertadas y los Delanteros unidos</li><li>Los Costados y la Espalda unidos</li><li>El resorte</li></ul>"
+    },
+    {
+      "titulo": "Paso 5: Cierra la pinza de los Delanteros",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/bruce/step05.webp\" alt=\"Cierra la pinza de los Delanteros\" loading=\"lazy\"><figcaption>Cierra la pinza de los Delanteros</figcaption></figure><p>Dobla los Delanteros por la línea del centro delantero, de modo que coincidan las puntas de abajo.</p><p>Cose con fileteadora los lados de las puntas para cerrar la pinza de los Delanteros. Para un mejor resultado, empieza por arriba de la costura (donde está el doblez) y avanza hacia abajo.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><h4>Esa costura lejos de mi...</h4><p>Otra opción: cose las pinzas de cada pieza por separado para que las dos costuras queden dobladas hacia adentro. Se puede decir que no tener una costura a la vista en esta zona es más cómodo para quien lo usa.</p></aside>"
+    },
+    {
+      "titulo": "Paso 6: Opcional: pespunte",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/bruce/step06.webp\" alt=\"Bóxer con pespunte (izquierda) y sin pespunte\" loading=\"lazy\"><figcaption>Bóxer con pespunte (izquierda) y sin pespunte</figcaption></figure><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Este paso es opcional. El pespunte da un efecto visual que resalta cada pieza del patrón. Se ve bien para romper visualmente una tela lisa, pero si usas una tela estampada o haces bloques de color, quizás prefieras no pespuntear.</p></aside><p>Si quieres pespuntear las costuras de fileteadora para darles efecto visual, hazlo ahora.</p><p>Si pespunteas, hazlo en todas las costuras, siempre con una puntada elástica. Puedes usar puntada zigzag o aguja doble si no tienes recubridora ni una puntada elástica específica en tu máquina.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Al pespuntear la costura que cerró la pinza de los Delanteros, empieza por abajo y lleva el pespunte hasta arriba, donde irá la pretina. La costura se detiene a mitad de camino (donde termina la pinza), pero el pespunte debe seguir.</p></aside>"
+    },
+    {
+      "titulo": "Paso 7: Une el primer Costado a los Delanteros",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/bruce/step07.webp\" alt=\"Une el primer Costado a los Delanteros\" loading=\"lazy\"><figcaption>Une el primer Costado a los Delanteros</figcaption></figure><p>Alinea el borde del primer Costado con el borde que forman los Delanteros y la Pieza insertada (derecho con derecho, como siempre) y únelos con fileteadora.</p>"
+    },
+    {
+      "titulo": "Paso 8: Une el segundo Costado a los Delanteros",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/bruce/step08.webp\" alt=\"Une el segundo Costado a los Delanteros\" loading=\"lazy\"><figcaption>Une el segundo Costado a los Delanteros</figcaption></figure><p>Haz lo mismo con el segundo Costado.</p>"
+    },
+    {
+      "titulo": "Paso 9: Opcional: pespunte",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/bruce/step06.webp\" alt=\"Bóxer con pespunte (izquierda) y sin pespunte\" loading=\"lazy\"><figcaption>Bóxer con pespunte (izquierda) y sin pespunte</figcaption></figure><p>Si pespunteaste antes, haz lo mismo ahora con las costuras de los pasos 7 y 8.</p>"
+    },
+    {
+      "titulo": "Paso 10: Termina la costura de la entrepierna",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/bruce/step10.webp\" alt=\"Termina la costura de la entrepierna\" loading=\"lazy\"><figcaption>Termina la costura de la entrepierna</figcaption></figure><p>Ahora vamos a unir con fileteadora la abertura en arco de la Espalda a la parte delantera del bóxer, formada por los Delanteros y las Piezas insertadas.</p><p>Los piquetes de la Espalda te van a ayudar. Está el piquete del centro, y los otros dos piquetes deben coincidir con las uniones de los Delanteros y las Piezas insertadas.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Es más fácil empezar por el punto del centro y avanzar hacia un lado. Luego vuelves a empezar desde el centro para hacer el otro lado.</p><p>Hazlo despacio y fíjate <strong>muy bien</strong> en dónde está cortando la cuchilla de la fileteadora.</p></aside>"
+    },
+    {
+      "titulo": "Paso 11: Haz el ruedo de la primera pierna",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/bruce/step11.webp\" alt=\"Haz el ruedo de la primera pierna\" loading=\"lazy\"><figcaption>Haz el ruedo de la primera pierna</figcaption></figure><p>Es hora de hacer el ruedo de las piernas. Hazlo como en cualquier otro tejido de punto elástico. Usa una puntada elástica. Puedes usar puntada zigzag o aguja doble si no tienes recubridora ni una puntada elástica específica en tu máquina.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Creo que el ruedo sale mucho más fácil si primero lo prendes con alfileres. Así que dobla el ruedo y préndelo con alfileres. Mejor aún: prende las dos piernas con alfileres y cose solo cuando te guste cómo se ve.</p></aside>"
+    },
+    {
+      "titulo": "Paso 12: Haz el ruedo de la segunda pierna",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/bruce/step12.webp\" alt=\"Haz el ruedo de la segunda pierna\" loading=\"lazy\"><figcaption>Haz el ruedo de la segunda pierna</figcaption></figure><p>Ya sabes cómo es.</p>"
+    },
+    {
+      "titulo": "Paso 13: Cierra el resorte en un aro",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/bruce/step13.webp\" alt=\"Cierra el resorte en un aro\" loading=\"lazy\"><figcaption>Cierra el resorte en un aro</figcaption></figure><p>Cose las dos puntas del resorte, derecho con derecho.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><h4>¿No sabes cuánto resorte necesitas?</h4><p>Simplemente pasa el resorte alrededor de la cintura, donde va a quedar, y apriétalo hasta que se sienta bien. Marca dónde se juntan las puntas, agrega 2 cm de margen de costura, y ese es tu largo.</p></aside>"
+    },
+    {
+      "titulo": "Paso 14: Pega el resorte a la cintura",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/bruce/step14.webp\" alt=\"Pega el resorte a la cintura\" loading=\"lazy\"><figcaption>Pega el resorte a la cintura</figcaption></figure><p>Pega el resorte a la cintura.</p><p>Hazlo derecho con derecho si usas una puntada elástica o aguja doble en una máquina plana.</p><p>Si usas recubridora, pon el resorte encima del derecho de la tela.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Seguramente el largo del resorte será distinto al de la tela, porque estiran distinto. Prenderlo con alfileres te ayuda a que el estirado quede parejo.</p><p>Divide el resorte y la cintura del bóxer en 4 (u 8) partes. Prende el resorte y la tela con alfileres en esos puntos.</p><p>Mientras coses, estira el resorte y la tela juntos entre cada par de alfileres, y ve quitando los alfileres a medida que avanzas.</p></aside>"
+    },
+    {
+      "titulo": "Paso 15: Recorta y limpia",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/bruce/step15.webp\" alt=\"¡Bien! Lo lograste\" loading=\"lazy\"><figcaption>¡Bien! Lo lograste</figcaption></figure><p>Recorta la tela que sobre en el resorte o en el ruedo, y los hilos sueltos.</p>"
+    }
+  ]
+}

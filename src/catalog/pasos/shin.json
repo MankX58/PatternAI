@@ -1,0 +1,82 @@
+{
+  "slug": "shin",
+  "titulo": "Pantaloneta de baño Shin: instrucciones de costura",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/shin/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "<blockquote><p>### Imágenes próximamente  Estas instrucciones están en construcción y todavía no hemos hecho las ilustraciones. Se agregarán pronto.</p></blockquote>",
+  "secciones": [
+    {
+      "titulo": "Paso 1: Une las espaldas",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Pon las dos piezas de Espalda una encima de la otra, derecho con derecho, y cóselas por la costura del centro de la espalda.</p>"
+    },
+    {
+      "titulo": "Paso 2: Une los delanteros",
+      "nivel": 2,
+      "paso": true,
+      "html": ""
+    },
+    {
+      "titulo": "Cose la costura delantera",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Pon dos de las piezas de Delantero una encima de la otra, derecho con derecho, y cóselas por la costura del centro del delantero.</p><p>Repite con los otros dos delanteros, para que te queden dos juegos iguales.</p>"
+    },
+    {
+      "titulo": "Hilvana los delanteros",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Tenemos 4 delanteros porque la pantaloneta de baño lleva doble capa adelante.</p><p>Como la licra suele ser resbalosa, conviene hilvanar los delanteros entre sí para que sea más fácil trabajar con ellos en los pasos siguientes.</p><p>Pon los delanteros uno encima del otro, con el derecho de la tela hacia afuera, y cóselos con puntadas largas de hilván dentro del margen de costura.</p>"
+    },
+    {
+      "titulo": "Paso 3: Une los costados",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Pon la Espalda con el derecho de la tela hacia arriba, y pon encima la doble capa del delantero. Cose los delanteros y la espalda por las costuras de los costados.</p>"
+    },
+    {
+      "titulo": "Paso 4: Cose las costuras del tiro",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Deja la pantaloneta de baño con el derecho de la tela hacia adentro (por lo menos la espalda; el delantero tiene derecho por ambos lados) y cose la costura del tiro para formar las aberturas de las piernas.</p>"
+    },
+    {
+      "titulo": "Paso 5: Pon los ojales metálicos para el cordón",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Marca la mitad del largo de la Pretina. Dobla la pretina en dos y marca la mitad del ancho (sin tener en cuenta el margen de costura).</p><p>Un poco a la izquierda y a la derecha de esa marca, puedes poner dos ojales metálicos para pasar un cordón. Así evitas una situación vergonzosa cuando te lances al agua y de pronto encuentres la pantaloneta de baño en los tobillos.</p><blockquote><p>### Lo mejor es poner un refuerzo  Como la licra es resbalosa y delgada, conviene poner un refuerzo por detrás de estos ojales. Un retazo de dril (denim) sirve perfecto.</p></blockquote>"
+    },
+    {
+      "titulo": "Paso 6: Prepara el resorte",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>No hay una fórmula mágica para el largo del resorte. Pásalo alrededor de tu cintura y estíralo hasta que ajuste bien.</p><p>Marca ese largo, corta el resorte y une los dos extremos.</p>"
+    },
+    {
+      "titulo": "Paso 7: Cierra la pretina",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Dobla la Pretina por la mitad, derecho con derecho, y empareja los bordes (cortos). Cóselos.</p>"
+    },
+    {
+      "titulo": "Paso 8: Pega la pretina",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Dobla la Pretina en dos a lo largo, con el derecho de la tela hacia afuera, y mete el resorte adentro. Asegúrate de que la unión del resorte coincida con la unión de la pretina.</p><p>Alinea la espalda de la pantaloneta de baño con el sitio donde uniste la pretina, empareja el borde de la pretina con el borde de la espalda, y prende con alfileres. Asegúrate de prenderla al revés de la espalda.</p><blockquote><p>### Fíjate en los ojales  Si le pusiste ojales a la pretina, verifica que queden hacia afuera y no hacia adentro de la pretina.</p></blockquote><p>Busca el centro delantero de la pretina (es fácil si tiene ojales; si no, dóblala en dos) y alinéalo con la costura delantera. Prende también este punto con alfileres.</p><p>Ahora recorre toda la cintura de la pantaloneta de baño, prendiendo la pretina con alfileres.</p><p>Luego cose la pretina a la pantaloneta de baño, lo más cerca del resorte que puedas, pero sin coser el resorte.</p><p>No importa si la primera vuelta no queda muy cerca; cuando el resorte ya esté pegado y encerrado, da una segunda vuelta para coserlo un poco más ajustado.</p>"
+    },
+    {
+      "titulo": "Paso 9: Haz el ruedo de las piernas",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Dobla el ruedo hacia arriba y cóselo. Si tienes recubridora, úsala. Si no, usa aguja doble o puntada zigzag para que la costura siga siendo elástica.</p><blockquote><p>### Dobla una sola vez, para que no abulte  La licra no se deshilacha, así que puedes doblar una sola vez y coser, y luego recortar con cuidado la tela sobrante.</p></blockquote>"
+    },
+    {
+      "titulo": "Paso 10: Pasa un cordón por la cintura",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Pasa un cordón por un ojal, alrededor de la cintura, y sácalo por el otro ojal.</p><p>Eso es todo, ¡ya terminaste! 👍</p>"
+    }
+  ]
+}

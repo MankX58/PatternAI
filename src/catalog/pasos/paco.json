@@ -1,0 +1,148 @@
+{
+  "slug": "paco",
+  "titulo": "Pantalón Paco: instrucciones de costura",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/paco/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"consejo\"><h4>Una nota sobre el acabado de las costuras</h4><p>Antes de empezar, decide cómo vas a terminar las costuras, es decir, cómo vas a limpiar los bordes crudos a lo largo de las piernas del pantalón para que no se deshilachen. Hay muchas opciones. Las más comunes son pasar los bordes por la fileteadora o hacer costuras francesas que encierran los bordes crudos.</p><p>En estas instrucciones suponemos que usas fileteadora para terminar las costuras, pero también damos alternativas. Otras opciones son recortar los bordes con tijeras de zigzag, coser una puntada zigzag por el borde de la costura para que no se deshilache, o ribetear con sesgo.</p></aside>",
+  "secciones": [
+    {
+      "titulo": "Paso 1: Arma los bolsillos traseros",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>¿Vas a ponerle bolsillos de ribete atrás a tu pantalón Paco? ¡Si es así, excelente! Es probablemente la parte más difícil, y la vamos a hacer primero. Si no, puedes saltar al paso siguiente, preparar los bolsillos delanteros.</p><p>Arma los bolsillos de ribete en la espalda del pantalón, con su bolsa del bolsillo.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><h4>Bolsillos de ribete</h4><p>El bolsillo de ribete es una técnica que se usa en distintas prendas. Por eso tiene su propia página de documentación.</p><p>Hay instrucciones escritas y una serie de videos que te muestran cómo hacerlo, así que aunque nunca hayas hecho bolsillos de ribete, te va a ir bien.</p><p><a href=\"https://freesewing.org/docs/sewing/double-welt-pockets/\" target=\"_blank\" rel=\"noopener noreferrer\">Ir a la documentación de bolsillos de ribete</a></p></aside>"
+    },
+    {
+      "titulo": "Paso 2: Prepara los bolsillos delanteros",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Los bolsillos se cortan en tela de forro, que ahorra peso y volumen, pero también significa que conviene esconderlos un poco dentro de la costura del costado para que el forro no se vea. La pestaña a lo largo de la costura del costado de cada pierna sirve justamente para eso.</p><p>Si usas fileteadora, filetea los bordes curvos de las piezas del bolsillo. Luego filetea los bordes largos de las pestañas del bolsillo.</p><figure><img src=\"/catalog/pasos/paco/step02.svg\" alt=\"Bolsillos delanteros con los bordes fileteados\" loading=\"lazy\"><figcaption>Bolsillos delanteros con los bordes fileteados</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 3: Une los bolsillos al pantalón",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p><a href=\"https://freesewing.org/docs/sewing/good-sides-together/\" target=\"_blank\" rel=\"noopener noreferrer\">Derecho con derecho</a>, haz coincidir las marcas del borde de la bolsa del bolsillo con los extremos de la pestaña de la costura del costado del delantero. Cóselos. Repite en la otra pierna.</p><figure><img src=\"/catalog/pasos/paco/step03.svg\" alt=\"Bolsillos cosidos al delantero del pantalón\" loading=\"lazy\"><figcaption>Bolsillos cosidos al delantero del pantalón</figcaption></figure><p>Ahora haz lo mismo con las espaldas. Derecho con derecho, haz coincidir las marcas del borde de la bolsa del bolsillo con los extremos de la pestaña de la costura del costado de la espalda. Antes de coser, revisa que el delantero y la espalda de la pierna izquierda queden unidos a un bolsillo, y el delantero y la espalda de la pierna derecha al otro. Cóselos.</p><p>Plancha todas las costuras hacia el pantalón (lejos de la bolsa del bolsillo).</p><figure><img src=\"/catalog/pasos/paco/step03b.svg\" alt=\"Bolsillos planchados\" loading=\"lazy\"><figcaption>Bolsillos planchados</figcaption></figure><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Opcional: aquí puedes hacer un pespunte de fijación, a uno o dos milímetros de la costura, a cada lado de la bolsa del bolsillo, para fijar las pestañas y la bolsa del bolsillo tal como las planchaste.</p></aside><figure><img src=\"/catalog/pasos/paco/step03c.svg\" alt=\"Bolsillos con pespunte de fijación\" loading=\"lazy\"><figcaption>Bolsillos con pespunte de fijación</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 4: Prepara las costuras del costado y la bolsa del bolsillo",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Ahora debes tener dos piezas grandes, cada una con un delantero y una espalda unidos por un bolsillo.</p><p>Toma una de las piezas y pon el delantero y la espalda derecho con derecho. Alinea la costura del costado, de modo que la costura del costado de las piernas coincida y los bordes de la bolsa del bolsillo queden alineados, derecho con derecho.</p>"
+    },
+    {
+      "titulo": "Paso 5: Cose las costuras del costado",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Vas a coser dos costuras separadas para cerrar las costuras del costado y dejar los bolsillos abiertos.</p><p>Empieza arriba de las piernas. Cose a lo largo de la costura del costado y gira la tela al llegar a la bolsa del bolsillo. Aquí también puedes acortar la puntada para reforzar la esquina de la boca del bolsillo. Sigue la costura del costado, gira otra vez y termina en la parte de arriba del bolsillo.</p><p>Luego vas a cerrar la parte de abajo de la bolsa del bolsillo y coser el resto de la costura del costado. Empieza en el borde de abajo de la bolsa del bolsillo, cose a lo largo de la parte de abajo del bolsillo y gira cuando llegues a la costura del costado del pantalón. Puedes usar una puntada más corta en las primeras puntadas de la costura del costado para reforzar la parte de abajo de la boca del bolsillo. Cose toda la costura del costado de la pierna hasta abajo.</p><p>Repite en la otra pierna.</p><figure><img src=\"/catalog/pasos/paco/step05.svg\" alt=\"Costura del costado de la pierna cosida\" loading=\"lazy\"><figcaption>Costura del costado de la pierna cosida</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 6: Termina las costuras del costado",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Terminar estas costuras pide un poco de delicadeza, sobre todo arriba de los bolsillos.</p><p>Sería difícil terminar la parte de arriba de la costura del costado con la fileteadora, así que vamos a usar una puntada zigzag. Empezando arriba de la costura del costado, cose en zigzag por el borde crudo del margen de costura, girando alrededor de la boca del bolsillo. Sigue con el zigzag por el costado del bolsillo, a menos que ya hayas fileteado los bolsillos (en ese caso puedes parar cuando llegues al bolsillo).</p><p>La abertura de abajo del bolsillo es una esquina cerrada. Para terminar la costura en esta esquina, cose en zigzag el borde crudo del margen de costura, empezando donde se une con el bolsillo, girando en la esquina y siguiendo unos 5 cm (2 pulgadas) por la costura del costado. Puedes seguir terminando la costura del costado en zigzag hasta abajo. También puedes filetear la costura del costado, pero deja de filetear un poco antes de llegar al bolsillo.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Asegura bien el final de esa costura de fileteadora. No va a quedar atrapada en ninguna otra costura, así que puede deshacerse si no la aseguras.</p></aside><p>Repite en la otra pierna.</p><figure><img src=\"/catalog/pasos/paco/step06.svg\" alt=\"Costuras del costado terminadas en zigzag\" loading=\"lazy\"><figcaption>Costuras del costado terminadas en zigzag</figcaption></figure><p>Plancha las costuras del costado hacia el delantero.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Puede parecer raro, porque muchos pantalones indican planchar las costuras del costado hacia atrás. Pero con bolsillos en la costura, conviene que los bolsillos queden planchados hacia el delantero del pantalón. Los bolsillos van a pelear con la costura del costado si la planchas hacia atrás, así que plancharemos todo hacia el delantero. Así queda un acabado más liso.</p></aside><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Las esquinas de la boca del bolsillo son de los puntos que más se gastan o se rompen, sobre todo si usas mucho los bolsillos. Si te preocupa que se rompan las esquinas de los bolsillos, o si tu tela es delicada, puedes reforzar las bocas de los bolsillos con atraques sobre la línea de costura, justo por fuera de las bocas de los bolsillos.</p></aside>"
+    },
+    {
+      "titulo": "Paso 7: Fija la bolsa del bolsillo a la cintura",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Los bolsillos del Paco van fijados a la cintura. Así puedes meter cosas en los bolsillos sin que se vuelvan un bulto feo colgando dentro de la pierna del pantalón.</p><p>Para fijar cada bolsillo, alinea la parte de arriba del bolsillo con la marca de la cintura del patrón. Cose una línea de hilván dentro del margen de costura para sostener el bolsillo en su lugar.</p><figure><img src=\"/catalog/pasos/paco/step07.svg\" alt=\"Bolsas del bolsillo fijadas, con la costura de hilván\" loading=\"lazy\"><figcaption>Bolsas del bolsillo fijadas, con la costura de hilván</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 8: Cose y termina las costuras de entrepierna",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Alinea las costuras de entrepierna derecho con derecho y cóselas. Termina las costuras igual que terminaste las costuras del costado. Plancha las costuras de entrepierna hacia atrás.</p><figure><img src=\"/catalog/pasos/paco/step08.svg\" alt=\"Costura de entrepierna cosida\" loading=\"lazy\"><figcaption>Costura de entrepierna cosida</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 9: Cose y termina el tiro",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Para unir las piernas, voltea una pierna con el derecho hacia fuera (no importa cuál), y métela dentro de la otra pierna, derecho con derecho. Ahora debe verse como una sola pierna de pantalón, con el revés a la vista. Alinea el centro del delantero, el centro de la espalda y las costuras de entrepierna de cada pierna, y prende con alfileres a lo largo del tiro. Cose y termina el tiro.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Si coses desde el centro del delantero hacia el centro de la espalda, es más fácil mantener los márgenes de costura de la entrepierna planchados hacia atrás mientras pasan por la máquina.</p></aside><figure><img src=\"/catalog/pasos/paco/step09.svg\" alt=\"Tiro\" loading=\"lazy\"><figcaption>Tiro</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 10: Pon ojaletes para el cordón (opcional)",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Marca la mitad del largo de la pretina. Dobla una de las piezas de la pretina y marca la mitad del ancho (sin contar el margen de costura).</p><p>Un poco a la izquierda y a la derecha de esa marca puedes poner dos ojaletes para pasar un cordón. Como tu pantalón Paco también lleva resorte en la pretina, es un detalle bonito, pero no es obligatorio.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><h4>Mejor ponle un refuerzo</h4><p>Si elegiste una tela resbalosa, de mucha caída o delgada, quizás quieras poner un refuerzo detrás de estos ojaletes. Un poco de entretela o un retazo de dril sirve perfecto.</p></aside><figure><img src=\"/catalog/pasos/paco/step10.svg\" alt=\"Pretina con ojaletes\" loading=\"lazy\"><figcaption>Pretina con ojaletes</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 11: Prepara el resorte de la cintura",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>No hay fórmula mágica para el largo del resorte. Pásalo alrededor de la cintura y tensa hasta que ajuste bien. El Paco está cortado para quedar en la cadera alta, así que asegúrate de que el resorte sea lo bastante largo para quedar cómodo en la cadera alta.</p><p>Marca ese largo, corta el resorte y une los dos extremos.</p><figure><img src=\"/catalog/pasos/paco/step11.svg\" alt=\"Resorte unido con varias puntadas zigzag\" loading=\"lazy\"><figcaption>Resorte unido con varias puntadas zigzag</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 12: Une la pretina",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Dobla la pretina por la mitad, derecho con derecho, alineando los dos extremos cortos. Cose los bordes cortos para cerrar la pretina en un aro. Plancha abierta la costura. Va a quedar dentro de la pretina, así que no hace falta terminar los bordes de esta costura, a menos que tu tela se deshilache mucho.</p><figure><img src=\"/catalog/pasos/paco/step12.svg\" alt=\"Piezas de la pretina unidas\" loading=\"lazy\"><figcaption>Piezas de la pretina unidas</figcaption></figure><p>Dobla la pretina a lo largo, con el derecho hacia fuera, y plancha. Este doblez será el borde de arriba de la pretina.</p>"
+    },
+    {
+      "titulo": "Paso 13: Une la pretina al pantalón",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Tienes dos opciones para unir la pretina. Una es más sencilla, pero deja una costura a la vista por dentro. La otra es un poco más laboriosa, pero encierra los bordes crudos de la tela.</p>"
+    },
+    {
+      "titulo": "El método sencillo",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Deja la pretina doblada y mete el resorte dentro. Alinea el punto donde se unió el resorte con la parte de atrás de la pretina (al lado opuesto de los ojaletes).</p><p>Busca el centro del delantero de la pretina (fácil si tiene ojaletes; si no, dóblala por la mitad), y alinéalo con la costura del centro del delantero del pantalón. La pretina debe quedar por fuera del pantalón, derecho con derecho. Prende con alfileres.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><h4>Cuidado con los ojaletes</h4><p>Si le hiciste ojaletes a la pretina, revisa que queden hacia fuera, no hacia dentro de la pretina.</p></aside><p>Luego alinea los centros de la espalda y prende con alfileres; pon más alfileres alrededor de la pretina si hace falta.</p><p>Cose la pretina al pantalón, lo más cerca del resorte que puedas, pero sin coser el resorte.</p><figure><img src=\"/catalog/pasos/paco/step13.svg\" alt=\"Pretina cosida con el método sencillo\" loading=\"lazy\"><figcaption>Pretina cosida con el método sencillo</figcaption></figure><p>No importa si la primera vez no coses muy cerca; cuando el resorte ya esté unido y encerrado, da una segunda vuelta para coser un poco más ajustado.</p><p>Quita los hilvanes de la parte de arriba de las bolsas del bolsillo.</p><p>Termina la costura con fileteadora u otro método.</p>"
+    },
+    {
+      "titulo": "El método de costura encerrada",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Abre la pretina. Todavía vas a ver el doblez a lo largo, pero vas a trabajar cada lado de la pretina por separado.</p><p>Busca el centro del delantero de la pretina (fácil si tiene ojaletes; si no, dóblala por la mitad), y alinéalo con la costura del centro del delantero del pantalón. La pretina debe quedar por fuera del pantalón, derecho con derecho. Prende con alfileres.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><h4>Cuidado con los ojaletes</h4><p>Para que los ojaletes queden por fuera, por ahora déjalos más cerca del borde de arriba de la pretina, por encima del doblez.</p></aside><figure><img src=\"/catalog/pasos/paco/step13b.svg\" alt=\"Pretina abierta cosida al pantalón\" loading=\"lazy\"><figcaption>Pretina abierta cosida al pantalón</figcaption></figure><p>Luego alinea el centro de la espalda de la pretina con la costura del centro de la espalda. Prende con alfileres. Después, pon más alfileres alrededor de la pretina si hace falta.</p><p>Cose la pretina al pantalón.</p><p>Plancha la pretina hacia arriba. Plancha hacia dentro el margen de costura del otro lado de la pretina, sin perder el doblez del centro de la pretina.</p><p>Vuelve a doblar la pretina, llevando la mitad de la pretina hacia dentro. Prende con alfileres de modo que el margen de costura de dentro quede justo por debajo de la costura que une la pretina al pantalón, y prende alrededor de toda la pretina. Por fuera, cose en la zanja, agarrando la pretina interior a medida que avanzas.</p><figure><img src=\"/catalog/pasos/paco/step13c.svg\" alt=\"Pretina cosida con costura encerrada\" loading=\"lazy\"><figcaption>Pretina cosida con costura encerrada</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 14: Prepara el resorte de los puños",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Igual que con el resorte de la pretina, pasa el resorte del puño alrededor del tobillo y tensa hasta que ajuste bien.</p><p>Marca ese largo, corta el resorte y une los dos extremos. Repite con el resorte del otro puño.</p><figure><img src=\"/catalog/pasos/paco/step14.svg\" alt=\"Resorte unido con puntadas zigzag\" loading=\"lazy\"><figcaption>Resorte unido con puntadas zigzag</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 15: Une los puños",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Dobla cada puño derecho con derecho, alineando los bordes cortos. En cada puño, cose los bordes cortos y plancha abierta la costura. Va a quedar dentro del puño, así que no hace falta terminar los bordes de esta costura, a menos que tu tela se deshilache mucho.</p><figure><img src=\"/catalog/pasos/paco/step15.svg\" alt=\"Puños unidos\" loading=\"lazy\"><figcaption>Puños unidos</figcaption></figure><p>Dobla cada puño a lo largo, con el derecho hacia fuera, y plancha. Este doblez será el borde de abajo de los puños.</p>"
+    },
+    {
+      "titulo": "Paso 16: Une los puños al pantalón",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Los puños se unen igual que la pretina. Como con la pretina, hay dos opciones: una más sencilla y otra sin costuras a la vista por dentro.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Si tu máquina de coser tiene una base desmontable (normalmente se quita para dejar el &quot;brazo libre&quot; para coser puños de manga), te va a ser más fácil coser los puños.</p></aside>"
+    },
+    {
+      "titulo": "El método sencillo",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Deja los puños doblados y mete el resorte dentro.</p><p>Alinea la costura del puño con la costura de entrepierna del pantalón. El puño debe quedar por fuera del pantalón, derecho con derecho. Prende con un alfiler y luego prende alrededor de todo el puño.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><h4>Cómo prender los puños</h4><p>Con el resorte, los puños son más difíciles de prender. Para que queden prendidos de forma pareja al pantalón, pon el segundo alfiler en el lado opuesto de la boca de la pierna, frente al primero. Puedes estirar el resorte para que todo quede bien alineado, y luego poner los siguientes alfileres a mitad de camino entre los dos primeros. Sigue así, prendiendo a mitad de camino entre los otros alfileres, hasta que sientas que hay suficientes.</p></aside><p>Cose el puño a la boca de la pierna, lo más cerca del resorte que puedas, pero sin coser el resorte.</p><figure><img src=\"/catalog/pasos/paco/step16.svg\" alt=\"Puños cosidos con el método sencillo\" loading=\"lazy\"><figcaption>Puños cosidos con el método sencillo</figcaption></figure><p>Termina la costura con fileteadora u otro método.</p>"
+    },
+    {
+      "titulo": "El método de costura encerrada",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>Abre el puño. Todavía vas a ver el doblez a lo largo, pero vas a trabajar cada lado del puño por separado.</p><p>Alinea la costura del puño con la costura de entrepierna del pantalón. El puño debe quedar por fuera del pantalón, derecho con derecho. Prende con un alfiler y luego prende alrededor de todo el puño.</p><p>Cose el puño al pantalón.</p><figure><img src=\"/catalog/pasos/paco/step16b.svg\" alt=\"Puños abiertos cosidos al pantalón\" loading=\"lazy\"><figcaption>Puños abiertos cosidos al pantalón</figcaption></figure><p>Plancha el puño hacia fuera del pantalón. Plancha hacia dentro el margen de costura del otro lado del puño, sin perder el doblez del centro del puño.</p><p>Vuelve a doblar el puño, llevando la mitad del puño hacia dentro. Prende con alfileres de modo que el margen de costura de dentro pase justo más allá de la costura que une el puño al pantalón, y prende alrededor de todo el puño. Por fuera, cose en la zanja, agarrando el puño interior a medida que avanzas.</p><figure><img src=\"/catalog/pasos/paco/step16c.svg\" alt=\"Puños cosidos con costura encerrada\" loading=\"lazy\"><figcaption>Puños cosidos con costura encerrada</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 17: Pespunte en los puños y la pretina (opcional)",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Si el resorte de los puños es ancho, quizás quieras coser una línea horizontal a media altura del puño. Así el resorte queda en su lugar y no se dobla ni se tuerce. Estira el resorte de forma pareja mientras coses, para que frunza la tela de forma pareja. (Si coses sin estirar el resorte, te arriesgas a fruncidos disparejos y a una boca de pierna tan angosta que no te pasa el pie.)</p><p>Si te gusta cómo se ve, puedes coser más de una línea, con la misma distancia entre ellas, entre el borde de arriba y el de abajo del puño.</p><p>Puedes hacer lo mismo en la pretina.</p><figure><img src=\"/catalog/pasos/paco/step17.svg\" alt=\"Pretina y puños con pespunte decorativo\" loading=\"lazy\"><figcaption>Pretina y puños con pespunte decorativo</figcaption></figure><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Si pusiste ojaletes para un cordón, cose una línea por encima de los ojaletes y otra por debajo, dejando un canal lo bastante ancho para el cordón.</p></aside>"
+    },
+    {
+      "titulo": "Paso 18: Pasa un cordón por la cintura (opcional)",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Si le pusiste ojaletes a la pretina, pasa un cordón por un ojalete, alrededor de la cintura, y sácalo por el otro ojalete.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Hay herramientas que facilitan esta tarea, pero una que casi todo el mundo tiene es un simple gancho nodriza. Prende el gancho nodriza en un extremo del cordón y empújalo por el canal. El gancho nodriza se maneja más fácil a través de la tela y va jalando el cordón.</p></aside><figure><img src=\"/catalog/pasos/paco/step18.svg\" alt=\"Paco con el cordón pasado\" loading=\"lazy\"><figcaption>Paco con el cordón pasado</figcaption></figure>"
+    },
+    {
+      "titulo": "Paso 19: ¡Disfruta tu pantalón Paco!",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>¡Lo lograste! ¡Muy bien!</p>"
+    }
+  ]
+}
