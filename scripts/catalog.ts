@@ -7,11 +7,13 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { designs } from '@freesewing/collection'
 import { cisFemaleAdult34, cisMaleAdult38 } from '@freesewing/models'
 import { DISENOS, MEDIDAS, TIPOS, type Enriquecimiento } from '../catalog/es.ts'
+import { OPCIONES, planoVestidoBano } from '../src/planos/vestido-bano.ts'
 
 const EXCLUIDOS = new Set(['library']) // no es una prenda: partes reutilizables para otros diseños
 const OUT_JSON = 'src/catalog/presets.json'
 const OUT_REPORT = 'coverage-report.md'
 const thumbPath = (slug: string) => `public/catalog/${slug}.svg`
+const planoPath = (slug: string) => `public/catalog/planos/${slug}.svg`
 
 interface About {
   id: string
@@ -38,6 +40,10 @@ export interface Preset extends Enriquecimiento {
   medidas: string[]
   medidasOpcionales: string[]
   opciones: number
+  /** Hay dibujo plano (frente y espalda) en public/catalog/planos/<slug>.svg; lo genera `npm run planos`. */
+  plano: boolean
+  /** Plano propio que cambia con las opciones (src/planos/). Sin patrón de FreeSewing todavía. */
+  parametrico: boolean
   license: 'MIT'
   author: string
   source_url: string
@@ -64,7 +70,7 @@ export function miniatura(svg: string): string {
 
 const hashOf = (o: unknown) => createHash('sha256').update(JSON.stringify(o)).digest('hex').slice(0, 12)
 
-export function buildCatalog(): { presets: Preset[]; thumbs: Map<string, string> } {
+export function buildCatalog(): { presets: Preset[]; thumbs: Map<string, string>; planos: Map<string, string> } {
   const all = designs as unknown as Record<string, DesignClass>
   const faltan = Object.keys(all).filter((id) => !EXCLUIDOS.has(id) && !DISENOS[id])
   if (faltan.length) throw new Error(`Diseños sin enriquecimiento en catalog/es.ts: ${faltan.join(', ')}`)
@@ -74,6 +80,7 @@ export function buildCatalog(): { presets: Preset[]; thumbs: Map<string, string>
   const measurements = { ...cisMaleAdult38, ...cisFemaleAdult34 }
   const presets: Preset[] = []
   const thumbs = new Map<string, string>()
+  const planos = new Map<string, string>()
   for (const [slug, es] of Object.entries(DISENOS)) {
     const D = all[slug] as DesignClass
     const about = JSON.parse(readFileSync(`node_modules/@freesewing/${slug}/about.json`, 'utf8')) as About
@@ -91,6 +98,8 @@ export function buildCatalog(): { presets: Preset[]; thumbs: Map<string, string>
       medidas: D.patternConfig?.measurements ?? [],
       medidasOpcionales: D.patternConfig?.optionalMeasurements ?? [],
       opciones: Object.keys(D.patternConfig?.options ?? {}).length,
+      plano: existsSync(planoPath(slug)),
+      parametrico: false,
       license: 'MIT' as const,
       author,
       source_url: `https://freesewing.eu/designs/${slug}/`,
@@ -100,8 +109,36 @@ export function buildCatalog(): { presets: Preset[]; thumbs: Map<string, string>
     presets.push({ ...base, hash: hashOf(base) })
     thumbs.set(slug, miniatura(new D({ measurements, options: es.ajustes ?? {}, sa: 0, complete: false, paperless: false }).draft().render()))
   }
+  // Presets propios (ConfeccIA, MIT): cubren huecos de FreeSewing. Por ahora solo el plano y las especificaciones.
+  const vb = {
+    slug: 'vestido-bano-enterizo',
+    nombre: 'Vestido de baño enterizo clásico',
+    tipo: 'vestido-de-bano',
+    publico: 'mujer',
+    tela: 'punto',
+    descripcion: 'Vestido de baño de una pieza con tirantes, sin mangas. Escote, tirantes, espalda y pierna se eligen y el plano cambia.',
+    sinonimos: ['vestido de baño', 'traje de baño', 'enterizo de baño', 'bañador', 'malla', 'ropa de baño'],
+    nombreOriginal: 'Vestido de baño enterizo clásico',
+    dificultad: 3,
+    tags: [],
+    tecnicas: [],
+    medidas: [],
+    medidasOpcionales: [],
+    opciones: Object.keys(OPCIONES).length,
+    plano: true,
+    parametrico: true,
+    license: 'MIT' as const,
+    author: 'ConfeccIA',
+    source_url: 'https://github.com/MankX58/PatternAI/blob/main/src/planos/vestido-bano.ts',
+    attribution: 'Diseño propio de ConfeccIA (licencia MIT).',
+    origen: { paquete: 'confeccia', version: '1' },
+  } satisfies Omit<Preset, 'hash'>
+  presets.push({ ...vb, hash: hashOf(vb) })
+  const { svg } = planoVestidoBano()
+  thumbs.set(vb.slug, svg)
+  planos.set(vb.slug, svg)
   presets.sort((a, b) => TIPOS.indexOf(a.tipo) - TIPOS.indexOf(b.tipo) || a.nombre.localeCompare(b.nombre, 'es'))
-  return { presets, thumbs }
+  return { presets, thumbs, planos }
 }
 
 export function coverageReport(presets: Preset[]): string {
@@ -124,7 +161,7 @@ export function coverageReport(presets: Preset[]): string {
     '',
     ...huecos.map((t) => `- ${nombres[t] ?? t}`),
     '',
-    '**Vestido de baño enterizo clásico** (tirantes, escote, sin mangas): FreeSewing no tiene ninguno. Onyx es un enterizo tipo surf con manga ranglan; Bee es solo el top de un bikini y no hay panty de bikini. Es el hueco más importante para el formato de referencia.',
+    '**Vestido de baño enterizo clásico** (tirantes, escote, sin mangas): FreeSewing no tiene ninguno. Hay un preset propio (`vestido-bano-enterizo`) con plano paramétrico y especificaciones, todavía sin patrón. Onyx es un enterizo tipo surf con manga ranglan; Bee es solo el top de un bikini y no hay panty de bikini. Es el hueco más importante para el formato de referencia.',
     '',
     'También son débiles, aunque tengan 2 o más: vestidos (solo 2), bebé e infantil (no hay tallas de niño), uniformes y dotación (ninguno), maternidad (ninguno) y tallas grandes (el motor ajusta por medidas, pero no hay presets curados).',
     '',
@@ -135,11 +172,12 @@ export function coverageReport(presets: Preset[]): string {
 
 function main() {
   const check = process.argv.includes('--check')
-  const { presets, thumbs } = buildCatalog()
+  const { presets, thumbs, planos } = buildCatalog()
   const outputs = new Map<string, string>([
     [OUT_JSON, JSON.stringify(presets, null, 2) + '\n'],
     [OUT_REPORT, coverageReport(presets)],
     ...[...thumbs].map(([slug, svg]) => [thumbPath(slug), svg] as [string, string]),
+    ...[...planos].map(([slug, svg]) => [planoPath(slug), svg] as [string, string]),
   ])
   const prev = existsSync(OUT_JSON) ? new Map((JSON.parse(readFileSync(OUT_JSON, 'utf8')) as Preset[]).map((p) => [p.slug, p.hash])) : new Map<string, string>()
   const nuevos = presets.filter((p) => !prev.has(p.slug)).length

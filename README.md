@@ -19,6 +19,8 @@ Base de datos (Neon): con `DATABASE_URL` en `.env.local`, `npm run db:migrate` a
 
 API local: `npm run dev` sirve también `/api` (plugin `server/dev-api.ts`). Sin `DATABASE_URL` usa una base PGlite en `.pglite/` (ignorada por git). Para entrar con Google en local, pon en `.env.local` las variables de Better Auth con `BETTER_AUTH_URL=http://localhost:3000` (el puerto de `npm run dev`) y agrega `http://localhost:3000/api/auth/callback/google` al cliente OAuth.
 
+Catálogo: `npm run catalog` regenera presets, miniaturas y reporte de cobertura desde FreeSewing (CI corre `-- --check`). Los planos de FreeSewing se regeneran aparte, solo si cambia la versión: `npm pack @freesewing/react@4.10.2`, extraer el `.tgz` en `tmp/freesewing-react/` y correr `npm run planos` y luego `npm run catalog`. El script lee los dibujos como texto; no instala ni ejecuta el paquete.
+
 API: una sola función de Vercel (`api/index.ts`). Comprobaciones: `GET /api/health` (base de datos) y `GET /api/health/ai` con `Authorization: Bearer <HEALTH_TOKEN>` (modelos y keys de Gemini).
 
 ## Skills de Claude Code

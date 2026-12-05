@@ -13,7 +13,7 @@ describe('presets', () => {
     for (const p of presets) {
       expect(p.license).toBe('MIT')
       expect(p.author.length).toBeGreaterThan(1)
-      expect(p.source_url).toMatch(/^https:\/\/freesewing\.eu\/designs\//)
+      expect(p.source_url).toMatch(p.parametrico ? /^https:\/\/github\.com\// : /^https:\/\/freesewing\.eu\/designs\//)
       expect(p.attribution).toContain(p.author)
       expect(readFileSync(`public/catalog/${p.slug}.svg`, 'utf8')).toMatch(/^<svg [^>]*viewBox=.*<(path|circle) /s)
       expect(tipoNombre(p.tipo), p.tipo).not.toBe(p.tipo) // todo tipo tiene nombre en es-CO
@@ -21,15 +21,28 @@ describe('presets', () => {
   })
 
   it('las miniaturas no traen textos ni estilos de FreeSewing', () => {
-    for (const p of presets) expect(readFileSync(`public/catalog/${p.slug}.svg`, 'utf8')).not.toMatch(/<text|<defs|fs-container|freesewing\.org/)
+    for (const p of presets.filter((x) => !x.parametrico)) expect(readFileSync(`public/catalog/${p.slug}.svg`, 'utf8')).not.toMatch(/<text|<defs|fs-container|freesewing\.org/)
+  })
+})
+
+describe('planos', () => {
+  it('los presets con plano lo tienen en SVG, sin JSX sin convertir', () => {
+    const con = presets.filter((p) => p.plano)
+    expect(con.length).toBeGreaterThan(60)
+    for (const p of con) {
+      const svg = readFileSync(`public/catalog/planos/${p.slug}.svg`, 'utf8')
+      expect(svg, p.slug).toMatch(/^<svg [^>]*viewBox="[^"]+"[^>]*>.*<\/svg>\n$/s)
+      expect(svg, p.slug).not.toMatch(/[{}]|\/\/[A-Z]|className/)
+    }
   })
 })
 
 describe('buscar', () => {
   it('encuentra vestidos de baño con o sin tilde, en plural y por sinónimo', () => {
     for (const q of ['vestido de baño', 'vestido de bano', 'VESTIDOS DE BAÑO', 'traje de baño']) {
-      expect(slugs(q).slice(0, 4).sort(), q).toEqual(['bee', 'onyx', 'shelly', 'shin'])
+      expect(slugs(q).slice(0, 5).sort(), q).toEqual(['bee', 'onyx', 'shelly', 'shin', 'vestido-bano-enterizo'])
     }
+    expect(slugs('vestido de baño')[0]).toBe('vestido-bano-enterizo')
     expect(slugs('bikini')).toEqual(['bee'])
     expect(slugs('licra')).toEqual(expect.arrayContaining(['lily', 'lumina', 'lumira']))
   })

@@ -25,7 +25,10 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
     - Búsqueda sin IA en el navegador (`src/catalog/buscar.ts`): sin tildes, plurales, sinónimos y facetas con conteo. Páginas `#/` (catálogo) y `#/catalogo/:slug`. El prototipo v1 quedó en `#/prototipo`.
     - Licencias en PLAN.md §6: código MIT; fotos e ilustraciones de FreeSewing sin licencia encontrada (no se usan); line drawings pendientes de verificar para la 2b.
     - Hueco principal: FreeSewing no tiene vestido de baño enterizo clásico (el de la ficha de referencia); Onyx es tipo surf.
-  - **Siguiente: 2b (planos automáticos)**, en curso. Primero: fuente y licencia de los dibujos planos. Objetivo de la usuaria: la ficha y el plano salen automáticos desde un preset y luego se editan; no se llenan a mano.
+  - **2b (planos automáticos): hecha, pendiente de aprobación.** Objetivo de la usuaria: la ficha y el plano salen automáticos desde un preset y luego se editan; no se llenan a mano.
+    - Planos de FreeSewing (MIT, `@freesewing/react` 4.10.2): `npm run planos` (`scripts/planos.ts`) lee los `.mjs` de `tmp/freesewing-react/package/components/LineDrawing` **como texto** (no se instala ni se ejecuta código del paquete: se trata como datos) → `public/catalog/planos/<slug>.svg`. 64 de 73. Son fijos. Para regenerar: `npm pack @freesewing/react@4.10.2` y extraer en `tmp/freesewing-react/`. No corre en CI; el catálogo marca `plano` según exista el archivo.
+    - Plano paramétrico propio `src/planos/vestido-bano.ts` (preset `vestido-bano-enterizo`, `parametrico: true`, sin patrón): opciones escote/tirante/espalda/pierna, callouts `{n, vista, x, y, titulo, descripcion}`. UI en `src/components/PlanoParametrico.tsx`.
+    - Siguiente: 2c (plantillas por tipo de prenda).
     - 1d: `src/styles/tokens.css` (claro/oscuro) y `base.css` (fuentes auto-hospedadas, `.tapete`, `.pieza` kraft con borde dentado, `.btn-etiqueta` con ojal, `.campo`, `.tabla` densa/cómoda). Contraste AA medido en `tests/design/contrast.test.ts`.
     - 1e: shell TS (`src/main.tsx`, `src/Shell.tsx`) con rutas por hash (`#/` catálogo del prototipo, `#/fichas`, `#/fichas/:id`), i18next y Better Auth en el cliente (Auth0 eliminado). Fichas en `server/sheets.ts` (autoguardado con `rev` + `sheet_version`, imágenes en `sheet_image`, export `GET /api/sheets/:id/export`). Esquema en `shared/schemas/ficha.ts`. Migración `0001`.
     - API local: plugin de Vite `server/dev-api.ts` (dev y preview). Sin `DATABASE_URL` usa PGlite en `.pglite/`. Con `NODE_ENV=test` (solo `scripts/e2e-server.ts`): PGlite en memoria y `POST /api/test/session`. Hay test que impide importarlo desde producción.
@@ -41,9 +44,9 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
 - `node scripts/overflow-report.ts <xlsx…>`: tabla de celdas del mapping donde el texto no cabe (mismo criterio que el aviso del exportador).
 - `python scripts/verify-xlsx.py <xlsx…>`: relectura con openpyxl.
 - `node scripts/render-compare.mjs tmp/export/*.xlsx`: LibreOffice → PDF → PNG comparado con `tests/visual/` (tolerancia 1 %). `UPDATE_BASELINE=1` regenera las referencias. Solo corre en CI (LibreOffice 24.2 fijado por la imagen ubuntu-24.04). Las referencias se crean con la primera captura aprobada del artefacto `capturas-libreoffice`.
-- `npm run catalog`: regenera el catálogo (presets, miniaturas y reporte de cobertura). Con `-- --check` solo verifica que lo versionado esté al día.
+- `npm run catalog`: regenera el catálogo (presets, miniaturas, plano propio y reporte de cobertura). Con `-- --check` solo verifica que lo versionado esté al día.
+- `npm run planos`: regenera los planos de FreeSewing (necesita `tmp/freesewing-react/`, ver arriba). Después, `npm run catalog`.
 - `npm run db:generate`: crea la migración SQL desde `server/db/schema.ts`, sin conexión. `npm run db:migrate` la aplica en la base de `DATABASE_URL`, que lee de `.env` y `.env.local` (este último gana).
-- Previsto: `npm run catalog`.
 
 ## Notas técnicas del backend (1c)
 - Toda ruta nueva va en `server/app.ts` (no crear más archivos en `api/`). Con datos: `requireUser()` → `consume()` (si escribe) → `parseJson(req, esquemaZod)` → consulta con `eq(tabla.ownerId, user.id)`.

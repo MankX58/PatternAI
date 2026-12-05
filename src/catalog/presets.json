@@ -39,6 +39,8 @@
       "highBust"
     ],
     "opciones": 19,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Thrunic",
     "source_url": "https://freesewing.eu/designs/shelly/",
@@ -47,7 +49,7 @@
       "paquete": "@freesewing/shelly",
       "version": "4.10.2"
     },
-    "hash": "912d9e5844f8"
+    "hash": "fd0db3584b80"
   },
   {
     "slug": "onyx",
@@ -108,6 +110,8 @@
       "highBust"
     ],
     "opciones": 50,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Thrunic",
     "source_url": "https://freesewing.eu/designs/onyx/",
@@ -116,7 +120,7 @@
       "paquete": "@freesewing/onyx",
       "version": "4.10.2"
     },
-    "hash": "7c713292fa56"
+    "hash": "9865a0995b4c"
   },
   {
     "slug": "shin",
@@ -150,6 +154,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 10,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/shin/",
@@ -158,7 +164,7 @@
       "paquete": "@freesewing/shin",
       "version": "4.10.2"
     },
-    "hash": "4442a82fad91"
+    "hash": "c315c589a66c"
   },
   {
     "slug": "bee",
@@ -203,6 +209,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 47,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "PrudenceRabbit",
     "source_url": "https://freesewing.eu/designs/bee/",
@@ -211,7 +219,41 @@
       "paquete": "@freesewing/bee",
       "version": "4.10.2"
     },
-    "hash": "0a5211f188e8"
+    "hash": "7fff34fc9b8b"
+  },
+  {
+    "slug": "vestido-bano-enterizo",
+    "nombre": "Vestido de baño enterizo clásico",
+    "tipo": "vestido-de-bano",
+    "publico": "mujer",
+    "tela": "punto",
+    "descripcion": "Vestido de baño de una pieza con tirantes, sin mangas. Escote, tirantes, espalda y pierna se eligen y el plano cambia.",
+    "sinonimos": [
+      "vestido de baño",
+      "traje de baño",
+      "enterizo de baño",
+      "bañador",
+      "malla",
+      "ropa de baño"
+    ],
+    "nombreOriginal": "Vestido de baño enterizo clásico",
+    "dificultad": 3,
+    "tags": [],
+    "tecnicas": [],
+    "medidas": [],
+    "medidasOpcionales": [],
+    "opciones": 4,
+    "plano": true,
+    "parametrico": true,
+    "license": "MIT",
+    "author": "ConfeccIA",
+    "source_url": "https://github.com/MankX58/PatternAI/blob/main/src/planos/vestido-bano.ts",
+    "attribution": "Diseño propio de ConfeccIA (licencia MIT).",
+    "origen": {
+      "paquete": "confeccia",
+      "version": "1"
+    },
+    "hash": "7d1bad1886c4"
   },
   {
     "slug": "bruce",
@@ -245,6 +287,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 13,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/bruce/",
@@ -253,7 +297,7 @@
       "paquete": "@freesewing/bruce",
       "version": "4.10.2"
     },
-    "hash": "9324d7ebb471"
+    "hash": "d71d48a83ab2"
   },
   {
     "slug": "cathrin",
@@ -288,6 +332,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 8,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Cathrin Åhlén, Joost De Cock",
     "source_url": "https://freesewing.eu/designs/cathrin/",
@@ -296,7 +342,7 @@
       "paquete": "@freesewing/cathrin",
       "version": "4.10.2"
     },
-    "hash": "27edd3c39eaf"
+    "hash": "e28628f2e0f1"
   },
   {
     "slug": "uma",
@@ -330,6 +376,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 12,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/uma/",
@@ -338,7 +386,7 @@
       "paquete": "@freesewing/uma",
       "version": "4.10.2"
     },
-    "hash": "75a086f5d3ab"
+    "hash": "ca9a738bceb1"
   },
   {
     "slug": "umbra",
@@ -374,6 +422,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 22,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock, Jonathan Haas",
     "source_url": "https://freesewing.eu/designs/umbra/",
@@ -382,7 +432,7 @@
       "paquete": "@freesewing/umbra",
       "version": "4.10.2"
     },
-    "hash": "4f864fcb4470"
+    "hash": "c86991f123b1"
   },
   {
     "slug": "sabrina",
@@ -424,6 +474,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 26,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Jonathan Haas",
     "source_url": "https://freesewing.eu/designs/sabrina/",
@@ -432,7 +484,7 @@
       "paquete": "@freesewing/sabrina",
       "version": "4.10.2"
     },
-    "hash": "04bc5e2ededd"
+    "hash": "cca70bd1de74"
   },
   {
     "slug": "tamiko",
@@ -464,6 +516,8 @@
       "highBust"
     ],
     "opciones": 6,
+    "plano": false,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/tamiko/",
@@ -472,7 +526,7 @@
       "paquete": "@freesewing/tamiko",
       "version": "4.10.2"
     },
-    "hash": "98520acdd6e7"
+    "hash": "b865b129dbaa"
   },
   {
     "slug": "tina",
@@ -525,6 +579,8 @@
       "hpsToWaistFront"
     ],
     "opciones": 72,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Jonathan Haas",
     "source_url": "https://freesewing.eu/designs/tina/",
@@ -533,7 +589,7 @@
       "paquete": "@freesewing/tina",
       "version": "4.10.2"
     },
-    "hash": "9d0a56f8c0b6"
+    "hash": "98a0ca22ea19"
   },
   {
     "slug": "diana",
@@ -575,6 +631,8 @@
       "highBust"
     ],
     "opciones": 46,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Erica Alcusa Sáez",
     "source_url": "https://freesewing.eu/designs/diana/",
@@ -583,7 +641,7 @@
       "paquete": "@freesewing/diana",
       "version": "4.10.2"
     },
-    "hash": "4420178d8c82"
+    "hash": "2618dfac20ca"
   },
   {
     "slug": "aaron",
@@ -626,6 +684,8 @@
       "highBust"
     ],
     "opciones": 28,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/aaron/",
@@ -634,7 +694,7 @@
       "paquete": "@freesewing/aaron",
       "version": "4.10.2"
     },
-    "hash": "6d8d7a84b161"
+    "hash": "aac706fcfffd"
   },
   {
     "slug": "teagan",
@@ -679,6 +739,8 @@
       "highBust"
     ],
     "opciones": 50,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/teagan/",
@@ -687,7 +749,7 @@
       "paquete": "@freesewing/teagan",
       "version": "4.10.2"
     },
-    "hash": "af643529e175"
+    "hash": "edc072e655bd"
   },
   {
     "slug": "toni",
@@ -739,6 +801,8 @@
       "hpsToWaistFront"
     ],
     "opciones": 68,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Jonathan Haas",
     "source_url": "https://freesewing.eu/designs/toni/",
@@ -747,7 +811,7 @@
       "paquete": "@freesewing/toni",
       "version": "4.10.2"
     },
-    "hash": "198dfd276fd2"
+    "hash": "e01dfa08e2e7"
   },
   {
     "slug": "tristan",
@@ -786,6 +850,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 57,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Natalia Sayang",
     "source_url": "https://freesewing.eu/designs/tristan/",
@@ -794,7 +860,7 @@
       "paquete": "@freesewing/tristan",
       "version": "4.10.2"
     },
-    "hash": "bce055aefd37"
+    "hash": "0eb5aedce33a"
   },
   {
     "slug": "simon",
@@ -839,6 +905,8 @@
       "highBust"
     ],
     "opciones": 85,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/simon/",
@@ -847,7 +915,7 @@
       "paquete": "@freesewing/simon",
       "version": "4.10.2"
     },
-    "hash": "32fc12b61eb0"
+    "hash": "b206d960b9fb"
   },
   {
     "slug": "simone",
@@ -892,6 +960,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 92,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/simone/",
@@ -900,7 +970,7 @@
       "paquete": "@freesewing/simone",
       "version": "4.10.2"
     },
-    "hash": "1ffe1eddbb86"
+    "hash": "ce8dcbf0a609"
   },
   {
     "slug": "hannah",
@@ -953,6 +1023,8 @@
       "hpsToWaistFront"
     ],
     "opciones": 69,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Jonathan Haas",
     "source_url": "https://freesewing.eu/designs/hannah/",
@@ -961,7 +1033,7 @@
       "paquete": "@freesewing/hannah",
       "version": "4.10.2"
     },
-    "hash": "3809ed289cf2"
+    "hash": "325657265d27"
   },
   {
     "slug": "hugo",
@@ -1006,6 +1078,8 @@
       "highBust"
     ],
     "opciones": 47,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/hugo/",
@@ -1014,7 +1088,7 @@
       "paquete": "@freesewing/hugo",
       "version": "4.10.2"
     },
-    "hash": "5dbaee52afca"
+    "hash": "33c9e74a491b"
   },
   {
     "slug": "huey",
@@ -1060,6 +1134,8 @@
       "highBust"
     ],
     "opciones": 55,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/huey/",
@@ -1068,7 +1144,7 @@
       "paquete": "@freesewing/huey",
       "version": "4.10.2"
     },
-    "hash": "63ed770adac9"
+    "hash": "02658e858d18"
   },
   {
     "slug": "sven",
@@ -1112,6 +1188,8 @@
       "highBust"
     ],
     "opciones": 47,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/sven/",
@@ -1120,7 +1198,7 @@
       "paquete": "@freesewing/sven",
       "version": "4.10.2"
     },
-    "hash": "6cd5c5829afe"
+    "hash": "beb703012dee"
   },
   {
     "slug": "yuri",
@@ -1164,6 +1242,8 @@
       "highBust"
     ],
     "opciones": 44,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Biou",
     "source_url": "https://freesewing.eu/designs/yuri/",
@@ -1172,7 +1252,7 @@
       "paquete": "@freesewing/yuri",
       "version": "4.10.2"
     },
-    "hash": "c631b056dc10"
+    "hash": "4d9c592e93a6"
   },
   {
     "slug": "carlita",
@@ -1225,6 +1305,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 52,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Anneke Caramin, Joost De Cock",
     "source_url": "https://freesewing.eu/designs/carlita/",
@@ -1233,7 +1315,7 @@
       "paquete": "@freesewing/carlita",
       "version": "4.10.2"
     },
-    "hash": "743c0113553c"
+    "hash": "b3e6f4d47b3a"
   },
   {
     "slug": "carlton",
@@ -1285,6 +1367,8 @@
       "highBust"
     ],
     "opciones": 51,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Anneke Caramin, Joost De Cock",
     "source_url": "https://freesewing.eu/designs/carlton/",
@@ -1293,7 +1377,7 @@
       "paquete": "@freesewing/carlton",
       "version": "4.10.2"
     },
-    "hash": "719a846e3d4b"
+    "hash": "37569011d8ac"
   },
   {
     "slug": "jett",
@@ -1341,6 +1425,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 74,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Candle",
     "source_url": "https://freesewing.eu/designs/jett/",
@@ -1349,7 +1435,7 @@
       "paquete": "@freesewing/jett",
       "version": "4.10.2"
     },
-    "hash": "73f45bf88680"
+    "hash": "f23c4a099f3a"
   },
   {
     "slug": "devon",
@@ -1397,6 +1483,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 62,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/devon/",
@@ -1405,7 +1493,7 @@
       "paquete": "@freesewing/devon",
       "version": "4.10.2"
     },
-    "hash": "2f6f4b97cd76"
+    "hash": "2f418b664ab3"
   },
   {
     "slug": "jaeger",
@@ -1456,6 +1544,8 @@
       "highBust"
     ],
     "opciones": 69,
+    "plano": false,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/jaeger/",
@@ -1464,7 +1554,7 @@
       "paquete": "@freesewing/jaeger",
       "version": "4.10.2"
     },
-    "hash": "cebdd8e3dcdd"
+    "hash": "6f23992bfec1"
   },
   {
     "slug": "wahid",
@@ -1506,6 +1596,8 @@
       "highBust"
     ],
     "opciones": 39,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/wahid/",
@@ -1514,7 +1606,7 @@
       "paquete": "@freesewing/wahid",
       "version": "4.10.2"
     },
-    "hash": "8db901136753"
+    "hash": "dcde065628cc"
   },
   {
     "slug": "charlie",
@@ -1561,6 +1653,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 42,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/charlie/",
@@ -1569,7 +1663,7 @@
       "paquete": "@freesewing/charlie",
       "version": "4.10.2"
     },
-    "hash": "39a94695cf0b"
+    "hash": "21d426ec480b"
   },
   {
     "slug": "waralee",
@@ -1604,6 +1698,8 @@
       "waistBack"
     ],
     "opciones": 30,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/waralee/",
@@ -1612,7 +1708,7 @@
       "paquete": "@freesewing/waralee",
       "version": "4.10.2"
     },
-    "hash": "17286e799293"
+    "hash": "05088ede09e1"
   },
   {
     "slug": "cornelius",
@@ -1650,6 +1746,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 23,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/cornelius/",
@@ -1658,7 +1756,7 @@
       "paquete": "@freesewing/cornelius",
       "version": "4.10.2"
     },
-    "hash": "4de34be9e65b"
+    "hash": "85f86aee95b8"
   },
   {
     "slug": "crux",
@@ -1701,6 +1799,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 49,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/crux/",
@@ -1709,7 +1809,7 @@
       "paquete": "@freesewing/crux",
       "version": "4.10.2"
     },
-    "hash": "48dcebc4be5b"
+    "hash": "a658f7fe691e"
   },
   {
     "slug": "paco",
@@ -1752,6 +1852,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 36,
+    "plano": false,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/paco/",
@@ -1760,7 +1862,7 @@
       "paquete": "@freesewing/paco",
       "version": "4.10.2"
     },
-    "hash": "40eaa01cba0a"
+    "hash": "12d1c430991d"
   },
   {
     "slug": "percy",
@@ -1803,6 +1905,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 38,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Gawain (Candle)",
     "source_url": "https://freesewing.eu/designs/percy/",
@@ -1811,7 +1915,7 @@
       "paquete": "@freesewing/percy",
       "version": "4.10.2"
     },
-    "hash": "b213994018b2"
+    "hash": "0b2b67cd1dc5"
   },
   {
     "slug": "ashley",
@@ -1860,6 +1964,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 50,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Gawain CCBR",
     "source_url": "https://freesewing.eu/designs/ashley/",
@@ -1868,7 +1974,7 @@
       "paquete": "@freesewing/ashley",
       "version": "4.10.2"
     },
-    "hash": "9ef53e0572cf"
+    "hash": "0b1e453ecd65"
   },
   {
     "slug": "shale",
@@ -1914,6 +2020,8 @@
       "inseam"
     ],
     "opciones": 18,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Jonathan Haas",
     "source_url": "https://freesewing.eu/designs/shale/",
@@ -1922,7 +2030,7 @@
       "paquete": "@freesewing/shale",
       "version": "4.10.2"
     },
-    "hash": "73c9674e88be"
+    "hash": "8788ad16fa81"
   },
   {
     "slug": "lumina",
@@ -1969,6 +2077,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 17,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/lumina/",
@@ -1977,7 +2087,7 @@
       "paquete": "@freesewing/lumina",
       "version": "4.10.2"
     },
-    "hash": "4cb8c8414b91"
+    "hash": "c2ba5dd6eb41"
   },
   {
     "slug": "lily",
@@ -2020,6 +2130,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 25,
+    "plano": false,
+    "parametrico": false,
     "license": "MIT",
     "author": "Anna Puk",
     "source_url": "https://freesewing.eu/designs/lily/",
@@ -2028,7 +2140,7 @@
       "paquete": "@freesewing/lily",
       "version": "4.10.2"
     },
-    "hash": "66c037cc1e04"
+    "hash": "bcd6462c2238"
   },
   {
     "slug": "lumira",
@@ -2075,6 +2187,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 21,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/lumira/",
@@ -2083,7 +2197,7 @@
       "paquete": "@freesewing/lumira",
       "version": "4.10.2"
     },
-    "hash": "a7d1c9169736"
+    "hash": "13e266cd0336"
   },
   {
     "slug": "sandy",
@@ -2115,6 +2229,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 11,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Erica Alcusa Sáez",
     "source_url": "https://freesewing.eu/designs/sandy/",
@@ -2123,7 +2239,7 @@
       "paquete": "@freesewing/sandy",
       "version": "4.10.2"
     },
-    "hash": "aa89376d28b1"
+    "hash": "9df30c1440d8"
   },
   {
     "slug": "sunny",
@@ -2152,6 +2268,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 12,
+    "plano": false,
+    "parametrico": false,
     "license": "MIT",
     "author": "halbmoki",
     "source_url": "https://freesewing.eu/designs/sunny/",
@@ -2160,7 +2278,7 @@
       "paquete": "@freesewing/sunny",
       "version": "4.10.2"
     },
-    "hash": "39aaab99c165"
+    "hash": "0a7f5edc6a08"
   },
   {
     "slug": "penelope",
@@ -2197,6 +2315,8 @@
       "seatBack"
     ],
     "opciones": 34,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/penelope/",
@@ -2205,7 +2325,7 @@
       "paquete": "@freesewing/penelope",
       "version": "4.10.2"
     },
-    "hash": "aa61c248a0b3"
+    "hash": "d9c33804ee38"
   },
   {
     "slug": "sophie",
@@ -2242,6 +2362,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 14,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "JenBarb_",
     "source_url": "https://freesewing.eu/designs/sophie/",
@@ -2250,7 +2372,7 @@
       "paquete": "@freesewing/sophie",
       "version": "4.10.2"
     },
-    "hash": "4d23c4a1907f"
+    "hash": "545707a42c2d"
   },
   {
     "slug": "sasha",
@@ -2301,6 +2423,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 75,
+    "plano": false,
+    "parametrico": false,
     "license": "MIT",
     "author": "Anna Puk",
     "source_url": "https://freesewing.eu/designs/sasha/",
@@ -2309,7 +2433,7 @@
       "paquete": "@freesewing/sasha",
       "version": "4.10.2"
     },
-    "hash": "794f59c159c5"
+    "hash": "b10dfd1b9571"
   },
   {
     "slug": "opal",
@@ -2353,6 +2477,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 80,
+    "plano": false,
+    "parametrico": false,
     "license": "MIT",
     "author": "Thrunic",
     "source_url": "https://freesewing.eu/designs/opal/",
@@ -2361,7 +2487,7 @@
       "paquete": "@freesewing/opal",
       "version": "4.10.2"
     },
-    "hash": "6cb57e462650"
+    "hash": "d3ffb16f5139"
   },
   {
     "slug": "noble",
@@ -2403,6 +2529,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 39,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/noble/",
@@ -2411,7 +2539,7 @@
       "paquete": "@freesewing/noble",
       "version": "4.10.2"
     },
-    "hash": "e960b1498ab4"
+    "hash": "de54160bbd16"
   },
   {
     "slug": "bella",
@@ -2455,6 +2583,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 57,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Bella Incognito, Joost De Cock",
     "source_url": "https://freesewing.eu/designs/bella/",
@@ -2463,7 +2593,7 @@
       "paquete": "@freesewing/bella",
       "version": "4.10.2"
     },
-    "hash": "ff0e7d2f8391"
+    "hash": "17a8f22b33a1"
   },
   {
     "slug": "bent",
@@ -2505,6 +2635,8 @@
       "highBust"
     ],
     "opciones": 24,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/bent/",
@@ -2513,7 +2645,7 @@
       "paquete": "@freesewing/bent",
       "version": "4.10.2"
     },
-    "hash": "80afaf39be38"
+    "hash": "07f9c5a22928"
   },
   {
     "slug": "breanna",
@@ -2555,6 +2687,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 50,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/breanna/",
@@ -2563,7 +2697,7 @@
       "paquete": "@freesewing/breanna",
       "version": "4.10.2"
     },
-    "hash": "a48505e789b2"
+    "hash": "4e05d1b1cf73"
   },
   {
     "slug": "brian",
@@ -2603,6 +2737,8 @@
       "highBust"
     ],
     "opciones": 42,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/brian/",
@@ -2611,7 +2747,7 @@
       "paquete": "@freesewing/brian",
       "version": "4.10.2"
     },
-    "hash": "f070f380f003"
+    "hash": "f3669ccc28e5"
   },
   {
     "slug": "sarah",
@@ -2647,6 +2783,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 17,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Timur Duehr",
     "source_url": "https://freesewing.eu/designs/sarah/",
@@ -2655,7 +2793,7 @@
       "paquete": "@freesewing/sarah",
       "version": "4.10.2"
     },
-    "hash": "f111a0043b82"
+    "hash": "830115e1eefb"
   },
   {
     "slug": "titan",
@@ -2691,6 +2829,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 23,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Debra Bean, Joost De Cock",
     "source_url": "https://freesewing.eu/designs/titan/",
@@ -2699,7 +2839,7 @@
       "paquete": "@freesewing/titan",
       "version": "4.10.2"
     },
-    "hash": "8d0dc1a32e6f"
+    "hash": "1e7f2d5d3f11"
   },
   {
     "slug": "bibi",
@@ -2750,6 +2890,8 @@
       "waistToFloor"
     ],
     "opciones": 69,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Jonathan Haas",
     "source_url": "https://freesewing.eu/designs/bibi/",
@@ -2758,7 +2900,7 @@
       "paquete": "@freesewing/bibi",
       "version": "4.10.2"
     },
-    "hash": "382c92c9aa20"
+    "hash": "abb0db431ad4"
   },
   {
     "slug": "bob",
@@ -2787,6 +2929,8 @@
       "head"
     ],
     "opciones": 4,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/bob/",
@@ -2795,7 +2939,7 @@
       "paquete": "@freesewing/bob",
       "version": "4.10.2"
     },
-    "hash": "8c05eaefe8e8"
+    "hash": "1b8757091d1d"
   },
   {
     "slug": "otis",
@@ -2818,6 +2962,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 5,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/otis/",
@@ -2826,7 +2972,7 @@
       "paquete": "@freesewing/otis",
       "version": "4.10.2"
     },
-    "hash": "ca62670cf9b8"
+    "hash": "abb5ff0fbfac"
   },
   {
     "slug": "florent",
@@ -2854,6 +3000,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 3,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Quentin Felix",
     "source_url": "https://freesewing.eu/designs/florent/",
@@ -2862,7 +3010,7 @@
       "paquete": "@freesewing/florent",
       "version": "4.10.2"
     },
-    "hash": "4575d054c837"
+    "hash": "e779f8667ec6"
   },
   {
     "slug": "hortensia",
@@ -2890,6 +3038,8 @@
     "medidas": [],
     "medidasOpcionales": [],
     "opciones": 10,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Stoffsuchti, Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/hortensia/",
@@ -2898,7 +3048,7 @@
       "paquete": "@freesewing/hortensia",
       "version": "4.10.2"
     },
-    "hash": "208916684918"
+    "hash": "88f539a6d457"
   },
   {
     "slug": "trayvon",
@@ -2926,6 +3076,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 3,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/trayvon/",
@@ -2934,7 +3086,7 @@
       "paquete": "@freesewing/trayvon",
       "version": "4.10.2"
     },
-    "hash": "0e5a1e908eeb"
+    "hash": "ce32020e4056"
   },
   {
     "slug": "benjamin",
@@ -2961,6 +3113,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 11,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/benjamin/",
@@ -2969,7 +3123,7 @@
       "paquete": "@freesewing/benjamin",
       "version": "4.10.2"
     },
-    "hash": "65d2fc02f89a"
+    "hash": "c3b5865ebc3b"
   },
   {
     "slug": "albert",
@@ -3002,6 +3156,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 6,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/albert/",
@@ -3010,7 +3166,7 @@
       "paquete": "@freesewing/albert",
       "version": "4.10.2"
     },
-    "hash": "9236f8700f66"
+    "hash": "dbd8bf118cd5"
   },
   {
     "slug": "holmes",
@@ -3038,6 +3194,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 9,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Erica Alcusa Sáez",
     "source_url": "https://freesewing.eu/designs/holmes/",
@@ -3046,7 +3204,7 @@
       "paquete": "@freesewing/holmes",
       "version": "4.10.2"
     },
-    "hash": "3c0252831f21"
+    "hash": "a8f84b7ec160"
   },
   {
     "slug": "florence",
@@ -3072,6 +3230,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 3,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Joost De Cock",
     "source_url": "https://freesewing.eu/designs/florence/",
@@ -3080,7 +3240,7 @@
       "paquete": "@freesewing/florence",
       "version": "4.10.2"
     },
-    "hash": "c85ac49f6d83"
+    "hash": "506e21156041"
   },
   {
     "slug": "lucy",
@@ -3106,6 +3266,8 @@
     "medidas": [],
     "medidasOpcionales": [],
     "opciones": 3,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "SeaZeeZee",
     "source_url": "https://freesewing.eu/designs/lucy/",
@@ -3114,7 +3276,7 @@
       "paquete": "@freesewing/lucy",
       "version": "4.10.2"
     },
-    "hash": "00b16b792777"
+    "hash": "31102c8aff3a"
   },
   {
     "slug": "jane",
@@ -3151,6 +3313,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 8,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "SeaZeeZee",
     "source_url": "https://freesewing.eu/designs/jane/",
@@ -3159,7 +3323,7 @@
       "paquete": "@freesewing/jane",
       "version": "4.10.2"
     },
-    "hash": "1b5966cec71b"
+    "hash": "5184a8d946d7"
   },
   {
     "slug": "lunetius",
@@ -3195,6 +3359,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 3,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Rika Tamaike",
     "source_url": "https://freesewing.eu/designs/lunetius/",
@@ -3203,7 +3369,7 @@
       "paquete": "@freesewing/lunetius",
       "version": "4.10.2"
     },
-    "hash": "cf162940adaa"
+    "hash": "add01fa60654"
   },
   {
     "slug": "gozer",
@@ -3231,6 +3397,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 0,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/gozer/",
@@ -3239,7 +3407,7 @@
       "paquete": "@freesewing/gozer",
       "version": "4.10.2"
     },
-    "hash": "832ae7e02394"
+    "hash": "30da80dbae19"
   },
   {
     "slug": "walburga",
@@ -3273,6 +3441,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 6,
+    "plano": false,
+    "parametrico": false,
     "license": "MIT",
     "author": "Rika Tamaike",
     "source_url": "https://freesewing.eu/designs/walburga/",
@@ -3281,7 +3451,7 @@
       "paquete": "@freesewing/walburga",
       "version": "4.10.2"
     },
-    "hash": "a34b5e7108d6"
+    "hash": "2496dc96c51c"
   },
   {
     "slug": "tiberius",
@@ -3317,6 +3487,8 @@
     ],
     "medidasOpcionales": [],
     "opciones": 10,
+    "plano": false,
+    "parametrico": false,
     "license": "MIT",
     "author": "Rika Tamaike",
     "source_url": "https://freesewing.eu/designs/tiberius/",
@@ -3325,7 +3497,7 @@
       "paquete": "@freesewing/tiberius",
       "version": "4.10.2"
     },
-    "hash": "7b86661170a8"
+    "hash": "b432b748f503"
   },
   {
     "slug": "skully",
@@ -3352,6 +3524,8 @@
       "head"
     ],
     "opciones": 1,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/skully/",
@@ -3360,7 +3534,7 @@
       "paquete": "@freesewing/skully",
       "version": "4.10.2"
     },
-    "hash": "9123416e4409"
+    "hash": "d004f5f50620"
   },
   {
     "slug": "polly",
@@ -3387,6 +3561,8 @@
     "medidas": [],
     "medidasOpcionales": [],
     "opciones": 14,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Gawain CCBR",
     "source_url": "https://freesewing.eu/designs/polly/",
@@ -3395,7 +3571,7 @@
       "paquete": "@freesewing/polly",
       "version": "4.10.2"
     },
-    "hash": "0e59efa1eeeb"
+    "hash": "e7829240c0f4"
   },
   {
     "slug": "octoplushy",
@@ -3421,6 +3597,8 @@
     "medidas": [],
     "medidasOpcionales": [],
     "opciones": 10,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/octoplushy/",
@@ -3429,7 +3607,7 @@
       "paquete": "@freesewing/octoplushy",
       "version": "4.10.2"
     },
-    "hash": "c37942c66b17"
+    "hash": "c1f906cef46e"
   },
   {
     "slug": "hi",
@@ -3455,6 +3633,8 @@
     "medidas": [],
     "medidasOpcionales": [],
     "opciones": 5,
+    "plano": true,
+    "parametrico": false,
     "license": "MIT",
     "author": "Wouter Van Wageningen",
     "source_url": "https://freesewing.eu/designs/hi/",
@@ -3463,6 +3643,6 @@
       "paquete": "@freesewing/hi",
       "version": "4.10.2"
     },
-    "hash": "c261e85105e5"
+    "hash": "63a6243a9373"
   }
 ]

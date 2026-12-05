@@ -1,10 +1,10 @@
 # Cobertura del catálogo
 
-Generado por `npm run catalog` desde FreeSewing 4.10.2. 73 presets.
+Generado por `npm run catalog` desde FreeSewing 4.10.2. 74 presets.
 
 | Tipo de prenda | Presets | Diseños |
 |---|---|---|
-| Vestido de baño | 4 | shelly, onyx, shin, bee |
+| Vestido de baño | 5 | shelly, onyx, shin, bee, vestido-bano-enterizo |
 | Ropa interior | 5 | bruce, cathrin, uma, umbra, sabrina |
 | Camisetas y tops | 7 | tamiko, tina, diana, aaron, teagan, toni, tristan |
 | Camisas | 2 | simon, simone |
@@ -28,7 +28,7 @@ Generado por `npm run catalog` desde FreeSewing 4.10.2. 73 presets.
 - Chalecos
 - Enterizos y overoles
 
-**Vestido de baño enterizo clásico** (tirantes, escote, sin mangas): FreeSewing no tiene ninguno. Onyx es un enterizo tipo surf con manga ranglan; Bee es solo el top de un bikini y no hay panty de bikini. Es el hueco más importante para el formato de referencia.
+**Vestido de baño enterizo clásico** (tirantes, escote, sin mangas): FreeSewing no tiene ninguno. Hay un preset propio (`vestido-bano-enterizo`) con plano paramétrico y especificaciones, todavía sin patrón. Onyx es un enterizo tipo surf con manga ranglan; Bee es solo el top de un bikini y no hay panty de bikini. Es el hueco más importante para el formato de referencia.
 
 También son débiles, aunque tengan 2 o más: vestidos (solo 2), bebé e infantil (no hay tallas de niño), uniformes y dotación (ninguno), maternidad (ninguno) y tallas grandes (el motor ajusta por medidas, pero no hay presets curados).
 

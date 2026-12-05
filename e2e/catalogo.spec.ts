@@ -6,20 +6,20 @@ test('buscar vestido de baño, filtrar y ver la atribución del preset', async (
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Catálogo de patrones' })).toBeVisible()
-  await expect(page.getByRole('status')).toHaveText(/73 patrones/)
+  await expect(page.getByRole('status')).toHaveText(/74 patrones/)
 
   await page.getByRole('searchbox', { name: 'Buscar patrón' }).fill('vestido de baño')
-  await expect(page.getByRole('status')).toHaveText('4 patrones')
+  await expect(page.getByRole('status')).toHaveText('5 patrones')
   const onyx = page.locator('.preset', { hasText: 'Enterizo de baño Onyx' })
   await expect(onyx).toContainText('Basado en "Onyx one-piece" de Thrunic, FreeSewing (licencia MIT).')
 
   // En móvil los filtros arrancan plegados.
   if (await page.getByRole('button', { name: /Mujer/ }).isHidden()) await page.getByText('Filtros', { exact: true }).click()
   await page.getByRole('button', { name: /Mujer/ }).click()
-  await expect(page.getByRole('status')).toHaveText('1 patrón')
-  await expect(page.locator('.preset')).toContainText('Top de bikini Bee')
+  await expect(page.getByRole('status')).toHaveText('2 patrones')
+  await expect(page.locator('.preset').first()).toContainText('Vestido de baño enterizo clásico')
   await page.getByRole('button', { name: 'Quitar filtros' }).click()
-  await expect(page.getByRole('status')).toHaveText(/73 patrones/)
+  await expect(page.getByRole('status')).toHaveText(/74 patrones/)
 
   await page.getByRole('searchbox', { name: 'Buscar patrón' }).fill('vestido de baño')
   await onyx.click()
@@ -29,5 +29,30 @@ test('buscar vestido de baño, filtrar y ver la atribución del preset', async (
   await expect(page.getByRole('link', { name: 'Ver el diseño original' })).toHaveAttribute('href', 'https://freesewing.eu/designs/onyx/')
   const img = await page.getByRole('img', { name: /Contorno de las piezas/ }).evaluate((el: HTMLImageElement) => el.naturalWidth)
   expect(img).toBeGreaterThan(0)
+  expect(errors).toEqual([])
+})
+
+test('el plano del vestido de baño cambia con las opciones y numera las especificaciones', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/')
+  await page.getByRole('searchbox', { name: 'Buscar patrón' }).fill('vestido de baño')
+  await page.locator('.preset').first().click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Vestido de baño enterizo clásico' })).toBeVisible()
+
+  const plano = page.getByRole('img', { name: /Dibujo plano/ })
+  const antes = await plano.getAttribute('src')
+  const specs = page.locator('.especificaciones li')
+  await expect(specs).toHaveCount(7)
+  await expect(specs.first()).toContainText('Escote redondo')
+
+  await page.getByLabel('Escote').selectOption({ label: 'Corazón' })
+  await page.getByLabel('Tirantes').selectOption({ label: 'Halter (al cuello)' })
+  await expect(specs.first()).toContainText('Escote corazón')
+  await expect(specs).toHaveCount(8)
+  await expect(specs.last()).toContainText('Amarre en la nuca')
+  expect(await plano.getAttribute('src')).not.toBe(antes)
+  expect(await plano.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
+  await expect(page.getByRole('link', { name: 'Ver el código del plano' })).toBeVisible()
   expect(errors).toEqual([])
 })

@@ -88,7 +88,7 @@ export default function Catalogo() {
           {resultados.map((p) => (
             <li key={p.slug}>
               <a className="preset" href={`#/catalogo/${p.slug}`}>
-                <img className="lamina" src={`/catalog/${p.slug}.svg`} alt="" loading="lazy" width="320" height="200" />
+                <img className="lamina" src={p.plano ? `/catalog/planos/${p.slug}.svg` : `/catalog/${p.slug}.svg`} alt="" loading="lazy" width="320" height="200" />
                 <strong className="preset-nombre">{p.nombre}</strong>
                 <span>{p.publico === 'bebe' ? tipoNombre(p.tipo) : t('catalogo.tipoPublico', { tipo: tipoNombre(p.tipo), publico: t(`catalogo.publico.${p.publico}`).toLowerCase() })}</span>
                 <span className="nota">{t('catalogo.dificultad', { n: p.dificultad })}</span>

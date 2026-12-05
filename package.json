@@ -16,7 +16,8 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file-if-exists=.env --env-file-if-exists=.env.local ./node_modules/drizzle-kit/bin.cjs migrate",
-    "catalog": "node scripts/catalog.ts"
+    "catalog": "node scripts/catalog.ts",
+    "planos": "node scripts/planos.ts"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.29",
