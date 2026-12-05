@@ -1,6 +1,7 @@
 {
   "notice": {
     "sheetsTextbox": "Si abres este archivo en Google Sheets, las especificaciones del plano (el cuadro de texto) no se verán. En Excel y LibreOffice sí. Para compartirla tal cual, descarga el PDF.",
-    "downloadPdf": "Descargar PDF"
+    "downloadPdf": "Descargar PDF",
+    "sheetsTextboxSinPdf": "Si abres este archivo en Google Sheets, las especificaciones del plano (el cuadro de texto) no se verán. En Excel y LibreOffice sí."
   }
 }

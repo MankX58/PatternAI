@@ -29,7 +29,9 @@ const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).sp
 const hits = []
 for (const [files, pats] of [[distFiles, patterns], [tracked, valueOnly]]) {
   for (const f of files) {
-    const text = readFileSync(f, 'latin1')
+    // better-auth/client trae un lector de entorno con getters por nombre (get BETTER_AUTH_SECRET(){return Ft(`BETTER_AUTH_SECRET`)}).
+    // En el navegador devuelve undefined: es un nombre, no un valor. Se quita solo ese patrón exacto.
+    const text = readFileSync(f, 'latin1').replace(/get (\w+)\(\)\{return \w+\(`\1`\)\}/g, '')
     for (const [re, what] of pats) if (re.test(text)) hits.push(`${f}: ${what}`)
   }
 }

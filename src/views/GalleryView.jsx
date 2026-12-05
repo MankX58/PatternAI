@@ -31,6 +31,7 @@ export function GalleryView({
             <button className={galleryViewMode === 'photo' ? 'active' : ''} onClick={() => setGalleryViewMode('photo')}>Foto 3D</button>
           </div>
           <div style={{display: 'flex', gap: '1rem', alignItems: 'center'}}>
+            <a href="#/fichas" style={{color: 'var(--text-heading)', fontWeight: 600}}>Mis fichas</a>
             <button className="theme-toggle" onClick={toggleTheme} title="Cambiar tema">{isLightMode ? '🌙' : '☀️'}</button>
             {isAuthenticated ? (
               <div style={{display: 'flex', gap: '0.5rem', alignItems: 'center', cursor: 'pointer'}} onClick={() => setAppMode('profile')}>

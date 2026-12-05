@@ -1,0 +1,84 @@
+{
+  "marca": "ConfeccIA",
+  "nav": {
+    "catalogo": "Catálogo",
+    "fichas": "Mis fichas",
+    "principal": "Navegación principal"
+  },
+  "sesion": {
+    "entrar": "Entrar con Google",
+    "salir": "Salir",
+    "cargando": "Cargando sesión…",
+    "pide": "Entra con tu cuenta de Google para crear y guardar tus fichas.",
+    "titulo": "Tus fichas, guardadas en un solo lugar"
+  },
+  "error": {
+    "red": "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+    "noEncontrada": "No encontramos esa ficha. Puede que se haya borrado o que sea de otra cuenta.",
+    "conflicto": "Esta ficha cambió en otra ventana. Recarga la página para ver la última versión antes de seguir.",
+    "recargar": "Recargar",
+    "imagen": "No pudimos leer esa imagen. Sube una foto o un dibujo en JPG o PNG.",
+    "imagenPesada": "La imagen pesa más de 4 MB incluso reducida. Prueba con una más liviana."
+  },
+  "fichas": {
+    "titulo": "Mis fichas",
+    "nueva": "Nueva ficha",
+    "vacio": "Aún no tienes fichas. Crea la primera con el formato de tu taller.",
+    "sinNumero": "Ficha sin número",
+    "sinDescripcion": "Sin descripción",
+    "editada": "Editada el {{fecha}}",
+    "cargando": "Cargando fichas…"
+  },
+  "editor": {
+    "volver": "Mis fichas",
+    "titulo": "Ficha {{numero}}",
+    "tituloNueva": "Ficha nueva",
+    "formato": "Formato Taller",
+    "estado": {
+      "guardado": "Guardado",
+      "guardando": "Guardando…",
+      "pendiente": "Cambios sin guardar",
+      "error": "No se pudo guardar. Se reintentará con el próximo cambio."
+    },
+    "encabezado": "Encabezado",
+    "meta": {
+      "fecha": "Fecha",
+      "responsable": "Responsable",
+      "ficha": "Ficha No.",
+      "marca": "Marca",
+      "linea": "Línea",
+      "coleccion": "Colección",
+      "tipoPrenda": "Tipo de prenda",
+      "descripcion": "Descripción"
+    },
+    "tallas": "Curva de tallas",
+    "talla": "Talla",
+    "cantidad": "Cantidad",
+    "agregarTalla": "Agregar talla",
+    "quitarTalla": "Quitar la talla {{n}}",
+    "maxTallas": "El formato admite hasta 7 tallas.",
+    "curvaColor": "Curva de color",
+    "color": "Color",
+    "variantes": "Variantes de color",
+    "variante": "Variante {{n}}",
+    "telaBase": "Tela base",
+    "telaComp": "Tela complemento",
+    "codigo": "Código",
+    "hilo": "Hilo",
+    "tela": "Tela",
+    "specs": "Especificaciones del plano",
+    "specLabel": "Parte",
+    "specText": "Detalle",
+    "agregarSpec": "Agregar especificación",
+    "quitarSpec": "Quitar la especificación {{n}}",
+    "boceto": "Boceto o plano",
+    "subirBoceto": "Subir boceto",
+    "cambiarBoceto": "Cambiar boceto",
+    "quitarBoceto": "Quitar boceto",
+    "bocetoAyuda": "Foto o dibujo en JPG o PNG. Se reduce y se le quitan los datos de la cámara antes de subirlo.",
+    "bocetoAlt": "Boceto de la ficha",
+    "subiendo": "Subiendo…",
+    "exportar": "Descargar Excel",
+    "exportarAyuda": "Se descarga en el formato de tu taller, listo para abrir en Excel."
+  }
+}

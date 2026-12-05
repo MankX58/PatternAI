@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useAuth0 } from '@auth0/auth0-react';
+import './index.css';
 import './App.css';
 import { designs } from '@freesewing/collection';
 import { GalleryView } from './views/GalleryView';
@@ -8,8 +8,10 @@ import { ProfileView } from './views/ProfileView';
 
 const readFavs = (sub) => (sub ? JSON.parse(localStorage.getItem(`patternAI_favs_${sub}`)) || [] : []);
 
-function App() {
-  const { loginWithRedirect, logout, user, isAuthenticated } = useAuth0();
+// La sesión llega del shell (Better Auth); user = { sub, name, picture, email } como en el prototipo.
+function App({ user, login, logout }) {
+  const isAuthenticated = !!user;
+  const loginWithRedirect = login;
   const [appMode, setAppMode] = useState('gallery'); 
   const [viewMode, setViewMode] = useState('line'); 
   const [galleryViewMode, setGalleryViewMode] = useState('photo'); 
@@ -48,8 +50,9 @@ function App() {
     setAppMode('studio');
   };
 
+  let view;
   if (appMode === 'gallery') {
-    return (
+    view = (
       <GalleryView 
         galleryViewMode={galleryViewMode} setGalleryViewMode={setGalleryViewMode}
         isLightMode={isLightMode} toggleTheme={toggleTheme}
@@ -58,26 +61,25 @@ function App() {
         selectPatternAndGoToStudio={selectPatternAndGoToStudio}
       />
     );
-  }
-
-  if (appMode === 'profile' && isAuthenticated) {
-    return (
+  } else if (appMode === 'profile' && isAuthenticated) {
+    view = (
       <ProfileView 
         user={user} logout={logout} setAppMode={setAppMode}
         favorites={favorites} toggleFavorite={toggleFavorite}
         selectPatternAndGoToStudio={selectPatternAndGoToStudio}
       />
     );
-  }
-
-  return (
+  } else {
+    view = (
     <StudioView 
       setAppMode={setAppMode} viewMode={viewMode} setViewMode={setViewMode}
       galleryViewMode={galleryViewMode} isLightMode={isLightMode} toggleTheme={toggleTheme}
       isAuthenticated={isAuthenticated} user={user} loginWithRedirect={loginWithRedirect}
       selectedPattern={selectedPattern} setSelectedPattern={setSelectedPattern}
     />
-  );
+    );
+  }
+  return <div className="prototipo">{view}</div>;
 }
 
 export default App;

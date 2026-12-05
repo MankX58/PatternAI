@@ -1,0 +1,68 @@
+// Shell liviano: rutas por hash, sesión de Better Auth y páginas cargadas bajo demanda
+// (el catálogo del prototipo y FreeSewing pesan; no van en el bundle inicial).
+import { Suspense, lazy, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { authClient, entrar, salir } from './lib/auth-client.ts'
+
+const Catalogo = lazy(() => import('./pages/Catalogo.tsx'))
+const Fichas = lazy(() => import('./pages/Fichas.tsx'))
+const FichaEditor = lazy(() => import('./pages/FichaEditor.tsx'))
+
+function useHash() {
+  const [hash, setHash] = useState(window.location.hash)
+  useEffect(() => {
+    const f = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', f)
+    return () => window.removeEventListener('hashchange', f)
+  }, [])
+  return hash
+}
+
+export function Shell() {
+  const { t } = useTranslation()
+  const route = useHash().replace(/^#/, '') || '/'
+  const { data: session, isPending } = authClient.useSession()
+  const fichaId = /^\/fichas\/([\w-]+)$/.exec(route)?.[1]
+
+  if (route !== '/fichas' && !fichaId) {
+    const user = session ? { sub: session.user.id, name: session.user.name, email: session.user.email, picture: session.user.image } : undefined
+    return (
+      <Suspense fallback={null}>
+        <Catalogo user={user} login={entrar} logout={salir} />
+      </Suspense>
+    )
+  }
+
+  return (
+    <>
+      <header className="tapete cabecera">
+        <a className="marca" href="#/">{t('marca')}</a>
+        <nav aria-label={t('nav.principal')}>
+          <a href="#/">{t('nav.catalogo')}</a>
+          <a href="#/fichas" aria-current={route.startsWith('/fichas') ? 'page' : undefined}>{t('nav.fichas')}</a>
+        </nav>
+        {session && (
+          <div className="cuenta">
+            <span>{session.user.name}</span>
+            <button className="btn-texto" onClick={() => void salir()}>{t('sesion.salir')}</button>
+          </div>
+        )}
+      </header>
+      <main className="pagina">
+        {isPending ? (
+          <p role="status">{t('sesion.cargando')}</p>
+        ) : !session ? (
+          <section className="pide-sesion">
+            <h1>{t('sesion.titulo')}</h1>
+            <p>{t('sesion.pide')}</p>
+            <button className="btn-etiqueta" onClick={() => void entrar()}>{t('sesion.entrar')}</button>
+          </section>
+        ) : (
+          <Suspense fallback={<p role="status">{t('fichas.cargando')}</p>}>
+            {fichaId ? <FichaEditor key={fichaId} id={fichaId} /> : <Fichas />}
+          </Suspense>
+        )}
+      </main>
+    </>
+  )
+}

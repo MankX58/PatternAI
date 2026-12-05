@@ -149,6 +149,22 @@ export const sheetVersion = pgTable(
   (t) => [uniqueIndex('sheet_version_sheet_rev_idx').on(t.sheetId, t.rev)],
 )
 
+/** Imágenes de la ficha (plano, paletas), en base64 mientras no haya Blob. Ya validadas por magic bytes. */
+export const sheetImage = pgTable(
+  'sheet_image',
+  {
+    sheetId: uuid('sheet_id')
+      .notNull()
+      .references(() => sheet.id, { onDelete: 'cascade' }),
+    slot: text('slot').notNull(),
+    ownerId: owner(),
+    mime: text('mime', { enum: ['image/png', 'image/jpeg'] }).notNull(),
+    data: text('data').notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.sheetId, t.slot] })],
+)
+
 /** Favoritos del catálogo (reemplaza el localStorage del prototipo). preset_id = slug del preset. */
 export const favorite = pgTable(
   'favorite',
@@ -172,4 +188,4 @@ export const rateLimit = pgTable(
   (t) => [primaryKey({ columns: [t.ownerId, t.bucket, t.windowStart] })],
 )
 
-export const schema = { user, session, account, verification, brand, sheetTemplate, sheet, sheetVersion, favorite, rateLimit }
+export const schema = { user, session, account, verification, brand, sheetTemplate, sheet, sheetVersion, sheetImage, favorite, rateLimit }

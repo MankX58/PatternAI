@@ -10,6 +10,7 @@ import type { AiEnv } from './env.ts'
 import { checkAi, type GenAiLike } from './health-ai.ts'
 import { HttpError, errorResponse, json, parseJson, requireUser } from './http.ts'
 import { consume } from './rate-limit.ts'
+import { createSheet, deleteImage, exportSheet, getImage, getSheet, listSheets, putImage, putSheet } from './sheets.ts'
 
 export interface Deps {
   db: () => Db
@@ -71,6 +72,28 @@ export function createApp(deps: Deps) {
             .values({ ownerId: user.id, nombre: body.nombre })
             .onConflictDoUpdate({ target: brand.ownerId, set: { nombre: body.nombre } })
           return json({ brand: { nombre: body.nombre } })
+        }
+        throw new HttpError(405, 'method_not_allowed', 'Método no permitido.')
+      }
+
+      // /api/sheets, /api/sheets/:id, /api/sheets/:id/export, /api/sheets/:id/images/:slot
+      const m = /^\/api\/sheets(?:\/([^/]+)(?:\/(export)|\/images\/([^/]+))?)?$/.exec(path)
+      if (m) {
+        const [, id, exp, slot] = m
+        const user = await requireUser(deps.auth(), req)
+        const db = deps.db()
+        if (!id) {
+          if (method === 'GET') return await listSheets(db, user)
+          if (method === 'POST') return await createSheet(db, user)
+        } else if (exp) {
+          if (method === 'GET') return await exportSheet(db, user, id)
+        } else if (slot) {
+          if (method === 'GET') return await getImage(db, user, id, slot)
+          if (method === 'PUT') return await putImage(db, user, id, slot, req)
+          if (method === 'DELETE') return await deleteImage(db, user, id, slot)
+        } else {
+          if (method === 'GET') return await getSheet(db, user, id)
+          if (method === 'PUT') return await putSheet(db, user, id, req)
         }
         throw new HttpError(405, 'method_not_allowed', 'Método no permitido.')
       }

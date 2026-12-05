@@ -9,7 +9,7 @@ import { imageInfo } from '../../src/lib/xlsx-patch/image.ts'
 import { sniffSpreadsheet } from '../../src/lib/upload/sniff.ts'
 import { PALETTES, SKETCH_PORTRAIT, SPECS, sampleFill } from './sample.ts'
 
-const FIXTURE = new Uint8Array(readFileSync('tests/fixtures/formato-taller.xlsx'))
+const FIXTURE = new Uint8Array(readFileSync('server/templates/formato-taller.xlsx'))
 const OUT_DIR = 'tmp/export'
 mkdirSync(OUT_DIR, { recursive: true })
 

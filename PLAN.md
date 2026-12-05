@@ -275,7 +275,7 @@ El flujo completo de aceptación (brief → preset → medidas → ficha → PDF
 - TS estricto, lint en verde, Vitest, Playwright y CI de GitHub Actions (lint, typecheck, test, e2e, secrets-scan).
 
 **1b. Prueba de concepto del export fiel** (módulo `src/lib/xlsx-patch`, sin UI)
-- Fixture: copia **anonimizada** de `plantillas fichas.xlsx` en `tests/fixtures/formato-taller.xlsx`, con los nombres reemplazados, la imagen del plano cambiada por un dibujo neutro y el cuadro de texto con texto de ejemplo. Los originales siguen solo en `reference/`.
+- Fixture: copia **anonimizada** de `plantillas fichas.xlsx` en `server/templates/formato-taller.xlsx`, con los nombres reemplazados, la imagen del plano cambiada por un dibujo neutro y el cuadro de texto con texto de ejemplo. Los originales siguen solo en `reference/`.
 - Casos que tiene que pasar:
   1. Celdas etiqueta + valor (MARCA, LÍNEA, COLECCIÓN, TIPO PRENDA, RESPONSABLE, FECHA, FICHA No., DESCRIPCIÓN).
   2. Celdas combinadas (escribir solo la superior izquierda).
@@ -374,7 +374,7 @@ El flujo completo de aceptación (brief → preset → medidas → ficha → PDF
 
 | # | Tema | Decisión |
 |---|---|---|
-| 1 | Archivos de referencia | `reference/` fuera de git; los tests y la app usan una copia **anonimizada** de una ficha real llena (`tests/fixtures/formato-taller.xlsx`, generada con `scripts/make-fixture.ts`). |
+| 1 | Archivos de referencia | `reference/` fuera de git; los tests y la app usan una copia **anonimizada** de una ficha real llena (`server/templates/formato-taller.xlsx`, generada con `scripts/make-fixture.ts`). |
 | 2 | Alcance del formato | Página 1 fiel + las 3 hojas del prototipo como **hojas adicionales activables**. |
 | 3 | `XXXL` repetida en H9 | ⏳ **Sigue pendiente** (se mantiene el valor por defecto). Mientras tanto no bloquea: el exportador escribe los encabezados de talla desde la ficha (B9:H9), así que el duplicado no se arrastra. La lista por defecto es S, M, L, XL, XXL, XXXL y H9 queda vacía. Si es `4XL`, se agrega a la lista por defecto. |
 | 4 | Auth | Better Auth, **solo Google**. ⏳ **Pendiente:** si hay otras usuarias en Auth0. No bloquea: la cuenta se identifica por el correo de Google, y los favoritos del `localStorage` viejo se importan al primer login. |

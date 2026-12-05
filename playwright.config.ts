@@ -14,7 +14,7 @@ export default defineConfig({
     { name: 'escritorio', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
   ],
   webServer: {
-    command: `npm run build && npx vite preview --port ${port} --strictPort`,
+    command: `npm run build && node scripts/e2e-server.ts`,
     port,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

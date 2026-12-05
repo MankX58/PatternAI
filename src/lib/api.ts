@@ -1,0 +1,51 @@
+// Cliente de la API propia (/api). La cookie de sesión viaja sola (mismo dominio).
+import type { FichaDoc, ImageSlot } from '../../shared/schemas/ficha.ts'
+
+export class ApiError extends Error {
+  readonly status: number
+  readonly body: unknown
+  constructor(status: number, body: unknown) {
+    super(`HTTP ${status}`)
+    this.status = status
+    this.body = body
+  }
+}
+
+async function call<T>(path: string, init?: RequestInit): Promise<T> {
+  const r = await fetch(path, init)
+  const body: unknown = r.headers.get('content-type')?.includes('json') ? await r.json() : null
+  if (!r.ok) throw new ApiError(r.status, body)
+  return body as T
+}
+
+const jsonInit = (method: string, data: unknown): RequestInit => ({
+  method,
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify(data),
+})
+
+export interface FichaResumen {
+  id: string
+  rev: number
+  updatedAt: string
+  meta: FichaDoc['meta']
+}
+
+export interface Ficha {
+  id: string
+  rev: number
+  doc: FichaDoc
+  images: ImageSlot[]
+}
+
+export const api = {
+  listar: () => call<{ sheets: FichaResumen[] }>('/api/sheets'),
+  crear: () => call<Ficha>('/api/sheets', { method: 'POST' }),
+  leer: (id: string) => call<Ficha>(`/api/sheets/${id}`),
+  guardar: (id: string, rev: number, doc: FichaDoc) => call<{ rev: number }>(`/api/sheets/${id}`, jsonInit('PUT', { rev, doc })),
+  subirImagen: (id: string, slot: ImageSlot, blob: Blob) =>
+    call<{ slot: ImageSlot }>(`/api/sheets/${id}/images/${slot}`, { method: 'PUT', headers: { 'content-type': blob.type }, body: blob }),
+  quitarImagen: (id: string, slot: ImageSlot) => call<null>(`/api/sheets/${id}/images/${slot}`, { method: 'DELETE' }),
+  imagenUrl: (id: string, slot: ImageSlot, v: number) => `/api/sheets/${id}/images/${slot}?v=${v}`,
+  exportUrl: (id: string) => `/api/sheets/${id}/export`,
+}

@@ -1,5 +1,6 @@
 // API de punta a punta contra Postgres en memoria (PGlite) con las migraciones reales.
 // La auth es la misma configuración de producción + el plugin testUtils (solo aquí) para crear sesiones.
+import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { PGlite } from '@electric-sql/pglite'
 import { drizzle } from 'drizzle-orm/pglite'
@@ -9,12 +10,15 @@ import { testUtils, type TestHelpers } from 'better-auth/plugins'
 import { createApp, type Deps } from '../../server/app.ts'
 import { createAuth } from '../../server/auth.ts'
 import type { Db } from '../../server/db/client.ts'
-import { brand, schema, user } from '../../server/db/schema.ts'
+import { brand, schema, sheetVersion, user } from '../../server/db/schema.ts'
+import ExcelJS from 'exceljs'
+import { testSketch } from '../helpers/png.ts'
 import { aiEnv, authEnv, type AiEnv } from '../../server/env.ts'
 import { LIMITS, consume } from '../../server/rate-limit.ts'
 import type { GenAiLike } from '../../server/health-ai.ts'
 
 const BASE = 'http://localhost:3000'
+const SKETCH = testSketch(300, 400) as Uint8Array<ArrayBuffer>
 const AUTH_ENV = authEnv({
   BETTER_AUTH_SECRET: 'x'.repeat(32),
   BETTER_AUTH_URL: BASE,
@@ -183,4 +187,88 @@ describe('variables de entorno', () => {
       expect(String(e)).not.toContain('corto-y-secreto')
     }
   })
+})
+
+describe('/api/sheets', () => {
+  const post = (path: string, auth: Headers) => call(path, { method: 'POST', auth })
+
+  it('crea, guarda con control de rev, versiona y aísla por usuaria', async () => {
+    const a = await login('fichas-a@example.com')
+    const b = await login('fichas-b@example.com')
+    const created = await post('/api/sheets', a.headers)
+    expect(created.status).toBe(201)
+    const { id, rev, doc } = await created.json()
+    expect(rev).toBe(1)
+
+    doc.meta.ficha = 'VB-001'
+    doc.tallas[0].cantidad = 12
+    const saved = await putJson(`/api/sheets/${id}`, { rev: 1, doc }, a.headers)
+    expect(saved.status).toBe(200)
+    expect((await saved.json()).rev).toBe(2)
+
+    // rev vieja: 409 con la versión actual, sin pisar nada
+    const stale = await putJson(`/api/sheets/${id}`, { rev: 1, doc: { ...doc, meta: { ...doc.meta, ficha: 'otra' } } }, a.headers)
+    expect(stale.status).toBe(409)
+    expect((await stale.json()).current.doc.meta.ficha).toBe('VB-001')
+
+    const back = await (await call(`/api/sheets/${id}`, { auth: a.headers })).json()
+    expect(back).toMatchObject({ rev: 2, doc: { meta: { ficha: 'VB-001' }, tallas: [{ cantidad: 12 }, {}, {}] } })
+    const list = await (await call('/api/sheets', { auth: a.headers })).json()
+    expect(list.sheets).toEqual([expect.objectContaining({ id, rev: 2, meta: expect.objectContaining({ ficha: 'VB-001' }) })])
+    expect(await db.select().from(sheetVersion).where(eq(sheetVersion.sheetId, id))).toHaveLength(1)
+
+    // otra usuaria: ni la ve, ni la edita, ni la exporta (404, no 403: no revela que existe)
+    expect((await (await call('/api/sheets', { auth: b.headers })).json()).sheets).toEqual([])
+    expect((await call(`/api/sheets/${id}`, { auth: b.headers })).status).toBe(404)
+    expect((await putJson(`/api/sheets/${id}`, { rev: 2, doc }, b.headers)).status).toBe(404)
+    expect((await call(`/api/sheets/${id}/export`, { auth: b.headers })).status).toBe(404)
+    expect((await call('/api/sheets/no-es-uuid', { auth: a.headers })).status).toBe(404)
+  })
+
+  it('valida el documento con zod', async () => {
+    const u = await login('fichas-zod@example.com')
+    const { id, doc } = await (await post('/api/sheets', u.headers)).json()
+    expect((await putJson(`/api/sheets/${id}`, { rev: 1, doc: { ...doc, extra: 1 } }, u.headers)).status).toBe(400)
+    expect((await putJson(`/api/sheets/${id}`, { rev: 1, doc: { ...doc, tallas: Array(8).fill({ nombre: 'X', cantidad: 1 }) } }, u.headers)).status).toBe(400)
+    expect((await putJson(`/api/sheets/${id}`, { rev: 1, doc: { ...doc, variantes: [] } }, u.headers)).status).toBe(400)
+  })
+
+  it('imágenes: solo PNG/JPEG por contenido, y el export las usa', async () => {
+    const u = await login('fichas-img@example.com')
+    await putJson('/api/brand', { nombre: 'Taller Uno' }, u.headers)
+    const { id, doc } = await (await post('/api/sheets', u.headers)).json()
+    doc.meta.ficha = 'VB-002'
+    doc.meta.descripcion = 'Enterizo con escote corazón'
+    doc.variantes[0].base = { color: 'Negro', codigo: 'N01', hilo: 'Negro 120' }
+    doc.specs = [{ label: 'Escote', text: 'Ribete de 0,5 cm' }]
+    await putJson(`/api/sheets/${id}`, { rev: 1, doc }, u.headers)
+
+    const fake = await call(`/api/sheets/${id}/images/plano`, { method: 'PUT', body: '<svg/>', headers: { 'content-type': 'image/png' }, auth: u.headers })
+    expect(fake.status).toBe(415)
+    expect((await call(`/api/sheets/${id}/images/otra`, { method: 'PUT', body: SKETCH, auth: u.headers })).status).toBe(404)
+    const ok = await call(`/api/sheets/${id}/images/plano`, { method: 'PUT', body: SKETCH, headers: { 'content-type': 'image/png' }, auth: u.headers })
+    expect(ok.status).toBe(200)
+    expect((await (await call(`/api/sheets/${id}`, { auth: u.headers })).json()).images).toEqual(['plano'])
+    expect(new Uint8Array(await (await call(`/api/sheets/${id}/images/plano`, { auth: u.headers })).arrayBuffer())).toEqual(SKETCH)
+
+    const r = await call(`/api/sheets/${id}/export`, { auth: u.headers })
+    expect(r.status).toBe(200)
+    expect(r.headers.get('content-disposition')).toContain('ficha-VB-002.xlsx')
+    const wb = new ExcelJS.Workbook()
+    await wb.xlsx.load(Buffer.from(await r.arrayBuffer()) as unknown as ExcelJS.Buffer)
+    const ws = wb.getWorksheet('Hoja1')!
+    expect(ws.getCell('K2').value).toBe('FICHA No. VB-002')
+    expect(ws.getCell('A5').value).toBe('DESCRIPCIÓN : Enterizo con escote corazón')
+    expect(ws.getCell('B17').value).toBe('Negro')
+    expect(ws.getCell('F17').value).toBe(null) // lo vacío borra el texto de ejemplo de la plantilla
+    expect(ws.getImages()).toHaveLength(1) // el plano; las paletas de ejemplo se quitan
+    expect(wb.creator).toBe('Taller Uno')
+  })
+})
+
+it('la sesión sembrada de E2E no llega a producción', () => {
+  for (const f of ['api/index.ts', 'server/app.ts', 'server/auth.ts', 'server/sheets.ts']) {
+    const src = readFileSync(f, 'utf8')
+    expect(src, f).not.toMatch(/dev-api|testUtils|\/api\/test\//)
+  }
 })

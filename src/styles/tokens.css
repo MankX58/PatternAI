@@ -1,0 +1,105 @@
+/* Tokens de "El taller", dirección A: tapete de corte (PLAN.md §9).
+   Cada par texto/fondo que se usa está medido en tests/design/contrast.test.ts (AA ≥ 4,5).
+   Una marca puede sobrescribir --brand-* sin tocar el resto. */
+
+:root {
+  color-scheme: light;
+
+  /* Materiales */
+  --tinta: #1e1b18;
+  --crudo: #f4efe6;
+  --kraft: #e6d5b8;
+  --tapete: #2f5d50;
+  --tapete-linea: #3d6e60;
+  --tiza: #3c6a8c;
+  --alfiler: #b8312a;
+
+  /* Roles */
+  --fondo: var(--crudo);
+  --texto: var(--tinta);
+  --texto-suave: #5b5248;
+  --pieza: var(--kraft);
+  --pieza-texto: var(--tinta);
+  --pieza-costura: #8a7356;
+  --superficie: #fbf8f2;
+  --borde: #b9ab96;
+  --enlace: var(--tiza);
+  --acento: var(--alfiler);
+  --error: #9e2a23;
+  --exito: var(--tapete);
+  --foco: var(--tiza);
+  --mesa: var(--tapete);
+  --mesa-texto: var(--crudo);
+  --mesa-linea: var(--tapete-linea);
+
+  --brand-primario: var(--tapete);
+  --brand-primario-texto: var(--crudo);
+
+  /* Tipos */
+  --f-display: 'Fraunces Variable', Georgia, serif;
+  --f-ui: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --f-medida: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Escala (1,25) y ritmo: 1 cm del tapete = 8 px */
+  --t-xs: 0.8rem;
+  --t-s: 0.9rem;
+  --t-m: 1rem;
+  --t-l: 1.25rem;
+  --t-xl: 1.563rem;
+  --t-2xl: 2.441rem;
+  --cm: 8px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 16px;
+  --sp-4: 24px;
+  --sp-5: 40px;
+  --radio: 6px;
+  --toque: 44px; /* objetivo táctil mínimo */
+}
+
+/* Taller de noche */
+:root[data-theme='oscuro'] {
+  color-scheme: dark;
+  --fondo: #121b18;
+  --texto: #ece5d8;
+  --texto-suave: #b5ab9b;
+  --pieza: #2a241b;
+  --pieza-texto: #ece5d8;
+  --pieza-costura: #8f7a5c;
+  --superficie: #1b2925;
+  --borde: #4a5a54;
+  --enlace: #a7c3d8;
+  --acento: #e3584f;
+  --error: #f08a80;
+  --exito: #8cc7b2;
+  --foco: #a7c3d8;
+  --mesa: #1b2925;
+  --mesa-texto: #ece5d8;
+  --mesa-linea: #26372f;
+  --brand-primario: #8cc7b2;
+  --brand-primario-texto: #10201b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='claro']) {
+    color-scheme: dark;
+    --fondo: #121b18;
+    --texto: #ece5d8;
+    --texto-suave: #b5ab9b;
+    --pieza: #2a241b;
+    --pieza-texto: #ece5d8;
+    --pieza-costura: #8f7a5c;
+    --superficie: #1b2925;
+    --borde: #4a5a54;
+    --enlace: #a7c3d8;
+    --acento: #e3584f;
+    --error: #f08a80;
+    --exito: #8cc7b2;
+    --foco: #a7c3d8;
+    --mesa: #1b2925;
+    --mesa-texto: #ece5d8;
+    --mesa-linea: #26372f;
+    --brand-primario: #8cc7b2;
+    --brand-primario-texto: #10201b;
+  }
+}

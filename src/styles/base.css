@@ -1,0 +1,286 @@
+/* Base de "El taller" (PLAN.md §9): tipografías auto-hospedadas, piezas del sistema y accesibilidad.
+   Los colores salen de tokens.css; aquí no hay hex sueltos. */
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/index.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 400 var(--t-m) / 1.5 var(--f-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 var(--sp-3);
+  font-optical-sizing: auto;
+}
+h1 { font-size: var(--t-2xl); letter-spacing: -0.01em; }
+h2 { font-size: var(--t-xl); }
+h3 { font-size: var(--t-l); }
+
+a { color: var(--enlace); text-underline-offset: 0.2em; }
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Tapete de corte: la mesa verde con su cuadrícula de 5 cm. Solo en la cabecera (la firma va en un lugar). */
+.tapete {
+  background-color: var(--mesa);
+  color: var(--mesa-texto);
+  background-image:
+    linear-gradient(var(--mesa-linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mesa-linea) 1px, transparent 1px);
+  background-size: calc(var(--cm) * 5) calc(var(--cm) * 5);
+}
+.tapete a { color: inherit; }
+
+/* Pieza: tarjeta de papel kraft cortada con tijera de picos, con su costura punteada. */
+.pieza {
+  --diente: 6px;
+  display: block;
+  background: var(--pieza);
+  color: var(--pieza-texto);
+  padding: calc(var(--diente) + var(--sp-3)) var(--sp-4);
+  outline: 1.5px dashed var(--pieza-costura);
+  outline-offset: calc(-1 * (var(--diente) + 6px));
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--diente)) 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--diente)) 51% repeat-x;
+}
+a.pieza { text-decoration: none; }
+a.pieza:hover { filter: brightness(0.97); }
+
+/* Botón etiqueta: la etiqueta colgante con su ojal. */
+.btn-etiqueta {
+  --fondo-btn: var(--brand-primario);
+  --texto-btn: var(--brand-primario-texto);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--toque);
+  padding: 0 var(--sp-4) 0 30px;
+  border: 0;
+  font: 600 var(--t-m) / 1 var(--f-ui);
+  color: var(--texto-btn);
+  background: radial-gradient(circle at 15px 50%, #0000 3.5px, var(--texto-btn) 4px 5px, var(--fondo-btn) 5.5px);
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 50%);
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-etiqueta[data-variante='kraft'] {
+  --fondo-btn: var(--pieza);
+  --texto-btn: var(--pieza-texto);
+}
+.btn-etiqueta:hover { filter: brightness(1.08); }
+.btn-etiqueta:disabled { opacity: 0.55; cursor: not-allowed; }
+/* clip-path recorta el contorno de foco: se dibuja dentro. */
+.btn-etiqueta:focus-visible { outline-offset: -5px; outline-color: var(--texto-btn); }
+
+.btn-texto {
+  min-height: var(--toque);
+  min-width: var(--toque);
+  padding: 0 var(--sp-2);
+  border: 0;
+  background: none;
+  color: var(--enlace);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* Campos */
+.campo {
+  display: grid;
+  gap: var(--sp-1);
+}
+.campo > span {
+  font-size: var(--t-s);
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+.campo input,
+.campo textarea,
+.tabla input {
+  width: 100%;
+  min-height: var(--toque);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+}
+.campo textarea { min-height: calc(var(--toque) * 2); resize: vertical; }
+.campo input:focus-visible,
+.campo textarea:focus-visible,
+.tabla input:focus-visible {
+  outline-offset: 0;
+  border-color: var(--foco);
+}
+.medida,
+.tabla input[inputmode='numeric'] {
+  font-family: var(--f-medida);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabla de medidas y variantes: sin ornamento. Densa en escritorio, cómoda por defecto. */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-s);
+}
+.tabla th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--texto-suave);
+  padding: var(--sp-2);
+  border-bottom: 2px solid var(--borde);
+}
+.tabla td {
+  padding: var(--sp-2);
+  border-bottom: 1px solid var(--borde);
+  vertical-align: middle;
+}
+.tabla[data-densidad='densa'] td { padding: 2px var(--sp-1); }
+.tabla[data-densidad='densa'] input { min-height: 36px; padding: var(--sp-1) var(--sp-2); }
+@media (pointer: coarse) {
+  .tabla[data-densidad='densa'] input { min-height: var(--toque); }
+}
+
+.aviso {
+  padding: var(--sp-3);
+  border-left: 4px solid var(--enlace);
+  background: var(--superficie);
+}
+.aviso[data-tipo='error'] { border-color: var(--error); color: var(--error); }
+
+/* ── Shell y páginas ─────────────────────────────────────────────── */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  padding: var(--sp-3) max(var(--sp-3), calc((100% - 1100px) / 2));
+}
+.cabecera .marca {
+  font: 600 var(--t-xl) / 1 var(--f-display);
+  text-decoration: none;
+  margin-right: auto;
+}
+.cabecera nav { display: flex; gap: var(--sp-3); }
+.cabecera nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque);
+  text-decoration: none;
+  font-weight: 600;
+}
+.cabecera nav a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; }
+.cabecera .cuenta { display: flex; align-items: center; gap: var(--sp-2); }
+.cabecera .cuenta .btn-texto { color: inherit; }
+
+.pagina {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--sp-4) var(--sp-3) var(--sp-5);
+}
+.encabezado-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+.encabezado-pagina h1 { margin: 0; }
+.pide-sesion { max-width: 34rem; }
+.nota { color: var(--texto-suave); font-size: var(--t-s); }
+
+.lista-fichas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: var(--sp-4);
+}
+.lista-fichas .pieza { display: grid; gap: var(--sp-1); }
+.ficha-numero { font: 600 var(--t-l) / 1.2 var(--f-display); }
+.ficha-desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lista-fichas small { color: var(--texto-suave); }
+
+.editor section { margin-bottom: var(--sp-5); }
+.editor .volver { display: inline-flex; align-items: center; margin-left: calc(-1 * var(--sp-2)); }
+.estado { margin: 0; color: var(--texto-suave); font-size: var(--t-s); }
+.estado[data-estado='error'] { color: var(--error); }
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: var(--sp-3);
+}
+.rejilla .ancho { grid-column: 1 / -1; }
+.dos-columnas {
+  display: grid;
+  gap: 0 var(--sp-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+}
+.variantes { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.variantes caption { text-align: left; font-weight: 600; padding-bottom: var(--sp-1); }
+.variantes th[scope='row'] { white-space: nowrap; font-weight: 400; color: var(--texto); }
+.tabla input { min-width: 0; }
+.spec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  align-items: end;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+.boceto {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  border: 1px solid var(--borde);
+  background: #fff;
+}
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.exportar {
+  border-top: 2px dashed var(--borde);
+  padding-top: var(--sp-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

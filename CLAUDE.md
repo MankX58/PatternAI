@@ -6,7 +6,7 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
 ## Estado
 - Fase 0 (auditoría + plan): hecha. Plan revisión 2 aprobado.
 - **Fase 1** en la rama `fase-1`, publicada en GitHub. Con cada push corren el CI y un preview de Vercel.
-  - **1a + 1b: aprobadas por la usuaria.** Export fiel por parche OOXML (`src/lib/xlsx-patch/`); la plantilla de la app es una ficha real anonimizada (`tests/fixtures/formato-taller.xlsx`, ver `scripts/make-fixture.ts`).
+  - **1a + 1b: aprobadas por la usuaria.** Export fiel por parche OOXML (`src/lib/xlsx-patch/`); la plantilla de la app es una ficha real anonimizada (`server/templates/formato-taller.xlsx`, ver `scripts/make-fixture.ts`).
   - **1c (backend y datos): aprobada.** El preview de Vercel carga la función: `/api/health` responde `{"ok":false,"db":"error"}` porque aún no hay `DATABASE_URL`.
     - `server/`: esquema Drizzle, Neon (Pool WebSocket), Better Auth con Google, `requireUser()`, `parseJson()` con zod, rate limit en Postgres, `/api/health`, `/api/health/ai` y `/api/brand`.
     - `api/index.ts`: única función de Vercel. Tests de API con PGlite en `tests/server/`.
@@ -18,13 +18,19 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
   - Las cuotas de Gemini son por proyecto, así que rotar keys del mismo proyecto no suma cuota.
   - Las skills de terceros no se versionan.
 - Pendientes de la usuaria: H9 (XXXL: ¿error o 4XL?) y si hay otras usuarias en Auth0. Mientras tanto aplica PLAN.md §10.
-- **Siguiente: 1d + 1e** (PLAN.md §7.1), autorizadas por la usuaria. Al cerrar: punto de control con su revisión. Para 1e falta el servidor de la API en `npm run dev` (hoy la API solo corre en Vercel y en los tests) y el helper de sesión para E2E (solo con `NODE_ENV=test`).
+  - **1d + 1e: hechas, esperando la revisión de la usuaria** (punto de control). No pasar a la Fase 2 sin su aprobación.
+    - 1d: `src/styles/tokens.css` (claro/oscuro) y `base.css` (fuentes auto-hospedadas, `.tapete`, `.pieza` kraft con borde dentado, `.btn-etiqueta` con ojal, `.campo`, `.tabla` densa/cómoda). Contraste AA medido en `tests/design/contrast.test.ts`.
+    - 1e: shell TS (`src/main.tsx`, `src/Shell.tsx`) con rutas por hash (`#/` catálogo del prototipo, `#/fichas`, `#/fichas/:id`), i18next y Better Auth en el cliente (Auth0 eliminado). Fichas en `server/sheets.ts` (autoguardado con `rev` + `sheet_version`, imágenes en `sheet_image`, export `GET /api/sheets/:id/export`). Esquema en `shared/schemas/ficha.ts`. Migración `0001`.
+    - API local: plugin de Vite `server/dev-api.ts` (dev y preview). Sin `DATABASE_URL` usa PGlite en `.pglite/`. Con `NODE_ENV=test` (solo `scripts/e2e-server.ts`): PGlite en memoria y `POST /api/test/session`. Hay test que impide importarlo desde producción.
+    - Bundle inicial ≈ 104 KB gzip. E2E `e2e/ficha.spec.ts`: crear → guardar → reabrir → descargar xlsx y verificar celdas, en móvil y escritorio.
+    - Pendiente conocido: los avisos de texto que no cabe aún no llegan a la UI; el PDF no existe todavía (el aviso de Google Sheets no lo menciona).
+- **Falta configuración de la usuaria para probar el login real en el preview**: además de lo de 1c, `BETTER_AUTH_URL` = URL del preview o del dominio, y esa URL + `/api/auth/callback/google` en el cliente OAuth de Google.
 - El prototipo v1 (`src/*.jsx`) sigue en pie y se reemplaza por partes.
 
 ## Comandos
-- `npm ci` · `npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck` · `npm test` (vitest) · `npm run e2e` (Playwright, 390×844 y 1440×900)
+- `npm ci` · `npm run dev` (con la API local) · `npm run build` · `npm run lint` · `npm run typecheck` · `npm test` (vitest) · `npm run e2e` (Playwright, 390×844 y 1440×900)
 - `npm run check:secrets`: busca keys en `dist/` y en los archivos versionados; debe dar 0.
-- `node scripts/make-fixture.ts`: regenera `tests/fixtures/formato-taller.xlsx` (la plantilla de la app) desde `reference/Ficha_tecnica_vestido_de_bano.xlsx`: anonimiza datos, no estructura, y tiene chequeo de fugas.
+- `node scripts/make-fixture.ts`: regenera `server/templates/formato-taller.xlsx` (la plantilla de la app) desde `reference/Ficha_tecnica_vestido_de_bano.xlsx`: anonimiza datos, no estructura, y tiene chequeo de fugas.
 - `node scripts/overflow-report.ts <xlsx…>`: tabla de celdas del mapping donde el texto no cabe (mismo criterio que el aviso del exportador).
 - `python scripts/verify-xlsx.py <xlsx…>`: relectura con openpyxl.
 - `node scripts/render-compare.mjs tmp/export/*.xlsx`: LibreOffice → PDF → PNG comparado con `tests/visual/` (tolerancia 1 %). `UPDATE_BASELINE=1` regenera las referencias. Solo corre en CI (LibreOffice 24.2 fijado por la imagen ubuntu-24.04). Las referencias se crean con la primera captura aprobada del artefacto `capturas-libreoffice`.

@@ -1,4 +1,4 @@
-// Genera tests/fixtures/formato-taller.xlsx, la plantilla "Formato Taller" de la app: copia ANONIMIZADA
+// Genera server/templates/formato-taller.xlsx, la plantilla "Formato Taller" de la app: copia ANONIMIZADA
 // de una ficha real llena. Se anonimizan los DATOS, no la estructura: pageSetup, combinadas, altos de
 // fila, estilos, tamaño del cuadro de texto, anclajes, comentarios y entradas de carpeta del zip quedan
 // como en el original. Cambios de estructura aprobados: variantes 2 y 3 con ajuste de texto y 11 pt como la 1,
@@ -12,7 +12,7 @@ import { Canvas } from '../tests/helpers/png.ts'
 import { formatoTaller } from '../src/lib/xlsx-patch/formato-taller.ts'
 
 const SRC = 'reference/Ficha_tecnica_vestido_de_bano.xlsx'
-const OUT = 'tests/fixtures/formato-taller.xlsx'
+const OUT = 'server/templates/formato-taller.xlsx'
 const NEUTRAL = 'ConfeccIA'
 const FAKE_PATH = 'C:\\ConfeccIA\\' // ruta ficticia: el exportador debe quitarla y el test lo comprueba
 const VARIANT_CELLS = ['F', 'G', 'H', 'J', 'K', 'L'].flatMap((c) => [`${c}17`, `${c}18`])
