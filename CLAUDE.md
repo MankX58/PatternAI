@@ -7,7 +7,7 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
 - Fase 0 (auditoría + plan): hecha. Plan revisión 2 aprobado.
 - **Fase 1** en la rama `fase-1`, publicada en GitHub. Con cada push corren el CI y un preview de Vercel.
   - **1a + 1b: aprobadas por la usuaria.** Export fiel por parche OOXML (`src/lib/xlsx-patch/`); la plantilla de la app es una ficha real anonimizada (`tests/fixtures/formato-taller.xlsx`, ver `scripts/make-fixture.ts`).
-  - **1c (backend y datos): hecha, esperando la revisión de la usuaria. No empezar 1d + 1e hasta que ella lo diga.**
+  - **1c (backend y datos): aprobada.** El preview de Vercel carga la función: `/api/health` responde `{"ok":false,"db":"error"}` porque aún no hay `DATABASE_URL`.
     - `server/`: esquema Drizzle, Neon (Pool WebSocket), Better Auth con Google, `requireUser()`, `parseJson()` con zod, rate limit en Postgres, `/api/health`, `/api/health/ai` y `/api/brand`.
     - `api/index.ts`: única función de Vercel. Tests de API con PGlite en `tests/server/`.
     - **Falta configuración de la usuaria** (no se piden keys en el chat): base Neon, variables en Vercel (ver `.env.example`), cliente OAuth de Google con su URI de redirección, y aplicar la migración (`npm run db:migrate`).
@@ -18,7 +18,7 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
   - Las cuotas de Gemini son por proyecto, así que rotar keys del mismo proyecto no suma cuota.
   - Las skills de terceros no se versionan.
 - Pendientes de la usuaria: H9 (XXXL: ¿error o 4XL?) y si hay otras usuarias en Auth0. Mientras tanto aplica PLAN.md §10.
-- Siguiente sesión: **1d + 1e** (PLAN.md §7.1). Para 1e falta el servidor de la API en `npm run dev` (hoy la API solo corre en Vercel y en los tests) y el helper de sesión para E2E (solo con `NODE_ENV=test`).
+- **Siguiente: 1d + 1e** (PLAN.md §7.1), autorizadas por la usuaria. Al cerrar: punto de control con su revisión. Para 1e falta el servidor de la API en `npm run dev` (hoy la API solo corre en Vercel y en los tests) y el helper de sesión para E2E (solo con `NODE_ENV=test`).
 - El prototipo v1 (`src/*.jsx`) sigue en pie y se reemplaza por partes.
 
 ## Comandos
