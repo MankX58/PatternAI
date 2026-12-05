@@ -78,3 +78,15 @@ describe('motor del molde', () => {
     expect(sinRib).toContain('legHem')
   })
 })
+
+describe('tallas estándar', () => {
+  it('de XS a 3XL, cada letra es igual o más grande que la anterior y todas tienen medidas', () => {
+    for (const g of ['dama', 'caballero']) {
+      const ls = TALLAS.filter((t) => t.grupo === g && t.letra)
+      expect(ls.map((t) => t.letra)).toEqual(['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'])
+      const pechos = ls.map((t) => t.medidas.chest ?? 0)
+      expect(pechos.every((p, i) => p > 0 && (i === 0 || p >= pechos[i - 1]!))).toBe(true)
+      expect(new Set(pechos).size, g).toBe(7) // ninguna letra repite el mismo juego
+    }
+  })
+})
