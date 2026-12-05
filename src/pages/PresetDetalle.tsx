@@ -14,7 +14,7 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
   const { t } = useTranslation()
   const p = presets.find((x) => x.slug === slug)
   if (!p) return <p className="aviso" data-tipo="error" role="alert">{t('catalogo.noEncontrado')}</p>
-  const tieneMolde = !p.parametrico
+  const tieneMolde = p.molde
   const activa = pestana ?? (tieneMolde ? 'molde' : 'ficha')
 
   const lista = (ms: string[]) => (
@@ -77,7 +77,7 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
           )}
           <div>
             <p>{p.descripcion}</p>
-            {p.parametrico ? (
+            {!p.molde ? (
               <p>{t('catalogo.sinPatron')}</p>
             ) : (
               <>

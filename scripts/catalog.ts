@@ -8,6 +8,7 @@ import { designs } from '@freesewing/collection'
 import { cisFemaleAdult34, cisMaleAdult38 } from '@freesewing/models'
 import { DISENOS, MEDIDAS, TIPOS, type Enriquecimiento } from '../catalog/es.ts'
 import { OPCIONES, planoVestidoBano } from '../src/planos/vestido-bano.ts'
+import VestidoBano from '../src/molde/propios/vestido-bano-enterizo.ts'
 
 const EXCLUIDOS = new Set(['library']) // no es una prenda: partes reutilizables para otros diseños
 const OUT_JSON = 'src/catalog/presets.json'
@@ -58,8 +59,10 @@ export interface Preset extends Enriquecimiento {
   opciones: number
   /** Hay dibujo plano (frente y espalda) en public/catalog/planos/<slug>.svg; lo genera `npm run planos`. */
   plano: boolean
-  /** Plano propio que cambia con las opciones (src/planos/). Sin patrón de FreeSewing todavía. */
+  /** Plano propio que cambia con las opciones (src/planos/). */
   parametrico: boolean
+  /** Hay molde para dibujar: los de FreeSewing y los propios (src/molde/propios/<slug>.ts). */
+  molde: boolean
   license: 'MIT'
   author: string
   source_url: string
@@ -116,6 +119,7 @@ export function buildCatalog(): { presets: Preset[]; thumbs: Map<string, string>
       opciones: Object.keys(D.patternConfig?.options ?? {}).length,
       plano: existsSync(planoPath(slug)),
       parametrico: false,
+      molde: true,
       license: 'MIT' as const,
       author,
       source_url: `https://freesewing.eu/designs/${slug}/`,
@@ -125,27 +129,29 @@ export function buildCatalog(): { presets: Preset[]; thumbs: Map<string, string>
     presets.push({ ...base, hash: hashOf(base) })
     thumbs.set(slug, miniatura(new D({ measurements, options: es.ajustes ?? {}, sa: 0, complete: false, paperless: false }).draft().render()))
   }
-  // Presets propios (ConfeccIA, MIT): cubren huecos de FreeSewing. Por ahora solo el plano y las especificaciones.
+  // Presets propios (ConfeccIA, MIT): cubren huecos de FreeSewing, con plano paramétrico y molde propio.
+  const vbConfig = (VestidoBano as DesignClass).patternConfig ?? {}
   const vb = {
     slug: 'vestido-bano-enterizo',
     nombre: 'Vestido de baño enterizo clásico',
     tipo: 'vestido-de-bano',
     publico: 'mujer',
     tela: 'punto',
-    descripcion: 'Vestido de baño de una pieza con tirantes, sin mangas. Escote, tirantes, espalda y pierna se eligen y el plano cambia.',
+    descripcion: 'Vestido de baño de una pieza, con tirantes o halter, sin mangas. Escote, tirantes, espalda y pierna se eligen y cambian el plano y el molde.',
     sinonimos: ['vestido de baño', 'traje de baño', 'enterizo de baño', 'bañador', 'malla', 'ropa de baño'],
     nombreOriginal: 'Vestido de baño enterizo clásico',
     dificultad: 3,
     tags: [],
     tecnicas: [],
-    medidas: [],
-    medidasOpcionales: [],
-    opciones: Object.keys(OPCIONES).length,
+    medidas: vbConfig.measurements ?? [],
+    medidasOpcionales: vbConfig.optionalMeasurements ?? [],
+    opciones: Object.keys(vbConfig.options ?? OPCIONES).length,
     plano: true,
     parametrico: true,
+    molde: true,
     license: 'MIT' as const,
     author: 'ConfeccIA',
-    source_url: 'https://github.com/MankX58/PatternAI/blob/main/src/planos/vestido-bano.ts',
+    source_url: 'https://github.com/MankX58/PatternAI/blob/main/src/molde/propios/vestido-bano-enterizo.ts',
     attribution: 'Diseño propio de ConfeccIA (licencia MIT).',
     origen: { paquete: 'confeccia', version: '1' },
   } satisfies Omit<Preset, 'hash'>
@@ -177,7 +183,7 @@ export function coverageReport(presets: Preset[]): string {
     '',
     ...huecos.map((t) => `- ${nombres[t] ?? t}`),
     '',
-    '**Vestido de baño enterizo clásico** (tirantes, escote, sin mangas): FreeSewing no tiene ninguno. Hay un preset propio (`vestido-bano-enterizo`) con plano paramétrico y especificaciones, todavía sin patrón. Onyx es un enterizo tipo surf con manga ranglan; Bee es solo el top de un bikini y no hay panty de bikini. Es el hueco más importante para el formato de referencia.',
+    '**Vestido de baño enterizo clásico** (tirantes, escote, sin mangas): FreeSewing no tiene ninguno. Hay un preset propio (`vestido-bano-enterizo`) con plano paramétrico, especificaciones y molde propio (FreeSewing v4, MIT). Onyx es un enterizo tipo surf con manga ranglan; Bee es solo el top de un bikini y no hay panty de bikini. Es el hueco más importante para el formato de referencia.',
     '',
     'También son débiles, aunque tengan 2 o más: vestidos (solo 2), bebé e infantil (no hay tallas de niño), uniformes y dotación (ninguno), maternidad (ninguno) y tallas grandes (el motor ajusta por medidas, pero no hay presets curados).',
     '',
@@ -188,11 +194,11 @@ export function coverageReport(presets: Preset[]): string {
 
 /** Import dinámico por diseño: cada molde se baja solo cuando se abre (lo usa el Web Worker). */
 function cargadores(presets: Preset[]): string {
-  const fs = presets.filter((p) => !p.parametrico).map((p) => p.slug).sort()
+  const conMolde = presets.filter((p) => p.molde).sort((a, b) => a.slug.localeCompare(b.slug))
   return [
     '// Generado por `npm run catalog`. No editar a mano.',
     'export const DISENOS: Record<string, () => Promise<Record<string, unknown>>> = {',
-    ...fs.map((s) => `  ${s}: () => import('@freesewing/${s}'),`),
+    ...conMolde.map((p) => (p.origen.paquete === 'confeccia' ? `  '${p.slug}': () => import('./propios/${p.slug}.ts'),` : `  ${p.slug}: () => import('@freesewing/${p.slug}'),`)),
     '}',
     '',
   ].join('\n')

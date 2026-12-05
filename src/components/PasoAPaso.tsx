@@ -99,8 +99,8 @@ export default function PasoAPaso({ preset }: { preset: Preset }) {
             )}
           </div>
           <p className="aviso">
-            {t(pasos.idioma === 'en' ? 'pasos.enIngles' : 'pasos.porRevisar')}{' '}
-            <a href={pasos.fuente} target="_blank" rel="noopener noreferrer">{t('pasos.fuente')}</a>
+            {t(pasos.propio ? 'pasos.propioPorRevisar' : pasos.idioma === 'en' ? 'pasos.enIngles' : 'pasos.porRevisar')}
+            {!pasos.propio && <>{' '}<a href={pasos.fuente} target="_blank" rel="noopener noreferrer">{t('pasos.fuente')}</a></>}
           </p>
           {/* El HTML lo genera scripts/pasos.ts desde archivos del repo: todo el texto va escapado. */}
           {pasos.intro && <div className="paso-texto" lang={pasos.idioma} dangerouslySetInnerHTML={{ __html: pasos.intro }} />}
@@ -125,7 +125,7 @@ export default function PasoAPaso({ preset }: { preset: Preset }) {
               <ul>{pasos.dudas.map((d, i) => <li key={i}>{d}</li>)}</ul>
             </details>
           )}
-          <p className="atribucion">{t(pasos.idioma === 'en' ? 'pasos.atribucionEn' : 'pasos.atribucion')}</p>
+          <p className="atribucion">{t(pasos.propio ? 'pasos.atribucionPropia' : pasos.idioma === 'en' ? 'pasos.atribucionEn' : 'pasos.atribucion')}</p>
         </section>
       )}
     </div>

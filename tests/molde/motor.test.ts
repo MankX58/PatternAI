@@ -5,7 +5,8 @@ import { COLORES_TALLAS, dibujar, legible, porDefecto, type Diccionario, type Di
 import { TALLAS } from '../../src/molde/tallas.ts'
 import { DISENOS } from '../../src/molde/disenos.gen.ts'
 
-const presets = JSON.parse(readFileSync('src/catalog/presets.json', 'utf8')) as { slug: string; parametrico: boolean }[]
+const presets = JSON.parse(readFileSync('src/catalog/presets.json', 'utf8')) as { slug: string; parametrico: boolean; molde: boolean }[]
+// Los diseños de FreeSewing; los propios tienen su test (tests/molde/vestido-bano.test.ts).
 const slugs = presets.filter((p) => !p.parametrico).map((p) => p.slug)
 const leer = <T>(f: string) => JSON.parse(readFileSync(f, 'utf8')) as T
 const en = (s: string) => leer<TextosDiseno>(`node_modules/@freesewing/${s}/i18n/en.json`)
@@ -33,7 +34,7 @@ describe('traducciones del molde', () => {
   })
 
   it('hay un cargador dinámico por cada diseño del catálogo', () => {
-    expect(Object.keys(DISENOS).sort()).toEqual([...slugs].sort())
+    expect(Object.keys(DISENOS).sort()).toEqual(presets.filter((p) => p.molde).map((p) => p.slug).sort())
   })
 })
 

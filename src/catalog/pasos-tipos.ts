@@ -13,6 +13,8 @@ export interface Pasos {
   titulo: string
   /** 'es': traducción del repo; 'en': la guía original, para los diseños aún sin traducir. */
   idioma: 'es' | 'en'
+  /** Escrito para ConfeccIA (diseño propio), no traducido de FreeSewing. */
+  propio: boolean
   fuente: string
   revisado: boolean
   /** Comentarios <!-- revisar: … --> de la traducción, para la modista. */

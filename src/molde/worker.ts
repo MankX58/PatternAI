@@ -19,7 +19,8 @@ function cargar(slug: string) {
     const cargador = DISENOS[slug]
     if (!cargador) return Promise.reject(new Error(`No hay molde para ${slug}`))
     p = Promise.all([cargador(), traducciones[`../../catalog/i18n-es/${slug}.json`]?.() ?? Promise.resolve({ default: {} })]).then(([m, es]) => ({
-      D: m[slug.charAt(0).toUpperCase() + slug.slice(1)] as Disenho,
+      // Los de FreeSewing exportan la clase con el nombre del diseño (Aaron); los propios, por defecto.
+      D: (m.default ?? m[slug.charAt(0).toUpperCase() + slug.slice(1)]) as Disenho,
       dic: {
         es: es.default,
         en: ((m.i18n as { en?: TextosDiseno } | undefined)?.en ?? {}),

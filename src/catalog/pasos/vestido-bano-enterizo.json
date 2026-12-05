@@ -1,0 +1,69 @@
+{
+  "slug": "vestido-bano-enterizo",
+  "titulo": "Vestido de baño enterizo clásico: paso a paso",
+  "idioma": "es",
+  "propio": true,
+  "fuente": "https://github.com/MankX58/PatternAI/blob/main/catalog/pasos-es/vestido-bano-enterizo.md",
+  "revisado": false,
+  "dudas": [
+    "confirmar con la modista si prefiere cerrar los costados antes o después de poner el resorte de las piernas (en plano es más fácil, pero el resorte queda con una costura encima).",
+    "la proporción del resorte (80 % en las piernas, 85 a 90 % en escote y sisas) depende del resorte; confirmar con la modista para el resorte que usa el taller."
+  ],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"nota\"><h4>Antes de empezar</h4><ul><li><strong>Tela:</strong> licra de baño (poliamida o poliéster con elastano, de 15 a 20 % de elastano), con más estiramiento a lo ancho que a lo largo.</li><li><strong>Forro:</strong> forro de vestido de baño para el delantero y el forro de entrepierna. En colores claros, forra también la espalda.</li><li><strong>Resorte:</strong> resorte para vestido de baño de 8 a 10 mm (de caucho o resistente al cloro y al agua salada).</li><li><strong>Máquina:</strong> fileteadora de 4 hilos o, en la máquina plana, puntada de zigzag o de sobrehilado. Para los pespuntes por el derecho, recubridora o zigzag.</li><li><strong>Aguja e hilo:</strong> aguja para tejido elástico (punta de bola o stretch) 75/11 o 90/14 e hilo de poliéster.</li></ul></aside><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Haz primero una prueba en un retazo: estira 10 cm de tela a lo ancho y mira hasta dónde llega sin deformarse. Si estira mucho menos que una licra de baño común, baja la <strong>elasticidad a lo ancho</strong> en el molde.</p></aside>",
+  "secciones": [
+    {
+      "titulo": "Paso 1: Corta las piezas",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Corta las piezas con la lista de corte de arriba. El delantero, la espalda y el forro de entrepierna se cortan <strong>al doblez</strong>: dobla la tela con el estiramiento mayor yendo de lado a lado del cuerpo.</p><p>Corta el delantero dos veces: una en la tela principal y otra en el forro.</p><aside class=\"nota-paso\" data-tipo=\"cuidado\"><p>No estires la tela mientras cortas. Si la licra se mueve, pon papel debajo y corta papel y tela juntos.</p></aside>"
+    },
+    {
+      "titulo": "Paso 2: Une el forro al delantero",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Pon el forro sobre el revés del delantero, revés con revés. Hilvana o cose con una puntada larga todo el borde, dentro del margen de costura. Desde aquí, las dos capas se trabajan como una sola.</p>"
+    },
+    {
+      "titulo": "Paso 3: Cose la entrepierna",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ol><li>Pon el delantero sobre la espalda, derecho con derecho, por la costura de la entrepierna.</li><li>Pon el forro de entrepierna encima de la espalda, con su derecho contra el revés de la espalda (queda la espalda en medio).</li><li>Cose las tres capas con la fileteadora.</li><li>Voltea el forro de entrepierna hacia el delantero, de modo que tape la costura por dentro. Hilvana sus bordes a los bordes de las piernas, dentro del margen.</li></ol>"
+    },
+    {
+      "titulo": "Paso 4: Cose los costados",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Pon el delantero sobre la espalda, derecho con derecho, y cose los dos costados con la fileteadora, de la axila a la pierna. Las marcas de cintura del delantero y la espalda deben coincidir.</p>"
+    },
+    {
+      "titulo": "Paso 5: Arma los tirantes",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Dobla cada tirante por la mitad a lo largo, derecho con derecho, y cose el largo con la fileteadora o con zigzag. Voltéalo con un pasacintas o un gancho nodriza.</p><p>En los tirantes delgados puedes meter un resorte delgado por dentro para que no se estiren con el uso.</p><p>En el <strong>halter</strong>, cierra también uno de los extremos de cada tira: esas puntas son las que se amarran detrás del cuello.</p>"
+    },
+    {
+      "titulo": "Paso 6: Pega los tirantes al delantero",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Hilvana cada tirante sobre el derecho del delantero, en la parte de arriba entre el escote y la sisa, con el borde del tirante al filo de la tela. El tirante queda hacia abajo, sobre el delantero; al poner el resorte del escote y de la sisa se cose junto.</p><p>No pegues todavía la otra punta a la espalda: se ajusta en la prueba (paso 9).</p>"
+    },
+    {
+      "titulo": "Paso 7: Pon el resorte de las piernas",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ol><li>Mide la abertura de cada pierna con el metro de costura, sin estirar la tela.</li><li>Corta el resorte un poco más corto que la abertura: cerca del 80 % del largo. Únelo en anillo con una costura en zigzag.</li><li>Reparte el resorte en la pierna: casi sin tensión en el delantero y con más tensión en la parte de atrás, donde la espalda cubre la nalga.</li><li>Cóselo al filo, por el revés, con la fileteadora (sin cuchilla) o con zigzag, estirando solo el resorte.</li><li>Dóblalo hacia adentro una vez, de modo que la tela lo envuelva, y pespunta por el derecho con zigzag o recubridora.</li></ol>"
+    },
+    {
+      "titulo": "Paso 8: Pon el resorte del escote, las sisas y la espalda",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Haz lo mismo que en las piernas, con estas proporciones:</p><ul><li><strong>Escote y sisas:</strong> resorte cerca del 90 % del largo de la abertura, sin tensión en las curvas del busto.</li><li><strong>Borde de la espalda:</strong> cerca del 85 %, con un poco más de tensión en la parte baja de la U, para que la espalda no se separe del cuerpo.</li></ul><p>En el escote <strong>en V</strong>, deja el resorte sin tensión en la punta y remata bien el centro. En el escote <strong>corazón</strong>, marca el centro con un piquete y dale un poco de tensión justo en la V.</p>"
+    },
+    {
+      "titulo": "Paso 9: Pruébalo y termina los tirantes",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Ponle el vestido de baño a la clienta, con los tirantes sujetos a la espalda con alfileres de gancho. Ajusta el largo hasta que la entrepierna quede en su sitio y el escote no se separe del cuerpo.</p><p>Cose las puntas de los tirantes al revés de la espalda, encima del resorte, con un zigzag en forma de cuadro. Si los tirantes quedaron muy largos o cortos, cambia el <strong>largo de los tirantes</strong> en el molde para la próxima vez.</p><p>En el halter, prueba dónde quedan las puntas al amarrar y corta lo que sobre.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Lava la prenda a mano con agua fría y sécala a la sombra: el cloro y el sol acortan la vida del resorte y de la licra.</p></aside>"
+    }
+  ]
+}

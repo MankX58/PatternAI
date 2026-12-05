@@ -45,11 +45,35 @@ test('ver y ajustar el molde de un preset', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-test('el vestido de baño propio abre en la ficha y avisa que el molde llega después', async ({ page }) => {
-  await page.goto('/#/catalogo/vestido-bano-enterizo')
-  await expect(page.getByRole('link', { name: 'Ficha y plano' })).toHaveAttribute('aria-current', 'page')
-  await page.getByRole('link', { name: 'Molde', exact: true }).click()
-  await expect(page.getByText(/El patrón por medidas llega más adelante/)).toBeVisible()
+test('vestido de baño propio: talla, escote, PDF en carta y paso a paso', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/')
+  await page.getByRole('searchbox', { name: 'Buscar patrón' }).fill('vestido de baño')
+  await page.locator('.preset', { hasText: 'Vestido de baño enterizo clásico' }).click()
+  await expect(page.getByRole('link', { name: 'Molde', exact: true })).toHaveAttribute('aria-current', 'page')
+  const molde = page.getByRole('img', { name: /^Molde de Vestido de baño enterizo clásico/ })
+  await expect(molde).toBeVisible()
+  await page.getByRole('radio', { name: 'L', exact: true }).check()
+
+  // El escote cambia el molde.
+  const src = await molde.getAttribute('src')
+  await page.locator('summary', { hasText: 'Estilo' }).click()
+  await page.getByLabel('Escote').selectOption({ label: 'En V' })
+  await expect.poll(() => molde.getAttribute('src')).not.toBe(src)
+  await expect(page.locator('.piezas-lista')).toContainText('Forro de entrepierna')
+
+  // PDF en carta: la primera hoja trae el cuadro de prueba (lo verifica el test del PDF de Aaron).
+  await page.getByRole('radio', { name: /^Carta/ }).check()
+  const d = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Descargar PDF para imprimir' }).click()
+  expect((await d).suggestedFilename()).toBe('vestido-bano-enterizo-L-carta.pdf')
+
+  await page.getByRole('link', { name: 'Paso a paso', exact: true }).click()
+  await expect(page.locator('.corte table')).toContainText('Forro de entrepierna')
+  await expect(page.getByText(/Paso a paso escrito para ConfeccIA/)).toBeVisible()
+  await expect(page.getByText(/0 de 9 pasos hechos/)).toBeVisible()
+  expect(errors).toEqual([])
 })
 
 test('PDF por piezas a escala en carta o A4 (y plotter), descargar el SVG y superponer tallas', async ({ page }) => {

@@ -1,0 +1,36 @@
+{
+  "t": "Vestido de baño enterizo clásico",
+  "d": "Vestido de baño de una pieza, con tirantes o halter, en tela de punto elástica.",
+  "p": {
+    "front": "Delantero",
+    "back": "Espalda",
+    "gusset": "Forro de entrepierna",
+    "strap": "Tirante",
+    "halterStrap": "Tira del halter",
+    "base": "Base"
+  },
+  "s": {},
+  "o": {
+    "escote": { "t": "Escote" },
+    "escote.redondo": { "t": "Redondo" },
+    "escote.corazon": { "t": "Corazón" },
+    "escote.v": { "t": "En V" },
+    "escote.recto": { "t": "Recto" },
+    "tirante": { "t": "Tirantes" },
+    "tirante.delgado": { "t": "Delgados" },
+    "tirante.ancho": { "t": "Anchos" },
+    "tirante.halter": { "t": "Halter (al cuello)" },
+    "espalda": { "t": "Espalda" },
+    "espalda.alta": { "t": "Alta" },
+    "espalda.u": { "t": "En U" },
+    "espalda.baja": { "t": "Baja" },
+    "pierna": { "t": "Pierna" },
+    "pierna.clasica": { "t": "Clásica" },
+    "pierna.alta": { "t": "Alta" },
+    "pierna.short": { "t": "Tipo short" },
+    "xStretch": { "t": "Elasticidad a lo ancho", "d": "Cuánto estira la tela a lo ancho. El molde queda así de más angosto que el cuerpo, para que ajuste. La licra de baño suele estar entre 15 % y 20 %." },
+    "yStretch": { "t": "Elasticidad a lo largo", "d": "Cuánto se acorta el largo del tronco para que el vestido de baño quede firme. Entre 5 % y 10 % es lo usual." },
+    "strapLength": { "t": "Largo de los tirantes", "d": "Alarga o acorta los tirantes. Se ajusta en la prueba: si el vestido de baño sube o baja de más en la entrepierna, cambia este valor." },
+    "crotchWidth": { "t": "Ancho de la entrepierna", "d": "Ancho total de la costura de la entrepierna, como porcentaje de la cadera." }
+  }
+}

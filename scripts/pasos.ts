@@ -93,6 +93,7 @@ export function convertir(md: string, slug: string, idioma: Pasos['idioma'] = 'e
   const sinComentarios = md.replace(/<!--[\s\S]*?-->/g, '')
   const fm = /^---\n([\s\S]*?)\n---\n/.exec(sinComentarios.replace(/\r\n/g, '\n'))
   const titulo = /title:\s*"?(.*?)"?\s*$/m.exec(fm?.[1] ?? '')?.[1] ?? slug
+  const propio = /^source:\s*propio\s*$/m.test(fm?.[1] ?? '')
   const cuerpo = sinComentarios.replace(/\r\n/g, '\n').slice(fm?.[0].length ?? 0)
   const partes = cuerpo.split(/^(#{2,3})\s+(.*)$/m)
   const secciones: Seccion[] = []
@@ -104,7 +105,10 @@ export function convertir(md: string, slug: string, idioma: Pasos['idioma'] = 'e
     slug,
     titulo,
     idioma,
-    fuente: `https://github.com/freesewing/freesewing/blob/${COMMIT}/markdown/org/docs/designs/${slug}/instructions/en.md`,
+    propio,
+    fuente: propio
+      ? `https://github.com/MankX58/PatternAI/blob/main/catalog/pasos-es/${slug}.md`
+      : `https://github.com/freesewing/freesewing/blob/${COMMIT}/markdown/org/docs/designs/${slug}/instructions/en.md`,
     revisado: false,
     dudas,
     intro: html(partes[0] ?? '', slug),

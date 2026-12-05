@@ -69,6 +69,7 @@ export const DISENOS: Record<string, () => Promise<Record<string, unknown>>> = {
   tristan: () => import('@freesewing/tristan'),
   uma: () => import('@freesewing/uma'),
   umbra: () => import('@freesewing/umbra'),
+  'vestido-bano-enterizo': () => import('./propios/vestido-bano-enterizo.ts'),
   wahid: () => import('@freesewing/wahid'),
   walburga: () => import('@freesewing/walburga'),
   waralee: () => import('@freesewing/waralee'),

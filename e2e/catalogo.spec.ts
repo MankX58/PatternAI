@@ -40,6 +40,7 @@ test('el plano del vestido de baño cambia con las opciones y numera las especif
   await page.getByRole('searchbox', { name: 'Buscar patrón' }).fill('vestido de baño')
   await page.locator('.preset').first().click()
   await expect(page.getByRole('heading', { level: 1, name: 'Vestido de baño enterizo clásico' })).toBeVisible()
+  await page.getByRole('link', { name: 'Ficha y plano' }).click()
 
   const plano = page.getByRole('img', { name: /Dibujo plano/ })
   const antes = await plano.getAttribute('src')
@@ -54,6 +55,6 @@ test('el plano del vestido de baño cambia con las opciones y numera las especif
   await expect(specs.last()).toContainText('Amarre en la nuca')
   expect(await plano.getAttribute('src')).not.toBe(antes)
   expect(await plano.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
-  await expect(page.getByRole('link', { name: 'Ver el código del plano' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Ver el código del diseño' })).toBeVisible()
   expect(errors).toEqual([])
 })
