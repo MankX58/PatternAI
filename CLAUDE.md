@@ -20,12 +20,12 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
 - Pendientes de la usuaria: H9 (XXXL: ¿error o 4XL?) y si hay otras usuarias en Auth0. Mientras tanto aplica PLAN.md §10.
   - **1d + 1e: aprobadas por la usuaria** (2026-12-05; login con Google probado en local). Fase 1 cerrada.
 - **Fase 2 reordenada (PLAN.md §7.2): aprobada el 2026-12-05.** Rama `fase-2` (desde `fase-1`), una subfase por sesión con punto de control.
-  - **2a (catálogo de presets): hecha, esperando la revisión de la usuaria.** No pasar a la 2b sin su aprobación.
+  - **2a (catálogo de presets): aprobada por la usuaria (2026-12-05).**
     - `npm run catalog` (`scripts/catalog.ts`): 73 diseños de FreeSewing (sin `library`) + enriquecimiento en español escrito a mano (`catalog/es.ts`: nombre, tipo, público, tela, sinónimos, `ajustes` de opciones) → `src/catalog/presets.json`, miniaturas `public/catalog/<slug>.svg` dibujadas con el propio diseño y `coverage-report.md`. `--check` corre en CI.
     - Búsqueda sin IA en el navegador (`src/catalog/buscar.ts`): sin tildes, plurales, sinónimos y facetas con conteo. Páginas `#/` (catálogo) y `#/catalogo/:slug`. El prototipo v1 quedó en `#/prototipo`.
     - Licencias en PLAN.md §6: código MIT; fotos e ilustraciones de FreeSewing sin licencia encontrada (no se usan); line drawings pendientes de verificar para la 2b.
     - Hueco principal: FreeSewing no tiene vestido de baño enterizo clásico (el de la ficha de referencia); Onyx es tipo surf.
-  - **Siguiente: 2b (planos automáticos), tras la aprobación de la 2a.** Objetivo de la usuaria: la ficha y el plano salen automáticos desde un preset y luego se editan; no se llenan a mano.
+  - **Siguiente: 2b (planos automáticos)**, en curso. Primero: fuente y licencia de los dibujos planos. Objetivo de la usuaria: la ficha y el plano salen automáticos desde un preset y luego se editan; no se llenan a mano.
     - 1d: `src/styles/tokens.css` (claro/oscuro) y `base.css` (fuentes auto-hospedadas, `.tapete`, `.pieza` kraft con borde dentado, `.btn-etiqueta` con ojal, `.campo`, `.tabla` densa/cómoda). Contraste AA medido en `tests/design/contrast.test.ts`.
     - 1e: shell TS (`src/main.tsx`, `src/Shell.tsx`) con rutas por hash (`#/` catálogo del prototipo, `#/fichas`, `#/fichas/:id`), i18next y Better Auth en el cliente (Auth0 eliminado). Fichas en `server/sheets.ts` (autoguardado con `rev` + `sheet_version`, imágenes en `sheet_image`, export `GET /api/sheets/:id/export`). Esquema en `shared/schemas/ficha.ts`. Migración `0001`.
     - API local: plugin de Vite `server/dev-api.ts` (dev y preview). Sin `DATABASE_URL` usa PGlite en `.pglite/`. Con `NODE_ENV=test` (solo `scripts/e2e-server.ts`): PGlite en memoria y `POST /api/test/session`. Hay test que impide importarlo desde producción.
