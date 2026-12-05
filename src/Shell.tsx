@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next'
 import { authClient, entrar, salir } from './lib/auth-client.ts'
 
 const Catalogo = lazy(() => import('./pages/Catalogo.tsx'))
+const PresetDetalle = lazy(() => import('./pages/PresetDetalle.tsx'))
+const Prototipo = lazy(() => import('./pages/Prototipo.tsx'))
 const Fichas = lazy(() => import('./pages/Fichas.tsx'))
 const FichaEditor = lazy(() => import('./pages/FichaEditor.tsx'))
 
@@ -23,12 +25,14 @@ export function Shell() {
   const route = useHash().replace(/^#/, '') || '/'
   const { data: session, isPending } = authClient.useSession()
   const fichaId = /^\/fichas\/([\w-]+)$/.exec(route)?.[1]
+  const presetSlug = /^\/catalogo\/([\w-]+)$/.exec(route)?.[1]
+  const enFichas = route === '/fichas' || Boolean(fichaId)
 
-  if (route !== '/fichas' && !fichaId) {
+  if (route === '/prototipo') {
     const user = session ? { sub: session.user.id, name: session.user.name, email: session.user.email, picture: session.user.image } : undefined
     return (
       <Suspense fallback={null}>
-        <Catalogo user={user} login={entrar} logout={salir} />
+        <Prototipo user={user} login={entrar} logout={salir} />
       </Suspense>
     )
   }
@@ -38,8 +42,8 @@ export function Shell() {
       <header className="tapete cabecera">
         <a className="marca" href="#/">{t('marca')}</a>
         <nav aria-label={t('nav.principal')}>
-          <a href="#/">{t('nav.catalogo')}</a>
-          <a href="#/fichas" aria-current={route.startsWith('/fichas') ? 'page' : undefined}>{t('nav.fichas')}</a>
+          <a href="#/" aria-current={enFichas ? undefined : 'page'}>{t('nav.catalogo')}</a>
+          <a href="#/fichas" aria-current={enFichas ? 'page' : undefined}>{t('nav.fichas')}</a>
         </nav>
         {session && (
           <div className="cuenta">
@@ -49,7 +53,9 @@ export function Shell() {
         )}
       </header>
       <main className="pagina">
-        {isPending ? (
+        {!enFichas ? (
+          <Suspense fallback={null}>{presetSlug ? <PresetDetalle key={presetSlug} slug={presetSlug} /> : <Catalogo />}</Suspense>
+        ) : isPending ? (
           <p role="status">{t('sesion.cargando')}</p>
         ) : !session ? (
           <section className="pide-sesion">

@@ -126,6 +126,7 @@ a.pieza:hover { filter: brightness(0.97); }
 }
 .campo input,
 .campo textarea,
+.campo select,
 .tabla input {
   width: 100%;
   min-height: var(--toque);
@@ -273,6 +274,81 @@ a.pieza:hover { filter: brightness(0.97); }
   border-top: 2px dashed var(--borde);
   padding-top: var(--sp-4);
 }
+
+/* ── Catálogo ─────────────────────────────────────────────────────── */
+.buscador { display: grid; gap: var(--sp-2); margin-bottom: var(--sp-4); }
+.buscador .nota { margin: 0; }
+.filtros-plegables summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque);
+  font-weight: 600;
+  cursor: pointer;
+}
+.filtros-plegables summary::before { content: '▸'; margin-right: var(--sp-2); }
+.filtros-plegables[open] summary::before { content: '▾'; }
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-4);
+  align-items: flex-end;
+  padding-top: var(--sp-2);
+}
+.filtros .campo { min-width: 200px; flex: 0 1 240px; }
+.filtros fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.filtros legend { font-size: var(--t-s); font-weight: 600; color: var(--texto-suave); padding: 0 0 var(--sp-1); }
+.chip {
+  min-height: var(--toque);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+.chip[aria-pressed='true'] {
+  background: var(--brand-primario);
+  border-color: var(--brand-primario);
+  color: var(--brand-primario-texto);
+}
+.chip .medida { font-size: var(--t-xs); }
+.resumen-resultados { display: flex; align-items: center; gap: var(--sp-3); }
+.resumen-resultados p { margin: 0; color: var(--texto-suave); }
+
+.lista-presets {
+  list-style: none;
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--sp-4) var(--sp-3);
+}
+.preset {
+  display: grid;
+  gap: var(--sp-1);
+  color: inherit;
+  text-decoration: none;
+}
+.preset:hover .preset-nombre { text-decoration: underline; }
+/* Lámina: papel de patronaje (siempre claro, también de noche, porque el trazo es tinta). */
+.lamina {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: contain;
+  padding: var(--sp-3);
+  background: #fbf8f2;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  margin-bottom: var(--sp-1);
+}
+.lamina.grande { aspect-ratio: 4 / 3; }
+.preset-nombre { font: 600 var(--t-l) / 1.2 var(--f-display); }
+.atribucion { color: var(--texto-suave); font-size: var(--t-xs); }
+.preset-detalle figure { margin: 0 0 var(--sp-4); }
+.preset-tipo { color: var(--texto-suave); }
+.lista-medidas { columns: 2 12rem; padding-left: 1.2em; margin: 0 0 var(--sp-3); }
 
 @media (prefers-reduced-motion: reduce) {
   *,

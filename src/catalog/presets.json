@@ -1,0 +1,3468 @@
+[
+  {
+    "slug": "shelly",
+    "nombre": "Camiseta de baño Shelly",
+    "tipo": "vestido-de-bano",
+    "publico": "unisex",
+    "tela": "punto",
+    "descripcion": "Camiseta de manga ranglan para baño (protección solar).",
+    "sinonimos": [
+      "camiseta de baño",
+      "licra de surf",
+      "rash guard",
+      "traje de baño"
+    ],
+    "nombreOriginal": "Shelly swim shirt",
+    "dificultad": 2,
+    "tags": [
+      "tops",
+      "swimwear"
+    ],
+    "tecnicas": [
+      "hem",
+      "stretch",
+      "curved-seam",
+      "raglan-sleeve"
+    ],
+    "medidas": [
+      "biceps",
+      "neck",
+      "chest",
+      "hips",
+      "waistToHips",
+      "hpsToWaistBack",
+      "waistToArmpit",
+      "wrist",
+      "shoulderToWrist"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 19,
+    "license": "MIT",
+    "author": "Thrunic",
+    "source_url": "https://freesewing.eu/designs/shelly/",
+    "attribution": "Basado en \"Shelly swim shirt\" de Thrunic, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/shelly",
+      "version": "4.10.2"
+    },
+    "hash": "912d9e5844f8"
+  },
+  {
+    "slug": "onyx",
+    "nombre": "Enterizo de baño Onyx",
+    "tipo": "vestido-de-bano",
+    "publico": "unisex",
+    "tela": "punto",
+    "descripcion": "Enterizo de baño de una pieza tipo surf, con manga ranglan corta, pierna corta y cremallera. Con mangas y piernas largas sirve de body o pijama.",
+    "sinonimos": [
+      "enterizo de baño",
+      "traje de surf",
+      "body",
+      "pijama",
+      "mameluco",
+      "traje de baño"
+    ],
+    "ajustes": {
+      "sleeveLength": 0.05,
+      "legLength": 0.05
+    },
+    "nombreOriginal": "Onyx one-piece",
+    "dificultad": 4,
+    "tags": [
+      "swimwear",
+      "pajamas",
+      "onePiece"
+    ],
+    "tecnicas": [
+      "hem",
+      "curved-seam",
+      "stretch",
+      "lining",
+      "zipper",
+      "ribbing"
+    ],
+    "medidas": [
+      "biceps",
+      "neck",
+      "chest",
+      "waist",
+      "hips",
+      "seat",
+      "waistToHips",
+      "hpsToWaistBack",
+      "hpsToWaistFront",
+      "waistToSeat",
+      "crossSeam",
+      "waistToArmpit",
+      "inseam",
+      "upperLeg",
+      "waistToUpperLeg",
+      "ankle",
+      "wrist",
+      "shoulderToWrist",
+      "head"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 50,
+    "license": "MIT",
+    "author": "Thrunic",
+    "source_url": "https://freesewing.eu/designs/onyx/",
+    "attribution": "Basado en \"Onyx one-piece\" de Thrunic, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/onyx",
+      "version": "4.10.2"
+    },
+    "hash": "7c713292fa56"
+  },
+  {
+    "slug": "shin",
+    "nombre": "Pantaloneta de baño Shin",
+    "tipo": "vestido-de-bano",
+    "publico": "hombre",
+    "tela": "plana",
+    "descripcion": "Pantaloneta de baño con resorte en la cintura.",
+    "sinonimos": [
+      "pantaloneta de baño",
+      "short de baño",
+      "traje de baño"
+    ],
+    "nombreOriginal": "Shin swim trunks",
+    "dificultad": 2,
+    "tags": [
+      "bottoms",
+      "swimwear"
+    ],
+    "tecnicas": [
+      "hem",
+      "stretch",
+      "curved-seam",
+      "elastic"
+    ],
+    "medidas": [
+      "hips",
+      "upperLeg",
+      "waistToUpperLeg",
+      "waistToHips"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 10,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/shin/",
+    "attribution": "Basado en \"Shin swim trunks\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/shin",
+      "version": "4.10.2"
+    },
+    "hash": "4442a82fad91"
+  },
+  {
+    "slug": "bee",
+    "nombre": "Top de bikini Bee",
+    "tipo": "vestido-de-bano",
+    "publico": "mujer",
+    "tela": "punto",
+    "descripcion": "Top de bikini con copas triangulares y tiras para amarrar.",
+    "sinonimos": [
+      "bikini",
+      "brasier de baño",
+      "top de baño",
+      "traje de baño",
+      "ropa de baño"
+    ],
+    "nombreOriginal": "Bee bikini top",
+    "dificultad": 3,
+    "tags": [
+      "tops",
+      "swimwear"
+    ],
+    "tecnicas": [
+      "hem",
+      "stretch",
+      "curved-seam",
+      "precision"
+    ],
+    "medidas": [
+      "highBust",
+      "chest",
+      "underbust",
+      "waist",
+      "waistBack",
+      "bustSpan",
+      "neck",
+      "hpsToBust",
+      "hpsToWaistFront",
+      "hpsToWaistBack",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "bustPointToUnderbust"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 47,
+    "license": "MIT",
+    "author": "PrudenceRabbit",
+    "source_url": "https://freesewing.eu/designs/bee/",
+    "attribution": "Basado en \"Bee bikini top\" de PrudenceRabbit, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/bee",
+      "version": "4.10.2"
+    },
+    "hash": "0a5211f188e8"
+  },
+  {
+    "slug": "bruce",
+    "nombre": "Bóxer Bruce",
+    "tipo": "ropa-interior",
+    "publico": "hombre",
+    "tela": "punto",
+    "descripcion": "Bóxer ajustado de caballero.",
+    "sinonimos": [
+      "bóxer",
+      "calzoncillo",
+      "interior"
+    ],
+    "nombreOriginal": "Bruce boxer briefs",
+    "dificultad": 3,
+    "tags": [
+      "bottoms",
+      "underwear"
+    ],
+    "tecnicas": [
+      "stretch",
+      "hem",
+      "curved-seam",
+      "elastic"
+    ],
+    "medidas": [
+      "hips",
+      "upperLeg",
+      "waistToHips",
+      "waistToUpperLeg"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 13,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/bruce/",
+    "attribution": "Basado en \"Bruce boxer briefs\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/bruce",
+      "version": "4.10.2"
+    },
+    "hash": "9324d7ebb471"
+  },
+  {
+    "slug": "cathrin",
+    "nombre": "Corsé Cathrin",
+    "tipo": "ropa-interior",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Corsé bajo busto o faja moldeadora con varillas.",
+    "sinonimos": [
+      "faja",
+      "corset",
+      "cinturilla"
+    ],
+    "nombreOriginal": "Cathrin corset",
+    "dificultad": 4,
+    "tags": [
+      "tops",
+      "underwear"
+    ],
+    "tecnicas": [
+      "boning",
+      "precision",
+      "curved-seam",
+      "interfacing"
+    ],
+    "medidas": [
+      "underbust",
+      "waist",
+      "hips",
+      "waistToUnderbust",
+      "waistToHips"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 8,
+    "license": "MIT",
+    "author": "Cathrin Åhlén, Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/cathrin/",
+    "attribution": "Basado en \"Cathrin corset\" de Cathrin Åhlén, Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/cathrin",
+      "version": "4.10.2"
+    },
+    "hash": "27edd3c39eaf"
+  },
+  {
+    "slug": "uma",
+    "nombre": "Panty Uma",
+    "tipo": "ropa-interior",
+    "publico": "mujer",
+    "tela": "punto",
+    "descripcion": "Panty básico muy personalizable.",
+    "sinonimos": [
+      "panty",
+      "calzón",
+      "interior",
+      "tanga",
+      "cachetero"
+    ],
+    "nombreOriginal": "Uma undies",
+    "dificultad": 2,
+    "tags": [
+      "bottoms",
+      "underwear"
+    ],
+    "tecnicas": [
+      "elastic",
+      "curved-seam"
+    ],
+    "medidas": [
+      "waist",
+      "seat",
+      "waistToSeat",
+      "waistToUpperLeg"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 12,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/uma/",
+    "attribution": "Basado en \"Uma undies\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/uma",
+      "version": "4.10.2"
+    },
+    "hash": "75a086f5d3ab"
+  },
+  {
+    "slug": "umbra",
+    "nombre": "Panty Umbra",
+    "tipo": "ropa-interior",
+    "publico": "mujer",
+    "tela": "punto",
+    "descripcion": "Panty básico con más opciones de tiro y laterales.",
+    "sinonimos": [
+      "panty",
+      "calzón",
+      "interior",
+      "cachetero"
+    ],
+    "nombreOriginal": "Umbra undies",
+    "dificultad": 2,
+    "tags": [
+      "bottoms",
+      "underwear"
+    ],
+    "tecnicas": [
+      "elastic",
+      "curved-seam"
+    ],
+    "medidas": [
+      "waist",
+      "seat",
+      "waistToSeat",
+      "crossSeam",
+      "crossSeamFront",
+      "waistToHips",
+      "hips"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 22,
+    "license": "MIT",
+    "author": "Joost De Cock, Jonathan Haas",
+    "source_url": "https://freesewing.eu/designs/umbra/",
+    "attribution": "Basado en \"Umbra undies\" de Joost De Cock, Jonathan Haas, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/umbra",
+      "version": "4.10.2"
+    },
+    "hash": "4f864fcb4470"
+  },
+  {
+    "slug": "sabrina",
+    "nombre": "Top deportivo Sabrina",
+    "tipo": "ropa-interior",
+    "publico": "mujer",
+    "tela": "punto",
+    "descripcion": "Top o brasier deportivo.",
+    "sinonimos": [
+      "top deportivo",
+      "brasier deportivo",
+      "bralette"
+    ],
+    "nombreOriginal": "Sabrina sports top",
+    "dificultad": 2,
+    "tags": [
+      "tops",
+      "underwear"
+    ],
+    "tecnicas": [
+      "stretch",
+      "curved-seam",
+      "elastic"
+    ],
+    "medidas": [
+      "neck",
+      "chest",
+      "bustFront",
+      "highBust",
+      "underbust",
+      "waist",
+      "hpsToBust",
+      "hpsToWaistFront",
+      "waistToArmpit",
+      "bustPointToUnderbust",
+      "shoulderSlope",
+      "shoulderToShoulder",
+      "bustSpan"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 26,
+    "license": "MIT",
+    "author": "Jonathan Haas",
+    "source_url": "https://freesewing.eu/designs/sabrina/",
+    "attribution": "Basado en \"Sabrina sports top\" de Jonathan Haas, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/sabrina",
+      "version": "4.10.2"
+    },
+    "hash": "04bc5e2ededd"
+  },
+  {
+    "slug": "tamiko",
+    "nombre": "Blusa cero desperdicio Tamiko",
+    "tipo": "camiseta-top",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Blusa holgada cortada sin desperdicio de tela.",
+    "sinonimos": [
+      "blusa",
+      "cero desperdicio"
+    ],
+    "nombreOriginal": "Tamiko zero-waste top",
+    "dificultad": 1,
+    "tags": [
+      "tops"
+    ],
+    "tecnicas": [
+      "curved-seam"
+    ],
+    "medidas": [
+      "shoulderToShoulder",
+      "chest",
+      "hpsToWaistBack",
+      "shoulderSlope",
+      "waistToHips"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 6,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/tamiko/",
+    "attribution": "Basado en \"Tamiko zero-waste top\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/tamiko",
+      "version": "4.10.2"
+    },
+    "hash": "98520acdd6e7"
+  },
+  {
+    "slug": "tina",
+    "nombre": "Blusa cruzada Tina",
+    "tipo": "camiseta-top",
+    "publico": "mujer",
+    "tela": "punto",
+    "descripcion": "Blusa de falso cruce adelante.",
+    "sinonimos": [
+      "blusa cruzada",
+      "wrap top"
+    ],
+    "nombreOriginal": "Tina Top",
+    "dificultad": 3,
+    "tags": [
+      "tops"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "ribbing",
+      "hem",
+      "flat-sleeve",
+      "knit-band"
+    ],
+    "medidas": [
+      "head",
+      "biceps",
+      "chest",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToSeat",
+      "seat",
+      "waist",
+      "shoulderToWrist",
+      "waistToUnderbust",
+      "wrist"
+    ],
+    "medidasOpcionales": [
+      "waistBack",
+      "seatBack",
+      "highBust",
+      "bustFront",
+      "hips",
+      "waistToHips",
+      "hpsToBust",
+      "bustSpan",
+      "hpsToWaistFront"
+    ],
+    "opciones": 72,
+    "license": "MIT",
+    "author": "Jonathan Haas",
+    "source_url": "https://freesewing.eu/designs/tina/",
+    "attribution": "Basado en \"Tina Top\" de Jonathan Haas, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/tina",
+      "version": "4.10.2"
+    },
+    "hash": "9d0a56f8c0b6"
+  },
+  {
+    "slug": "diana",
+    "nombre": "Blusa de cuello drapeado Diana",
+    "tipo": "camiseta-top",
+    "publico": "mujer",
+    "tela": "punto",
+    "descripcion": "Blusa con escote drapeado (cuello caído).",
+    "sinonimos": [
+      "blusa",
+      "drapeado"
+    ],
+    "nombreOriginal": "Diana draped top",
+    "dificultad": 2,
+    "tags": [
+      "tops"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "flat-sleeve",
+      "hem"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "hips",
+      "waist",
+      "shoulderToWrist",
+      "wrist"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 46,
+    "license": "MIT",
+    "author": "Erica Alcusa Sáez",
+    "source_url": "https://freesewing.eu/designs/diana/",
+    "attribution": "Basado en \"Diana draped top\" de Erica Alcusa Sáez, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/diana",
+      "version": "4.10.2"
+    },
+    "hash": "4420178d8c82"
+  },
+  {
+    "slug": "aaron",
+    "nombre": "Camiseta esqueleto Aaron",
+    "tipo": "camiseta-top",
+    "publico": "unisex",
+    "tela": "punto",
+    "descripcion": "Camiseta sin mangas tipo esqueleto, con ribete en cuello y sisas.",
+    "sinonimos": [
+      "esqueleto",
+      "camisilla",
+      "tank top",
+      "sin mangas"
+    ],
+    "nombreOriginal": "Aaron A-shirt",
+    "dificultad": 2,
+    "tags": [
+      "tops",
+      "underwear"
+    ],
+    "tecnicas": [
+      "hem",
+      "stretch",
+      "knit-binding",
+      "curved-seam"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "hips"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 28,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/aaron/",
+    "attribution": "Basado en \"Aaron A-shirt\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/aaron",
+      "version": "4.10.2"
+    },
+    "hash": "6d8d7a84b161"
+  },
+  {
+    "slug": "teagan",
+    "nombre": "Camiseta Teagan",
+    "tipo": "camiseta-top",
+    "publico": "unisex",
+    "tela": "punto",
+    "descripcion": "Camiseta básica de manga corta o larga.",
+    "sinonimos": [
+      "camiseta",
+      "camibuso",
+      "t-shirt",
+      "polo"
+    ],
+    "nombreOriginal": "Teagan T-shirt",
+    "dificultad": 2,
+    "tags": [
+      "tops"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "hem",
+      "flat-sleeve",
+      "knit-band"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "hips",
+      "waist",
+      "shoulderToWrist",
+      "wrist"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 50,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/teagan/",
+    "attribution": "Basado en \"Teagan T-shirt\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/teagan",
+      "version": "4.10.2"
+    },
+    "hash": "af643529e175"
+  },
+  {
+    "slug": "toni",
+    "nombre": "Top ajustado Toni",
+    "tipo": "camiseta-top",
+    "publico": "mujer",
+    "tela": "punto",
+    "descripcion": "Top ajustado con opciones de escote.",
+    "sinonimos": [
+      "top",
+      "blusa ajustada"
+    ],
+    "nombreOriginal": "Toni Top",
+    "dificultad": 2,
+    "tags": [
+      "tops"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "hem",
+      "flat-sleeve",
+      "raglan-sleeve",
+      "knit-band"
+    ],
+    "medidas": [
+      "head",
+      "biceps",
+      "chest",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToSeat",
+      "seat",
+      "waist",
+      "shoulderToWrist",
+      "wrist"
+    ],
+    "medidasOpcionales": [
+      "waistBack",
+      "seatBack",
+      "highBust",
+      "bustFront",
+      "hips",
+      "waistToHips",
+      "hpsToBust",
+      "bustSpan",
+      "hpsToWaistFront"
+    ],
+    "opciones": 68,
+    "license": "MIT",
+    "author": "Jonathan Haas",
+    "source_url": "https://freesewing.eu/designs/toni/",
+    "attribution": "Basado en \"Toni Top\" de Jonathan Haas, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/toni",
+      "version": "4.10.2"
+    },
+    "hash": "198dfd276fd2"
+  },
+  {
+    "slug": "tristan",
+    "nombre": "Top con cortes princesa Tristan",
+    "tipo": "camiseta-top",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Top ajustado con cortes princesa.",
+    "sinonimos": [
+      "blusa",
+      "corte princesa",
+      "corsé top"
+    ],
+    "nombreOriginal": "Tristan top",
+    "dificultad": 3,
+    "tags": [
+      "tops"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "precision"
+    ],
+    "medidas": [
+      "highBust",
+      "chest",
+      "underbust",
+      "waist",
+      "waistBack",
+      "bustSpan",
+      "neck",
+      "hpsToBust",
+      "hpsToWaistFront",
+      "hpsToWaistBack",
+      "shoulderToShoulder",
+      "shoulderSlope"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 57,
+    "license": "MIT",
+    "author": "Natalia Sayang",
+    "source_url": "https://freesewing.eu/designs/tristan/",
+    "attribution": "Basado en \"Tristan top\" de Natalia Sayang, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/tristan",
+      "version": "4.10.2"
+    },
+    "hash": "bce055aefd37"
+  },
+  {
+    "slug": "simon",
+    "nombre": "Camisa Simon",
+    "tipo": "camisa",
+    "publico": "hombre",
+    "tela": "plana",
+    "descripcion": "Camisa de botones con cuello, canesú y puños.",
+    "sinonimos": [
+      "camisa de vestir",
+      "camisa formal"
+    ],
+    "nombreOriginal": "Simon button-down shirt",
+    "dificultad": 4,
+    "tags": [
+      "tops"
+    ],
+    "tecnicas": [
+      "hem",
+      "button",
+      "interfacing",
+      "curved-seam",
+      "flat-felled-seam",
+      "flat-sleeve"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "waist",
+      "hips",
+      "shoulderToWrist",
+      "wrist"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 85,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/simon/",
+    "attribution": "Basado en \"Simon button-down shirt\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/simon",
+      "version": "4.10.2"
+    },
+    "hash": "32fc12b61eb0"
+  },
+  {
+    "slug": "simone",
+    "nombre": "Camisa Simone",
+    "tipo": "camisa",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Camisa de botones con ajuste para busto.",
+    "sinonimos": [
+      "camisa de dama",
+      "blusa camisera"
+    ],
+    "nombreOriginal": "Simone button-down shirt",
+    "dificultad": 4,
+    "tags": [
+      "tops"
+    ],
+    "tecnicas": [
+      "hem",
+      "button",
+      "interfacing",
+      "curved-seam",
+      "flat-felled-seam",
+      "flat-sleeve"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "waist",
+      "hips",
+      "highBust",
+      "bustSpan",
+      "shoulderToWrist",
+      "wrist"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 92,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/simone/",
+    "attribution": "Basado en \"Simone button-down shirt\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/simone",
+      "version": "4.10.2"
+    },
+    "hash": "1ffe1eddbb86"
+  },
+  {
+    "slug": "hannah",
+    "nombre": "Buzo con capota Hannah",
+    "tipo": "buzo",
+    "publico": "mujer",
+    "tela": "punto",
+    "descripcion": "Buzo con capota y bolsillo canguro.",
+    "sinonimos": [
+      "hoodie",
+      "saco",
+      "sudadera",
+      "capota"
+    ],
+    "nombreOriginal": "Hannah Hoodie",
+    "dificultad": 3,
+    "tags": [
+      "tops"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "ribbing",
+      "flat-sleeve",
+      "raglan-sleeve"
+    ],
+    "medidas": [
+      "head",
+      "biceps",
+      "chest",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToSeat",
+      "seat",
+      "waist",
+      "shoulderToWrist",
+      "wrist"
+    ],
+    "medidasOpcionales": [
+      "waistBack",
+      "seatBack",
+      "highBust",
+      "bustFront",
+      "hips",
+      "waistToHips",
+      "hpsToBust",
+      "bustSpan",
+      "hpsToWaistFront"
+    ],
+    "opciones": 69,
+    "license": "MIT",
+    "author": "Jonathan Haas",
+    "source_url": "https://freesewing.eu/designs/hannah/",
+    "attribution": "Basado en \"Hannah Hoodie\" de Jonathan Haas, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/hannah",
+      "version": "4.10.2"
+    },
+    "hash": "3809ed289cf2"
+  },
+  {
+    "slug": "hugo",
+    "nombre": "Buzo con capota Hugo",
+    "tipo": "buzo",
+    "publico": "unisex",
+    "tela": "punto",
+    "descripcion": "Buzo cerrado con capota y manga ranglan.",
+    "sinonimos": [
+      "hoodie",
+      "saco",
+      "sudadera",
+      "capota"
+    ],
+    "nombreOriginal": "Hugo hoodie",
+    "dificultad": 3,
+    "tags": [
+      "tops"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "pocket",
+      "ribbing",
+      "raglan-sleeve"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "hips",
+      "shoulderToWrist",
+      "wrist",
+      "head"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 47,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/hugo/",
+    "attribution": "Basado en \"Hugo hoodie\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/hugo",
+      "version": "4.10.2"
+    },
+    "hash": "5dbaee52afca"
+  },
+  {
+    "slug": "huey",
+    "nombre": "Buzo con cremallera Huey",
+    "tipo": "buzo",
+    "publico": "unisex",
+    "tela": "punto",
+    "descripcion": "Buzo abierto con cremallera y capota, manga ranglan.",
+    "sinonimos": [
+      "hoodie",
+      "chaqueta deportiva",
+      "saco",
+      "sudadera"
+    ],
+    "nombreOriginal": "Huey hoodie",
+    "dificultad": 3,
+    "tags": [
+      "tops"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "pocket",
+      "zipper",
+      "ribbing",
+      "flat-sleeve"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "hips",
+      "shoulderToWrist",
+      "wrist",
+      "head"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 55,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/huey/",
+    "attribution": "Basado en \"Huey hoodie\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/huey",
+      "version": "4.10.2"
+    },
+    "hash": "63ed770adac9"
+  },
+  {
+    "slug": "sven",
+    "nombre": "Saco Sven",
+    "tipo": "buzo",
+    "publico": "unisex",
+    "tela": "punto",
+    "descripcion": "Saco o buzo cuello redondo, sencillo.",
+    "sinonimos": [
+      "saco",
+      "sudadera",
+      "suéter",
+      "buzo cuello redondo"
+    ],
+    "nombreOriginal": "Sven sweatshirt",
+    "dificultad": 3,
+    "tags": [
+      "tops"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "flat-sleeve",
+      "ribbing"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "hips",
+      "waist",
+      "shoulderToWrist",
+      "wrist"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 47,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/sven/",
+    "attribution": "Basado en \"Sven sweatshirt\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/sven",
+      "version": "4.10.2"
+    },
+    "hash": "6cd5c5829afe"
+  },
+  {
+    "slug": "yuri",
+    "nombre": "Saco Yuri",
+    "tipo": "buzo",
+    "publico": "unisex",
+    "tela": "punto",
+    "descripcion": "Saco de cuello alto cruzado, sin cremallera.",
+    "sinonimos": [
+      "saco",
+      "suéter",
+      "sudadera"
+    ],
+    "nombreOriginal": "Yuri sweater",
+    "dificultad": 3,
+    "tags": [
+      "tops"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "flat-sleeve",
+      "hem",
+      "button"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "hips",
+      "shoulderToWrist",
+      "wrist",
+      "head"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 44,
+    "license": "MIT",
+    "author": "Biou",
+    "source_url": "https://freesewing.eu/designs/yuri/",
+    "attribution": "Basado en \"Yuri sweater\" de Biou, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/yuri",
+      "version": "4.10.2"
+    },
+    "hash": "c631b056dc10"
+  },
+  {
+    "slug": "carlita",
+    "nombre": "Abrigo largo Carlita",
+    "tipo": "chaqueta-abrigo",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Abrigo largo cruzado con capa, versión dama.",
+    "sinonimos": [
+      "gabán",
+      "sobretodo"
+    ],
+    "nombreOriginal": "Carlita coat",
+    "dificultad": 5,
+    "tags": [
+      "tops",
+      "coats"
+    ],
+    "tecnicas": [
+      "hem",
+      "pocket",
+      "curved-seam",
+      "precision",
+      "set-sleeve",
+      "welt-pocket",
+      "lining",
+      "princess-seam",
+      "interfacing",
+      "button"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "waist",
+      "waistToFloor",
+      "waistToSeat",
+      "seat",
+      "highBust",
+      "bustSpan",
+      "shoulderToElbow",
+      "shoulderToWrist",
+      "wrist"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 52,
+    "license": "MIT",
+    "author": "Anneke Caramin, Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/carlita/",
+    "attribution": "Basado en \"Carlita coat\" de Anneke Caramin, Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/carlita",
+      "version": "4.10.2"
+    },
+    "hash": "743c0113553c"
+  },
+  {
+    "slug": "carlton",
+    "nombre": "Abrigo largo Carlton",
+    "tipo": "chaqueta-abrigo",
+    "publico": "hombre",
+    "tela": "plana",
+    "descripcion": "Abrigo largo cruzado con capa, versión caballero.",
+    "sinonimos": [
+      "gabán",
+      "sobretodo"
+    ],
+    "nombreOriginal": "Carlton coat",
+    "dificultad": 5,
+    "tags": [
+      "tops",
+      "coats"
+    ],
+    "tecnicas": [
+      "hem",
+      "pocket",
+      "curved-seam",
+      "precision",
+      "set-sleeve",
+      "welt-pocket",
+      "lining",
+      "interfacing",
+      "button"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "waist",
+      "waistToFloor",
+      "waistToSeat",
+      "seat",
+      "shoulderToElbow",
+      "shoulderToWrist",
+      "wrist"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 51,
+    "license": "MIT",
+    "author": "Anneke Caramin, Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/carlton/",
+    "attribution": "Basado en \"Carlton coat\" de Anneke Caramin, Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/carlton",
+      "version": "4.10.2"
+    },
+    "hash": "719a846e3d4b"
+  },
+  {
+    "slug": "jett",
+    "nombre": "Chaqueta bomber Jett",
+    "tipo": "chaqueta-abrigo",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Chaqueta bomber o universitaria con resortes en puños y ruedo.",
+    "sinonimos": [
+      "bomber",
+      "chaqueta universitaria",
+      "chompa"
+    ],
+    "nombreOriginal": "Jett Jacket",
+    "dificultad": 4,
+    "tags": [
+      "coats",
+      "tops"
+    ],
+    "tecnicas": [
+      "button",
+      "ribbing",
+      "welt-pocket",
+      "lining",
+      "set-sleeve",
+      "snap"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "highBust",
+      "hips",
+      "hpsToWaistFront",
+      "bustSpan",
+      "waist",
+      "shoulderToWrist",
+      "wrist"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 74,
+    "license": "MIT",
+    "author": "Candle",
+    "source_url": "https://freesewing.eu/designs/jett/",
+    "attribution": "Basado en \"Jett Jacket\" de Candle, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/jett",
+      "version": "4.10.2"
+    },
+    "hash": "73f45bf88680"
+  },
+  {
+    "slug": "devon",
+    "nombre": "Chaqueta de jean Devon",
+    "tipo": "chaqueta-abrigo",
+    "publico": "hombre",
+    "tela": "plana",
+    "descripcion": "Chaqueta de jean clásica con canesú y bolsillos de parche.",
+    "sinonimos": [
+      "chaqueta de jean",
+      "chaqueta denim",
+      "chompa"
+    ],
+    "nombreOriginal": "Devon denim jacket",
+    "dificultad": 4,
+    "tags": [
+      "tops",
+      "coats"
+    ],
+    "tecnicas": [
+      "pocket",
+      "precision",
+      "set-sleeve",
+      "buttonhole"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "highBust",
+      "hips",
+      "seat",
+      "seatBack",
+      "waist",
+      "waistBack",
+      "shoulderToElbow",
+      "shoulderToWrist",
+      "wrist"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 62,
+    "license": "MIT",
+    "author": "Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/devon/",
+    "attribution": "Basado en \"Devon denim jacket\" de Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/devon",
+      "version": "4.10.2"
+    },
+    "hash": "2f6f4b97cd76"
+  },
+  {
+    "slug": "jaeger",
+    "nombre": "Saco sport Jaeger",
+    "tipo": "chaqueta-abrigo",
+    "publico": "hombre",
+    "tela": "plana",
+    "descripcion": "Saco de vestir tipo blazer, con forro.",
+    "sinonimos": [
+      "blazer",
+      "saco de vestir",
+      "americana"
+    ],
+    "nombreOriginal": "Jaeger jacket",
+    "dificultad": 5,
+    "tags": [
+      "tops",
+      "coats"
+    ],
+    "tecnicas": [
+      "hem",
+      "pocket",
+      "curved-seam",
+      "precision",
+      "set-sleeve",
+      "welt-pocket",
+      "lining",
+      "interfacing",
+      "button"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "hips",
+      "waist",
+      "shoulderToElbow",
+      "shoulderToWrist",
+      "wrist"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 69,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/jaeger/",
+    "attribution": "Basado en \"Jaeger jacket\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/jaeger",
+      "version": "4.10.2"
+    },
+    "hash": "cebdd8e3dcdd"
+  },
+  {
+    "slug": "wahid",
+    "nombre": "Chaleco Wahid",
+    "tipo": "chaleco",
+    "publico": "hombre",
+    "tela": "plana",
+    "descripcion": "Chaleco clásico de vestir, entallado.",
+    "sinonimos": [
+      "chaleco de vestir"
+    ],
+    "nombreOriginal": "Wahid waistcoat",
+    "dificultad": 4,
+    "tags": [
+      "tops"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "hem",
+      "interfacing",
+      "lining",
+      "welt-pocket",
+      "button"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "hips",
+      "waist"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 39,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/wahid/",
+    "attribution": "Basado en \"Wahid waistcoat\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/wahid",
+      "version": "4.10.2"
+    },
+    "hash": "8db901136753"
+  },
+  {
+    "slug": "charlie",
+    "nombre": "Pantalón chino Charlie",
+    "tipo": "pantalon",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Pantalón chino con bolsillos sesgados y bolsillos de ribete atrás.",
+    "sinonimos": [
+      "chino",
+      "pantalón casual",
+      "dril"
+    ],
+    "nombreOriginal": "Charlie chinos",
+    "dificultad": 3,
+    "tags": [
+      "bottoms",
+      "trousers"
+    ],
+    "tecnicas": [
+      "welt-pocket",
+      "curved-seam",
+      "interfacing",
+      "fly",
+      "zipper",
+      "button",
+      "dart",
+      "hem",
+      "seam-pocket"
+    ],
+    "medidas": [
+      "crossSeam",
+      "crossSeamFront",
+      "knee",
+      "seat",
+      "seatBack",
+      "waist",
+      "waistBack",
+      "waistToFloor",
+      "waistToKnee",
+      "waistToHips",
+      "waistToSeat",
+      "waistToUpperLeg"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 42,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/charlie/",
+    "attribution": "Basado en \"Charlie chinos\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/charlie",
+      "version": "4.10.2"
+    },
+    "hash": "39a94695cf0b"
+  },
+  {
+    "slug": "waralee",
+    "nombre": "Pantalón cruzado Waralee",
+    "tipo": "pantalon",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Pantalón de envolver (tipo tailandés) que se amarra.",
+    "sinonimos": [
+      "pantalón tailandés",
+      "pantalón de yoga"
+    ],
+    "nombreOriginal": "Waralee wrap pants",
+    "dificultad": 2,
+    "tags": [
+      "bottoms",
+      "trousers"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "hem",
+      "welt-pocket"
+    ],
+    "medidas": [
+      "seat",
+      "inseam",
+      "crotchDepth",
+      "waistToHips"
+    ],
+    "medidasOpcionales": [
+      "waist",
+      "waistBack"
+    ],
+    "opciones": 30,
+    "license": "MIT",
+    "author": "Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/waralee/",
+    "attribution": "Basado en \"Waralee wrap pants\" de Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/waralee",
+      "version": "4.10.2"
+    },
+    "hash": "17286e799293"
+  },
+  {
+    "slug": "cornelius",
+    "nombre": "Pantalón de ciclismo Cornelius",
+    "tipo": "pantalon",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Pantalón a la rodilla para ciclismo.",
+    "sinonimos": [
+      "bombacho",
+      "pescador"
+    ],
+    "nombreOriginal": "Cornelius cycling breeches",
+    "dificultad": 3,
+    "tags": [
+      "bottoms",
+      "trousers"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "fly",
+      "zipper",
+      "button",
+      "pocket"
+    ],
+    "medidas": [
+      "waist",
+      "hips",
+      "inseam",
+      "seat",
+      "waistToKnee",
+      "waistToHips",
+      "waistToFloor",
+      "knee"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 23,
+    "license": "MIT",
+    "author": "Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/cornelius/",
+    "attribution": "Basado en \"Cornelius cycling breeches\" de Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/cornelius",
+      "version": "4.10.2"
+    },
+    "hash": "4de34be9e65b"
+  },
+  {
+    "slug": "crux",
+    "nombre": "Pantalón de escalada Crux",
+    "tipo": "pantalon",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Pantalón para escalada o caminata, con movilidad en la rodilla.",
+    "sinonimos": [
+      "pantalón de montaña",
+      "outdoor"
+    ],
+    "nombreOriginal": "Crux Climbing pants",
+    "dificultad": 3,
+    "tags": [
+      "bottoms",
+      "trousers"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "fly",
+      "zipper",
+      "button",
+      "pocket",
+      "dart"
+    ],
+    "medidas": [
+      "waist",
+      "hips",
+      "inseam",
+      "seat",
+      "waistToKnee",
+      "waistToHips",
+      "waistToFloor",
+      "knee",
+      "waistBack",
+      "seatBack",
+      "waistToSeat",
+      "heel"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 49,
+    "license": "MIT",
+    "author": "Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/crux/",
+    "attribution": "Basado en \"Crux Climbing pants\" de Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/crux",
+      "version": "4.10.2"
+    },
+    "hash": "48dcebc4be5b"
+  },
+  {
+    "slug": "paco",
+    "nombre": "Pantalón de verano Paco",
+    "tipo": "pantalon",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Pantalón suelto de verano con pretina de resorte.",
+    "sinonimos": [
+      "pantalón fresco",
+      "pantalón de lino"
+    ],
+    "nombreOriginal": "Paco pants",
+    "dificultad": 3,
+    "tags": [
+      "bottoms",
+      "trousers"
+    ],
+    "tecnicas": [
+      "elastic",
+      "curved-seam",
+      "pocket",
+      "welt-pocket",
+      "hem"
+    ],
+    "medidas": [
+      "crossSeam",
+      "crossSeamFront",
+      "knee",
+      "seat",
+      "seatBack",
+      "waist",
+      "waistBack",
+      "waistToFloor",
+      "waistToKnee",
+      "waistToHips",
+      "waistToSeat",
+      "waistToUpperLeg",
+      "heel"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 36,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/paco/",
+    "attribution": "Basado en \"Paco pants\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/paco",
+      "version": "4.10.2"
+    },
+    "hash": "40eaa01cba0a"
+  },
+  {
+    "slug": "percy",
+    "nombre": "Short bombacho Percy",
+    "tipo": "short",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Short amplio con aletilla frontal.",
+    "sinonimos": [
+      "bombacho",
+      "pantaloneta"
+    ],
+    "nombreOriginal": "Percy Puffy Pants",
+    "dificultad": 3,
+    "tags": [
+      "bottoms",
+      "trousers"
+    ],
+    "tecnicas": [
+      "button",
+      "hem",
+      "interfacing",
+      "pocket",
+      "curved-seam"
+    ],
+    "medidas": [
+      "crossSeam",
+      "crossSeamFront",
+      "knee",
+      "seat",
+      "seatBack",
+      "waist",
+      "waistBack",
+      "waistToFloor",
+      "waistToKnee",
+      "waistToHips",
+      "waistToSeat",
+      "waistToUpperLeg",
+      "inseam"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 38,
+    "license": "MIT",
+    "author": "Gawain (Candle)",
+    "source_url": "https://freesewing.eu/designs/percy/",
+    "attribution": "Basado en \"Percy Puffy Pants\" de Gawain (Candle), FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/percy",
+      "version": "4.10.2"
+    },
+    "hash": "b213994018b2"
+  },
+  {
+    "slug": "ashley",
+    "nombre": "Short de línea A Ashley",
+    "tipo": "short",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Short amplio de línea A, con pretina.",
+    "sinonimos": [
+      "pantaloneta",
+      "bermuda"
+    ],
+    "nombreOriginal": "Ashley A-Line Shorts",
+    "dificultad": 3,
+    "tags": [
+      "bottoms",
+      "trousers"
+    ],
+    "tecnicas": [
+      "button",
+      "buttonhole",
+      "curved-seam",
+      "flat-felled-seam",
+      "fly",
+      "hem",
+      "interfacing",
+      "pocket",
+      "zipper"
+    ],
+    "medidas": [
+      "crossSeam",
+      "crossSeamFront",
+      "knee",
+      "seat",
+      "seatBack",
+      "waist",
+      "waistBack",
+      "waistToFloor",
+      "waistToKnee",
+      "waistToHips",
+      "waistToSeat",
+      "waistToUpperLeg",
+      "inseam",
+      "hips",
+      "crotchDepth"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 50,
+    "license": "MIT",
+    "author": "Gawain CCBR",
+    "source_url": "https://freesewing.eu/designs/ashley/",
+    "attribution": "Basado en \"Ashley A-Line Shorts\" de Gawain CCBR, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/ashley",
+      "version": "4.10.2"
+    },
+    "hash": "9ef53e0572cf"
+  },
+  {
+    "slug": "shale",
+    "nombre": "Short Shale",
+    "tipo": "short",
+    "publico": "unisex",
+    "tela": "punto",
+    "descripcion": "Short básico para pijama, deporte o interior.",
+    "sinonimos": [
+      "pantaloneta",
+      "short de pijama"
+    ],
+    "nombreOriginal": "Shale Shorts",
+    "dificultad": 2,
+    "tags": [
+      "bottoms",
+      "trousers",
+      "pajamas",
+      "underwear"
+    ],
+    "tecnicas": [
+      "elastic",
+      "pocket",
+      "hem"
+    ],
+    "medidas": [
+      "seat",
+      "seatBack",
+      "knee",
+      "hips",
+      "waist",
+      "waistToKnee",
+      "waistToSeat",
+      "waistToHips",
+      "crotchDepth",
+      "waistToUpperLeg",
+      "upperLeg",
+      "crossSeam",
+      "crossSeamFront"
+    ],
+    "medidasOpcionales": [
+      "waistToFloor",
+      "inseam"
+    ],
+    "opciones": 18,
+    "license": "MIT",
+    "author": "Jonathan Haas",
+    "source_url": "https://freesewing.eu/designs/shale/",
+    "attribution": "Basado en \"Shale Shorts\" de Jonathan Haas, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/shale",
+      "version": "4.10.2"
+    },
+    "hash": "73c9674e88be"
+  },
+  {
+    "slug": "lumina",
+    "nombre": "Leggings deportivos Lumina",
+    "tipo": "leggings",
+    "publico": "unisex",
+    "tela": "punto",
+    "descripcion": "Leggings deportivos con piezas que siguen la pierna.",
+    "sinonimos": [
+      "licra",
+      "lycra",
+      "malla",
+      "deportivo"
+    ],
+    "nombreOriginal": "Lumina leggings",
+    "dificultad": 3,
+    "tags": [
+      "bottoms",
+      "trousers"
+    ],
+    "tecnicas": [
+      "stretch",
+      "curved-seam",
+      "elastic"
+    ],
+    "medidas": [
+      "waist",
+      "waistBack",
+      "hips",
+      "seat",
+      "seatBack",
+      "inseam",
+      "waistToSeat",
+      "waistToUpperLeg",
+      "waistToKnee",
+      "waistToHips",
+      "waistToFloor",
+      "knee",
+      "ankle",
+      "crossSeam",
+      "crossSeamFront",
+      "heel",
+      "upperLeg"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 17,
+    "license": "MIT",
+    "author": "Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/lumina/",
+    "attribution": "Basado en \"Lumina leggings\" de Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/lumina",
+      "version": "4.10.2"
+    },
+    "hash": "4cb8c8414b91"
+  },
+  {
+    "slug": "lily",
+    "nombre": "Leggings Lily",
+    "tipo": "leggings",
+    "publico": "mujer",
+    "tela": "punto",
+    "descripcion": "Leggings básicos.",
+    "sinonimos": [
+      "licra",
+      "lycra",
+      "malla",
+      "calzas"
+    ],
+    "nombreOriginal": "Lily leggings",
+    "dificultad": 2,
+    "tags": [
+      "bottoms"
+    ],
+    "tecnicas": [
+      "elastic",
+      "curved-seam",
+      "hem"
+    ],
+    "medidas": [
+      "crossSeam",
+      "crossSeamFront",
+      "knee",
+      "seat",
+      "seatBack",
+      "waist",
+      "waistBack",
+      "waistToFloor",
+      "waistToKnee",
+      "waistToHips",
+      "waistToSeat",
+      "waistToUpperLeg",
+      "ankle",
+      "heel"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 25,
+    "license": "MIT",
+    "author": "Anna Puk",
+    "source_url": "https://freesewing.eu/designs/lily/",
+    "attribution": "Basado en \"Lily leggings\" de Anna Puk, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/lily",
+      "version": "4.10.2"
+    },
+    "hash": "66c037cc1e04"
+  },
+  {
+    "slug": "lumira",
+    "nombre": "Leggings Lumira",
+    "tipo": "leggings",
+    "publico": "unisex",
+    "tela": "punto",
+    "descripcion": "Leggings con opciones de pretina y bolsillos.",
+    "sinonimos": [
+      "licra",
+      "lycra",
+      "malla",
+      "deportivo"
+    ],
+    "nombreOriginal": "Lumira leggings",
+    "dificultad": 3,
+    "tags": [
+      "bottoms",
+      "trousers"
+    ],
+    "tecnicas": [
+      "stretch",
+      "curved-seam",
+      "elastic"
+    ],
+    "medidas": [
+      "waist",
+      "waistBack",
+      "hips",
+      "seat",
+      "seatBack",
+      "upperLeg",
+      "knee",
+      "ankle",
+      "heel",
+      "inseam",
+      "crossSeam",
+      "crossSeamFront",
+      "waistToFloor",
+      "waistToKnee",
+      "waistToUpperLeg",
+      "waistToSeat",
+      "waistToHips"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 21,
+    "license": "MIT",
+    "author": "Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/lumira/",
+    "attribution": "Basado en \"Lumira leggings\" de Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/lumira",
+      "version": "4.10.2"
+    },
+    "hash": "a7d1c9169736"
+  },
+  {
+    "slug": "sandy",
+    "nombre": "Falda circular Sandy",
+    "tipo": "falda",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Falda circular o semicircular.",
+    "sinonimos": [
+      "falda de vuelo",
+      "falda campana"
+    ],
+    "nombreOriginal": "Sandy circle skirt",
+    "dificultad": 3,
+    "tags": [
+      "bottoms",
+      "skirts"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "button",
+      "hem"
+    ],
+    "medidas": [
+      "waist",
+      "waistToFloor",
+      "waistToHips",
+      "hips"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 11,
+    "license": "MIT",
+    "author": "Erica Alcusa Sáez",
+    "source_url": "https://freesewing.eu/designs/sandy/",
+    "attribution": "Basado en \"Sandy circle skirt\" de Erica Alcusa Sáez, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/sandy",
+      "version": "4.10.2"
+    },
+    "hash": "aa89376d28b1"
+  },
+  {
+    "slug": "sunny",
+    "nombre": "Falda de aberturas laterales Sunny",
+    "tipo": "falda",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Falda con aberturas a los lados, de estilo del siglo XVIII.",
+    "sinonimos": [
+      "falda histórica"
+    ],
+    "nombreOriginal": "Sunny Split-side Skirt",
+    "dificultad": 1,
+    "tags": [
+      "skirts",
+      "bottoms"
+    ],
+    "tecnicas": [
+      "hem",
+      "pleat"
+    ],
+    "medidas": [
+      "waist",
+      "waistToSeat",
+      "seat"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 12,
+    "license": "MIT",
+    "author": "halbmoki",
+    "source_url": "https://freesewing.eu/designs/sunny/",
+    "attribution": "Basado en \"Sunny Split-side Skirt\" de halbmoki, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/sunny",
+      "version": "4.10.2"
+    },
+    "hash": "39aaab99c165"
+  },
+  {
+    "slug": "penelope",
+    "nombre": "Falda lápiz Penelope",
+    "tipo": "falda",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Falda lápiz ajustada con pinzas y cremallera.",
+    "sinonimos": [
+      "falda tubo",
+      "falda recta"
+    ],
+    "nombreOriginal": "Penelope pencil skirt",
+    "dificultad": 3,
+    "tags": [
+      "bottoms",
+      "skirts"
+    ],
+    "tecnicas": [
+      "hem",
+      "curved-seam",
+      "precision",
+      "zipper"
+    ],
+    "medidas": [
+      "waist",
+      "seat",
+      "waistToHips",
+      "waistToSeat",
+      "waistToKnee"
+    ],
+    "medidasOpcionales": [
+      "waistBack",
+      "seatBack"
+    ],
+    "opciones": 34,
+    "license": "MIT",
+    "author": "Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/penelope/",
+    "attribution": "Basado en \"Penelope pencil skirt\" de Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/penelope",
+      "version": "4.10.2"
+    },
+    "hash": "aa61c248a0b3"
+  },
+  {
+    "slug": "sophie",
+    "nombre": "Vestido lencero Sophie",
+    "tipo": "vestido",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Vestido de tirantes con busto fruncido.",
+    "sinonimos": [
+      "vestido de tiras",
+      "slip dress",
+      "vestido lencero"
+    ],
+    "nombreOriginal": "Sophie Slip Dress",
+    "dificultad": 2,
+    "tags": [],
+    "tecnicas": [],
+    "medidas": [
+      "bustSpan",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "bustPointToUnderbust",
+      "bustFront",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "underbust",
+      "waist",
+      "hips",
+      "seat",
+      "waistToUnderbust",
+      "waistToHips",
+      "waistToSeat",
+      "waistToKnee"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 14,
+    "license": "MIT",
+    "author": "JenBarb_",
+    "source_url": "https://freesewing.eu/designs/sophie/",
+    "attribution": "Basado en \"Sophie Slip Dress\" de JenBarb_, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/sophie",
+      "version": "4.10.2"
+    },
+    "hash": "4d23c4a1907f"
+  },
+  {
+    "slug": "sasha",
+    "nombre": "Vestido skater Sasha",
+    "tipo": "vestido",
+    "publico": "mujer",
+    "tela": "punto",
+    "descripcion": "Vestido de falda con vuelo, cortes princesa y bolsillos.",
+    "sinonimos": [
+      "vestido de vuelo",
+      "vestido casual"
+    ],
+    "nombreOriginal": "Sasha skater dress",
+    "dificultad": 3,
+    "tags": [
+      "dresses"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "princess-seam",
+      "hem",
+      "bias-tape"
+    ],
+    "medidas": [
+      "highBust",
+      "chest",
+      "underbust",
+      "waist",
+      "waistBack",
+      "bustSpan",
+      "neck",
+      "hpsToBust",
+      "hpsToWaistFront",
+      "hpsToWaistBack",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "hips",
+      "seat",
+      "crossSeam",
+      "crossSeamFront",
+      "waistToHips",
+      "waistToSeat",
+      "waistToKnee",
+      "shoulderToWrist",
+      "wrist",
+      "biceps",
+      "waistToArmpit"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 75,
+    "license": "MIT",
+    "author": "Anna Puk",
+    "source_url": "https://freesewing.eu/designs/sasha/",
+    "attribution": "Basado en \"Sasha skater dress\" de Anna Puk, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/sasha",
+      "version": "4.10.2"
+    },
+    "hash": "794f59c159c5"
+  },
+  {
+    "slug": "opal",
+    "nombre": "Overol Opal",
+    "tipo": "enterizo",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Overol con peto y tirantes.",
+    "sinonimos": [
+      "overol",
+      "jardinera",
+      "peto"
+    ],
+    "nombreOriginal": "Opal overalls",
+    "dificultad": 3,
+    "tags": [
+      "overalls",
+      "onePiece"
+    ],
+    "tecnicas": [
+      "flat-felled-seam",
+      "hem",
+      "curved-seam",
+      "button",
+      "pocket"
+    ],
+    "medidas": [
+      "waist",
+      "waistBack",
+      "seat",
+      "seatBack",
+      "waistToSeat",
+      "upperLeg",
+      "hpsToWaistFront",
+      "hpsToWaistBack",
+      "waistToUpperLeg",
+      "waistToArmpit",
+      "waistToFloor",
+      "inseam",
+      "ankle"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 80,
+    "license": "MIT",
+    "author": "Thrunic",
+    "source_url": "https://freesewing.eu/designs/opal/",
+    "attribution": "Basado en \"Opal overalls\" de Thrunic, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/opal",
+      "version": "4.10.2"
+    },
+    "hash": "6cb57e462650"
+  },
+  {
+    "slug": "noble",
+    "nombre": "Bloque base con cortes princesa Noble",
+    "tipo": "bloque-base",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Molde base de corpiño con cortes princesa.",
+    "sinonimos": [
+      "patrón base",
+      "molde base",
+      "corte princesa"
+    ],
+    "nombreOriginal": "Noble body block",
+    "dificultad": 3,
+    "tags": [
+      "blocks",
+      "tops"
+    ],
+    "tecnicas": [
+      "block",
+      "curved-seam",
+      "precision",
+      "princess-seam"
+    ],
+    "medidas": [
+      "highBust",
+      "chest",
+      "underbust",
+      "waist",
+      "waistBack",
+      "bustSpan",
+      "neck",
+      "hpsToBust",
+      "hpsToWaistFront",
+      "hpsToWaistBack",
+      "shoulderToShoulder",
+      "shoulderSlope"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 39,
+    "license": "MIT",
+    "author": "Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/noble/",
+    "attribution": "Basado en \"Noble body block\" de Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/noble",
+      "version": "4.10.2"
+    },
+    "hash": "e960b1498ab4"
+  },
+  {
+    "slug": "bella",
+    "nombre": "Bloque base de corpiño Bella",
+    "tipo": "bloque-base",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Molde base de corpiño de dama con pinzas, para desarrollar otros diseños.",
+    "sinonimos": [
+      "patrón base",
+      "molde base",
+      "corpiño"
+    ],
+    "nombreOriginal": "Bella body block",
+    "dificultad": 3,
+    "tags": [
+      "blocks",
+      "tops"
+    ],
+    "tecnicas": [
+      "dart",
+      "block"
+    ],
+    "medidas": [
+      "highBust",
+      "chest",
+      "underbust",
+      "waist",
+      "waistBack",
+      "bustSpan",
+      "neck",
+      "hpsToBust",
+      "hpsToWaistFront",
+      "hpsToWaistBack",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "biceps",
+      "shoulderToWrist",
+      "waistToArmpit",
+      "wrist"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 57,
+    "license": "MIT",
+    "author": "Bella Incognito, Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/bella/",
+    "attribution": "Basado en \"Bella body block\" de Bella Incognito, Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/bella",
+      "version": "4.10.2"
+    },
+    "hash": "ff0e7d2f8391"
+  },
+  {
+    "slug": "bent",
+    "nombre": "Bloque base de cuerpo Bent",
+    "tipo": "bloque-base",
+    "publico": "hombre",
+    "tela": "plana",
+    "descripcion": "Molde base de cuerpo de caballero con manga en dos piezas.",
+    "sinonimos": [
+      "patrón base",
+      "molde base"
+    ],
+    "nombreOriginal": "Bent body block",
+    "dificultad": 3,
+    "tags": [
+      "blocks",
+      "tops"
+    ],
+    "tecnicas": [
+      "hem",
+      "curved-seam",
+      "set-sleeve"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "shoulderToElbow",
+      "shoulderToWrist",
+      "wrist"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 24,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/bent/",
+    "attribution": "Basado en \"Bent body block\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/bent",
+      "version": "4.10.2"
+    },
+    "hash": "80afaf39be38"
+  },
+  {
+    "slug": "breanna",
+    "nombre": "Bloque base de cuerpo Breanna",
+    "tipo": "bloque-base",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Molde base de cuerpo de dama.",
+    "sinonimos": [
+      "patrón base",
+      "molde base"
+    ],
+    "nombreOriginal": "Breanna body block",
+    "dificultad": 3,
+    "tags": [
+      "blocks",
+      "tops"
+    ],
+    "tecnicas": [
+      "block",
+      "dart"
+    ],
+    "medidas": [
+      "biceps",
+      "bustFront",
+      "bustSpan",
+      "highBust",
+      "highBustFront",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "hpsToWaistFront",
+      "waist",
+      "waistToHips",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "shoulderToWrist",
+      "wrist"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 50,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/breanna/",
+    "attribution": "Basado en \"Breanna body block\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/breanna",
+      "version": "4.10.2"
+    },
+    "hash": "a48505e789b2"
+  },
+  {
+    "slug": "brian",
+    "nombre": "Bloque base de cuerpo Brian",
+    "tipo": "bloque-base",
+    "publico": "hombre",
+    "tela": "plana",
+    "descripcion": "Molde base de cuerpo de caballero.",
+    "sinonimos": [
+      "patrón base",
+      "molde base"
+    ],
+    "nombreOriginal": "Brian body block",
+    "dificultad": 3,
+    "tags": [
+      "blocks",
+      "tops"
+    ],
+    "tecnicas": [
+      "block",
+      "flat-sleeve"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "shoulderToWrist",
+      "wrist"
+    ],
+    "medidasOpcionales": [
+      "highBust"
+    ],
+    "opciones": 42,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/brian/",
+    "attribution": "Basado en \"Brian body block\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/brian",
+      "version": "4.10.2"
+    },
+    "hash": "f070f380f003"
+  },
+  {
+    "slug": "sarah",
+    "nombre": "Bloque base de falda Sarah",
+    "tipo": "bloque-base",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Molde base de falda (sistema Aldrich).",
+    "sinonimos": [
+      "patrón base",
+      "molde base"
+    ],
+    "nombreOriginal": "Sarah skirt block",
+    "dificultad": 2,
+    "tags": [
+      "skirts",
+      "bottoms",
+      "blocks"
+    ],
+    "tecnicas": [
+      "hem",
+      "curved-seam",
+      "block",
+      "dart"
+    ],
+    "medidas": [
+      "waist",
+      "seat",
+      "waistToSeat",
+      "waistToFloor",
+      "hips",
+      "waistToHips"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 17,
+    "license": "MIT",
+    "author": "Timur Duehr",
+    "source_url": "https://freesewing.eu/designs/sarah/",
+    "attribution": "Basado en \"Sarah skirt block\" de Timur Duehr, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/sarah",
+      "version": "4.10.2"
+    },
+    "hash": "f111a0043b82"
+  },
+  {
+    "slug": "titan",
+    "nombre": "Bloque base de pantalón Titan",
+    "tipo": "bloque-base",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Molde base de pantalón.",
+    "sinonimos": [
+      "patrón base",
+      "molde base"
+    ],
+    "nombreOriginal": "Titan trouser block",
+    "dificultad": 3,
+    "tags": [
+      "blocks",
+      "bottoms"
+    ],
+    "tecnicas": [],
+    "medidas": [
+      "crossSeam",
+      "crossSeamFront",
+      "knee",
+      "seat",
+      "seatBack",
+      "waist",
+      "waistBack",
+      "waistToFloor",
+      "waistToKnee",
+      "waistToHips",
+      "waistToSeat",
+      "waistToUpperLeg"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 23,
+    "license": "MIT",
+    "author": "Debra Bean, Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/titan/",
+    "attribution": "Basado en \"Titan trouser block\" de Debra Bean, Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/titan",
+      "version": "4.10.2"
+    },
+    "hash": "8d0dc1a32e6f"
+  },
+  {
+    "slug": "bibi",
+    "nombre": "Bloque base de top de punto Bibi",
+    "tipo": "bloque-base",
+    "publico": "mujer",
+    "tela": "punto",
+    "descripcion": "Molde base de top para tejido de punto.",
+    "sinonimos": [
+      "patrón base",
+      "molde base"
+    ],
+    "nombreOriginal": "Bibi body block",
+    "dificultad": 2,
+    "tags": [
+      "blocks",
+      "tops"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "hem",
+      "flat-sleeve"
+    ],
+    "medidas": [
+      "biceps",
+      "chest",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "waistToArmpit",
+      "waistToHips",
+      "shoulderToWrist",
+      "wrist",
+      "hips",
+      "waist",
+      "seat",
+      "seatBack",
+      "waistToSeat",
+      "hpsToWaistFront"
+    ],
+    "medidasOpcionales": [
+      "highBust",
+      "bustSpan",
+      "waistToUnderbust",
+      "waistToKnee",
+      "waistToFloor"
+    ],
+    "opciones": 69,
+    "license": "MIT",
+    "author": "Jonathan Haas",
+    "source_url": "https://freesewing.eu/designs/bibi/",
+    "attribution": "Basado en \"Bibi body block\" de Jonathan Haas, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/bibi",
+      "version": "4.10.2"
+    },
+    "hash": "382c92c9aa20"
+  },
+  {
+    "slug": "bob",
+    "nombre": "Babero Bob",
+    "tipo": "bebe",
+    "publico": "bebe",
+    "tela": "plana",
+    "descripcion": "Babero para bebé.",
+    "sinonimos": [
+      "babero",
+      "baberito"
+    ],
+    "nombreOriginal": "Bob the bib",
+    "dificultad": 3,
+    "tags": [
+      "accessories",
+      "infants"
+    ],
+    "tecnicas": [
+      "bias-tape",
+      "curved-seam",
+      "snap"
+    ],
+    "medidas": [],
+    "medidasOpcionales": [
+      "head"
+    ],
+    "opciones": 4,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/bob/",
+    "attribution": "Basado en \"Bob the bib\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/bob",
+      "version": "4.10.2"
+    },
+    "hash": "8c05eaefe8e8"
+  },
+  {
+    "slug": "otis",
+    "nombre": "Mameluco de bebé Otis",
+    "tipo": "bebe",
+    "publico": "bebe",
+    "tela": "punto",
+    "descripcion": "Mameluco o pelele para bebé.",
+    "sinonimos": [
+      "mameluco",
+      "body de bebé",
+      "pelele"
+    ],
+    "nombreOriginal": "Otis romper",
+    "dificultad": 2,
+    "tags": [],
+    "tecnicas": [],
+    "medidas": [
+      "waist"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 5,
+    "license": "MIT",
+    "author": "Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/otis/",
+    "attribution": "Basado en \"Otis romper\" de Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/otis",
+      "version": "4.10.2"
+    },
+    "hash": "ca62670cf9b8"
+  },
+  {
+    "slug": "florent",
+    "nombre": "Boina plana Florent",
+    "tipo": "accesorio",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Gorra plana tipo boina.",
+    "sinonimos": [
+      "boina",
+      "gorra",
+      "sombrero"
+    ],
+    "nombreOriginal": "Florent flat cap",
+    "dificultad": 3,
+    "tags": [
+      "accessories",
+      "hats"
+    ],
+    "tecnicas": [
+      "curved-seam"
+    ],
+    "medidas": [
+      "head"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 3,
+    "license": "MIT",
+    "author": "Quentin Felix",
+    "source_url": "https://freesewing.eu/designs/florent/",
+    "attribution": "Basado en \"Florent flat cap\" de Quentin Felix, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/florent",
+      "version": "4.10.2"
+    },
+    "hash": "4575d054c837"
+  },
+  {
+    "slug": "hortensia",
+    "nombre": "Bolso Hortensia",
+    "tipo": "accesorio",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Bolso de mano con cremallera y forro.",
+    "sinonimos": [
+      "bolso",
+      "cartera"
+    ],
+    "nombreOriginal": "Hortensia handbag",
+    "dificultad": 3,
+    "tags": [
+      "accessories",
+      "bags"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "precision",
+      "lining",
+      "zipper"
+    ],
+    "medidas": [],
+    "medidasOpcionales": [],
+    "opciones": 10,
+    "license": "MIT",
+    "author": "Stoffsuchti, Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/hortensia/",
+    "attribution": "Basado en \"Hortensia handbag\" de Stoffsuchti, Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/hortensia",
+      "version": "4.10.2"
+    },
+    "hash": "208916684918"
+  },
+  {
+    "slug": "trayvon",
+    "nombre": "Corbata Trayvon",
+    "tipo": "accesorio",
+    "publico": "hombre",
+    "tela": "plana",
+    "descripcion": "Corbata clásica.",
+    "sinonimos": [
+      "corbata"
+    ],
+    "nombreOriginal": "Trayvon tie",
+    "dificultad": 2,
+    "tags": [
+      "accessories"
+    ],
+    "tecnicas": [
+      "precision",
+      "lining"
+    ],
+    "medidas": [
+      "hpsToWaistBack",
+      "waistToHips",
+      "neck"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 3,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/trayvon/",
+    "attribution": "Basado en \"Trayvon tie\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/trayvon",
+      "version": "4.10.2"
+    },
+    "hash": "0e5a1e908eeb"
+  },
+  {
+    "slug": "benjamin",
+    "nombre": "Corbatín Benjamin",
+    "tipo": "accesorio",
+    "publico": "hombre",
+    "tela": "plana",
+    "descripcion": "Corbatín o moño para traje.",
+    "sinonimos": [
+      "moño",
+      "pajarita"
+    ],
+    "nombreOriginal": "Benjamin bow tie",
+    "dificultad": 3,
+    "tags": [
+      "accessories"
+    ],
+    "tecnicas": [
+      "precision",
+      "interfacing"
+    ],
+    "medidas": [
+      "neck"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 11,
+    "license": "MIT",
+    "author": "Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/benjamin/",
+    "attribution": "Basado en \"Benjamin bow tie\" de Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/benjamin",
+      "version": "4.10.2"
+    },
+    "hash": "65d2fc02f89a"
+  },
+  {
+    "slug": "albert",
+    "nombre": "Delantal Albert",
+    "tipo": "accesorio",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Delantal de cocina o de taller con peto.",
+    "sinonimos": [
+      "delantal",
+      "mandil"
+    ],
+    "nombreOriginal": "Albert apron",
+    "dificultad": 2,
+    "tags": [
+      "accessories"
+    ],
+    "tecnicas": [
+      "hem",
+      "knit-binding",
+      "curved-seam",
+      "pocket"
+    ],
+    "medidas": [
+      "chest",
+      "hpsToWaistBack",
+      "waist",
+      "waistToKnee",
+      "hips"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 6,
+    "license": "MIT",
+    "author": "Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/albert/",
+    "attribution": "Basado en \"Albert apron\" de Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/albert",
+      "version": "4.10.2"
+    },
+    "hash": "9236f8700f66"
+  },
+  {
+    "slug": "holmes",
+    "nombre": "Gorro de cazador Holmes",
+    "tipo": "accesorio",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Gorro con visera y orejeras.",
+    "sinonimos": [
+      "gorro",
+      "sombrero"
+    ],
+    "nombreOriginal": "Holmes deerstalker hat",
+    "dificultad": 3,
+    "tags": [
+      "accessories",
+      "hats"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "lining"
+    ],
+    "medidas": [
+      "head"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 9,
+    "license": "MIT",
+    "author": "Erica Alcusa Sáez",
+    "source_url": "https://freesewing.eu/designs/holmes/",
+    "attribution": "Basado en \"Holmes deerstalker hat\" de Erica Alcusa Sáez, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/holmes",
+      "version": "4.10.2"
+    },
+    "hash": "3c0252831f21"
+  },
+  {
+    "slug": "florence",
+    "nombre": "Tapabocas Florence",
+    "tipo": "accesorio",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Tapabocas de tela con costura central.",
+    "sinonimos": [
+      "tapabocas",
+      "mascarilla"
+    ],
+    "nombreOriginal": "Florence face mask",
+    "dificultad": 1,
+    "tags": [
+      "accessories"
+    ],
+    "tecnicas": [
+      "curved-seam"
+    ],
+    "medidas": [
+      "head"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 3,
+    "license": "MIT",
+    "author": "Joost De Cock",
+    "source_url": "https://freesewing.eu/designs/florence/",
+    "attribution": "Basado en \"Florence face mask\" de Joost De Cock, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/florence",
+      "version": "4.10.2"
+    },
+    "hash": "c85ac49f6d83"
+  },
+  {
+    "slug": "lucy",
+    "nombre": "Bolsillo histórico Lucy",
+    "tipo": "historico-disfraz",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Bolsillo para amarrar a la cintura, de estilo histórico.",
+    "sinonimos": [
+      "bolsillo",
+      "histórico"
+    ],
+    "nombreOriginal": "Lucy tie-on pocket",
+    "dificultad": 2,
+    "tags": [
+      "accessories",
+      "historical",
+      "bags"
+    ],
+    "tecnicas": [
+      "curved-seam"
+    ],
+    "medidas": [],
+    "medidasOpcionales": [],
+    "opciones": 3,
+    "license": "MIT",
+    "author": "SeaZeeZee",
+    "source_url": "https://freesewing.eu/designs/lucy/",
+    "attribution": "Basado en \"Lucy tie-on pocket\" de SeaZeeZee, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/lucy",
+      "version": "4.10.2"
+    },
+    "hash": "00b16b792777"
+  },
+  {
+    "slug": "jane",
+    "nombre": "Camisón histórico Jane",
+    "tipo": "historico-disfraz",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Camisón interior de estilo de 1790.",
+    "sinonimos": [
+      "camisón",
+      "histórico"
+    ],
+    "nombreOriginal": "Jane 1790s shift",
+    "dificultad": 2,
+    "tags": [
+      "tops",
+      "historical",
+      "underwear"
+    ],
+    "tecnicas": [
+      "hem"
+    ],
+    "medidas": [
+      "chest",
+      "hips",
+      "hpsToWaistBack",
+      "waistToKnee",
+      "shoulderToShoulder",
+      "neck",
+      "hpsToBust",
+      "waistToFloor",
+      "biceps",
+      "shoulderToElbow"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 8,
+    "license": "MIT",
+    "author": "SeaZeeZee",
+    "source_url": "https://freesewing.eu/designs/jane/",
+    "attribution": "Basado en \"Jane 1790s shift\" de SeaZeeZee, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/jane",
+      "version": "4.10.2"
+    },
+    "hash": "1b5966cec71b"
+  },
+  {
+    "slug": "lunetius",
+    "nombre": "Capa romana Lunetius",
+    "tipo": "historico-disfraz",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Capa histórica romana (lacerna).",
+    "sinonimos": [
+      "capa",
+      "disfraz",
+      "histórico"
+    ],
+    "nombreOriginal": "Lunetius lacerna",
+    "dificultad": 1,
+    "tags": [
+      "tops",
+      "coats",
+      "historical"
+    ],
+    "tecnicas": [
+      "hem"
+    ],
+    "medidas": [
+      "waistToKnee",
+      "waistToUpperLeg",
+      "waistToFloor",
+      "hpsToWaistBack",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderToElbow",
+      "waistToHips"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 3,
+    "license": "MIT",
+    "author": "Rika Tamaike",
+    "source_url": "https://freesewing.eu/designs/lunetius/",
+    "attribution": "Basado en \"Lunetius lacerna\" de Rika Tamaike, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/lunetius",
+      "version": "4.10.2"
+    },
+    "hash": "cf162940adaa"
+  },
+  {
+    "slug": "gozer",
+    "nombre": "Disfraz de fantasma Gozer",
+    "tipo": "historico-disfraz",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Disfraz de fantasma.",
+    "sinonimos": [
+      "disfraz",
+      "halloween"
+    ],
+    "nombreOriginal": "Gozer ghost costume",
+    "dificultad": 1,
+    "tags": [
+      "costumes"
+    ],
+    "tecnicas": [
+      "hem"
+    ],
+    "medidas": [
+      "hpsToWaistBack",
+      "waistToFloor",
+      "head"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 0,
+    "license": "MIT",
+    "author": "Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/gozer/",
+    "attribution": "Basado en \"Gozer ghost costume\" de Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/gozer",
+      "version": "4.10.2"
+    },
+    "hash": "832ae7e02394"
+  },
+  {
+    "slug": "walburga",
+    "nombre": "Tabardo medieval Walburga",
+    "tipo": "historico-disfraz",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Tabardo o sobreveste de estilo medieval.",
+    "sinonimos": [
+      "disfraz",
+      "medieval"
+    ],
+    "nombreOriginal": "Walburga wappenrock",
+    "dificultad": 1,
+    "tags": [
+      "bottoms",
+      "historical"
+    ],
+    "tecnicas": [
+      "hem"
+    ],
+    "medidas": [
+      "head",
+      "shoulderToShoulder",
+      "hpsToWaistBack",
+      "waistToKnee",
+      "waistToHips",
+      "waistToFloor",
+      "waistToUpperLeg",
+      "neck"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 6,
+    "license": "MIT",
+    "author": "Rika Tamaike",
+    "source_url": "https://freesewing.eu/designs/walburga/",
+    "attribution": "Basado en \"Walburga wappenrock\" de Rika Tamaike, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/walburga",
+      "version": "4.10.2"
+    },
+    "hash": "a34b5e7108d6"
+  },
+  {
+    "slug": "tiberius",
+    "nombre": "Túnica romana Tiberius",
+    "tipo": "historico-disfraz",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Túnica histórica romana.",
+    "sinonimos": [
+      "túnica",
+      "disfraz"
+    ],
+    "nombreOriginal": "Tiberius tunica",
+    "dificultad": 1,
+    "tags": [
+      "tops",
+      "historical"
+    ],
+    "tecnicas": [],
+    "medidas": [
+      "head",
+      "shoulderToElbow",
+      "shoulderToShoulder",
+      "biceps",
+      "hpsToWaistBack",
+      "waistToKnee",
+      "waist",
+      "chest",
+      "seat",
+      "hips",
+      "waistToFloor",
+      "waistToUpperLeg"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 10,
+    "license": "MIT",
+    "author": "Rika Tamaike",
+    "source_url": "https://freesewing.eu/designs/tiberius/",
+    "attribution": "Basado en \"Tiberius tunica\" de Rika Tamaike, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/tiberius",
+      "version": "4.10.2"
+    },
+    "hash": "7b86661170a8"
+  },
+  {
+    "slug": "skully",
+    "nombre": "Calavera de peluche Skully",
+    "tipo": "juguete",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Peluche de la mascota de FreeSewing.",
+    "sinonimos": [
+      "peluche"
+    ],
+    "nombreOriginal": "Skully the FreeSewing mascot",
+    "dificultad": 4,
+    "tags": [
+      "accessories",
+      "toys"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "precision"
+    ],
+    "medidas": [],
+    "medidasOpcionales": [
+      "head"
+    ],
+    "opciones": 1,
+    "license": "MIT",
+    "author": "Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/skully/",
+    "attribution": "Basado en \"Skully the FreeSewing mascot\" de Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/skully",
+      "version": "4.10.2"
+    },
+    "hash": "9123416e4409"
+  },
+  {
+    "slug": "polly",
+    "nombre": "Muñeca de trapo Polly",
+    "tipo": "juguete",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Muñeca de tela.",
+    "sinonimos": [
+      "muñeca",
+      "peluche"
+    ],
+    "nombreOriginal": "Polly Plush",
+    "dificultad": 3,
+    "tags": [
+      "accessories",
+      "toys"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "dart",
+      "precision"
+    ],
+    "medidas": [],
+    "medidasOpcionales": [],
+    "opciones": 14,
+    "license": "MIT",
+    "author": "Gawain CCBR",
+    "source_url": "https://freesewing.eu/designs/polly/",
+    "attribution": "Basado en \"Polly Plush\" de Gawain CCBR, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/polly",
+      "version": "4.10.2"
+    },
+    "hash": "0e59efa1eeeb"
+  },
+  {
+    "slug": "octoplushy",
+    "nombre": "Pulpo de peluche Octoplushy",
+    "tipo": "juguete",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Peluche de pulpo.",
+    "sinonimos": [
+      "peluche",
+      "muñeco"
+    ],
+    "nombreOriginal": "Octoplushy the octopus",
+    "dificultad": 4,
+    "tags": [
+      "accessories",
+      "toys"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "precision"
+    ],
+    "medidas": [],
+    "medidasOpcionales": [],
+    "opciones": 10,
+    "license": "MIT",
+    "author": "Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/octoplushy/",
+    "attribution": "Basado en \"Octoplushy the octopus\" de Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/octoplushy",
+      "version": "4.10.2"
+    },
+    "hash": "c37942c66b17"
+  },
+  {
+    "slug": "hi",
+    "nombre": "Tiburón de peluche Hi",
+    "tipo": "juguete",
+    "publico": "unisex",
+    "tela": "plana",
+    "descripcion": "Peluche de tiburón.",
+    "sinonimos": [
+      "peluche",
+      "muñeco"
+    ],
+    "nombreOriginal": "Hi the shark",
+    "dificultad": 4,
+    "tags": [
+      "accessories",
+      "toys"
+    ],
+    "tecnicas": [
+      "curved-seam",
+      "dart"
+    ],
+    "medidas": [],
+    "medidasOpcionales": [],
+    "opciones": 5,
+    "license": "MIT",
+    "author": "Wouter Van Wageningen",
+    "source_url": "https://freesewing.eu/designs/hi/",
+    "attribution": "Basado en \"Hi the shark\" de Wouter Van Wageningen, FreeSewing (licencia MIT).",
+    "origen": {
+      "paquete": "@freesewing/hi",
+      "version": "4.10.2"
+    },
+    "hash": "c261e85105e5"
+  }
+]

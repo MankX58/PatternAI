@@ -15,7 +15,8 @@
     "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:secrets",
     "check:secrets": "node scripts/check-secrets.mjs",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "node --env-file-if-exists=.env --env-file-if-exists=.env.local ./node_modules/drizzle-kit/bin.cjs migrate"
+    "db:migrate": "node --env-file-if-exists=.env --env-file-if-exists=.env.local ./node_modules/drizzle-kit/bin.cjs migrate",
+    "catalog": "node scripts/catalog.ts"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.29",
@@ -43,6 +44,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.1",
     "@eslint/js": "^10.0.1",
+    "@freesewing/models": "^4.10.2",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "@types/pngjs": "^6.0.5",

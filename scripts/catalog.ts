@@ -1,0 +1,162 @@
+// Pipeline del catálogo (PLAN.md §6): FreeSewing → normalizar → enriquecer en español → miniaturas → presets.json
+// + coverage-report.md. Idempotente: cada preset lleva un hash de su contenido y solo se reescribe lo que cambió.
+// Uso: npm run catalog            (escribe)
+//      npm run catalog -- --check (falla si lo versionado no coincide con lo que generaría)
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { designs } from '@freesewing/collection'
+import { cisFemaleAdult34, cisMaleAdult38 } from '@freesewing/models'
+import { DISENOS, MEDIDAS, TIPOS, type Enriquecimiento } from '../catalog/es.ts'
+
+const EXCLUIDOS = new Set(['library']) // no es una prenda: partes reutilizables para otros diseños
+const OUT_JSON = 'src/catalog/presets.json'
+const OUT_REPORT = 'coverage-report.md'
+const thumbPath = (slug: string) => `public/catalog/${slug}.svg`
+
+interface About {
+  id: string
+  name: string
+  description: string
+  design: string | string[]
+  difficulty: number
+  tags?: string[]
+  techniques?: string[]
+  version: string
+}
+
+interface DesignClass {
+  new (settings: object): { draft(): { render(): string } }
+  patternConfig?: { measurements?: string[]; optionalMeasurements?: string[]; options?: Record<string, unknown> }
+}
+
+export interface Preset extends Enriquecimiento {
+  slug: string
+  nombreOriginal: string
+  dificultad: number
+  tags: string[]
+  tecnicas: string[]
+  medidas: string[]
+  medidasOpcionales: string[]
+  opciones: number
+  license: 'MIT'
+  author: string
+  source_url: string
+  attribution: string
+  origen: { paquete: string; version: string }
+  hash: string
+}
+
+/** SVG liviano para la miniatura: solo los contornos de las piezas, sin textos, estilos ni ids. */
+export function miniatura(svg: string): string {
+  const vb = /viewBox="([^"]+)"/.exec(svg)?.[1]
+  const start = svg.indexOf('<g id="fs-container">')
+  if (!vb || start < 0) throw new Error('SVG de FreeSewing inesperado')
+  const body = svg
+    .slice(start, svg.lastIndexOf('</svg>'))
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<text[\s\S]*?<\/text>/g, '')
+    .replace(/<path[^>]*class="[^"]*hidden[^"]*"[^>]*\/>/g, '')
+    .replace(/\s(id|class)="[^"]*"/g, '')
+    .replace(/-?\d+\.\d{2,}/g, (n) => String(Math.round(Number(n) * 10) / 10))
+    .replace(/\s*\n\s*/g, '')
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"><style>path,circle,ellipse,rect{fill:none;stroke:#1e1b18;stroke-width:1.5;vector-effect:non-scaling-stroke}</style>${body}</svg>\n`
+}
+
+const hashOf = (o: unknown) => createHash('sha256').update(JSON.stringify(o)).digest('hex').slice(0, 12)
+
+export function buildCatalog(): { presets: Preset[]; thumbs: Map<string, string> } {
+  const all = designs as unknown as Record<string, DesignClass>
+  const faltan = Object.keys(all).filter((id) => !EXCLUIDOS.has(id) && !DISENOS[id])
+  if (faltan.length) throw new Error(`Diseños sin enriquecimiento en catalog/es.ts: ${faltan.join(', ')}`)
+  const sobran = Object.keys(DISENOS).filter((id) => !all[id])
+  if (sobran.length) throw new Error(`catalog/es.ts menciona diseños que no existen: ${sobran.join(', ')}`)
+
+  const measurements = { ...cisMaleAdult38, ...cisFemaleAdult34 }
+  const presets: Preset[] = []
+  const thumbs = new Map<string, string>()
+  for (const [slug, es] of Object.entries(DISENOS)) {
+    const D = all[slug] as DesignClass
+    const about = JSON.parse(readFileSync(`node_modules/@freesewing/${slug}/about.json`, 'utf8')) as About
+    const author = Array.isArray(about.design) ? about.design.join(', ') : about.design
+    for (const m of [...(D.patternConfig?.measurements ?? []), ...(D.patternConfig?.optionalMeasurements ?? [])]) {
+      if (!MEDIDAS[m]) throw new Error(`Medida sin nombre en español: ${m} (${slug})`)
+    }
+    const base = {
+      slug,
+      ...es,
+      nombreOriginal: about.name,
+      dificultad: about.difficulty,
+      tags: about.tags ?? [],
+      tecnicas: about.techniques ?? [],
+      medidas: D.patternConfig?.measurements ?? [],
+      medidasOpcionales: D.patternConfig?.optionalMeasurements ?? [],
+      opciones: Object.keys(D.patternConfig?.options ?? {}).length,
+      license: 'MIT' as const,
+      author,
+      source_url: `https://freesewing.eu/designs/${slug}/`,
+      attribution: `Basado en "${about.name}" de ${author}, FreeSewing (licencia MIT).`,
+      origen: { paquete: `@freesewing/${slug}`, version: about.version },
+    }
+    presets.push({ ...base, hash: hashOf(base) })
+    thumbs.set(slug, miniatura(new D({ measurements, options: es.ajustes ?? {}, sa: 0, complete: false, paperless: false }).draft().render()))
+  }
+  presets.sort((a, b) => TIPOS.indexOf(a.tipo) - TIPOS.indexOf(b.tipo) || a.nombre.localeCompare(b.nombre, 'es'))
+  return { presets, thumbs }
+}
+
+export function coverageReport(presets: Preset[]): string {
+  const nombres = (JSON.parse(readFileSync('src/i18n/es-CO/app.json', 'utf8')) as { catalogo: { tipo: Record<string, string> } }).catalogo.tipo
+  const filas = TIPOS.map((t) => {
+    const ps = presets.filter((p) => p.tipo === t)
+    return `| ${nombres[t] ?? t} | ${ps.length} | ${ps.map((p) => p.slug).join(', ') || '—'} |`
+  })
+  const huecos = TIPOS.filter((t) => presets.filter((p) => p.tipo === t).length < 2)
+  return [
+    '# Cobertura del catálogo',
+    '',
+    `Generado por \`npm run catalog\` desde FreeSewing ${presets[0]?.origen.version ?? ''}. ${presets.length} presets.`,
+    '',
+    '| Tipo de prenda | Presets | Diseños |',
+    '|---|---|---|',
+    ...filas,
+    '',
+    '## Huecos (menos de 2 presets)',
+    '',
+    ...huecos.map((t) => `- ${nombres[t] ?? t}`),
+    '',
+    '**Vestido de baño enterizo clásico** (tirantes, escote, sin mangas): FreeSewing no tiene ninguno. Onyx es un enterizo tipo surf con manga ranglan; Bee es solo el top de un bikini y no hay panty de bikini. Es el hueco más importante para el formato de referencia.',
+    '',
+    'También son débiles, aunque tengan 2 o más: vestidos (solo 2), bebé e infantil (no hay tallas de niño), uniformes y dotación (ninguno), maternidad (ninguno) y tallas grandes (el motor ajusta por medidas, pero no hay presets curados).',
+    '',
+    'Se cubren en la 2c con plantillas por tipo de prenda y combinando moldes base (cuerpo + falda, manga, cuello).',
+    '',
+  ].join('\n')
+}
+
+function main() {
+  const check = process.argv.includes('--check')
+  const { presets, thumbs } = buildCatalog()
+  const outputs = new Map<string, string>([
+    [OUT_JSON, JSON.stringify(presets, null, 2) + '\n'],
+    [OUT_REPORT, coverageReport(presets)],
+    ...[...thumbs].map(([slug, svg]) => [thumbPath(slug), svg] as [string, string]),
+  ])
+  const prev = existsSync(OUT_JSON) ? new Map((JSON.parse(readFileSync(OUT_JSON, 'utf8')) as Preset[]).map((p) => [p.slug, p.hash])) : new Map<string, string>()
+  const nuevos = presets.filter((p) => !prev.has(p.slug)).length
+  const cambiados = presets.filter((p) => prev.has(p.slug) && prev.get(p.slug) !== p.hash).length
+  // Sin \r: en Windows git puede dejar CRLF en la copia de trabajo y no es un cambio real.
+  const distintos = [...outputs].filter(([path, text]) => !existsSync(path) || readFileSync(path, 'utf8').replace(/\r\n/g, '\n') !== text).map(([p]) => p)
+
+  if (check) {
+    if (distintos.length) {
+      console.error(`El catálogo versionado está desactualizado (${distintos.length} archivos). Corre npm run catalog.\n` + distintos.slice(0, 10).join('\n'))
+      process.exit(1)
+    }
+    console.log(`Catálogo al día: ${presets.length} presets.`)
+    return
+  }
+  for (const path of distintos) writeFileSync(path, outputs.get(path) ?? '')
+  console.log(`${presets.length} presets: ${nuevos} nuevos, ${cambiados} cambiados, ${presets.length - nuevos - cambiados} iguales. ${distintos.length} archivos escritos.`)
+}
+
+if (process.argv[1]?.endsWith('catalog.ts')) main()

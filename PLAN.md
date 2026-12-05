@@ -247,6 +247,11 @@ Entrada: el xlsx de la plantilla (bytes originales), el `mapping` y la ficha. Sa
   - **Débil o vacía:** **vestidos** (ningún diseño dedicado), **infantil** (solo `bob`), **uniformes**, **deportiva** (lumina/lumira/shin), **maternidad**, **hogar**, **tallas extendidas** (el motor es paramétrico, así que cubre por medidas, pero no hay presets curados).
   - Esos huecos se cubren con **plantillas de ficha por tipo de prenda** (puntos de medida, operaciones, avíos y consumo base) y con composición cuerpo + falda/manga/cuello. El reporte de cobertura lo dirá con números.
 - **Otras fuentes abiertas** a investigar en la Fase 2, con la licencia verificada una por una: patrones Seamly2D/Valentina publicados con licencia CC/GPL, y libros de patronaje en dominio público (Wikimedia Commons / Internet Archive, anteriores a 1930). **Excluidos:** los patrones "gratis" de marcas comerciales (Mood, etc.), que tienen copyright.
+- **Licencias verificadas en la 2a (2026-12-05):**
+  - Código y diseños: **MIT**. Fuente: `LICENSE` en la raíz del monorepo (https://codeberg.org/freesewing/freesewing/raw/branch/develop/LICENSE), sin excepciones por carpeta; los paquetes npm declaran `"license": "MIT"`. MIT exige conservar el aviso de copyright: cada preset guarda autor, fuente y atribución, y la UI la muestra.
+  - Fotos e ilustraciones de la web y del CDN de FreeSewing: **no encontramos licencia** (revisados freesewing.eu, /showcase, /docs/about, /docs/about/faq/commercial-use, /docs/about/rights). **No se usan.** Las miniaturas se generan dibujando cada diseño con su propio código (MIT) y medidas de muestra de `@freesewing/models` (MIT).
+  - Dibujos planos (line drawings) de la web: no se pudo confirmar dónde viven en el monorepo ni si alguna subcarpeta tiene licencia propia. **Pendiente para la 2b**, antes de usarlos.
+  - `src/svgs.json` del prototipo (origen sin verificar) sigue solo en el prototipo (`#/prototipo`) y se borra cuando la 2e reemplace el estudio.
 - **Pipeline** `/scripts/catalog`: `fetch → normalize → enrich (tags ES + sinónimos CO/LatAm) → embed → upsert` (idempotente por `slug` y `hash`) → `coverage-report.md`.
 
 ---
@@ -327,6 +332,8 @@ Esto adelanta a la Fase 2 partes de la Fase 3 (plantillas por tipo de prenda, au
 | 2c | **Plantillas por tipo de prenda.** Para cada tipo (vestido de baño, blusa, pantalón, falda, vestido…): puntos de medida, especificaciones base, operaciones, avíos y consumo base, en datos versionados (no en código). Se revisan con la modista real en la Fase 3. |
 | 2d | **"Crear ficha desde este preset".** Un clic llena encabezado (tipo de prenda, descripción armada con reglas, colección y línea), curva de tallas, plano, especificaciones y variantes. Los valores fijos de la marca (marca, responsable, curva de tallas usual, colores frecuentes) se piden una vez y se prellenan siempre. Cada campo guarda su origen (`preset`, `regla`, `marca`, `usuaria`) y se puede editar. |
 | 2e | **Personalizar.** Cambiar opciones del preset en la ficha y ver el patrón (SVG en un Worker) y el plano actualizados. Duplicar una ficha para hacer variantes. Guardar una ficha propia como preset de la marca. |
+
+**Hecho en la 2a:** el catálogo integrado es un JSON versionado (`src/catalog/presets.json`, generado por `npm run catalog`) y la búsqueda corre en el navegador: con ~70 presets no hace falta Postgres ni trigram. Los presets propios de cada marca (2e) sí irán a la BD, y ahí la búsqueda pasa al servidor. Embeddings: con la búsqueda por IA (Fase 5).
 
 E2E de cierre: buscar "vestido de baño" → elegir preset → crear ficha → cambiar una opción → descargar el xlsx con plano y especificaciones llenos, sin escribir nada a mano.
 
