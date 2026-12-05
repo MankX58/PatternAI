@@ -1,0 +1,41 @@
+{
+  "slug": "walburga",
+  "titulo": "Walburga Wappenrock: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/walburga/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"nota\"><p>Walburga is a historically inspired pattern, and if you want more authenticity, handsewing is the way to go. Personally, I use a sewing machine. You do you.</p></aside>",
+  "secciones": [
+    {
+      "titulo": "Step 1: Sew shoulder seams",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Put front and back pieces with good sides together. Sew the shoulder seams, taking care to stop at the notches for the head opening.</li></ul>"
+    },
+    {
+      "titulo": "Step 2: Finish seams and head opening",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Finish the seams and the raw edges at the head opening, with a method of your choice. (If you used the fabrics recommended in the <a href=\"https://freesewing.org/docs/designs/walburga/fabric\" target=\"_blank\" rel=\"noopener noreferrer\">fabric options</a>, they <em>will</em> fray. Folding the seam allowance twice, enclosing the raw edge and topstitching is an option. You can also use decorative topstitching.)</li></ul>"
+    },
+    {
+      "titulo": "(Optional) Step 3: Cut slits",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p><em>This step is optional, you can also opt not to cut slits. If so, continue with step 4.</em></p><aside class=\"nota-paso\" data-tipo=\"cuidado\"><p>If you cut slits, there will be no seam (or hem) allowance to finish the edge there. Think about this before you cut.</p></aside><ul><li>Cut into your fabric until the notch, both on the front and back piece.</li></ul>"
+    },
+    {
+      "titulo": "Step 4: Finish edges",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Finish the edges of the garment. This is a good time to use bias tape or similar to enclose the raw edge (especially if you cut slits in step 3). This step can take some time, so be patient.</li></ul>"
+    },
+    {
+      "titulo": "Step 5: That's it!",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>You're done! You could now appliqué/embroider/otherwise attach a symbol or heraldics of your choice onto your garment.</p>"
+    }
+  ]
+}

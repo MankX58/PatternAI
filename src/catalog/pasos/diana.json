@@ -1,0 +1,53 @@
+{
+  "slug": "diana",
+  "titulo": "Diana draped top: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/diana/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "",
+  "secciones": [
+    {
+      "titulo": "Step 1: Finish the back neckline",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Cut a strip of main fabric the length of your back neckline, and around 3 cm wide.</li><li>Press a fold into this strip, 1 cm from the edge.</li></ul><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>For woven fabric make this a bias cut strip. For knit fabric make a strip with the stretch of the fabric running along the long edge.</p></aside><ul><li>With <em>good sides together</em> align the non-folded edge of the strip with the back neckline.</li><li>Sew the strip to the back neckline and trim the seam.</li><li>Turn the strip to the wrong side of the fabric and <em>topstitch</em> along the folded edge to keep it in place.</li></ul>"
+    },
+    {
+      "titulo": "Step 2: Close shoulder seams",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/diana/neckline.webp\" alt=\"This drawing was too nice not to use\" loading=\"lazy\"><figcaption>This drawing was too nice not to use</figcaption></figure><ul><li>Finish the raw edge on the front neckline in a way that suits your fabric (if it doesn’t fray, you can leave it unfinished).</li><li>With <em>good sides together</em>, place the front on the back aligning the shoulder seams.</li><li>Fold the front neckline seam allowance over to the wrong side of the back.</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>If you have a lightweight woven fabric you can fold this edge up again, so it will form a narrow double hem afterwards (it can help to press these folds first).</p></aside><ul><li>Stitch the shoulder seam, enclosing the raw edge of the back neckline in the fold.</li><li>Turn to the right side and press.</li></ul>"
+    },
+    {
+      "titulo": "Step 3: Finish front neckline",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Press the hem formed in your fabric by the folds you made at the shoulder seam when you closed the shoulder and topstitch close to the edge.</li></ul>"
+    },
+    {
+      "titulo": "Step 4: Attach sleeves",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>The sleeve will be inserted flat, meaning the armhole seam will be sewn first and the sleeve and side seam will be closed in one go.</p><ul><li>With <em>good sides together</em>, matching notches, pin the sleeve head along the armhole.</li><li>If necessary, ease in the sleeve head at the top, between the notches.</li><li>Sew, finish and press the seam.</li><li>Repeat for other sleeve.</li></ul>"
+    },
+    {
+      "titulo": "Step 5: Close side and sleeve seam",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>With <em>good sides together</em> pin the front to the back along the sleeve and side seams, making sure to line up the armhole seams.</li><li>Sew, finish and press the seam.</li></ul>"
+    },
+    {
+      "titulo": "Step 6: Hem",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Finish the sleeves and bottom hems in a way that works with your fabric choice.</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Again, this can mean folding the hem under twice and <em>topstitching</em>, finishing the raw edge with a serger or zig zag stitch and folding it under once or leaving the edge raw, folding it under once and trimming close to the stitching.</p></aside>"
+    },
+    {
+      "titulo": "Step 7: Enjoy!",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>You're all done! Now go enjoy your new top!</p>"
+    }
+  ]
+}

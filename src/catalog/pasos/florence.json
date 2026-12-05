@@ -1,0 +1,53 @@
+{
+  "slug": "florence",
+  "titulo": "Florence face mask: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/florence/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "",
+  "secciones": [
+    {
+      "titulo": "Step 1: Join center seam",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Join the curved seam that is center of our mask by placing the <em>good sides together</em> and sewing them in place.</p><figure><img src=\"/catalog/pasos/florence/step1.svg\" alt=\"Join the center seam\" loading=\"lazy\"><figcaption>Join the center seam</figcaption></figure><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Repeat this step for both the outer (main) fabric, and the inner (lining) fabric.</p></aside>"
+    },
+    {
+      "titulo": "Step 2 (optional): Press the center seam",
+      "nivel": 3,
+      "paso": true,
+      "html": "<aside class=\"nota-paso\" data-tipo=\"nota\"><p>This step has no functional value, it will only make your mask look better. So if you're not too bothered about that, feel free to skip it.</p></aside><p>Press the seam allowance on the center seam open so the seam lies nice and flat.</p><p>As this is a curved seam, it won't lay flat. But you can approach it with your iron from one side, then do the second half from the other side. Alternatively, you can use a tailor's ham or cushion to press.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Repeat this step for both the outer (main) fabric, and the inner (lining) fabric.</p></aside>"
+    },
+    {
+      "titulo": "Step 3: Sew the outer to the inner fabric and attach ribbons",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/florence/step3.svg\" alt=\"Join the inner to the outer fabric\" loading=\"lazy\"><figcaption>Join the inner to the outer fabric</figcaption></figure><p>Now we will sew the inner (lining) fabric to the outer (main) fabric, and attach the ribbons all in one step.</p><ul><li>Place your lining fabric down with the good side up.</li><li>Then, place two ribbons on the corners of one side (right in our example) so that they peak out just a bit from the mask, but the ribbon extends inwards.</li><li>Now place the main fabric on top of this with the good side town. You should now have both layers of your mask on top of each other with <em>good sides together</em> and two ribbons sandwiched between them</li><li>Pin through ribbons and layers to keep them in place</li><li>Now do the same on the other side</li></ul><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>As you get some practice, you will find you don't need to pin this and can just insert the ribbons as you approach a corner.</p></aside><p>Now sew around the mask, making sure to leave one side open so we can turn the mask inside-out later.</p><aside class=\"nota-paso\" data-tipo=\"cuidado\"><p>Be careful not to catch any of the ribbons in the seam apart from where you want them to. Either guide them through the opening you leave on one side, or bunch them up in between the masks of your layer to keep them out of the way.</p></aside>"
+    },
+    {
+      "titulo": "Step 4: Turn the mask inside-out",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Actually, your mask is inside-out now, so turning it inside out will mean we get it outside-out, or regular.</p><p>Just reach in through the side your left open and carefully pull the mask through to turn it.</p>"
+    },
+    {
+      "titulo": "Step 5 (optional): Press the mask",
+      "nivel": 3,
+      "paso": true,
+      "html": "<aside class=\"nota-paso\" data-tipo=\"nota\"><p>This step has little functional value, it will only make your mask look better. So if you're not too bothered about that, feel free to skip it.</p></aside><p>Now that the mask is as it should be, it's time to press it. Before doing so, make sure to fold the seam allowance of the side we left open inwards, so that we press it flat as if it was sewn.</p>"
+    },
+    {
+      "titulo": "Step 6: Close open side of the mask and edge-stitch around the edge",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/florence/step6.svg\" alt=\"Edge-stitch around the mask\" loading=\"lazy\"><figcaption>Edge-stitch around the mask</figcaption></figure><p>Now it's time to close the side of our mask the we left open to turn it inside out.</p><p>We are not merely going to close the opening, but also edge-stitch around the entire mask to give our mask some extra stability, and keep the lining at the back.</p><p>Make sure the open side is folded neatly inside, then edge-stitch around the entire mask.</p>"
+    },
+    {
+      "titulo": "Step 7: Wear your mask or make a bunch",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>That's it, you're done! You can now wear your mask.</p><p>Even better, make a bunch so you can give others masks too.</p>"
+    }
+  ]
+}

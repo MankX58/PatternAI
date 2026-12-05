@@ -1,0 +1,77 @@
+{
+  "slug": "cathrin",
+  "titulo": "Cathrin corset: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/cathrin/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"nota\"><h4>There are many ways to construct a corset</h4><p>These instructions are just one way. With this method, I recommend using a wider seam allowance of at least 1.5cm so that your boning channels fit comfortably inside the seam allowance.</p><p>Beginner corset makers should read the tutorials written by <a href=\"http://www.sidneyeileen.com\" target=\"_blank\" rel=\"noopener noreferrer\">Sidney Eileen</a>, who demonstrates several different construction methods. <a href=\"https://www.foundationsrevealed.com\" target=\"_blank\" rel=\"noopener noreferrer\">Foundations Revealed</a> is a paywall site for corset makers, with several exceptional articles free for non members.</p><h4>Check the original tutorial</h4><p>This pattern is based on <a href=\"https://katafalk.wordpress.com/2010/06/24/underbust-pattern-tutorial/\" target=\"_blank\" rel=\"noopener noreferrer\">this tutorial by Cathrin Alen</a>. Cathrin also has <a href=\"https://katafalk.wordpress.com/2009/05/03/how-i-sew-corsets/\" target=\"_blank\" rel=\"noopener noreferrer\">this informative post on making corsets</a> on her blog which you might find helpful.</p></aside>",
+  "secciones": [
+    {
+      "titulo": "Step 1: Sew boning channels in center front",
+      "nivel": 2,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/cathrin/step01.webp\" alt=\"Place outer Panel 1 on core Panel 1, bad sides together\" loading=\"lazy\"><figcaption>Place outer Panel 1 on core Panel 1, bad sides together</figcaption></figure><p>Start with the center front pieces. For an 11-panel Cathrin, this will be Panel 1. Place the outer Panel 1 on the core Panel 1, bad sides together.</p><p>With a small stitch width (I set mine to “2”), sew a line straight down the center front. Then sew two boning channels to either side, allowing a bit of extra space, about 2mm, in addition to the width of your boning.</p>"
+    },
+    {
+      "titulo": "Step 2: Attach the first side panel",
+      "nivel": 2,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/cathrin/step02.webp\" alt=\"Attach Panel 2\" loading=\"lazy\"><figcaption>Attach Panel 2</figcaption></figure><p>Take the next piece. For an 11-panel Cathrin, this will be Panel 2.</p><p>Place the outer Panel 2 on the outer Panel 1, <em>good sides together</em>.</p><p>Place the core Panel 2 on the core Panel 1, <em>good sides together</em>.</p><p>Ensure that the four layers of fabric line up perfectly. Double check that you haven’t mixed up pattern pieces or flipped any over by mistake.</p><p>Match up the four layers of fabric at the narrowest part, <em>good sides together</em>, and pin. Then match the top and bottom of each panel and pin. Finally, pin the rest of the edge in place. Use as many pins as needed to make sure the panels stay perfectly aligned.</p><p>Sew the seam.</p>"
+    },
+    {
+      "titulo": "Step 3: Sew the boning channel",
+      "nivel": 2,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/cathrin/step03.webp\" alt=\"Press flat and sew boning channel\" loading=\"lazy\"><figcaption>Press flat and sew boning channel</figcaption></figure><p>Press both layers of Panel 2 away from the center, using the iron to ease the material where the seams curve.</p><p>Edgestitch right along the folded edge, just 1-2mm from the seam line. Sew slowly and keep an eye on the stitching to ensure that the distance is kept even at all times. The purpose of adding this topstitch line is to relieve some stress from the connecting seam.</p><p>Topstitch another seam parallel to the first seam, allowing a bit of extra space, about 3mm, in addition to the width of your boning.</p>"
+    },
+    {
+      "titulo": "Step 4: Attach the next panel",
+      "nivel": 2,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/cathrin/step04.webp\" alt=\"Attach Panel 3\" loading=\"lazy\"><figcaption>Attach Panel 3</figcaption></figure><p>Take the next piece. For an 11-panel Cathrin, this will be Panel 3.</p><p>Place the outer Panel 3 on the outer Panel 2, <em>good sides together</em>.</p><p>Place the core Panel 3 on the core Panel 2, <em>good sides together</em>.</p><p>Match up the four layers of fabric at the narrowest part, <em>good sides together</em>, and pin. Then match the top and bottom of each panel and pin. Finally, pin the rest of the edge in place. Use as many pins as needed to make sure the panels stay perfectly aligned.</p><p>Sew the seam.</p>"
+    },
+    {
+      "titulo": "Step 5: Sew another boning channel",
+      "nivel": 2,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/cathrin/step05.webp\" alt=\"Press flat and sew boning channel\" loading=\"lazy\"><figcaption>Press flat and sew boning channel</figcaption></figure><p>Press both layers of Panel 3 away from the center, using the iron to ease the material where the seams curve.</p><p>Edgestitch right along the folded edge, just 1-2mm from the seam line.</p><p>Topstitch another seam parallel to the first seam, allowing a bit of extra space, about 2mm, in addition to the width of your boning.</p><p>This new boning channel should look just like the one you made attaching Panel 2 to Panel 1.</p>"
+    },
+    {
+      "titulo": "Step 6: Continue attaching the side panels",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Continue attaching panels, creating a boning channel in each seam. Attach Panel 4 to Panel, Panel 5 to Panel 4, and finally Panel 6 to Panel 5.</p><figure><img src=\"/catalog/pasos/cathrin/step06.webp\" alt=\"All panels on one side\" loading=\"lazy\"><figcaption>All panels on one side</figcaption></figure><p>Repeat these steps on the other side.</p><figure><img src=\"/catalog/pasos/cathrin/step06b.webp\" alt=\"All panels on both sides\" loading=\"lazy\"><figcaption>All panels on both sides</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 7: Finish the corset back",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>With all of your panels connected, you’re working with the flat sides of each Panel 6.</p><p>Fold the seam allowance of both pieces inward so that the seam allowance is hidden. Press flat, then top stitch close to the edge.</p><p>Topstitch another seam next to the edgestitched seam, allowing a bit of extra space, about 2mm, in addition to the width of your boning.</p><figure><img src=\"/catalog/pasos/cathrin/step07.webp\" alt=\"First channel on the back\" loading=\"lazy\"><figcaption>First channel on the back</figcaption></figure><p>Mark the locations of your grommets. (Don’t insert them yet. Just mark the fabric where you’ll place them, and make sure you’re creating a strip suited to the width of your grommets.)</p><p>Top stitch on the opposite side of the grommet markings, then shift and topstitch another seam parallel to the topstitched seam, again leaving enough space for the boning.</p><figure><img src=\"/catalog/pasos/cathrin/step07b.webp\" alt=\"Grommet strip and second channel\" loading=\"lazy\"><figcaption>Grommet strip and second channel</figcaption></figure><p>Repeat on the other side.</p>"
+    },
+    {
+      "titulo": "Step 8: Insert boning",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Insert boning in all of the channels.</p>"
+    },
+    {
+      "titulo": "Step 9: Bind the top and bottom",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Use bias tape or ribbon to bind the top and bottom edges of the corset.</p>"
+    },
+    {
+      "titulo": "Step 10: Set the grommets",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Set the grommets in the locations you marked earlier.</p>"
+    },
+    {
+      "titulo": "Step 11: Lace the corset",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>You’re done!</p>"
+    }
+  ]
+}

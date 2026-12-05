@@ -1,0 +1,47 @@
+{
+  "slug": "sven",
+  "titulo": "Sven sweatshirt: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/sven/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "",
+  "secciones": [
+    {
+      "titulo": "Step 1: Close shoulder seams",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Place the back and front on top of each other with the good sides together.</li><li>Align the shoulder seam, and sew/serge it at the standard seam allowance.</li><li>Repeat for the other shoulder seam.</li></ul>"
+    },
+    {
+      "titulo": "Step 2: Set in the sleeves",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Place your now attached front and back with the good side up.</li><li>Place a sleeve on top if it with the good side down</li><li>Align the top of the sleevecap with the shoulder seam, your sleeve should lie over your front/back extending to the other shoulder seam</li><li>Pin sleeve in place along the entire armhole. There's a bit of sleevecap ease, which means that the sleevehead is slightly longer than the armhole. Ease this in the top part of the sleeve head while pinning.</li><li>Sew/serge your pinned sleeve in place</li><li>Repeat for the other sleeve</li></ul>"
+    },
+    {
+      "titulo": "Step 3: Finish the neck binding",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Measure the length of the neck opening</li><li>Cut a piece of ribbing that is this length and 6cm/2.5inch wide</li><li>Fold the ribbing double with the good side outward, and pin it to your neckopening starting from the back</li><li>The cut off side of your ribbing should align with the edge of your neck opening, while the ribbing extends over your sweatshirt</li><li>Pin the ribbing in place around the neck opening, starting at the back and stretching it gently as you do so</li><li>First, join the ribbing at center back, with good sides together. As you've been stretching the ribbing as you were pinning it, it will be too long. Simply cut that away</li><li>Then, sew the ribbing to the neck opening</li></ul>"
+    },
+    {
+      "titulo": "Step 4: Close the side seams and sleeves",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Fold Sven double at the shoulder seams with good sides together</li><li>Align the side seams and sleeves and pin them together</li><li>Now, sew the side seam and continue sewing to close the arms all the way to the cuff</li><li>Repeat on the other side</li></ul>"
+    },
+    {
+      "titulo": "Step 5: Attach the cuffs",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Measure the width of the sleeve at the cuff</li><li>Cut a piece of ribbing that is (twice this length - 2cm/1inch) and 7cm/3inch wide</li><li>Fold the ribbing double along the longest side, and sew together the edge so you have a continuous ring</li><li>Turn your Sven inside-out</li><li>Fold the ribbing ring with the good side outwards, and slip the folded side into your inside/out Sven sleeve</li><li>Align the cut off side of the ribbing with the edge of the sleeve and pin it in place. The ribbing is a bit shorter, so stretch it a bit while pinning to work this into the sleeve.</li><li>Now, sew/serge the ribbing to the sleeve</li><li>Repeat for the other cuff</li></ul>"
+    },
+    {
+      "titulo": "Step 6: Attach the hem",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Do for the hem as your did for the cuffs</li><li>Measure the width of Sven at the hem</li><li>Cut a piece of ribbing that 1.9 times this length and 7cm/3inch wide</li><li>You may need to attach different pieces if your ribbing fabric isn't wide enough</li><li>Fold the ribbing double along the longest side, and sew together the edge so you have a continuous ring</li><li>Turn your Sven inside-out</li><li>Fold the ribbing ring with the good side outwards, and slip the folded side into your inside/out Sven body</li><li>Align the cut off side of the ribbing with the edge of the body and pin it in place. The ribbing is a bit shorter, so stretch it a bit while pinning to work this into the body.</li><li>Now, sew/serge the ribbing to the body</li></ul>"
+    }
+  ]
+}

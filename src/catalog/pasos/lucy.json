@@ -1,0 +1,41 @@
+{
+  "slug": "lucy",
+  "titulo": "Lucy tie-on pocket: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/lucy/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"nota\"><p>Lucy can be sewn by hand or by machine as you prefer. When sewing by hand, you can use a running stitch to sew the pocket pieces together and bind with a whipstitch.</p></aside>",
+  "secciones": [
+    {
+      "titulo": "Step 1: Constructing the Pocket",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>Bind the pocket slit.</li><li>With <em>wrong sides together</em> stitch the two pocket pieces together around the outside.</li><li>Bind the outside edge.</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>If you prefer you can <em>french seam</em> the outer edges of the pocket bag together.</p></aside>"
+    },
+    {
+      "titulo": "Step 2: Binding the top edge and ties.",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>There are two methods for binding the top edge. One leaves the side edges of the top binding open so the ties can be threaded through. The second uses the tape for the ties to bind the top edge. Read through both methods carefully and decide which one you wish to use.</p>"
+    },
+    {
+      "titulo": "Using binding",
+      "nivel": 3,
+      "paso": false,
+      "html": "<ul><li>Cut a piece of binding the length of the top edge + seam allowance.</li><li>Fold under the short edges of the binging and stitch in place.</li><li>Bind the top edge of the pocket bag with the prepared binding making sure that the folded ends are left open.</li><li>Thread a tie through the binding.</li><li>Finish the tie ends.</li></ul><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>To make sure the binding is long enough, instead of cutting the binding down you can fold under one edge and stitch the binding to the top edge but before getting to other end fold under and trim the other edge of the binding then continue the stitching.</p></aside>"
+    },
+    {
+      "titulo": "Bind with the ties",
+      "nivel": 3,
+      "paso": false,
+      "html": "<ul><li>Use a piece of tape as binding and tie, attach the pocket bag to the centre of the tape.</li><li>Bind the top edge of the pocket bag whilst leaving the remainder of tape free.</li><li>Finish the tape ends.</li></ul>"
+    },
+    {
+      "titulo": "Step 3: Enjoy!",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>That's it! You're all done! Now go stuff your new pockets to the brim!</p>"
+    }
+  ]
+}

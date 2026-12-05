@@ -1,0 +1,71 @@
+{
+  "slug": "otis",
+  "titulo": "Otis, the simple baby romper: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/otis/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"nota\"><p>You should use a stretch stitch on your sewing machine. Small zig-zag stitches work really well. The side seams can also be done with a serger.</p></aside>",
+  "secciones": [
+    {
+      "titulo": "Step 1: Bindings",
+      "nivel": 2,
+      "paso": true,
+      "html": ""
+    },
+    {
+      "titulo": "Two options",
+      "nivel": 3,
+      "paso": false,
+      "html": "<p>There are two ways to do the bindings. You can use it like double-folded bias binding, or just fold it in two and stitch that to the pieces. The double-folding will look nicer and more finished, but is a lot more involved.</p><h4>Double-folded</h4><ul><li>Fold both bindings along the long side in two, <em>wrong sides together</em>, and give it a good press.</li><li>Mark the middle of each of the bindings (notch) and of the front and back parts.</li><li>Attach the binding to the corresponding part, <em>good sides together</em>. Make sure you distribute the binding evenly along the edge.</li><li>Sew just shy of the SA.</li><li>Press the binding towards the edge and flip your part over.</li><li>Now fold the remaining SA under and press.</li><li>Sew this side of the binding to the part through all five layers.</li></ul><h4>Fold and stitch</h4><ul><li>Fold both bindings along the long side in two, <em>wrong sides together</em>, and give it a good press.</li><li>Mark the middle of each of the bindings and of the front and back parts.</li><li>Attach the folded binding to the corresponding part, <em>good sides together</em>. Make sure you distribute the binding evenly along the edge. You should have three layers pinned together.</li><li>Sew just shy of the SA.</li><li>Press the binding towards the edge, pressing the SA towards the <em>wrong side</em>.</li><li>Sew through the part and the SA underneath, holding the folded SA on the <em>wrong side</em>.</li></ul>"
+    },
+    {
+      "titulo": "Step 2: Attach body parts",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>Lay the back and front parts with the <em>good sides up</em>, tops facing each other.</li><li>Lay the front part shoulders on top of the back part shoulders, aligning the notches on the left and right.</li><li>Baste or pin together.</li></ul>"
+    },
+    {
+      "titulo": "Step 3: Attach sleeves",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>Mark the middle of the shoulder of each sleeve.</li><li>Pin the sleeve to the two body parts, aligning the middle of the sleeve with the shoulder notch.</li><li>Distribute the sleeve evenly along the opening.</li><li>Sew the pieces together.</li></ul>"
+    },
+    {
+      "titulo": "Step 4: Prepare snap placket",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>(Optional) If your fabric is flimsy, or very stretchy, cut a piece of iron-on interfacing the size of the snap placket and iron it in place.</li><li>Press the SA of the snap placket over, and then press the snap placket in two.</li><li>Sew just along the inner edge on the snap placket.</li></ul>"
+    },
+    {
+      "titulo": "Step 5: Body",
+      "nivel": 2,
+      "paso": true,
+      "html": "<aside class=\"nota-paso\" data-tipo=\"nota\"><p>You can reinforce the sleeve openings now if you're so inclined. Add some iron-on interfacing tape to the hem of the sleeve. This will keep the sleeve opening looking nice if you have flimsy or stretchy fabric.</p></aside><ul><li>Press the sleeve SA and hem over, so it'll be easier to sew the hem once you've done the next steps.</li><li>Pin both front and back sides together, <em>wrong sides out</em>, from the leg opening all the way to the arm opening in the sleeve.</li><li>Sew the whole seam on both sides.</li><li>Turn the romper <em>good sides out</em>.</li></ul>"
+    },
+    {
+      "titulo": "Step 6: Hem",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>Fold the hems on the sleeves in.</li><li>Sew them in place.</li></ul>"
+    },
+    {
+      "titulo": "Step 7: Leg binding",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>Fold the leg binding in two length-wise, <em>wrong sides together</em>, and press.</li><li>Hold the ends <em>good sides together</em>, and sew the SA at the ends.</li><li>Fold the binding back, <em>wrong sides together</em>.</li><li>Pin the binding to the leg opening, matching the notch to the side seam, and the beginning and end to the snap placket.</li><li>Sew this binding to the leg opening like you did with the earlier bindings.</li></ul>"
+    },
+    {
+      "titulo": "Step 8: Snaps",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>Mark the position of the snaps along the snap placket, evenly distributed.</li><li>Install the studs on the <em>good side</em> of the back part, and the sockets on the <em>wrong side</em> of the front part.</li></ul>"
+    },
+    {
+      "titulo": "Step 9: Done!",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Give it a good press all around and take a moment to enjoy the new romper. This will be the last time it will ever look this nice.</p>"
+    }
+  ]
+}

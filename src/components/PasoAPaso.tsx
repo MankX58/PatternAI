@@ -76,8 +76,8 @@ export default function PasoAPaso({ preset }: { preset: Preset }) {
       <div className="paso-a-paso">
         {corte}
         <p className="aviso">
-          {t('pasos.sinTraducir')}{' '}
-          <a href={`https://freesewing.org/docs/designs/${preset.slug}/instructions`} target="_blank" rel="noopener noreferrer">{t('pasos.verOriginal')}</a>
+          {t('pasos.sinGuia')}{' '}
+          <a href={`https://freesewing.org/docs/designs/${preset.slug}`} target="_blank" rel="noopener noreferrer">{t('pasos.verDiseno')}</a>
         </p>
       </div>
     )
@@ -99,12 +99,12 @@ export default function PasoAPaso({ preset }: { preset: Preset }) {
             )}
           </div>
           <p className="aviso">
-            {t('pasos.porRevisar')}{' '}
+            {t(pasos.idioma === 'en' ? 'pasos.enIngles' : 'pasos.porRevisar')}{' '}
             <a href={pasos.fuente} target="_blank" rel="noopener noreferrer">{t('pasos.fuente')}</a>
           </p>
           {/* El HTML lo genera scripts/pasos.ts desde archivos del repo: todo el texto va escapado. */}
-          {pasos.intro && <div className="paso-texto" dangerouslySetInnerHTML={{ __html: pasos.intro }} />}
-          <ol className="pasos-costura">
+          {pasos.intro && <div className="paso-texto" lang={pasos.idioma} dangerouslySetInnerHTML={{ __html: pasos.intro }} />}
+          <ol className="pasos-costura" lang={pasos.idioma}>
             {pasos.secciones.map((s, i) => (
               <li key={i} className={s.paso ? 'paso-costura' : 'paso-seccion'} data-hecho={hechos.includes(i) || undefined}>
                 {s.paso ? (
@@ -125,7 +125,7 @@ export default function PasoAPaso({ preset }: { preset: Preset }) {
               <ul>{pasos.dudas.map((d, i) => <li key={i}>{d}</li>)}</ul>
             </details>
           )}
-          <p className="atribucion">{t('pasos.atribucion')}</p>
+          <p className="atribucion">{t(pasos.idioma === 'en' ? 'pasos.atribucionEn' : 'pasos.atribucion')}</p>
         </section>
       )}
     </div>

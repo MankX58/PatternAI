@@ -1,0 +1,29 @@
+{
+  "slug": "titan",
+  "titulo": "Titan trouser block: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/titan/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"nota\"><h4>Titan is a block, not a pattern</h4><p>A block is a basic shape on which other patterns are based. They are sometimes also called slopers, although purists will argue that a block and a sloper are different things.</p><p>Blocks are typically not made as-is but rather serve as a basis for other patterns so the instructions below will not go in depth about closures or finishes and are for the default Titan block.</p></aside>",
+  "secciones": [
+    {
+      "titulo": "Step 1: Mock-up Construction",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Join the outseam (the seam that runs along the side of your leg) of the front and back.</li><li>Join the inseam (the seam the runs along the inside of your legs) of the front and back.</li><li>You now have a leg. Repeat for the other leg, <strong>making certain they are mirror images of each other</strong>.</li><li>Turn one leg with the good side in, and the other with the good side out.</li><li>Now tuck the <em>good side out</em> into the <em>good side in</em> leg, so that they have their <em>good sides together</em>.</li><li>Align and sew the cross seam.</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>You may need to leave an opening in the front cross seam so you can pin yourself in.</p></aside><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>If you are making adjustments you may wish to sew the seams <em>wrong sides together</em> to make them easier to adjust.</p></aside>"
+    },
+    {
+      "titulo": "Step 2: Try it on",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Try it on and check the fit by pinning the front closed whilst wearing it.</li><li>Make any alterations and try it on again.</li><li>Repeat until you are happy.</li></ul><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Keep an eye out for anything you keep doing whilst wearing the mock-up, are you pulling it down? Constantly adjusting the shoulder? etc. Things like these are signs of where the pattern may need adjusting.</p><p>Sometimes you may need to wear the mock-up for an extended amount of time to get a better sense of the fit so don't be afraid to walk around in it for a couple of hours.</p></aside><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Remember to treat Titan as a basis rather than a final product, so adjust what you need to get the desired look. For instance:</p><ul><li>Add a front closure</li><li>Add pockets</li><li>Change the pant length</li><li>Change the pant width</li><li>Add a waistband</li></ul><p>It is all up to you! Experiment and go forth!</p></aside>"
+    },
+    {
+      "titulo": "Step 3: Make a paper pattern",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Once happy with all your changes unpick your mockup and make a paper pattern based off of it.</li><li>Now you have a pattern you can use to produce a garment.</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>It is best practice to make a paper pattern from the mock-up if you have made any alterations, as this will allow you to clean up any lines but also means you have a pattern that you can keep producing garments from.</p></aside>"
+    }
+  ]
+}

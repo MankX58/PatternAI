@@ -1,0 +1,59 @@
+{
+  "slug": "bibi",
+  "titulo": "Bibi body block: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/bibi/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"nota\"><h4>Bibi is a customizable pattern building block</h4><p>Bibi can be sewn as a simple top, but it is mostly designed as a building block for other patterns or custom designs.</p><p>Bibi is highly customizable, but it does not in itself represent a specific garment or style. Some option combinations might not make much sense, and you may need to experiment with different options.</p><p>You may want to finish the hem, armholes, and/or neck using knit bands, knit binding or ribbing fabric. These instructions give basic guidelines for that, but you might also want to look at instructions from other designs, like Sven, Aaron or Teagan.</p><p>There is also lots of other stuff you could customize.</p></aside><aside class=\"nota-paso\" data-tipo=\"nota\"><p>As with all knits and stretch fabrics, a serger/overlock will make your life easier. If you don't have one, don't despair. You don't really need one. All serged seams on Bibi can also be sewn with a short, narrow zigzag stitch (~2 mm wide) on a standard sewing machine.</p><p>For the topstitching steps, a coverlock works best, but if you don't have a coverlock, a twin needle will also give good results. Of course, you can also use a zigzag stitch.</p></aside>",
+  "secciones": [
+    {
+      "titulo": "Step 0: Prepare the fabric",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Cut out the parts including seam allowance and transfer markings and notches to the fabric. Note that there are two different kinds of notches. You probably want to use a different notch shape or a different pen/chalk color for ×-notches.</p>"
+    },
+    {
+      "titulo": "Step 1: Prepare the front part",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>If your pattern is for someone with a larger bust, your design will likely include either fabric gathering or a bust dart at the side seam of the front part.</p><p>If your pattern contains neither an indicated gathering section nor a dart, skip to step 2.</p><h4>Bust darts</h4><p>If the pattern was drafted with <em>darts</em>, fold your front part <em>good sides together</em> along the center line of the dart.</p><p>Sew using an elastic stitch along the dart line from the side seam towards the bust. Near the dart tip, make sure to stitch as parallel to the fold line as possible while still stitching over the folded edge.</p><p>If not using a serger, cut away any unnecessary fabric from the dart and finish raw edges.</p><p>Repeat this for both sides.</p><figure><img src=\"/catalog/pasos/bibi/dart.svg\" alt=\"dart.svg\" loading=\"lazy\"><figcaption>dart.svg</figcaption></figure><h4>Gathering</h4><p>If you didn't select the dart option, gather the fabric by doing 2 or 3 parallel straight stitches through the seam allowance where indicated on the pattern. The stiches should have a longer stitch length setting, and you must <em>not</em> secure the ends by backstitching. Keep the thread ends loose and long.</p><p>Hold the bobbin threads with one hand tight and bunch together the fabric with the other hand until you've gathered the section to the same length as the distance between the notches on the back part pattern.</p><p>Secure the threads by tying a knot.</p><p>Repeat this for both sides.</p><figure><img src=\"/catalog/pasos/bibi/gather.svg\" alt=\"gather.svg\" loading=\"lazy\"><figcaption>gather.svg</figcaption></figure><aside class=\"nota-paso\" data-tipo=\"nota\"><p>There are lots of alternative techniques for this. If the difference between the lengths isn't that large, you could simply adjust/stretch the fabric while sewing the side seam later. Or you could pleat folds manually and pin them in place.</p><p>Experiment with different methods on scrap fabric and look up books and tutorials for tips if you are unsure.</p></aside>"
+    },
+    {
+      "titulo": "Step 2: Sew the shoulder seams",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Match up the front and back parts along the edges between the neck and the armholes <em>good sides together</em> and matching raw edges.</p><p>Sew using an elastic stitch. Repeat for both sides.</p><figure><img src=\"/catalog/pasos/bibi/shoulders.svg\" alt=\"shoulders.svg\" loading=\"lazy\"><figcaption>shoulders.svg</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 3: Sew the sleeves",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>If your design has a separate sleeve part, pin the sleeve part to the main body part, <em>good sides together</em>, matching notches and raw edges.</p><p>The hem of the sleeve points towards the neck opening.</p><p>Note that the sleeve part is not perfectly symmetrical. The ×-notch of the sleeve goes to the back part. The round notch attaches to the front part.</p><p>Sew with an elastic stitch. Repeat for both sleeves.</p><figure><img src=\"/catalog/pasos/bibi/sleeve.svg\" alt=\"sleeve.svg\" loading=\"lazy\"><figcaption>sleeve.svg</figcaption></figure><figure><img src=\"/catalog/pasos/bibi/sleeve2.svg\" alt=\"sleeve2.svg\" loading=\"lazy\"><figcaption>sleeve2.svg</figcaption></figure><p>If your design doesn't have a sleeve part, skip to the next step.</p>"
+    },
+    {
+      "titulo": "Step 4: Sew the side seams",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p><em>good sides together</em>, pin the side seams and the bottoms of the sleeves (if present) together.</p><p>With the front part on top, sew using an elastic stitch. Repeat for both sides. Remove any threads used for gathering.</p><figure><img src=\"/catalog/pasos/bibi/sideseam.svg\" alt=\"sideseam.svg\" loading=\"lazy\"><figcaption>sideseam.svg</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 5: Create the hem",
+      "nivel": 3,
+      "paso": true,
+      "html": "<h4>Using a waistband</h4><p>If you've chosen to finish the hem with a waistband, sew together the short sides of the waistband, <em>good sides together</em>, to create a tube.</p><p>Then fold the fabric in half along its length, raw edges together, so the good sides are outside.</p><p>With the main body piece turned inside-out, pin the ring inside the bottom opening, matching raw edges. Mark and align quarters for a consistent stretch. The ribbing is a bit shorter, so stretch it a bit while pinning.</p><p>Sew using an elastic stitch.</p><p>Fold the hem to the outside.</p><p>Optional: Topstitch the seam allowance towards the main body piece to keep it in place.</p><figure><img src=\"/catalog/pasos/bibi/ribbing.svg\" alt=\"Attach the ribbing\" loading=\"lazy\"><figcaption>Attach the ribbing</figcaption></figure><h4>Simple hem</h4><p>If you've chosen the option without a waistband, fold over the hem allowance to the inside and topstitch in place using an elastic stitch.</p>"
+    },
+    {
+      "titulo": "Step 6: Finish the neck",
+      "nivel": 3,
+      "paso": true,
+      "html": "<aside class=\"nota-paso\" data-tipo=\"nota\"><p>This is explained in more detail in the <a href=\"https://freesewing.org/docs/designs/teagan/instructions#step-3-sew-the-neck-finish\" target=\"_blank\" rel=\"noopener noreferrer\">Teagan instructions</a> and on <a href=\"https://freesewing.org/docs/sewing/knit-binding\" target=\"_blank\" rel=\"noopener noreferrer\">this page</a>.</p></aside><p>Turn the main body piece right side out. Place the knit binding piece <em>good sides together</em> on the back of the neck, matching the raw edge of the neck opening. The solid line on the pattern (where the seam allowance ends) should be exactly at the center back of the garment.</p><figure><img src=\"/catalog/pasos/bibi/knitbinding_a.svg\" alt=\"Place your binding\" loading=\"lazy\"><figcaption>Place your binding</figcaption></figure><p>Sew the neck binding to the main body piece. The distance of the stitch to the raw edge is the width of the neck band divided by four. This is probably not equal to the standard seam allowance! For example, if your knit band is 6 cm wide, sew 1.5 cm from the edge.</p><p>Place your presser foot 3 cm along the knit binding, so a 3 cm tail will be left unstitched. This will help us join the ends of the binding later.</p><p>Stop sewing 3 cm before the end, leaving a tail like we did at the beginning.</p><figure><img src=\"/catalog/pasos/bibi/knitbinding_b.svg\" alt=\"Sew binding in place\" loading=\"lazy\"><figcaption>Sew binding in place</figcaption></figure><p>Sew the tails <em>good sides together</em> to close the loop, making sure the neck binding is stretched evenly.</p><figure><img src=\"/catalog/pasos/bibi/knitbinding_c.svg\" alt=\"Sew binding ends\" loading=\"lazy\"><figcaption>Sew binding ends</figcaption></figure><p>Then sew down the remaining, unstitched length of the neck binding, keeping the same distance as before.</p><figure><img src=\"/catalog/pasos/bibi/knitbinding_d.svg\" alt=\"Finish binding\" loading=\"lazy\"><figcaption>Finish binding</figcaption></figure><p>Fold the neck binding upwards and to the inside of the top. This will create a fold at the stitch line you just created, and another one at the original raw edge from the front and back parts.</p><p>Topstitch the neck binding in place from the outside. The inside edge can be left raw if you're using knit fabric. Trim loose fabric from the inside to reduce bulk.</p><figure><img src=\"/catalog/pasos/bibi/knitbinding_e.svg\" alt=\"Sew down binding\" loading=\"lazy\"><figcaption>Sew down binding</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 7: Finish the armholes",
+      "nivel": 3,
+      "paso": true,
+      "html": "<h4>With sleeves</h4><p>If your design has a sleeve part, follow the waistband instructions again for the cuff or sleeve opening and either attach a piece of ribbing or do a simple folded hem.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Alternatively, you can also finish the bottom edge of the sleeves right at the start. This is a little bit easier as you can work on flat fabric, but the inside of the sleeves won't be as clean as the bottom seam will go right to the armhole opening and won't be hidden.</p></aside><h4>Without sleeves</h4><p>If your design is sleeveless or has only short cap sleeves as part of the main body, finish the armholes the same way you finished the neckline.</p>"
+    }
+  ]
+}

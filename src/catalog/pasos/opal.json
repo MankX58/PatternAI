@@ -1,0 +1,101 @@
+{
+  "slug": "opal",
+  "titulo": "Opal Overalls: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/opal/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "",
+  "secciones": [
+    {
+      "titulo": "Note",
+      "nivel": 2,
+      "paso": false,
+      "html": "<ul><li>A <em>double row of stitching</em> means a row of <em>edgestitching</em> no more than 3mm in from the edge, followed by a row of <em>topstitching</em> about 6-10mm in from the first row. This should produce stitching that looks like the stitching found on jeans, or a flat felled seam.</li></ul>"
+    },
+    {
+      "titulo": "Step 0: Customizing and fitting your pattern",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Select an appropriate leg length:</p><ul><li>20-60% for shorts</li><li>90% for ankle-length legs</li><li>100% for legs that touch the floor.</li></ul><p>Decide on what hardware you want to use, if any. These instruction assume you're using traditional overalls hardware (tack buttons + buckles + sliders), but there are many ways of securing the straps to the front bib.</p><p>Decide on what pockets to include, if any. The designs supports up to seven pockets in a classical carpenter style (a bib pocket, two front slash pockets, two back pockets, and two carpenter pockets on the right leg), along with a hammer loop. If not including front slash pockets, the front piece will have to have the triangular gap filled in where the pocket would go.</p><p>Figure out what kind of fit you want and set your eases accordingly.</p><ul><li>Overalls are generally much roomier than pants. As such, they usually have quite a bit of ease.</li><li>Keep in mind that the waist must slide over your hips. Either make sure the waist has enough ease to slide over the hips, or use a fabric with some two-way stretch (like the fabric used in skinny jeans).</li><li>The straps must be long enough to add any extra length needed for the hardware. Traditional overalls hardware (tack buttons + buckles + sliders) generally need 20-30cm of extra length to accomodate the straps being adjustable.</li></ul><p>If you wish to do any embroidery, it's easiest to do it now, before starting to assemble the garment.</p>"
+    },
+    {
+      "titulo": "Step 1: Slash Pockets",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Overcast or serge the slanted edge of the pocket shield to prevent it from fraying.</li><li>With the slash pocket laying flat with <em>good sides up</em> place the pocket shield onto the slash pocket <em>wrong side</em> to <em>good side</em> in the upper corner, matching the slanted edge of the pocket shield to the line indicated on the slash pocket part.</li><li><em>Edgestitch</em> the slanted edge of the pocket shield to the slash pocket.</li><li>Turn the pocket <em>right-side-out</em>.</li><li>Secure the seam with a double row of stitching.</li><li><em>Baste</em> the remaining two sides; these will be secured when the pocket is sewn into the legs.</li><li>Repeat for the other slash pocket making sure it is mirrored to one you've already made.</li></ul>"
+    },
+    {
+      "titulo": "Step 2: Bib Pocket",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Press a double fold hem into the top edge of the bib pocket, and secure with a double row of stitching.</li><li>Press a single fold hem into the remaining sides of the bib pocket, and secure with clips or pins. Place the bib pocket carefully into place onto the front bib, <em>wrong side to good side</em>, and pin into place, removing the previous clips/pins as you do so.</li><li>Secure with a double row of stitching.</li></ul>"
+    },
+    {
+      "titulo": "Step 3a: Back Pockets (first part)",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Press a double fold hem into the top edge of the back pocket, and secure with a double row of stitching.</li><li>Press a single fold hem into the remaining sides of the back pocket, and secure with clips or pins. Place the back pocket carefully into place onto the rear piece, <em>wrong side to good side</em>, and pin into place, removing the previous clips/pins as you do so.</li></ul>"
+    },
+    {
+      "titulo": "Step 3b: Carpenter Pockets",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Press a double fold hem into the slanted edge of the carpenter pocket, and secure with a double row of stitching.</li><li>Press a single fold hem into the remaining sides of the carpenter pocket, and secure with clips or pins.</li><li>Carefully remove pins as needed from the right back pocket to make room for the carpenter pocket to be slid under the back pocket.</li></ul><p>Place the carpenter pocket carefully into place <em>on top of</em> the right(opposite of left) rear piece and <em>under</em> the back pocket, <em>wrong side to good side</em>, and pin into place, removing the previous clips/pins as you do so.</p><ul><li>Secure with a double row of stitching on the top, left, and bottom sides of the carpenter pocket, being careful to lift the back pocket out of the way as you sew to avoid sewing into it.</li><li>Baste the rightmost edges of the carpenter pocket and rear pieces together.</li></ul><ul><li>Press a double fold hem into the slanted edge of the 2nd carpenter pocket, and secure with a double row of stitching.</li><li>Press a single fold hem into the remaining sides of the 2nd carpenter pocket, and secure with clips or pins.</li><li>Baste the rightmost edges of the 2nd carpenter pocket and rear pieces together.</li></ul>"
+    },
+    {
+      "titulo": "Step 3c: Hammer Loop",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Fold the hammer loop piece to the desired width and clip/pin.</li><li>Carefully remove pins from the left back pockets to make room for the hammer loop to be slid under the back pocket.</li><li>Slide the hammer loop <em>under</em> the left back pocket, and replace the pins, securing the hammer loop into place.</li><li>Place the hammer loop along the left edge of the left rear piece, and baste into place.</li></ul>"
+    },
+    {
+      "titulo": "Step 3d: Back Pockets (second part)",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Secure with a double row of stitching.</li><li>Repeat for the second back pocket.</li></ul>"
+    },
+    {
+      "titulo": "Step 4: Assembling the front",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Fold the waistband piece as indicated and clip/pin it.</li><li>With <em>right sides together</em> join the front pieces together along the center seam with a flat felled or mock flat felled seam.</li><li>Place the front piece and front bib together with <em>right sides together</em> and secure them together with a straight stitch to form the front assembly. Press the seam so that it lays towards to top the garment.</li><li>Unfold the front assembly and lay it on the table <em>wrong side up</em>.</li><li>Place the waistband over the waist seam, with the smooth side face up, and the side with the raw edge placed against the front assembly. Place the bottom edge of the waistband 3-5mm below the seam, and make sure that the waistband fully covers the seam.</li><li>Trim any excess waistband length.</li><li>Pin into place, removing existing clips/pins from the waistband in the process.</li><li>Flip the front assembly <em>right side up</em>.</li><li>Topstitch 3 or 4 horizontal rows of straight stitching to secure the waistband to the front assembly and reinforce the waist seam, making sure to enclose the waist seam fully within the topstitching.</li></ul>"
+    },
+    {
+      "titulo": "Step 5: Assembling the back",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Note: The center seam runs from the bottom of the 'hexagon' to the crotch fork. Be careful not to stitch any part of the hexagon in this step.</p><ul><li>With <em>right sides together</em> , join the front and back assemblies along the center seam with a flat felled or mock flat felled seam.</li></ul>"
+    },
+    {
+      "titulo": "Step 6: Joining the front and back assemblies",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>With <em>right sides together</em>, join the front and back assemblies along each outseam with a flat felled or mock flat felled seam.</li><li>With <em>right sides still together</em>, close the inseam with a flat felled or mock flat felled seam.</li></ul>"
+    },
+    {
+      "titulo": "Step 7: Forming the hexagon and hemming the bibs",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Lay the back bib flat with <em>right sides up</em>, so that the two back bibs overlap to form the hexagon. The left back/right strap crosses over the right back/left strap.</li><li>Fold the hem allowances of the hexagon inwards into a single-fold topstitched hem/seam, and pin into place (clips won't work here).</li><li>Fold the remaining hem allowances of the straps and bibs into a double-fold hem, and clip or pin.</li><li>Secure the hexagon and the hems with a double row of stitching. You should be able to be do this in two parts, starting and finishing on the sides of the hexagon for each one.</li></ul>"
+    },
+    {
+      "titulo": "Step 8: Reinforcing the front bib and installing hardware",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Fold the bib placket piece as indicated, and clip or pin.</li><li>Trim any excess length away.</li><li>(optional) Serge or overlock the sides of the bib placket to prevent fraying.</li><li>Clip or pin the bib placket into place. It should be slightly inset from the edges of the front bib, and the side with the raw edge should be placed against the <em>wrong side</em> of the bib.</li><li>Topstitch 3 or 4 horizontal rows of straight stitching from the <em>right side</em> of the garment to secure the placket into place.</li></ul>"
+    },
+    {
+      "titulo": "Step 9: Hemming the legs",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Fold the hem allowances of the legs into double-fold hems, and clip or pin.</li><li>Secure the hems with a single row of stitching.</li></ul>"
+    },
+    {
+      "titulo": "Step 10: Finishing",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Put on a comfortable shirt or one-piece garment for underneath, or just go shirtless.</li><li>Put on your finished overalls.</li><li>You're all done. Enjoy.</li></ul>"
+    }
+  ]
+}

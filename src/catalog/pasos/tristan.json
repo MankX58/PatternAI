@@ -1,0 +1,95 @@
+{
+  "slug": "tristan",
+  "titulo": "Tristan top: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/tristan/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"nota\"><h4>There are many ways to sew a Tristan</h4><p>These instructions are for a lined Tristan top with a center-front lacing closure and bias binding at the neckline, armhole, and hem.</p></aside>",
+  "secciones": [
+    {
+      "titulo": "Step 1: Cut your pieces",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/tristan/step01.webp\" alt=\"Cut your pieces\" loading=\"lazy\"><figcaption>Cut your pieces</figcaption></figure><p>Cut your pattern pieces. If you would like to add embroidery or other decoration, now is a good time to do so.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><h4>Finishing methods affect the seam allowance</h4><p>If using bias binding, you should cut the neckline and armholes without seam allowance.</p></aside>"
+    },
+    {
+      "titulo": "Step 2: Sew the back inside parts together at center back",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/tristan/step02.webp\" alt=\"Sew the back inside parts together\" loading=\"lazy\"><figcaption>Sew the back inside parts together</figcaption></figure><p>Align the back inside (Part 3) parts at center back. Sew them together with <em>good sides together</em>.</p>"
+    },
+    {
+      "titulo": "Step 3: Attach back outside parts",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/tristan/step03.webp\" alt=\"Attach the back outside parts\" loading=\"lazy\"><figcaption>Attach the back outside parts</figcaption></figure><p>Attach one back outside (Part 4) part to its matching back inside (Part 3) part, <em>good sides together</em>, making sure to match any notches.</p><p>Do the same for the other back outside (Part 4) part.</p>"
+    },
+    {
+      "titulo": "Step 4: Attach front outside parts at the side seams",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/tristan/step04.webp\" alt=\"Attach the front outside parts\" loading=\"lazy\"><figcaption>Attach the front outside parts</figcaption></figure><p>Attach one front outside (Part 2) part to its matching back outside (Part 3) part, <em>good sides together</em>.</p><p>Do the same for the other front outside (Part 2) part.</p>"
+    },
+    {
+      "titulo": "Step 5: Attach front inside parts",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/tristan/step05.webp\" alt=\"Attach the front inside parts\" loading=\"lazy\"><figcaption>Attach the front inside parts</figcaption></figure><p>Finally, attach one front inside (Part 1) part to its matching front inside (Part 2) part, <em>good sides together</em>.</p><p>Do the same for the other front inside (Part 1) part.</p><figure><img src=\"/catalog/pasos/tristan/step05b.webp\" alt=\"Press\" loading=\"lazy\"><figcaption>Press</figcaption></figure><p>Press all the seam allowances flat.</p>"
+    },
+    {
+      "titulo": "Step 6: Sew at the shoulders",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/tristan/step06.webp\" alt=\"Attach the front inside parts\" loading=\"lazy\"><figcaption>Attach the front inside parts</figcaption></figure><p>Sew at the shoulders to complete each armhole. Sew <em>good sides together</em>.</p><p>Press the seam allowances open.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><h4>Check the fit</h4><p>This is a good time to try on your garment and make any small adjustments. For example, if your shoulders have a different slope, you could make one shoulder strap a little shorter.</p></aside>"
+    },
+    {
+      "titulo": "Step 7: Repeat with lining fabric",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/tristan/step07.webp\" alt=\"Repeat with lining fabric\" loading=\"lazy\"><figcaption>Repeat with lining fabric</figcaption></figure><p>Repeat Steps 1 through 6 with your lining fabric.</p><p>You will now have two identical pieces, one with your main fabric and one with your lining.</p><p>Turn your lining piece inside out.</p><p>The red arrows in the illustration are to help you identify the center insides in the next step.</p>"
+    },
+    {
+      "titulo": "Step 8: Begin the closure by sewing down center front",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/tristan/step08.webp\" alt=\"Sew down center front\" loading=\"lazy\"><figcaption>Sew down center front</figcaption></figure><p>Place the center insides of the main and lining together, <em>good sides together</em>. This will become one side of your front opening.</p><p>Sew down center front.</p><p>Open flat.</p>"
+    },
+    {
+      "titulo": "Step 9: Sew your first boning channel",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/tristan/step09.webp\" alt=\"Sew your first boning channel\" loading=\"lazy\"><figcaption>Sew your first boning channel</figcaption></figure><p>Turn right side out -- that is, put the two pieces together, <em>bad sides together</em> -- and press.</p><p>Sew 2 mm (0.1 inch) in from center edge.</p><p>Allow enough space for your boning, then sew again.</p><p>Repeat Steps 8 through 10 on the other side.</p><aside class=\"nota-paso\" data-tipo=\"nota\"><h4>Leave enough room for your boning</h4><p>Leave enough wiggle room to allow you to insert your boning. You want the channel to be snug, but not too tight.</p></aside>"
+    },
+    {
+      "titulo": "Step 10: Sew your second boning channel",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/tristan/step10.webp\" alt=\"Sew your second boning channel\" loading=\"lazy\"><figcaption>Sew your second boning channel</figcaption></figure><p>Mark the locations of your eyelets. Allow enough space to install these later, then sew again.</p><p>Allow enough space for another row of boning, then sew again.</p><p>Repeat on the other side.</p>"
+    },
+    {
+      "titulo": "Step 11: Insert your boning",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Cap your boning if appropriate for the type of boning used. Then insert boning in the boning channels.</p>"
+    },
+    {
+      "titulo": "Step 12: Install your eyelets",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Install your eyelets between the two boning channels.</p>"
+    },
+    {
+      "titulo": "Step 13: Bind and lace up your top",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Apply bias binding to the neck hole, armholes, and hem.</p><p>Lace up your top.</p>"
+    },
+    {
+      "titulo": "Step 14: You're done!",
+      "nivel": 3,
+      "paso": true,
+      "html": "<figure><img src=\"/catalog/pasos/tristan/step14.webp\" alt=\"You're done!\" loading=\"lazy\"><figcaption>You're done!</figcaption></figure><p>Enjoy your Tristan top!</p>"
+    }
+  ]
+}

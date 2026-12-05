@@ -22,9 +22,16 @@ test('seguir el paso a paso de un diseño traducido', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-test('un diseño sin traducir enlaza a las instrucciones originales', async ({ page }) => {
+test('un diseño sin traducir muestra la guía original en inglés', async ({ page }) => {
   await page.goto('/#/catalogo/simone/pasos')
   await expect(page.locator('.corte table')).toBeVisible()
-  await expect(page.getByText('El paso a paso de este diseño aún no está en español.')).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Ver las instrucciones originales (en inglés)' })).toHaveAttribute('href', 'https://freesewing.org/docs/designs/simone/instructions')
+  await expect(page.getByText(/aún no tiene el paso a paso en español/)).toBeVisible()
+  await expect(page.locator('ol.pasos-costura[lang="en"]')).toContainText('Step')
+  await expect(page.getByText(/versión original en inglés/)).toBeVisible()
+})
+
+test('un diseño sin guía enlaza al diseño en FreeSewing', async ({ page }) => {
+  await page.goto('/#/catalogo/sabrina/pasos')
+  await expect(page.locator('.corte table')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Ver el diseño en FreeSewing' })).toHaveAttribute('href', 'https://freesewing.org/docs/designs/sabrina')
 })

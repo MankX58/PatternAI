@@ -1,0 +1,71 @@
+{
+  "slug": "umbra",
+  "titulo": "Umbra undies: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/umbra/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "",
+  "secciones": [
+    {
+      "titulo": "Step 1: Sew the bulge",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>If you have selected the bulge option, sew together the seam/dart between the bulge split and the crotch with <em>good sides together</em>. Do this for both front pieces separately. Trim seam allowance if necessary.</p><p>Skip this step if your design doesn't have a bulge.</p><figure><img src=\"/catalog/pasos/umbra/step01.svg\" alt=\"Sew the bulge seam\" loading=\"lazy\"><figcaption>Sew the bulge seam</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 2: Prepare pocket",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>If you don't want pockets, skip to step 3.</p><h4>If you want to have inside pockets</h4><p>On the front piece from the lining fabric, fold down the seam allowance on the top edge, <em>bad sides together</em>, then fix using an elastic stitch.</p><p>Create an additional fold, around 1.5 cm below the top or around the marked edge to the same side. Press that fold, but do not sew.</p><figure><img src=\"/catalog/pasos/umbra/step02.svg\" alt=\"Create the pocket hem\" loading=\"lazy\"><figcaption>Create the pocket hem</figcaption></figure><h4>If you want to have zipper pockets</h4><p>Of the front piece of the main fabric, insert twp zippers at the marked location. There are various techniques to do this. You may want to add some fusible interfacing on the bad side to make the fabric around the zipper more robust and less elastic.</p>"
+    },
+    {
+      "titulo": "Step 3: Stack fabrics",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Stack the parts in the following way, aligning and pinning the side seams and the crotch seams.</p><ul><li>On the table, place the front part with lining fabric, <em>good side up</em></li><li>On top of that, place the back part, <em>good side up</em></li><li>On top of that, place the front part with main fabric, <em>bad side up</em></li></ul><p>To double-check, the main fabric front part and the back part should have their <em>good sides together</em> and the good side of the lining fabric should point towards the middle piece. The front parts on the outside of the stack should have their respective bad side pointing outwards, away from the back piece in the middle.</p><p>Depending on your settings, the middle (back) part in your stack has likely a shorter crotch part and wider sides than the outer parts. Make sure to sandwich all three layers together on the future seams. You probably have to bunch up the fabric a bit.</p><figure><img src=\"/catalog/pasos/umbra/step03.svg\" alt=\"Stack the fabrics like this\" loading=\"lazy\"><figcaption>Stack the fabrics like this</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 4: Sew the parts together",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Sew the crotch seam and both side seams together. Use a serger or a flexible stitch.</p><figure><img src=\"/catalog/pasos/umbra/step04.svg\" alt=\"Sew the pieces together\" loading=\"lazy\"><figcaption>Sew the pieces together</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 5: Turn it the right side out",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Take only the main fabric front part (on top of the stack) and reverse the crotch part of it through the waistline opening, so that the bad sides of both front pieces are together. All seams should now be hidden between both front pieces.</p><p>This should now roughly look like underwear.</p><figure><img src=\"/catalog/pasos/umbra/step05.svg\" alt=\"Main briefs body\" loading=\"lazy\"><figcaption>Main briefs body</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 6: Create Pocket seams",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>If you have selected a pocket option, sew front and lining together along the marked pocket seams using a coverstitch or an elastic stitch.</p><figure><img src=\"/catalog/pasos/umbra/step06.svg\" alt=\"Sew pockets\" loading=\"lazy\"><figcaption>Sew pockets</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 7: Finish the leg seams",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>You have several options for finishing the leg openings.</p><h4>Option A: Fold it over</h4><p>If you don't want to use an elastic band for the legs, you can as a simple option fold the seam allowance to the inside of the briefs and fix it using an elastic stitch. However some fabrics could warp with bad presser foot pressure and thread tension settings, so while this option is easy, it might not give the best results.</p><h4>Option B: Use an elastic band</h4><p>Another better option is to use a decorative elastic band. In this case follow <a href=\"https://freesewing.org/docs/designs/uma/instructions#step-8-prepare-elastic\" target=\"_blank\" rel=\"noopener noreferrer\">steps 8 to 10 from the Uma instructions</a> for the leg openings.</p><h4>Option C: Bias tape</h4><p>You can also use elastic fold-over bias tape, in which case you should trim all seam allowances on the leg openings to keep the intended shape.</p>"
+    },
+    {
+      "titulo": "Step 8: Prepare elastic for the waist",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Overlap the edges of each piece of your waistband elastic by your seam allowance and stitch together.</p><p>To ensure that you stretch the elastic evenly, divide the waistband opening and your elastic into four quarters and mark the points with pins or chalk.</p><figure><img src=\"/catalog/pasos/umbra/step08.svg\" alt=\"Prepare elastic\" loading=\"lazy\"><figcaption>Prepare elastic</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 9: Sew elastic for the waistband",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Choose if you want to have the elastic on the inside or on the outside on the finished undies. Smaller elastic bands should typically go on the inside, larger ones on the outside. The following pictures assume you want the elastic on the outside.</p><p>If you want to have the elastic on the outside, pin the bad side of the elastics to the bad side of the fabric. If you want to have the elastic on the inside, join both good sides.</p><p>If your elastic has a decorative edge, make sure that you line up the plain edge (not the decorative edge) of the elastic to the raw edge of the fabric. The decorative edge should be pointing towards the garment, not away from it.</p><p>Pin the elastic to the waist opening of the fabric on the selected side, ensuring that you line up the quarter markings. It can be very helpful to stitch it on by hand so your elastic is kept in place properly for the next step.</p><p>Sew the elastic to the garment using an elastic stitch. You will have to stretch the elastic slightly as you sew to make it lay flat against the fabric. Avoid stretching the fabric itself.</p><figure><img src=\"/catalog/pasos/umbra/step09.svg\" alt=\"Sew elastic to the outside of the garment\" loading=\"lazy\"><figcaption>Sew elastic to the outside of the garment</figcaption></figure><p>Trim away any excess fabric that causes bulk or sticks out from the elastic.</p>"
+    },
+    {
+      "titulo": "Step 10: Fold the elastic inwards and sew it down again",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Fold the elastic and fabric to the other side, enclosing the raw edge of the fabric under the elastic. Sew again using an elastic stitch.</p><figure><img src=\"/catalog/pasos/umbra/step10.svg\" alt=\"Fold the elastic in and sew it down again\" loading=\"lazy\"><figcaption>Fold the elastic in and sew it down again</figcaption></figure><p>You did it!</p>"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "simone",
+  "titulo": "Simone shirt: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/simone/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "",
+  "secciones": [
+    {
+      "titulo": "Step 1: Bust Darts",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Close the Front bust darts.</li></ul>"
+    },
+    {
+      "titulo": "Step 2: Follow Simon's Instructions",
+      "nivel": 3,
+      "paso": true,
+      "html": "<aside class=\"nota-paso\" data-tipo=\"nota\"><p>Simone is just our <a href=\"https://freesewing.org/designs/simon/\" target=\"_blank\" rel=\"noopener noreferrer\">Simon pattern</a> adapted for breasts so you can now just follow <a href=\"https://freesewing.org/docs/designs/simon/instructions\" target=\"_blank\" rel=\"noopener noreferrer\">Simon's instructions</a> to finish your Simone :)</p></aside>"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "hi",
+  "titulo": "Hi the shark: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/hi/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"consejo\"><p>When you're using fabric with some stretch in it, it is a good idea to stabilize the seams that go along the whole body, and between the body and the belly, with some stabilizing ribbon.</p></aside>",
+  "secciones": [
+    {
+      "titulo": "Step 1: The eyes",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>Cut pieces of black fabric the size of the eyes on the body pieces.</li><li>Stabilise the fabric with a bit of interfacing.</li><li>With white thread, either by hand or machine <em>bar tack</em> the pupils onto the eyes like eyelets.</li></ul><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>If stitching the pupil by machine you may find it easier to use either the eyelet function or a buttonholer that does eyelets if one of those are available to you. If not you may find it best to hand stitch the pupil for better control and neatness.</p></aside><ul><li>With orange thread, <em>bar tack</em> around the edge of the eyes.</li><li>If the fabric you are using frays, fray check the edges.</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>The colour choices are up to you, but these are the recommended colours.</p><p>If you wish to make an embroidered eye we recommended to make it an embroidery patch rather than embroidering directly on the fabric itself as screwing up will not result in a larger quantity of fabric being wasted.</p></aside>"
+    },
+    {
+      "titulo": "Step 2: The Upper body",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>Using topstiching thread (thick thread), go back and forth several times along the gill lines of the body pieces.</li><li><em>Edgestitch</em> the eyes to the body pieces, matching the thread colour of the outer bar tacks.</li><li>Sew the darts on the front of both body pieces closed. Trim away any excess fabric.</li><li>With <em>good sides together</em> sew the tail pieces to the body pieces, matching notches.</li><li>With <em>good sides together</em> sew the topFin pieces to the body pieces.</li></ul><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>It's worth double-checking that you are using the proper fin pieces, as Hi's pectoral (or side) fins have a similar topFin and bottomFin piece. The topFin should have a slightly convex curve along the edge where it meets the body, while the bottomFin is slightly concave. (The dorsal fin, or the fin along the shark's back that sticks out of the water when swimming, is incorporated into the body pieces, so you will create that in the next step.)</p></aside><ul><li>With <em>good sides together</em> sew the body pieces together along the front, top, around the tail and below the tail, leaving a gap open below the tail for turning and stuffing the shark later.</li></ul>"
+    },
+    {
+      "titulo": "Step 3: The Belly",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>With <em>good sides together</em> sew the two aboveMouth pieces together along the larger straight edge.</li><li>Sew the teeth pieces to the mouth, matching notches and making sure the teeth face towards the centre of the mouth. These will now be treated as one.</li><li>Sew the darts on the belly, trim away any excess fabric.</li><li>With <em>good sides together</em> sew the aboveMouth pieces to the mouth, matching notches, being careful not to catch the teeth in the seam allowances.</li><li>With <em>good sides together</em> sew the joined mouth and aboveMouth to the belly piece, matching notches.</li><li>With <em>good sides together</em> sew the bottomFin pieces to the belly, matching notches.</li></ul>"
+    },
+    {
+      "titulo": "Step 4: Final Assembly",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>With <em>good sides together</em> sew the belly to the body, matching the front, back, and fins.</li><li>Turn though the gap left below the tail.</li></ul>"
+    },
+    {
+      "titulo": "Step 5: Stuffing",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>Fill the plush toy with stuffing through the opening you left below the tail, making sure to fill the tail and fins well before adding too much stuffing in the body itself.</li><li><em>Slipsticth</em> or <em>whipstitch</em> the opening closed.</li></ul>"
+    },
+    {
+      "titulo": "Step 6: Enjoy!",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>That's it you are all done now go adventure the oceans with your new Hi!</p>"
+    }
+  ]
+}

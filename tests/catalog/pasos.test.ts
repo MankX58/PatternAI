@@ -10,13 +10,16 @@ const leer = <T>(f: string) => JSON.parse(readFileSync(f, 'utf8')) as T
 const archivos = readdirSync('src/catalog/pasos').filter((f) => f.endsWith('.json'))
 
 describe('paso a paso traducido', () => {
-  it('cada diseño traducido tiene pasos, queda por revisar y su HTML es seguro', () => {
-    expect(archivos.length).toBeGreaterThanOrEqual(15)
+  it('cada guía (traducida o en inglés) tiene contenido, queda por revisar y su HTML es seguro', () => {
+    const idiomas = archivos.map((f) => leer<Pasos>(`src/catalog/pasos/${f}`).idioma)
+    expect(idiomas.filter((i) => i === 'es').length).toBeGreaterThanOrEqual(15)
+    expect(idiomas.filter((i) => i === 'en').length).toBeGreaterThanOrEqual(40)
     for (const f of archivos) {
       const p = leer<Pasos>(`src/catalog/pasos/${f}`)
       const todo = p.intro + p.secciones.map((s) => s.html).join('')
       expect(p.revisado, f).toBe(false)
-      expect(p.secciones.filter((s) => s.paso).length, f).toBeGreaterThan(0)
+      expect(p.secciones.length, f).toBeGreaterThan(0)
+      if (p.idioma === 'es') expect(p.secciones.filter((s) => s.paso).length, f).toBeGreaterThan(0)
       expect(todo, f).not.toMatch(/<script|on\w+=|&lt;\/?(Note|Tip|Warning|Fixme|Comment)/i)
       for (const [, src] of todo.matchAll(/src="([^"]+)"/g)) expect(existsSync(`public${src}`), `${f}: ${src}`).toBe(true)
     }

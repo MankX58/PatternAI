@@ -1,0 +1,77 @@
+{
+  "slug": "huey",
+  "titulo": "Huey hoodie: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/huey/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"nota\"><p>This pattern can be sewn with or with out a overlocker/serger. If not using a overlocker or serger you will have to <em>Finish</em> the seams.</p></aside>",
+  "secciones": [
+    {
+      "titulo": "Step 1: Attaching the pockets",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Press under seam allowance of top, curved and slanted edges.</li><li><em>Topstitch</em> or <em>Edgestitch</em> the curved seam allowance in place. This will form the openings of the pockets.</li><li>Pin the pockets to the fronts using the guidelines and match raw edges.</li><li>Baste the raw edges of the pockets and fronts together.</li><li><em>Topstitch</em> or <em>Edgestitch</em> the top and slanted edges of the pockets to the fronts leaving the curved edges open.</li></ul>"
+    },
+    {
+      "titulo": "Step 2: Making the Body",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>With <em>good sides together</em>, sew the Fronts to the backs at the shoulder seams.</li><li>With <em>good sides together</em>, sew the sleeves to the front and back matching notches.</li><li>With <em>good sides together</em>, sew up the sleeves and side seams.</li></ul>"
+    },
+    {
+      "titulo": "Step 3: Making drawstring holes (Optional)",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>If you don't wish to add a drawstring you can skip to Step 4.</p><ul><li>Take one matching set of the Hood pieces, that you intend to feature on the outside of the finished hoodie.</li><li>Mark the place for a hole on each hood piece, along the inner curve.</li><li>The hole should be about 1.5-2cm from the edge of the fabric. This is to keep your seam allowance out of the way.</li><li>The hole should be located slightly up from the bottom of the inner curve. This is to keep it away from the front seams.</li><li>On the wrong side of the fabric, face where you are making the hole to stabilise the fabric.</li><li>Make a buttonhole at your mark either by hand or by your machine's method.</li><li>Alternatively construct or use eyelets at the mark.</li></ul><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>If you don't have or don't wish to use any interfacing you can use a scrap piece of sturdy fabric such as denim.</p></aside><aside class=\"nota-paso\" data-tipo=\"nota\"><p>The drawstrings will be threaded after the hoodie is constructed.</p></aside>"
+    },
+    {
+      "titulo": "Step 4: Prepping the hood",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>With <em>good sides together</em>, matching sets, sew the hood pieces together along the outer curve edge.</li><li>With <em>good sides together</em>, matching seams, sew the inner hood to the outer hood along the inner curve edge.</li><li>Turn good sides out.</li><li>Baste the front and bottom raw edges together.</li><li>Create a casing for the drawstring by stitching about 2.5cm (1 inch) away from the inner edge on the side with the drawstring holes.</li><li>(Optionally) If not using a drawstring, <em>Topstitch</em> or <em>Edgestitch</em> the inner curve.</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>When creating the casing or topstitching, make sure the inner curve seam is slightly inside of the hood to stop it from peaking out in the future. Alternatively if not using a drawstring you can <em>Understitch</em> the inner curve seam.</p></aside>"
+    },
+    {
+      "titulo": "Step 5: Making a neckband (Optional)",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>A neckband can be useful to stablise and cover the neck seams but it is optional if you wish to skip it.</p><ul><li>Cut a cross-wise strip of fabric out of your main fabric:</li><li>Your neck opening + double your front seam allowance long</li><li>Triple your neck seam allowance wide.</li></ul>"
+    },
+    {
+      "titulo": "Step 6: Attaching the hood",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Pin the hood to the neck with outer hood matching <em>good side</em> of neck.</li><li>If using, pin the neckband <em>good side</em> to inner hood matching raw edges.</li><li>Sew the neckband seam.</li><li><em>Finish</em> seam if not using neckband then proceed to Step 7.</li><li>Press neckband down.</li><li>On outside <em>Topstitch</em> neckband in place.</li><li>On inside, trim neckband down to topstitching.</li></ul>"
+    },
+    {
+      "titulo": "Step 7: Attaching the waistband",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Fold the waistband in half lengthwise matching wrong sides. Press.</li><li>With <em>good sides</em> together sew the waistband to the bottom of the back and front.</li><li>Press the seam allowance up.</li><li><em>Topstitch</em> or <em>Edgestitch</em> waistband seam allowance to the body.</li></ul>"
+    },
+    {
+      "titulo": "Step 8: Attaching the cuffs",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>With <em>good sides together</em> sew the short edges of the cuffs together to create two bands.</li><li>Press open the seam allowances.</li><li>(Optional) <em>Edgestitch</em> the seam allowances down.</li><li>Fold the cuffs in half lengthwise matching wrong sides. Press.</li><li>Matching seams and raw edges, pin the cuffs to the sleeves <em>good sides together</em>.</li><li>Sew the cuffs to the sleeves.</li><li>Press the seam allowances up.</li><li><em>Topstitch</em> or <em>Edgestitch</em> cuffs seam allowances to the sleeves.</li></ul>"
+    },
+    {
+      "titulo": "Step 9: The zipper",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>If need be, face the front edges of the hoodie.</li><li>Unzip the zipper part way.</li><li>Fold the top of the zipper tape down to the <em>good side</em> of the zipper tape. Trim if need be.</li><li>Pin the zipper along one of the front edges of the hood, front and waistband. Making sure the zipper pull is faced the <em>good sides</em> of the hoodie and the bottoms are lined up. The zipper teeth should just be slightly over the seam line with the edge of the tape either matching or being slightly over from the hoodie edge.</li><li>Using a zipper foot stitch the zipper to the hoodie using you seam allowance width. When you reach the zipper pull, stop, put your needle down, lift the presser foot, pull the zipper pull past the presser foot, lower the presser foot. Then you can continue sewing the seam.</li><li>Unzip the zipper.</li><li>Pin and sew the unattached zipper tape to the other side of the hoodie the same way.</li><li>Press the seams to the inside being careful not to melt the zipper teeth with your iron.</li><li><em>Topstitch</em> the zipper tapes in place. You may need to use a zipper foot.</li></ul><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>To help match the pockets and seams, when it is attached to one side and temporarily mark the corresponding teeth at the pockets and seam. You can now use these marks to align the zipper to the pocket and seams on the other side.</p></aside><aside class=\"nota-paso\" data-tipo=\"nota\"><p>You only need to face your fabric if it is very stretchy or needs a bit more stability.</p></aside>"
+    },
+    {
+      "titulo": "Step 10: Thread the drawstring",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Thread the drawing string through the drawstring holes.</li><li>If needed secure the ends of the drawstring e.g. with something like aglets.</li></ul><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>Use a safety pin to help thread the drawstring.</p></aside>"
+    },
+    {
+      "titulo": "Step 11: Enjoy!",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>That's it! Your all done! Now go feel warm and comfy in your new hoodie!</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>This patterns was featured in <a href=\"https://hackspace.raspberrypi.org/issues/27\" target=\"_blank\" rel=\"noopener noreferrer\">issue 27 of HackSpace magazine</a>, the article includes instructions too, so you may want to have a look at it.</p></aside>"
+    }
+  ]
+}

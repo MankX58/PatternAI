@@ -86,8 +86,9 @@
     "cargando": "Cargando el paso a paso…",
     "porRevisar": "Traducción al español hecha para ConfeccIA, pendiente de revisión por una modista.",
     "fuente": "Ver el original en inglés",
-    "sinTraducir": "El paso a paso de este diseño aún no está en español.",
-    "verOriginal": "Ver las instrucciones originales (en inglés)",
+    "enIngles": "Este diseño aún no tiene el paso a paso en español. Mientras tanto, te mostramos la guía original en inglés.",
+    "sinGuia": "FreeSewing no tiene un paso a paso para este diseño. La lista de corte de arriba sí sale del molde.",
+    "verDiseno": "Ver el diseño en FreeSewing",
     "corte": "Antes de empezar: qué cortar",
     "corteNota": "Sale del molde, con las opciones del diseño como vienen. Si cambias opciones en el molde, revisa las piezas.",
     "pieza": "Pieza",
@@ -101,7 +102,8 @@
     "avance": "{{listos}} de {{total}} pasos hechos",
     "dudas_one": "{{count}} punto por revisar en la traducción",
     "dudas_other": "{{count}} puntos por revisar en la traducción",
-    "atribucion": "Instrucciones e imágenes de FreeSewing (licencia MIT), traducidas al español de Colombia."
+    "atribucion": "Instrucciones e imágenes de FreeSewing (licencia MIT), traducidas al español de Colombia.",
+    "atribucionEn": "Instrucciones e imágenes de FreeSewing (licencia MIT), en su versión original en inglés."
   },
   "molde": {
     "talla": "Talla",

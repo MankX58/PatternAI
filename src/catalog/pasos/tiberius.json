@@ -1,0 +1,35 @@
+{
+  "slug": "tiberius",
+  "titulo": "Tiberius Tunica: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/tiberius/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"nota\"><p>Tiberius is a historically inspired pattern, and if you want more authenticity, handsewing is the way to go. Personally, I use a sewing machine. You do you.</p></aside>",
+  "secciones": [
+    {
+      "titulo": "Step 1: Sew shoulder seams",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Put both parts with good sides together. Sew the shoulder seams, taking care to stop at the notches for the head opening.</li><li>Finish the seams, with a method of your choice. (If you used the fabrics recommended in the <a href=\"https://freesewing.org/docs/designs/tiberius/fabric\" target=\"_blank\" rel=\"noopener noreferrer\">fabric options</a>, they <em>will</em> fray. Folding the seam allowance twice, enclosing the raw edge and topstitching is an option. You can also use decorative topstitching.)</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>If you opted for cutting the whole tunica out of one piece, carefully cut out the head opening between the notches instead. Finish the opening.</p></aside>"
+    },
+    {
+      "titulo": "Step 2: Sew side seams",
+      "nivel": 3,
+      "paso": true,
+      "html": "<ul><li>Still with good sides together, sew the side seams. Start at the notch for the armhole and work your way down. Take care to align your layers properly.</li><li>Finish seams.</li></ul>"
+    },
+    {
+      "titulo": "Step 3: Hem the bottom edge",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Hem the bottom of your garment. If you want to use decorative stitches, this is another place to use them.</p>"
+    },
+    {
+      "titulo": "Step 4: You're done!",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Pull on your tunica, belt it around your waist, play around with how you gather the fabric, and enjoy!</p>"
+    }
+  ]
+}

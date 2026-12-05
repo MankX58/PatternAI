@@ -1,0 +1,83 @@
+{
+  "slug": "florent",
+  "titulo": "Florent flat cap: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/florent/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "",
+  "secciones": [
+    {
+      "titulo": "Step 1: Fuse interfacing",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Depending on your fabric weight you might want to fuse all your main fabric parts No matter the thickness of your fabric, you should consider reinforcing the sides of your brim parts (where the notch mark is). This will help prevent the pointy ends of the plastic part to poke outside of the cap on this area</p><figure><img src=\"/catalog/pasos/florent/step16.svg\" alt=\"Protect this area from being pocked through by the plastic brim\" loading=\"lazy\"><figcaption>Protect this area from being pocked through by the plastic brim</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 2: Closing the back dart",
+      "nivel": 3,
+      "paso": true,
+      "html": "<h4>Version with top part cut on fold</h4><p>You should mark the top of the back dart on the wrong side of the fabric so that you know where to end your seam</p><figure><img src=\"/catalog/pasos/florent/step01.webp\" alt=\"Marking the end of the dart\" loading=\"lazy\"><figcaption>Marking the end of the dart</figcaption></figure><p>There is several tricks to sewing darts, here is how I do it (I think it is called &quot;balancing the dart&quot;): prepare a bias cut rectangle of the same fabric you are going to stitch and place it underneath the point of your future dart. Stitch the dart starting from the bottom and keep stitching a few stitching after the top dart. Leave a good length of thread to make a knot by hand.</p><figure><img src=\"/catalog/pasos/florent/step02.webp\" alt=\"Balanced dart\" loading=\"lazy\"><figcaption>Balanced dart</figcaption></figure><p>Where the rectangle of fabric starts, cut the seam allowance that is against this rectangle, up to the seam so that the seam can be ironed flat open before the rectangle. On the area where the dart is stitched with the rectangle, iron both seam allowances on one side, and the folded rectangle on the other side. Layer the edges of the rectangle. The edge against the main fabric is wider, the one above is smaller</p><h4>Version with the top part cut twice</h4><p>This dart is more straight forward since the seam is continuous. Simply stitch the seam all the way</p><h4>Ironing the seam</h4><p>You might have to notch the seam allowance to press it flat. Use a tailoring Ham or something rounded underneath to help you press the seam open whilst keeping the nice shape you just created.</p><h4>Top Stitching</h4><p>Depending on the style you want to achieve, you can top stitch all your seams (by machine of by hand). However, the front brim seam will be a bit tricky to do with the machine (but not impossible). Anyway, I put this here and won't remind you about it after each step, but basically, the process would be: Stitch, Iron, Top stitch, Repeat on the next step.</p>"
+    },
+    {
+      "titulo": "Step 3: Optional: Join both side parts.",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>This applies only if you cut two parts for the side part. It is a straight seam. nothing much to say about that. Iron the seam flat, with the seam allowances open.</p>"
+    },
+    {
+      "titulo": "Step 4: Join the top to the side",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Warning: There will be quite a few pins involved Align the notches and pin the parts together so that this rounded part is held well in place.</p><figure><img src=\"/catalog/pasos/florent/step03.webp\" alt=\"Pins\" loading=\"lazy\"><figcaption>Pins</figcaption></figure><figure><img src=\"/catalog/pasos/florent/step04.webp\" alt=\"More pins\" loading=\"lazy\"><figcaption>More pins</figcaption></figure><p>For the stitching, I tend to start from the center front, do one half, and then start again, back from the center front to do the other half (the <strong>side part</strong> is on top for both stitches). So that, if my machine shifts the lower fabric, it would be a &quot;symmetrical shift&quot; on both sides. Clip the seam allowances where needed, on the curve, you might want to trim the seam allowance of the side part, and notch it, to help the ironing process.</p><figure><img src=\"/catalog/pasos/florent/step05.webp\" alt=\"The seam allowances are trimmed, clipped and pressed flat open\" loading=\"lazy\"><figcaption>The seam allowances are trimmed, clipped and pressed flat open</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 5: The brim outer seam.",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Align the notches and pin the top and bottom parts. Technically, the lower part has a shorter seam length, so you might have to stretch it so that the seam allowances meet. In practice, fabric is usually stretchy enough so that the length difference can be eased. Iron both seam allowance against the <strong>Bottom part</strong></p>"
+    },
+    {
+      "titulo": "Step 6: Inserting the plastic part",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>The plastic part is then inserted inside the brim, being careful to keep the seam allowance flat on the <strong>Bottom part</strong>. You then hand stitch the brim closed, keeping the parts in place and well tensioned.</p><figure><img src=\"/catalog/pasos/florent/step06.webp\" alt=\"The brim is prepared\" loading=\"lazy\"><figcaption>The brim is prepared</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 7: Stitching the brim to the cap",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Align the notches and stitch the brim to the cap. Be careful not to stitch onto the plastic. It might be easier if you &quot;free&quot; the arm of your machine</p>"
+    },
+    {
+      "titulo": "Step 8: Prepare the lining",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Basically, repeat the steps 2, 3 and 4 with the lining <strong>top</strong> and <strong>side parts</strong>. This would also be a good time to stitch a label on the <strong>top part</strong> of the lining if you are into this kind of things.</p>"
+    },
+    {
+      "titulo": "Step 9: Join lining to main fabric.",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Turn the lining outside out and place the main fabric in it (good side against good side). Pin and stitch from one end of the brim to the other end of the brim (leaving the brim seam open).</p><figure><img src=\"/catalog/pasos/florent/step07.webp\" alt=\"Preparation for stitching the lining to the cap\" loading=\"lazy\"><figcaption>Preparation for stitching the lining to the cap</figcaption></figure><p>Don't forget to back tack this stitch quite well since it will get some stretch when we will turn the cap &quot;outside out&quot;. Turn the cap outside out, so that the good side is outside. On the Brim area, baste the lining in place and hand stitch it to the brim in a way to hide the other stitches that are already on the seam allowance.</p><figure><img src=\"/catalog/pasos/florent/step08.webp\" alt=\"Joining the lining, finishing by hand\" loading=\"lazy\"><figcaption>Joining the lining, finishing by hand</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 10: Top stitching the bottom of the cap",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>It is a good idea to top stitch the bottom seam of the cap so that the lining stays inside. To have a better control I usually baste it first, so that the edge is sharp.</p><figure><img src=\"/catalog/pasos/florent/step09.webp\" alt=\"A nice crisp basted edge\" loading=\"lazy\"><figcaption>A nice crisp basted edge</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 11: The tape",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>Form a loop with the tape so that the circumference of the loop matches the measured head circumference of the wearer of the cap. The best result is achieved when you pin the tape while you are wrapping it around the head of the future owner of the cap. Once the loop is closed, you can even double check it and ask if this fit is OK for the wearer.</p><figure><img src=\"/catalog/pasos/florent/step10.webp\" alt=\"This tape will keep the cap from stretching\" loading=\"lazy\"><figcaption>This tape will keep the cap from stretching</figcaption></figure><p>Trim the ends of the tape in an arrow shape to keep it from poking out.</p><figure><img src=\"/catalog/pasos/florent/step11.webp\" alt=\"It's all in the smallest details\" loading=\"lazy\"><figcaption>It's all in the smallest details</figcaption></figure><p>Divide the tape in two with two pins</p><figure><img src=\"/catalog/pasos/florent/step12.webp\" alt=\"Obviously, the cap is symmetrical, so we might as well distribute the tape evenly on both sides\" loading=\"lazy\"><figcaption>Obviously, the cap is symmetrical, so we might as well distribute the tape evenly on both sides</figcaption></figure><p>Pin the tape in place: The two pins are used to distribute the tape equally on both sides. Place one pin at the back, and the other at the front. Since the brim is held in place it can't be much stretched, so pin the tape in this area &quot;normally&quot; For the remaining part you might need to ease the fabric along the tape. I recommend to hand stitch the tape in place, on both edges of the tape</p><figure><img src=\"/catalog/pasos/florent/step13.webp\" alt=\"Both edges of the tape are slip stitched, and the edge of the cap is top stitched\" loading=\"lazy\"><figcaption>Both edges of the tape are slip stitched, and the edge of the cap is top stitched</figcaption></figure>"
+    },
+    {
+      "titulo": "Step 12: Stitch the side to the brim",
+      "nivel": 3,
+      "paso": true,
+      "html": "<p>We are almost done, and the last step will be to attach the brim top to the front of the body of the cap. Pin the two part in position from the outside, turn the cap on the lining side and stitch both parts together several times.</p><figure><img src=\"/catalog/pasos/florent/step14.webp\" alt=\"Pin it in place\" loading=\"lazy\"><figcaption>Pin it in place</figcaption></figure><figure><img src=\"/catalog/pasos/florent/step15.webp\" alt=\"Stitch it in place, from the lining side\" loading=\"lazy\"><figcaption>Stitch it in place, from the lining side</figcaption></figure><figure><img src=\"/catalog/pasos/florent/finished.webp\" alt=\"All done!\" loading=\"lazy\"><figcaption>All done!</figcaption></figure>"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 // Paso a paso: convierte las instrucciones traducidas (catalog/pasos-es/<diseño>.md, del monorepo de
-// FreeSewing, MIT) en src/catalog/pasos/<diseño>.json con HTML propio: todo el texto se escapa y solo
+// FreeSewing, MIT), o las originales en inglés (catalog/pasos-en/) de los diseños aún sin traducir, en src/catalog/pasos/<diseño>.json con HTML propio: todo el texto se escapa y solo
 // salen etiquetas de una lista corta. Las imágenes las prepara scripts/pasos-imagenes.py.
 // Uso: node scripts/pasos.ts [--check]
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs'
@@ -7,7 +7,7 @@ import { basename, join } from 'node:path'
 
 /** Commit del monorepo de FreeSewing del que salen los textos y las imágenes (tmp/fs-docs). */
 export const COMMIT = '8a8de5a271d9823bb393735a41dd3993cf5bcf4b'
-const ORIGEN = 'catalog/pasos-es'
+const ORIGENES = { es: 'catalog/pasos-es', en: 'catalog/pasos-en' } as const
 const DESTINO = 'src/catalog/pasos'
 
 import type { Pasos, Seccion } from '../src/catalog/pasos-tipos.ts'
@@ -54,7 +54,7 @@ export function html(md: string, slug: string): string {
     let m: RegExpExecArray | null
     if (!l) { cerrar(); continue }
     if ((m = /^<(\w+)>(.+)<\/\1>$/.exec(l)) && tipo(m[1])) { cerrar(); out.push(`<aside class="nota-paso" data-tipo="${tipo(m[1])}"><p>${enLinea(m[2] ?? '', slug)}</p></aside>`); continue }
-    if ((m = /^<(\w+)>$/.exec(l)) && tipo(m[1])) { cerrar(); out.push(`<aside class="nota-paso" data-tipo="${tipo(m[1])}">`); continue }
+    if ((m = /^<(\w+)(?:\s+\w+)*>$/.exec(l)) && tipo(m[1])) { cerrar(); out.push(`<aside class="nota-paso" data-tipo="${tipo(m[1])}">`); continue }
     if ((m = /^<\/(\w+)>$/.exec(l)) && tipo(m[1])) { cerrar(); out.push('</aside>'); continue }
     if ((m = /^<YouTube id=['"]([\w-]+)['"]\s*(playlist)?\s*\/>$/.exec(l))) {
       cerrar()
@@ -88,7 +88,7 @@ export function html(md: string, slug: string): string {
   return out.join('')
 }
 
-export function convertir(md: string, slug: string): Pasos {
+export function convertir(md: string, slug: string, idioma: Pasos['idioma'] = 'es'): Pasos {
   const dudas = [...md.matchAll(/<!--\s*revisar:?\s*([\s\S]*?)-->/g)].map((m) => (m[1] ?? '').trim())
   const sinComentarios = md.replace(/<!--[\s\S]*?-->/g, '')
   const fm = /^---\n([\s\S]*?)\n---\n/.exec(sinComentarios.replace(/\r\n/g, '\n'))
@@ -98,11 +98,12 @@ export function convertir(md: string, slug: string): Pasos {
   const secciones: Seccion[] = []
   for (let i = 1; i < partes.length; i += 3) {
     const t = (partes[i + 1] ?? '').trim()
-    secciones.push({ titulo: t, nivel: (partes[i] ?? '##').length, paso: /^Paso\s+\d/i.test(t), html: html(partes[i + 2] ?? '', slug) })
+    secciones.push({ titulo: t, nivel: (partes[i] ?? '##').length, paso: /^(Paso|Step)\s+\d/i.test(t), html: html(partes[i + 2] ?? '', slug) })
   }
   return {
     slug,
     titulo,
+    idioma,
     fuente: `https://github.com/freesewing/freesewing/blob/${COMMIT}/markdown/org/docs/designs/${slug}/instructions/en.md`,
     revisado: false,
     dudas,
@@ -115,9 +116,12 @@ function main() {
   const check = process.argv.includes('--check')
   mkdirSync(DESTINO, { recursive: true })
   let mal = 0
-  for (const f of readdirSync(ORIGEN).filter((x) => x.endsWith('.md')).sort()) {
+  const traducidos = new Set(readdirSync(ORIGENES.es).map((f) => basename(f, '.md')))
+  const fuentes = (['es', 'en'] as const).flatMap((idioma) =>
+    readdirSync(ORIGENES[idioma]).filter((f) => f.endsWith('.md') && (idioma === 'es' || !traducidos.has(basename(f, '.md')))).map((f) => ({ idioma, f })))
+  for (const { idioma, f } of fuentes.sort((a, b) => a.f.localeCompare(b.f))) {
     const slug = basename(f, '.md')
-    const p = convertir(readFileSync(join(ORIGEN, f), 'utf8'), slug)
+    const p = convertir(readFileSync(join(ORIGENES[idioma], f), 'utf8'), slug, idioma)
     for (const [, src] of (p.intro + p.secciones.map((s) => s.html).join('')).matchAll(/src="([^"]+)"/g))
       if (!existsSync(join('public', src ?? ''))) { console.error(`${slug}: falta ${src} (corre python scripts/pasos-imagenes.py)`); mal++ }
     const json = `${JSON.stringify(p, null, 2)}\n`
@@ -125,7 +129,7 @@ function main() {
     if (check) {
       if (!existsSync(destino) || readFileSync(destino, 'utf8') !== json) { console.error(`${destino} no está al día: corre npm run pasos`); mal++ }
     } else writeFileSync(destino, json)
-    if (!check) console.log(`${slug}: ${p.secciones.filter((s) => s.paso).length} pasos, ${p.dudas.length} dudas`)
+    if (!check) console.log(`${slug} (${idioma}): ${p.secciones.filter((s) => s.paso).length} pasos, ${p.dudas.length} dudas`)
   }
   if (mal) process.exit(1)
   if (check) console.log('Paso a paso al día.')

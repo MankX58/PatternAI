@@ -1,0 +1,41 @@
+{
+  "slug": "octoplushy",
+  "titulo": "Octoplushy, the plushy octopus: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/octoplushy/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "",
+  "secciones": [
+    {
+      "titulo": "Step 1: The Body",
+      "nivel": 2,
+      "paso": true,
+      "html": ""
+    },
+    {
+      "titulo": "The Face",
+      "nivel": 3,
+      "paso": false,
+      "html": "<ul><li><strong>Octoplushy</strong></li><li>With <em>good sides together</em> sew four head parts together, from notch B to the tip of the head part A creating a semi-sphere like shape.</li><li>Repeat with the remaining four head parts to create a second half.</li><li>Use topstitching, or a long bar-tack, to make the mouth on one of the segments.</li><li>On the same section create eyes where the buttons are marked on the pattern.</li><li>With <em>good sides together</em> sew the two head halves together, from notch B to the tip of the head part A.</li><li>Turn <em>good sides</em> out.</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>There are a couple of ways to make eyes for the Octoplushy version.</p><ul><li>Buttons</li><li>Toy eyes</li><li>Embroidery</li><li>Felt or other suitable unravelling fabrics which can be combined with a <em>satin stitch</em></li></ul></aside><ul><li><strong>Octopus</strong></li><li>With <em>good sides together</em> sew four head parts together, from notch B to the tip of the head part A creating a semi-sphere like shape.</li><li>Repeat with the remaining four head parts to create a second half.</li><li>With <em>wrong sides</em> to <em>good sides</em> sew the pupil to eyes parts.</li><li>With <em>good sides together</em> sew both short ends of eyebrows together, creating a ring.</li><li>With <em>good sides together</em> sew the eyebrows to the circumferences of the eyes, gathering the excess as you go.</li><li>Fold the eyebrows in half <em>wrong sides together</em>, and sew it again to the eyes. You may find it easier to hand sew this step.</li><li>Hand sew the eyes to the lower part of one of the head halves, so that you will have two sections between them when it all comes together.</li><li>With <em>good sides together</em> sew the two head halves together, from notch B to the tip of the head part A.</li><li>Turn <em>good sides</em> out.</li></ul><aside class=\"nota-paso\" data-tipo=\"nota\"><p>Before sewing the eyebrows in half, you can stuff the eyebrows to create a more dramatic looking eyebrow.</p></aside><ul><li><strong>Squid</strong></li><li>With <em>good sides together</em> sew four head parts together, from notch B to the tip of the head part A creating a semi-sphere like shape.</li><li>Repeat with the remaining four head parts to create a second half.</li><li>On the head (a) parts fold along the fold-line with <em>good sides together</em>.</li><li>Sew the straight line that juts out and then turn the flap <em>good sides</em> out.</li><li>With <em>good sides together</em> sew the non - flap edges of the head (a) parts to the one of the head halves sewn earlier, from notch B to the tip of the head part A.</li><li>With <em>wrong side</em> to <em>good side</em> sew the pupils to the eyes and finish their sides the best you can.</li><li>Hand Sew the eyes to the section closest to the legs.</li><li>With <em>good sides together</em> sew the two halves together, from notch B to the tip of the head part A making sure that the flaps are on the outside.</li><li>Turn <em>good sides</em> out.</li></ul>"
+    },
+    {
+      "titulo": "Step 2: The Legs",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li><strong>Octoplushy &amp; Octopus</strong></li><li>With <em>good sides together</em> sew four leg parts together, from notch D to the tip of the leg part C.</li><li>Repeat with the remaining four leg parts to create a second half.</li><li>With <em>good sides together</em> sew the two leg halves together, from notch D to the tip of the leg part C but only one side. This other side stays open for</li></ul><p>stuffing later.</p><ul><li><strong>Squid</strong></li><li>With <em>good sides together</em> sew four leg parts together, from notch D to the tip of the leg part C.</li><li>Repeat with the remaining four leg parts to create a second half.</li><li>With <em>good sides together</em> sew a leg (a) part to each half so you have matching halves.</li><li>With <em>good sides together</em> sew the two leg halves together, from notch D to the tip of the leg part C but only one side. This other side stays open for</li></ul><p>stuffing later.</p>"
+    },
+    {
+      "titulo": "Step 3: Final Construction",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>With <em>good sides together</em> match up the leg parts with the body parts.</li><li>Sew each leg from notch B/D down and back around to notch B/D.</li><li>If the leg part is slightly shorter than the leg on the head parts you will have to ease it in while matching it up. Notches have been provided to make this easier.</li></ul><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>It is easiest to sew one leg almost to the next B/D notch, stop sewing, pin the next leg, and continue sewing rather than trying to pin and sew all the legs in one go.</p><p>Those who are more confident can do this with the needle down on their machine but if you are less confident you may wish to remove from the machine, pin and then start sewing again a little bit over your original stitching to secure it.</p></aside><ul><li>Turn <em>good sides</em> out.</li><li>For Octopus sew along stitching lines of the legs before stuffing.</li><li>Stuff the plushy through the opening in the legs.</li><li>Hand sew the opening closed.</li></ul>"
+    },
+    {
+      "titulo": "Step 4: Enjoy!",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>That's it you are all done now go explore the depths of the oceans with your new Octoplushy!</li></ul>"
+    }
+  ]
+}

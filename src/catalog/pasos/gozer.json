@@ -1,0 +1,29 @@
+{
+  "slug": "gozer",
+  "titulo": "Gozer the ghost: Sewing Instructions",
+  "idioma": "en",
+  "fuente": "https://github.com/freesewing/freesewing/blob/8a8de5a271d9823bb393735a41dd3993cf5bcf4b/markdown/org/docs/designs/gozer/instructions/en.md",
+  "revisado": false,
+  "dudas": [],
+  "intro": "",
+  "secciones": [
+    {
+      "titulo": "Step 1: The eyes",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>Cut holes where marked.</li></ul>"
+    },
+    {
+      "titulo": "Step 2: The body",
+      "nivel": 2,
+      "paso": true,
+      "html": "<ul><li>Hem the body</li></ul>"
+    },
+    {
+      "titulo": "Step 3: Enjoy!",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>That's it, you are all done. Put it on and scare the neighborhood.</p>"
+    }
+  ]
+}

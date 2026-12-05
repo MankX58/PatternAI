@@ -19,7 +19,9 @@ if not FUENTE.exists():
     sys.exit('Falta tmp/fs-docs: clona el monorepo de FreeSewing (ver CLAUDE.md).')
 
 total = 0
-for md in sorted((RAIZ / 'catalog/pasos-es').glob('*.md')):
+traducidos = {md.stem for md in (RAIZ / 'catalog/pasos-es').glob('*.md')}
+originales = [md for md in (RAIZ / 'catalog/pasos-en').glob('*.md') if md.stem not in traducidos]
+for md in sorted([*(RAIZ / 'catalog/pasos-es').glob('*.md'), *originales]):
     slug = md.stem
     origen = FUENTE / slug / 'instructions'
     nombres = set(re.findall(r'!\[[^\]]*\]\(([^)\s]+)\)', md.read_text(encoding='utf-8')))

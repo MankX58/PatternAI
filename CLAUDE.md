@@ -37,8 +37,8 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
     - Descarga del SVG 1:1 (`<slug>-<talla>.svg`).
     - Escalado: `Ajustes.tallas` usa `sample` de FreeSewing (`type: 'models'`); `colorearTallas()` marca cada grupo `part` repetido con `talla-N` y `COLORES_TALLAS` (la principal en tinta).
     - E2E: `window.print` se reemplaza con `addInitScript` y se revisa el iframe `.impresion`.
-  - **2e (paso a paso en español): hecha, pendiente de aprobación.**
-    - Pestaña `#/catalogo/:slug/pasos` (`src/components/PasoAPaso.tsx`, lazy): lista de corte para todos los diseños (`Resultado.corte` en `motor.ts`, desde el `cutlist` de FreeSewing: cantidad, tela, al doblez, en espejo, al sesgo, al hilo; con opciones por defecto y talla M) y pasos que se marcan (progreso en `localStorage`, clave `confeccia:pasos:<slug>`). Sin traducción: aviso y enlace a las instrucciones originales.
+  - **2e (paso a paso en español): aprobada por la usuaria (2026-12-05).** Después pidió mostrar la guía en inglés cuando no hay traducción.
+    - Pestaña `#/catalogo/:slug/pasos` (`src/components/PasoAPaso.tsx`, lazy): lista de corte para todos los diseños (`Resultado.corte` en `motor.ts`, desde el `cutlist` de FreeSewing: cantidad, tela, al doblez, en espejo, al sesgo, al hilo; con opciones por defecto y talla M) y pasos que se marcan (progreso en `localStorage`, clave `confeccia:pasos:<slug>`). Sin traducción: la guía original en inglés (`catalog/pasos-en/<slug>.md`, copiada tal cual del monorepo, 43 diseños; `idioma: 'en'`, `lang="en"`). Sin guía en FreeSewing (15 diseños): aviso y enlace al diseño.
     - 15 traducciones es-CO hechas en el repo (`catalog/pasos-es/<slug>.md`), marcadas "por revisar" (`revisado: false`); los errores de la fuente van en `<!-- revisar: … -->` y salen como dudas. Fuente: `markdown/org/docs/designs/<slug>/instructions/en.md` del monorepo de FreeSewing (MIT) en el commit `8a8de5a` (`COMMIT` en `scripts/pasos.ts`; no hay tag v4.10.2), clon sparse en `tmp/fs-docs`. Los `es.md` de FreeSewing no se usan (traducción automática pobre).
     - `npm run pasos` (`scripts/pasos.ts`): md → `src/catalog/pasos/<slug>.json` con HTML propio (todo escapado, lista corta de etiquetas; notas `<Note>/<Tip>/<Warning>` → `aside.nota-paso`). `--check` corre en CI. Imágenes: `PYTHONIOENCODING=utf8 python scripts/pasos-imagenes.py` copia solo las usadas a `public/catalog/pasos/<slug>/` (WebP ≤ 1000 px; SVG tal cual).
   - **2c (molde en pantalla): aprobada por la usuaria (2026-12-05).**
@@ -63,7 +63,7 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
 - `python scripts/verify-xlsx.py <xlsx…>`: relectura con openpyxl.
 - `node scripts/render-compare.mjs tmp/export/*.xlsx`: LibreOffice → PDF → PNG comparado con `tests/visual/` (tolerancia 1 %). `UPDATE_BASELINE=1` regenera las referencias. Solo corre en CI (LibreOffice 24.2 fijado por la imagen ubuntu-24.04). Las referencias se crean con la primera captura aprobada del artefacto `capturas-libreoffice`.
 - `npm run catalog`: regenera el catálogo (presets, miniaturas, plano propio y reporte de cobertura). Con `-- --check` solo verifica que lo versionado esté al día.
-- `npm run pasos`: regenera el paso a paso desde `catalog/pasos-es/` (con `-- --check` solo verifica). Las imágenes, con `scripts/pasos-imagenes.py` (necesita `tmp/fs-docs`).
+- `npm run pasos`: regenera el paso a paso desde `catalog/pasos-es/` (y `catalog/pasos-en/` para lo no traducido) (con `-- --check` solo verifica). Las imágenes, con `scripts/pasos-imagenes.py` (necesita `tmp/fs-docs`).
 - `npm run planos`: regenera los planos de FreeSewing (necesita `tmp/freesewing-react/`, ver arriba). Después, `npm run catalog`.
 - `npm run db:generate`: crea la migración SQL desde `server/db/schema.ts`, sin conexión. `npm run db:migrate` la aplica en la base de `DATABASE_URL`, que lee de `.env` y `.env.local` (este último gana).
 
