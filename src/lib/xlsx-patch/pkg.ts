@@ -91,6 +91,8 @@ export class Pkg {
       if (!text.startsWith('<?xml')) text = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + text
       this.zip.file(path, text, { createFolders: false })
     }
+    // Sin entradas de carpeta: Excel no las crea y algunos lectores las tratan como partes.
+    for (const p of Object.keys(this.zip.files)) if (this.zip.files[p]?.dir) Reflect.deleteProperty(this.zip.files, p) // zip.remove() borraría también su contenido
     return this.zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE', compressionOptions: { level: 6 } })
   }
 }

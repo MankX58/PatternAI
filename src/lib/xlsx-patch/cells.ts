@@ -1,6 +1,6 @@
 // Escritura de celdas: conserva el estilo (s=), nunca pisa fórmulas y nunca edita un <si> compartido.
 import { NS, Pkg, child, children, descendants, root, type XDoc, type XEl } from './pkg.ts'
-import { SheetGeometry, parseRange, parseRef, type Range } from './geometry.ts'
+import { SheetGeometry, indexToCol, parseRange, parseRef, type Range } from './geometry.ts'
 
 export type CellValue = string | number | null
 
@@ -38,6 +38,28 @@ export class SharedStrings {
     sst.setAttribute('uniqueCount', String(unique))
     this.pkg.touch(this.path)
     return unique - 1
+  }
+
+  /**
+   * Vacía los <si> que ninguna celda usa: tras reemplazar un valor, el texto viejo (p. ej. el nombre
+   * de quien llenó la plantilla) quedaría huérfano dentro del archivo. Los índices no cambian y un
+   * <si> sin referencias no es compartido, así que vaciarlo no afecta a ninguna celda.
+   */
+  blankUnused(sheets: XDoc[]): void {
+    const used = new Set<number>()
+    for (const doc of sheets) {
+      for (const c of descendants(doc, 'c')) {
+        if (c.getAttribute('t') !== 's') continue
+        const v = child(c, 'v')
+        if (v) used.add(Number(v.textContent))
+      }
+    }
+    children(root(this.doc), 'si').forEach((si, i) => {
+      if (used.has(i) || this.text(i) === '') return
+      while (si.firstChild) si.removeChild(si.firstChild)
+      si.appendChild(this.doc.createElementNS(NS.main, 't'))
+    })
+    this.pkg.touch(this.path)
   }
 
   /** count = número de celdas t="s" del libro; se recalcula al final. */
@@ -135,13 +157,37 @@ export function mergedRangeAt(doc: XDoc, ref: string): Range {
 }
 
 /** Tamaño de fuente (pt) del estilo s de una celda, leído de styles.xml. */
-export async function fontSizeOf(pkg: Pkg, doc: XDoc, ref: string): Promise<number> {
+/** Tamaño de fuente (pt) y ajuste de texto del estilo de la celda. */
+export async function cellStyleOf(pkg: Pkg, doc: XDoc, ref: string): Promise<{ fontPt: number; wrap: boolean }> {
   const c = descendants(doc, 'c').find((x) => x.getAttribute('r') === ref)
   const s = Number(c?.getAttribute('s') ?? 0)
   const styles = await pkg.xml('xl/styles.xml')
   const xf = children(child(root(styles), 'cellXfs') ?? root(styles), 'xf')[s]
   const font = children(child(root(styles), 'fonts') ?? root(styles), 'font')[Number(xf?.getAttribute('fontId') ?? 0)]
-  return Number(font ? (child(font, 'sz')?.getAttribute('val') ?? 11) : 11)
+  const fontPt = Number(font ? (child(font, 'sz')?.getAttribute('val') ?? 11) : 11)
+  const wrap = (xf && child(xf, 'alignment')?.getAttribute('wrapText')) === '1'
+  return { fontPt, wrap }
+}
+
+/**
+ * ¿Cabe el texto en la celda (o su rango combinado)? Sin ajuste de texto, Excel deja que el texto
+ * invada las celdas vacías de la derecha, así que se suman mientras estén vacías y sin combinar.
+ */
+export async function fitsInCell(pkg: Pkg, doc: XDoc, sst: SharedStrings, geo: SheetGeometry, ref: string, text: string): Promise<boolean> {
+  const range = mergedRangeAt(doc, ref)
+  const { fontPt, wrap } = await cellStyleOf(pkg, doc, ref)
+  if (!wrap && range.from.row === range.to.row) {
+    const lastCol = Math.max(...descendants(doc, 'c').map((c) => parseRef(c.getAttribute('r') ?? 'A1').col))
+    let to = range.to.col
+    while (to < lastCol) {
+      const next = `${indexToCol(to + 1)}${range.from.row + 1}`
+      const m = mergedRangeAt(doc, next)
+      if (readCellText(doc, sst, next) !== '' || m.from.col !== m.to.col || m.from.row !== m.to.row) break
+      to++
+    }
+    return textFits(geo, { from: range.from, to: { ...range.to, col: to } }, fontPt, text, false)
+  }
+  return textFits(geo, range, fontPt, text, wrap)
 }
 
 /**

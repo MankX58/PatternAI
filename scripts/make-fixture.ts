@@ -1,82 +1,154 @@
-// Genera tests/fixtures/formato-taller.xlsx: copia ANONIMIZADA de reference/plantillas fichas.xlsx.
-// reference/ está fuera de git (datos personales); solo el fixture anonimizado se versiona.
+// Genera tests/fixtures/formato-taller.xlsx, la plantilla "Formato Taller" de la app: copia ANONIMIZADA
+// de una ficha real llena. Se anonimizan los DATOS, no la estructura: pageSetup, combinadas, altos de
+// fila, estilos, tamaño del cuadro de texto, anclajes, comentarios y entradas de carpeta del zip quedan
+// como en el original. Cambios de estructura: ajustar texto en las variantes 2 y 3 (aprobado) y fila 18
+// a 69,95 pt como en las otras fichas reales (panty, bustier), para que quepan 3 líneas en las variantes.
+// reference/ está fuera de git (datos personales); solo el resultado anonimizado se versiona.
 // Uso: node scripts/make-fixture.ts
 import { readFileSync, writeFileSync } from 'node:fs'
 import JSZip from 'jszip'
 import { Canvas } from '../tests/helpers/png.ts'
+import { formatoTaller } from '../src/lib/xlsx-patch/formato-taller.ts'
 
-const SRC = 'reference/plantillas fichas.xlsx'
+const SRC = 'reference/Ficha_tecnica_vestido_de_bano.xlsx'
 const OUT = 'tests/fixtures/formato-taller.xlsx'
 const NEUTRAL = 'ConfeccIA'
+const FAKE_PATH = 'C:\\ConfeccIA\\' // ruta ficticia: el exportador debe quitarla y el test lo comprueba
+const WRAP_CELLS = ['F', 'G', 'H', 'J', 'K', 'L'].flatMap((c) => [`${c}17`, `${c}18`])
 
-// Celdas "ETIQUETA + valor": se conserva la etiqueta y se pone un valor neutro.
-const PLACEHOLDERS: [RegExp, string][] = [
-  [/^(RESPONSABLE\s*:\s*).*/s, '$1Nombre Responsable'],
-  [/^(FICHA No\.\s*).*/s, '$11/1'],
-  [/^(MARCA\s+).*/s, '$1Marca Ejemplo'],
-  [/^(LÍNEA\s*:\s*).*/s, '$1Línea - Público'],
-  [/^(COLECCIÓN\s+).*/s, '$1Colección Ejemplo'],
-  [/^(TIPO PRENDA\s+).*/s, '$1Prenda de ejemplo'],
-  [/^(DESCRIPCIÓN\s*:\s*).*/s, '$1Descripción de ejemplo de la prenda.'],
-]
+// Valor neutro por campo. Los textos con prefijo conservan la etiqueta original tal cual.
+const PLACEHOLDER: Record<string, string> = {
+  'meta.fecha': '01/01/2026',
+  'meta.responsable': 'Nombre Responsable',
+  'meta.ficha': '1/1',
+  'meta.marca': 'Marca Ejemplo',
+  'meta.linea': 'Línea - Público',
+  'meta.coleccion': 'Colección Ejemplo',
+  'meta.tipoPrenda': 'Prenda de ejemplo',
+  'meta.descripcion':
+    'Descripción de ejemplo de la prenda, con el largo habitual de una ficha llena para conservar el alto de la fila.',
+  'curvaColor.color': 'Color ejemplo',
+}
+const placeholderFor = (field: string) =>
+  PLACEHOLDER[field] ?? (field.endsWith('.codigo') ? 'COD-000' : field.endsWith('.hilo') ? 'Hilo ejemplo' : 'Material ejemplo')
 
 const xmlText = (s: string) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
 const xmlEsc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const reEsc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 const zip = await JSZip.loadAsync(readFileSync(SRC))
+const put = (p: string, data: string | Uint8Array) => zip.file(p, data, { createFolders: false })
+const read = async (p: string) => (await zip.file(p)?.async('string')) ?? ''
 // names: se buscan también sus palabras sueltas; phrases: solo el valor completo.
 const names = new Set<string>()
 const phrases = new Set<string>()
-const read = async (p: string) => (await zip.file(p)?.async('string')) ?? ''
 
 // 1. Propiedades del documento: creador y último modificador.
 let core = await read('docProps/core.xml')
 for (const m of core.matchAll(/<(dc:creator|cp:lastModifiedBy)>([^<]*)</g)) if (m[2]) names.add(xmlText(m[2]))
 core = core.replace(/<(dc:creator|cp:lastModifiedBy)>[^<]*</g, `<$1>${NEUTRAL}<`)
-zip.file('docProps/core.xml', core, { createFolders: false })
+put('docProps/core.xml', core)
 
-// 1b. Ruta local del autor guardada por Excel (x15ac:absPath) en workbook.xml.
+// 2. Ruta local guardada por Excel (x15ac:absPath).
 const wbXml = await read('xl/workbook.xml')
-zip.file('xl/workbook.xml', wbXml.replace(/(<x15ac:absPath url=")[^"]*"/, '$1C:\\"'), { createFolders: false })
+for (const m of wbXml.matchAll(/<x15ac:absPath url="([^"]*)"/g)) if (m[1]) phrases.add(xmlText(m[1]))
+put('xl/workbook.xml', wbXml.replace(/(<x15ac:absPath url=")[^"]*"/, `$1${xmlEsc(FAKE_PATH)}"`))
 
-// 2. Autores de comentarios (el texto de los comentarios son instrucciones genéricas y se conserva).
+// 3. Autores de comentarios (el texto son instrucciones genéricas del formato y se conserva).
 for (const p of Object.keys(zip.files).filter((f) => /^xl\/comments\d+\.xml$/.test(f))) {
   let x = await read(p)
   for (const m of x.matchAll(/<author>([^<]*)<\/author>/g)) if (m[1]) names.add(xmlText(m[1]))
   x = x.replace(/<author>[^<]*<\/author>/g, `<author>${NEUTRAL}</author>`)
-  zip.file(p, x, { createFolders: false })
+  put(p, x)
 }
 
-// 3. Shared strings: valores de encabezado.
-let sst = await read('xl/sharedStrings.xml')
-sst = sst.replace(/<t( xml:space="preserve")?>([^<]*)<\/t>/g, (all, sp: string | undefined, raw: string) => {
-  const text = xmlText(raw)
-  for (const [re, rep] of PLACEHOLDERS) {
-    const m = re.exec(text)
-    if (m?.[1] !== undefined) {
-      const value = text.slice(m[1].length).trim()
-      if (value) (/^(RESPONSABLE|MARCA)/.test(text) ? names : phrases).add(value)
-      return `<t${sp ?? ''}>${xmlEsc(text.replace(re, rep))}</t>`
-    }
+// 4. Celdas de datos (las del mapping): su <si> pasa a un valor neutro.
+let sheet = await read('xl/worksheets/sheet1.xml')
+const sstIndexOf = new Map<string, number>()
+const refsOfIndex = new Map<number, string[]>()
+for (const m of sheet.matchAll(/<c r="([A-Z]+\d+)"[^>]*?t="s"[^>]*>\s*<v>(\d+)<\/v>/g)) {
+  const ref = m[1] ?? ''
+  const idx = Number(m[2])
+  sstIndexOf.set(ref, idx)
+  refsOfIndex.set(idx, [...(refsOfIndex.get(idx) ?? []), ref])
+}
+const sstXml = await read('xl/sharedStrings.xml')
+const sis = [...sstXml.matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => m[1] ?? '')
+const siText = (i: number) => xmlText([...(sis[i] ?? '').matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map((m) => m[1]).join(''))
+const dataRefs = new Set(formatoTaller.cells.map((c) => c.ref))
+const newText = new Map<number, string>()
+for (const t of formatoTaller.cells) {
+  const idx = sstIndexOf.get(t.ref)
+  if (idx === undefined) continue // vacía o numérica: no es personal
+  if (/^tallas\.\d+\.nombre$/.test(t.field)) continue // S, M, L… no son datos personales
+  const shared = (refsOfIndex.get(idx) ?? []).filter((r) => !dataRefs.has(r))
+  if (shared.length) throw new Error(`El texto de ${t.ref} también lo usa ${shared.join(', ')}; revisar a mano.`)
+  const original = siText(idx)
+  let out = placeholderFor(t.field)
+  if (t.mode === 'prefix') {
+    const label = (t.prefix ?? '').replace(/[\s:]+$/, '')
+    const m = new RegExp(`^${reEsc(label)}[\\s:]*`).exec(original)
+    if (!m) throw new Error(`${t.ref}: no empieza por "${label}"`)
+    const value = original.slice(m[0].length).trim()
+    if (value) (t.field === 'meta.responsable' || t.field === 'meta.marca' ? names : phrases).add(value)
+    out = m[0] + out
+  } else if (original.trim()) {
+    phrases.add(original.trim())
   }
-  return all
-})
-zip.file('xl/sharedStrings.xml', sst, { createFolders: false })
+  newText.set(idx, out)
+}
+let n = -1
+put(
+  'xl/sharedStrings.xml',
+  sstXml.replace(/<si>([\s\S]*?)<\/si>/g, (all) => {
+    n++
+    const t = newText.get(n)
+    return t === undefined ? all : `<si><t xml:space="preserve">${xmlEsc(t)}</t></si>`
+  }),
+)
 
-// 4. Cuadro de texto: especificaciones de ejemplo con el mismo formato (etiqueta en negrita + texto).
+// 5. Arreglo aprobado: ajustar texto en las variantes 2 y 3 (en el original solo la 1 lo tiene).
+//    Se agrega un xf nuevo por cada estilo usado (copia + wrapText) y se apunta la celda a él.
+let styles = await read('xl/styles.xml')
+const xfsBlock = /<cellXfs count="(\d+)">([\s\S]*?)<\/cellXfs>/.exec(styles)
+if (!xfsBlock) throw new Error('styles.xml sin cellXfs')
+const xfs = [...(xfsBlock[2] ?? '').matchAll(/<xf\b[^>]*?(?:\/>|>[\s\S]*?<\/xf>)/g)].map((m) => m[0])
+const wrapped = new Map<number, number>()
+for (const ref of WRAP_CELLS) {
+  const re = new RegExp(`(<c r="${ref}"[^>]*?\\bs=")(\\d+)"`)
+  const s = Number(re.exec(sheet)?.[2] ?? NaN)
+  if (Number.isNaN(s)) throw new Error(`${ref} sin estilo`)
+  if (!wrapped.has(s)) {
+    const base = xfs[s] ?? ''
+    const xf = /wrapText=/.test(base)
+      ? base
+      : /<alignment\b/.test(base)
+        ? base.replace(/<alignment\b/, '<alignment wrapText="1"')
+        : base.replace(/\/>$/, ' applyAlignment="1"><alignment wrapText="1"/></xf>')
+    xfs.push(xf)
+    wrapped.set(s, xfs.length - 1)
+  }
+  sheet = sheet.replace(re, `$1${wrapped.get(s)}"`)
+}
+sheet = sheet.replace(/(<row r="18"[^>]*\sht=")[\d.]+"/, '$169.95"')
+styles = styles.replace(xfsBlock[0], `<cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs>`)
+put('xl/styles.xml', styles)
+put('xl/worksheets/sheet1.xml', sheet)
+
+// 6. Cuadro de texto: mismas runs y tamaños (8,5 pt), texto de ejemplo.
 for (const p of Object.keys(zip.files).filter((f) => /^xl\/drawings\/drawing\d+\.xml$/.test(f))) {
-  let x = await read(p)
-  let i = 0
-  x = x.replace(/<a:t( xml:space="preserve")?>([^<]*)<\/a:t>/g, (_a, sp: string | undefined, raw: string) => {
+  let k = 0
+  const x = (await read(p)).replace(/<a:t( xml:space="preserve")?>([^<]*)<\/a:t>/g, (_a, sp: string | undefined, raw: string) => {
     const t = xmlText(raw)
-    const out = t.trim().endsWith(':') ? `Zona ${Math.floor(i / 2) + 1}:` : ' Texto de ejemplo de la especificación.'
-    i++
+    if (t.trim().length > 3) phrases.add(t.trim())
+    const out = t.trim().endsWith(':') ? `Zona ${Math.floor(k / 2) + 1}:` : ' Texto de ejemplo de la especificación.'
+    k++
     return `<a:t${sp ?? ''}>${xmlEsc(out)}</a:t>`
   })
-  zip.file(p, x, { createFolders: false })
+  put(p, x)
 }
 
-// 5. Imágenes: se reemplazan por un dibujo neutro del mismo tamaño.
+// 7. Imágenes: dibujo neutro del mismo tamaño (planos y paletas son diseño de la usuaria).
 for (const p of Object.keys(zip.files).filter((f) => /^xl\/media\/.+\.png$/i.test(f))) {
   const buf = await zip.file(p)!.async('uint8array')
   const dv = new DataView(buf.buffer, buf.byteOffset)
@@ -86,12 +158,12 @@ for (const p of Object.keys(zip.files).filter((f) => /^xl\/media\/.+\.png$/i.tes
   c.grid(Math.round(Math.min(w, h) / 10), [215, 212, 205])
   c.rect(Math.round(w * 0.2), Math.round(h * 0.15), Math.round(w * 0.25), Math.round(h * 0.7), [120, 120, 120])
   c.rect(Math.round(w * 0.55), Math.round(h * 0.15), Math.round(w * 0.25), Math.round(h * 0.7), [120, 120, 120])
-  zip.file(p, c.png(), { createFolders: false })
+  put(p, c.png())
 }
 
 const out = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' })
 
-// 6. Verificación: ningún dato sensible del original aparece en el fixture.
+// 8. Verificación: ningún dato sensible del original ni ruta local aparece en el resultado.
 const check = await JSZip.loadAsync(out)
 const tokens = [...[...names].flatMap((s) => [s, ...s.split(/\s+/).filter((w) => w.length > 3)]), ...phrases].filter(
   (s) => s && s !== NEUTRAL,
@@ -101,6 +173,7 @@ for (const p of Object.keys(check.files)) {
   if (check.files[p]?.dir || /\.(png|jpe?g)$/i.test(p)) continue
   const text = xmlText(await check.file(p)!.async('string'))
   for (const t of tokens) if (text.includes(t)) leaks.push(`${p}: "${t}"`)
+  if (/[A-Z]:\\Users\\|\/Users\/|\/home\//i.test(text)) leaks.push(`${p}: ruta local`)
 }
 if (leaks.length) {
   console.error(`Datos sensibles sin anonimizar (${leaks.length}). No se escribió el fixture.`)

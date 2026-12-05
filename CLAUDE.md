@@ -8,15 +8,18 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
 - **Fase 1, subfases 1a + 1b: hechas** (rama `fase-1`). **Punto de control de 1b: esperando la revisión de la usuaria. No empezar 1c hasta que ella lo diga.**
   - 1a: limpieza del prototipo, TS estricto, ESLint con typescript-eslint, Vitest, Playwright (móvil y escritorio), `check:secrets`, CI.
   - 1b: export fiel por parche OOXML en `src/lib/xlsx-patch/` (celdas, cuadro de texto, imágenes, hojas extra). El mapping del formato está en `formato-taller.ts`. Hay 20 tests en `tests/xlsx-patch/`.
-  - Verificado en el Excel 16 local: los 6 exports abren sin "reparar" y el PDF sale fiel. **Falta** probarlo en LibreOffice, Excel Online y Google Sheets (pendiente del permiso o de la prueba de la usuaria).
-- Pendientes de la usuaria: talla repetida en H9 (XXXL: ¿error o 4XL?); ¿hay usuarias reales en Auth0?; ¿proyecto en Vercel?; ¿tier de Gemini? Mientras tanto aplican los valores por defecto de PLAN.md §10.
+  - Ronda 2 de correcciones de la usuaria (aplicada): metadatos sin datos personales (autor = `fill.author`, sin absPath, `<si>` huérfanos vaciados), plantilla rehecha desde una ficha real, holgura de imágenes del 5 % por lado, zip sin carpetas, `app.xml` con las hojas reales, totales con fórmulas, aviso de Google Sheets (`compat.ts`), informe de desbordes (`scripts/overflow-report.ts`).
+  - La usuaria revisó en LibreOffice; Excel 16 local verificado en la ronda 1.
+- Decisiones: Vercel ya tiene proyecto. **Gemini en tier gratuito** → no se envían medidas, fotos ni nombres de clientas; el importador envía solo estructura. Las cuotas son por proyecto: rotar keys del mismo proyecto no suma cuota. Las skills de terceros no se versionan.
+- Pendientes de la usuaria: H9 (XXXL: ¿error o 4XL?) y si hay otras usuarias en Auth0. Mientras tanto aplica PLAN.md §10.
 - Siguiente sesión: **1c** (PLAN.md §7.1), después 1d + 1e. Una subfase por sesión; actualizar este bloque al cerrar cada una.
 - El prototipo v1 (`src/*.jsx`) sigue en pie y se reemplaza por partes.
 
 ## Comandos
 - `npm ci` · `npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck` · `npm test` (vitest) · `npm run e2e` (Playwright, 390×844 y 1440×900)
 - `npm run check:secrets`: busca keys en `dist/` y en los archivos versionados; debe dar 0.
-- `node scripts/make-fixture.ts`: regenera `tests/fixtures/formato-taller.xlsx` desde `reference/` (anonimizado y con chequeo de fugas).
+- `node scripts/make-fixture.ts`: regenera `tests/fixtures/formato-taller.xlsx` (la plantilla de la app) desde `reference/Ficha_tecnica_vestido_de_bano.xlsx`: anonimiza datos, no estructura, y tiene chequeo de fugas.
+- `node scripts/overflow-report.ts <xlsx…>`: tabla de celdas del mapping donde el texto no cabe (mismo criterio que el aviso del exportador).
 - `python scripts/verify-xlsx.py <xlsx…>`: relectura con openpyxl.
 - `node scripts/render-compare.mjs tmp/export/*.xlsx`: LibreOffice → PDF → PNG comparado con `tests/visual/` (tolerancia 1 %). `UPDATE_BASELINE=1` regenera las referencias. Solo corre en CI (LibreOffice 24.2 fijado por la imagen ubuntu-24.04). Las referencias se crean con la primera captura aprobada del artefacto `capturas-libreoffice`.
 - Previstos: `npm run db:generate` / `db:migrate` (Drizzle), `npm run catalog`.
@@ -26,7 +29,8 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
 - JSZip siempre con `createFolders: false` (sin entradas de carpeta).
 - Node corre `.ts` con strip-only: nada de parameter properties ni enums (`erasableSyntaxOnly`).
 - FreeSewing 4 importa `@freesewing/i18n`, `config` y `plugin-transform` sin declararlos: están instalados explícitamente.
-- Hallazgos del formato: la plantilla no tiene `pageSetup` (imprime en 4 páginas) y las variantes 2 y 3 no tienen ajuste de texto. Se proponen al cerrar 1b.
+- Plantilla de la app = ficha real anonimizada, con A4 ajustada a 1 página, ajuste de texto en las variantes 2 y 3 y fila 18 a 69,95 pt. La `plantillas fichas.xlsx` original (sin pageSetup) ya no se usa.
+- El export vacía los `<si>` sin referencias y reescribe `docProps`/autores de comentarios: esas partes ya no son byte-idénticas (el test lo refleja).
 
 ## Reglas innegociables
 - **Secretos solo en el servidor (`/api`).** Nunca uses `VITE_*` para keys. Gemini, BD, auth y Blob se leen de `process.env` dentro de `/api`. `.env.local` está ignorado; `.env.example` va sin valores. No pidas keys en el chat ni las escribas en archivos versionados.

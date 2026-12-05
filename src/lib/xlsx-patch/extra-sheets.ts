@@ -7,10 +7,11 @@ export type Cell = string | number | null
 
 export interface Block {
   title: string
-  columns: { header: string; kind?: 'text' | 'number' | 'money' }[]
+  /** formula: fórmula por fila con {r} = número de fila, p. ej. "B{r}*C{r}". El valor de la fila queda como caché. */
+  columns: { header: string; kind?: 'text' | 'number' | 'money'; formula?: string }[]
   rows: Cell[][]
-  /** Fila de total opcional: etiqueta + valor en la última columna. */
-  total?: { label: string; value: number; kind?: 'number' | 'money' }
+  /** Fila de total opcional: etiqueta + SUMA de la última columna (fórmula; el valor calculado queda como caché). */
+  total?: { label: string; kind?: 'number' | 'money' }
 }
 
 export interface ExtraSheet {
@@ -109,7 +110,8 @@ function sheetXml(sheet: ExtraSheet, st: StyleIds): string {
   const rows: string[] = []
   const merges: string[] = [`A1:${last}1`]
   let r = 1
-  const cell = (ref: string, v: Cell, s: number) => {
+  const cell = (ref: string, v: Cell, s: number, f?: string) => {
+    if (f) return `<c r="${ref}" s="${s}"><f>${esc(f)}</f>${typeof v === 'number' ? `<v>${v}</v>` : ''}</c>`
     if (v === null || v === '') return `<c r="${ref}" s="${s}"/>`
     if (typeof v === 'number') return `<c r="${ref}" s="${s}"><v>${v}</v></c>`
     return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`
@@ -130,23 +132,28 @@ function sheetXml(sheet: ExtraSheet, st: StyleIds): string {
     merges.push(`A${r}:${last}${r}`)
     fillRow([cell(`A${r}`, b.title, st.section), ...blank(st.section, 1)])
     fillRow(b.columns.map((c, i) => cell(`${indexToCol(i)}${r}`, c.header, st.header)), 30)
+    const firstData = r
     for (const row of b.rows) {
       fillRow(
         b.columns.map((c, i) => {
           const v = row[i] ?? null
           const s = c.kind === 'money' ? st.money : c.kind === 'number' || typeof v === 'number' ? st.number : st.text
-          return cell(`${indexToCol(i)}${r}`, v, s)
+          return cell(`${indexToCol(i)}${r}`, v, s, c.formula?.replaceAll('{r}', String(r)))
         }),
       )
     }
     if (b.total) {
       const lastCol = b.columns.length - 1
+      const col = indexToCol(lastCol)
       const labelEnd = indexToCol(lastCol - 1)
+      const sum = b.rows.reduce((acc, row) => acc + (typeof row[lastCol] === 'number' ? (row[lastCol] as number) : 0), 0)
+      const cached = Math.round(sum * 1e6) / 1e6
+      const formula = b.rows.length ? `SUM(${col}${firstData}:${col}${r - 1})` : undefined
       if (lastCol >= 2) merges.push(`A${r}:${labelEnd}${r}`)
       fillRow([
         cell(`A${r}`, b.total.label, st.label),
         ...Array.from({ length: lastCol - 1 }, (_, i) => cell(`${indexToCol(i + 1)}${r}`, null, st.label)),
-        cell(`${indexToCol(lastCol)}${r}`, b.total.value, (b.total.kind ?? b.columns[lastCol]?.kind) === 'money' ? st.total : st.totalNumber),
+        cell(`${col}${r}`, cached, (b.total.kind ?? b.columns[lastCol]?.kind) === 'money' ? st.total : st.totalNumber, formula),
       ])
     }
   }

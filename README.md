@@ -1,16 +1,30 @@
-# React + Vite
+# ConfeccIA
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Herramienta para modistas y talleres: encontrar o personalizar un patrón y generar su ficha técnica, exportable al formato Excel del taller. Idioma principal: es-CO.
 
-Currently, two official plugins are available:
+Plan, arquitectura y fases: [PLAN.md](PLAN.md). Reglas para trabajar en el repo: [CLAUDE.md](CLAUDE.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Desarrollo
 
-## React Compiler
+```bash
+npm ci
+npm run dev        # servidor local
+npm run check      # lint + typecheck + tests + build + búsqueda de secretos
+npm run e2e        # Playwright, móvil (390×844) y escritorio (1440×900)
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Las keys (Gemini, base de datos, auth) van en `.env.local` (ignorado por git) y en las variables de entorno de Vercel. Nunca en el código ni con prefijo `VITE_`. Ver `.env.example`.
 
-## Expanding the ESLint configuration
+## Skills de Claude Code
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+El repo usa skills de terceros (`docx`, `pdf`, `xlsx`, `skill-creator`, `webapp-testing`, `frontend-design`) que **no se versionan**: `.claude/skills/` está en `.gitignore`. Para instalarlas:
+
+```bash
+git clone --depth 1 https://github.com/anthropics/skills /tmp/anthropic-skills
+mkdir -p .claude/skills
+cp -r /tmp/anthropic-skills/skills/{docx,pdf,xlsx,skill-creator,webapp-testing,frontend-design} .claude/skills/
+```
+
+También se pueden instalar a nivel de usuario en `~/.claude/skills/`. Revisa la licencia de cada skill (`LICENSE.txt` en su carpeta).
+
+La única skill que se versiona es la nuestra, `.claude/skills/ficha-tecnica-modista/` (prevista en la Fase 7).

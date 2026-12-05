@@ -130,7 +130,7 @@ export class SheetDrawing {
     return best?.a
   }
 
-  async placeImage(slot: Range, image: ImageInput, geo: SheetGeometry, name: string, padding = 0.03): Promise<void> {
+  async placeImage(slot: Range, image: ImageInput, geo: SheetGeometry, name: string, padding = 0.05): Promise<void> {
     const info = imageInfo(image.bytes)
     // Siempre una parte NUEVA con nombre estándar imageN (algunos lectores, como ExcelJS, solo reconocen [a-z0-9]).
     const fileExt = info.type === 'png' ? 'png' : 'jpeg'

@@ -24,6 +24,15 @@ const text = (z: Zip, p: string) => new TextDecoder().decode(z.get(p) ?? new Uin
 const xml = (z: Zip, p: string) => new DOMParser().parseFromString(text(z, p), 'text/xml')
 const byLocal = (d: ReturnType<typeof xml>, name: string) => Array.from(d.getElementsByTagNameNS('*', name))
 
+/** Índices de sharedStrings que usa alguna celda del libro. */
+function usedStrings(z: Zip): Set<number> {
+  const used = new Set<number>()
+  for (const p of [...z.keys()].filter((k) => /^xl\/worksheets\/sheet\d+\.xml$/.test(k))) {
+    for (const c of byLocal(xml(z, p), 'c')) if (c.getAttribute('t') === 's') used.add(Number(byLocal(c as never, 'v')[0]?.textContent))
+  }
+  return used
+}
+
 /** ref → { s, valor legible } de la hoja 1. */
 function cells(z: Zip, sheet = 'xl/worksheets/sheet1.xml') {
   const sst = byLocal(xml(z, 'xl/sharedStrings.xml'), 'si').map((si) => byLocal(si as never, 't').map((t) => t.textContent).join(''))
@@ -61,11 +70,15 @@ describe('export fiel al Formato Taller', () => {
       'xl/workbook.xml',
       'xl/_rels/workbook.xml.rels',
       'xl/styles.xml',
-      'xl/media/image1.png', // reemplazada → se elimina por huérfana
+      'xl/comments1.xml', // autor de comentarios → autor del export
+      'docProps/core.xml',
+      'docProps/app.xml',
+      'xl/media/image1.png', // plano y paleta 1 reemplazados → se eliminan por huérfanos
+      'xl/media/image2.png',
     ])
     const untouched = [...original.keys()].filter((p) => !touched.has(p))
     expect(untouched).toEqual(
-      expect.arrayContaining(['xl/comments1.xml', 'xl/drawings/vmlDrawing1.vml', 'xl/theme/theme1.xml', 'docProps/core.xml', 'docProps/app.xml', 'xl/worksheets/_rels/sheet1.xml.rels']),
+      expect.arrayContaining(['xl/drawings/vmlDrawing1.vml', 'xl/theme/theme1.xml', 'xl/worksheets/_rels/sheet1.xml.rels']),
     )
     for (const p of untouched) expect(Buffer.compare(Buffer.from(exported.get(p)!), Buffer.from(original.get(p)!)), p).toBe(0)
   })
@@ -93,10 +106,13 @@ describe('export fiel al Formato Taller', () => {
   it('no altera los textos compartidos ni las celdas combinadas', () => {
     const c = cells(exported)
     for (const ref of ['A17', 'E17', 'I17']) expect(c.get(ref)?.v).toBe('TELA BASE')
-    // Los <si> originales siguen idénticos y en el mismo orden (solo se agregan al final).
+    // Los <si> originales que alguna celda usa siguen idénticos y en su posición (lo nuevo va al final).
     const siBefore = byLocal(xml(original, 'xl/sharedStrings.xml'), 'si').map((s) => s.toString())
     const siAfter = byLocal(xml(exported, 'xl/sharedStrings.xml'), 'si').map((s) => s.toString())
-    expect(siAfter.slice(0, siBefore.length)).toEqual(siBefore)
+    const used = usedStrings(exported)
+    siBefore.forEach((si, i) => {
+      if (used.has(i)) expect(siAfter[i], `si ${i}`).toBe(si)
+    })
     const merges = (z: Zip) => byLocal(xml(z, 'xl/worksheets/sheet1.xml'), 'mergeCell').map((m) => m.getAttribute('ref'))
     expect(merges(exported)).toEqual(merges(original))
     const sst = xml(exported, 'xl/sharedStrings.xml').documentElement!
@@ -108,8 +124,8 @@ describe('export fiel al Formato Taller', () => {
     expect(['B9', 'C9', 'D9', 'E9', 'F9', 'G9'].map((r) => c.get(r)?.v)).toEqual(['S', 'M', 'L', 'XL', 'XXL', 'XXXL'])
     expect(c.get('H9')?.v).toBe('')
     expect(c.get('C10')?.v).toBe('20')
-    const sheet = text(exported, 'xl/worksheets/sheet1.xml')
-    expect(sheet).toMatch(/<c r="C10" s="12"><v>20<\/v><\/c>/)
+    const s = cells(original).get('C10')?.s
+    expect(text(exported, 'xl/worksheets/sheet1.xml')).toContain(`<c r="C10" s="${s}"><v>20</v></c>`)
   })
 
   it('rellena el cuadro de texto con etiqueta en negrita + texto, conservando su formato', () => {
@@ -146,6 +162,10 @@ describe('export fiel al Formato Taller', () => {
     const media = [...exported.keys()].filter((p) => p.startsWith('xl/media/'))
     expect(media).toHaveLength(4)
     for (const m of media) expect(Buffer.compare(Buffer.from(exported.get(m)!), originalMedia)).not.toBe(0)
+    // Holgura ≥ 5 % por lado: en LibreOffice la paleta no debe invadir el encabezado COLOR/CÓDIGO/HILO.
+    const fill = (a: (typeof anchors)[number]) => Number(byLocal(a as never, 'ext').find((e) => e.parentNode === a)!.getAttribute('cy'))
+    const ROW_EMU = 30 * 12700 // filas 12-15 de 30 pt
+    expect(fill(anchors[1]!)).toBeLessThanOrEqual(4 * ROW_EMU * 0.9 + 1)
     expect(text(exported, '[Content_Types].xml')).toMatch(/Extension="png"/)
   })
 
@@ -155,11 +175,12 @@ describe('export fiel al Formato Taller', () => {
     expect(wb.worksheets.map((w) => w.name)).toEqual(['Hoja1', 'AVÍOS Y PROCESOS', 'ORDEN OPERACIONAL', 'COSTOS'])
     const costos = wb.getWorksheet('COSTOS')!
     expect(costos.getCell('A1').value).toBe('FICHA DE COSTOS')
-    expect(costos.getCell('D5').value).toBe(25200)
+    expect(costos.getCell('D5').value).toEqual({ formula: 'B5*C5', result: 25200 })
     expect(costos.getCell('D5').numFmt).toContain('#,##0')
+    expect(costos.getCell('D7').value).toEqual({ formula: 'SUM(D5:D6)', result: 32400 })
     const ops = wb.getWorksheet('ORDEN OPERACIONAL')!
     expect(ops.getCell('B5').value).toBe('Unir costados')
-    expect(ops.getCell('F8').value).toBe(5.7)
+    expect(ops.getCell('F8').value).toEqual({ formula: 'SUM(F5:F7)', result: 5.7 })
     expect(ops.getCell('F8').numFmt ?? '').not.toContain('$') // minutos, no dinero
     expect(costos.getCell('D7').numFmt).toContain('$')
 
@@ -179,7 +200,7 @@ describe('export fiel al Formato Taller', () => {
 
   it('no sobrescribe una celda con fórmula y lo avisa', async () => {
     const z = await JSZip.loadAsync(FIXTURE)
-    const sheet = (await z.file('xl/worksheets/sheet1.xml')!.async('string')).replace('<c r="J10" s="12"/>', '<c r="J10" s="12"><f>SUM(B10:H10)</f><v>0</v></c>')
+    const sheet = (await z.file('xl/worksheets/sheet1.xml')!.async('string')).replace(/<c r="J10" s="(\d+)"\/>/, '<c r="J10" s="$1"><f>SUM(B10:H10)</f><v>0</v></c>')
     z.file('xl/worksheets/sheet1.xml', sheet)
     const res = await exportWorkbook(await z.generateAsync({ type: 'uint8array' }), formatoTaller, sampleFill())
     expect(res.warnings.some((w) => w.includes('J10'))).toBe(true)
@@ -192,7 +213,7 @@ describe('export fiel al Formato Taller', () => {
     z.file('xl/worksheets/sheet1.xml', sheet)
     const rels = (await z.file('xl/worksheets/_rels/sheet1.xml.rels')!.async('string')).replace(/<Relationship Id="rId1"[^>]*\/>/, '')
     z.file('xl/worksheets/_rels/sheet1.xml.rels', rels)
-    for (const p of ['xl/drawings/drawing1.xml', 'xl/drawings/_rels/drawing1.xml.rels', 'xl/media/image1.png']) z.remove(p)
+    for (const p of ['xl/drawings/drawing1.xml', 'xl/drawings/_rels/drawing1.xml.rels', 'xl/media/image1.png', 'xl/media/image2.png']) z.remove(p)
     const res = await exportWorkbook(await z.generateAsync({ type: 'uint8array' }), formatoTaller, {
       cells: {},
       images: { 'paleta.1': { bytes: PALETTES[1]! } },
@@ -210,7 +231,7 @@ describe('export fiel al Formato Taller', () => {
   it('quita una imagen si el slot llega en null', async () => {
     const res = await exportWorkbook(FIXTURE, formatoTaller, { cells: {}, images: { plano: null } })
     const out = await unzip(res.bytes)
-    expect(byLocal(xml(out, 'xl/drawings/drawing1.xml'), 'pic')).toHaveLength(0)
+    expect(byLocal(xml(out, 'xl/drawings/drawing1.xml'), 'pic')).toHaveLength(1) // queda la paleta 1
     expect(byLocal(xml(out, 'xl/drawings/drawing1.xml'), 'sp')).toHaveLength(1) // el cuadro de texto sigue
     expect(out.has('xl/media/image1.png')).toBe(false)
   })
@@ -218,6 +239,77 @@ describe('export fiel al Formato Taller', () => {
   it('avisa si un texto probablemente no cabe en su celda', async () => {
     const res = await exportWorkbook(FIXTURE, formatoTaller, { cells: { 'meta.marca': 'X'.repeat(200) } })
     expect(res.warnings.some((w) => w.includes('A3'))).toBe(true)
+  })
+})
+
+describe('paquete normalizado y sin datos de la plantilla', () => {
+  const outputs = () => [
+    ['fixture', FIXTURE] as const,
+    ...readdirSync(OUT_DIR).filter((f) => f.endsWith('.xlsx')).map((f) => [f, new Uint8Array(readFileSync(`${OUT_DIR}/${f}`))] as const),
+  ]
+
+  it('la plantilla y el export tienen A4 vertical ajustado a una página', () => {
+    for (const z of [original, exported]) {
+      const ws = text(z, 'xl/worksheets/sheet1.xml')
+      expect(ws).toMatch(/<pageSetUpPr[^>]*fitToPage="1"/)
+      const ps = /<pageSetup [^>]*>/.exec(ws)?.[0] ?? ''
+      expect(ps, 'falta <pageSetup>').toContain('paperSize="9"')
+      expect(ps).toContain('orientation="portrait"')
+    }
+  })
+
+  it('la plantilla conserva la estructura de la ficha real', () => {
+    const ws = text(original, 'xl/worksheets/sheet1.xml')
+    expect(byLocal(xml(original, 'xl/worksheets/sheet1.xml'), 'mergeCell')).toHaveLength(18)
+    expect(Number(/<row r="5"[^>]*\sht="([\d.]+)"/.exec(ws)?.[1])).toBeGreaterThan(100)
+    for (const r of [12, 13, 14, 15]) expect(ws).toMatch(new RegExp(`<row r="${r}"[^>]*\\sht="30"`))
+    expect(text(original, 'xl/drawings/drawing1.xml')).toMatch(/sz="850"/)
+  })
+
+  it('ajusta el texto en las variantes 2 y 3', () => {
+    const xfs = byLocal(xml(exported, 'xl/styles.xml'), 'cellXfs')[0]!
+    const list = byLocal(xfs as never, 'xf')
+    const c = cells(exported)
+    for (const ref of ['B17', 'F17', 'H18', 'J17', 'L18']) {
+      const xf = list[Number(c.get(ref)?.s)]!
+      expect(byLocal(xf as never, 'alignment')[0]?.getAttribute('wrapText'), ref).toBe('1')
+    }
+  })
+
+  it('sin entradas de carpeta y con app.xml que lista las hojas reales', async () => {
+    const z = await JSZip.loadAsync(full.bytes)
+    expect(Object.values(z.files).filter((f) => f.dir)).toHaveLength(0)
+    const titles = byLocal(byLocal(xml(exported, 'docProps/app.xml'), 'TitlesOfParts')[0] as never, 'lpstr').map((e) => e.textContent)
+    expect(titles).toEqual(['Hoja1', 'AVÍOS Y PROCESOS', 'ORDEN OPERACIONAL', 'COSTOS'])
+    expect(text(exported, 'docProps/app.xml')).toContain('<vt:i4>4</vt:i4>')
+  })
+
+  it('autor de docProps y comentarios = marca de la usuaria; sin absPath', () => {
+    const core = xml(exported, 'docProps/core.xml')
+    expect(byLocal(core, 'creator')[0]?.textContent).toBe('Taller Demo')
+    expect(byLocal(core, 'lastModifiedBy')[0]?.textContent).toBe('Taller Demo')
+    expect(byLocal(xml(exported, 'xl/comments1.xml'), 'author').map((a) => a.textContent)).toEqual(['Taller Demo'])
+    expect(text(original, 'xl/workbook.xml')).toContain('absPath') // la plantilla trae una (ficticia)…
+    expect(text(exported, 'xl/workbook.xml')).not.toContain('absPath') // …y el export la quita
+  })
+
+  it('no deja textos huérfanos en sharedStrings (el valor reemplazado desaparece)', () => {
+    const used = usedStrings(exported)
+    const si = byLocal(xml(exported, 'xl/sharedStrings.xml'), 'si').map((x) => x.textContent ?? '')
+    si.forEach((t, i) => {
+      if (!used.has(i)) expect(t, `si ${i} huérfano`).toBe('')
+    })
+    expect(si.join('|')).not.toContain('Nombre Responsable') // valor de la plantilla
+  })
+
+  it('ninguna plantilla ni salida contiene rutas locales', async () => {
+    for (const [name, bytes] of outputs()) {
+      const z = await unzip(bytes)
+      for (const [p, b] of z) {
+        if (!/\.(xml|rels|vml)$/.test(p)) continue
+        expect(new TextDecoder().decode(b), `${name}:${p}`).not.toMatch(/[A-Z]:\\Users\\|\/Users\/|\/home\//i)
+      }
+    }
   })
 })
 
@@ -253,5 +345,40 @@ describe.runIf(existsSync(REFERENCE))('archivos reales de reference/ (solo local
     await wb.xlsx.load(res.bytes as never)
     expect(wb.getWorksheet('Hoja1')!.getCell('A3').value).toBe('MARCA    Taller Demo')
     expect(wb.getWorksheet('Hoja1')!.getImages()).toHaveLength(4)
+  })
+
+  it('ni la plantilla ni ninguna salida contiene nombres de los archivos reales', async () => {
+    // Nombres sacados en tiempo de ejecución de reference/ (nunca escritos en el repo).
+    const names = new Set<string>()
+    for (const f of files) {
+      const z = await unzip(new Uint8Array(readFileSync(`${REFERENCE}/${f}`)))
+      for (const p of ['docProps/core.xml', 'xl/comments1.xml', 'xl/sharedStrings.xml']) {
+        const t = text(z, p)
+        for (const m of t.matchAll(/<(?:dc:creator|cp:lastModifiedBy|author)>([^<]+)</g)) names.add(m[1]!)
+        for (const m of t.matchAll(/>(?:RESPONSABLE|MARCA)[\s:]+([^<]+)</g)) names.add(m[1]!.trim())
+      }
+    }
+    const tokens = [...names].flatMap((n) => [n, ...n.split(/\s+/).filter((w) => w.length > 3)])
+    expect(tokens.length).toBeGreaterThan(0)
+    const dirs = [OUT_DIR, 'tmp/export-reference']
+    const all = [['fixture', FIXTURE] as const, ...dirs.flatMap((d) => readdirSync(d).filter((f) => f.endsWith('.xlsx')).map((f) => [`${d}/${f}`, new Uint8Array(readFileSync(`${d}/${f}`))] as const))]
+    for (const [name, bytes] of all) {
+      for (const [p, b] of await unzip(bytes)) {
+        if (!/\.(xml|rels|vml)$/.test(p)) continue
+        const t = new TextDecoder().decode(b)
+        const hit = tokens.find((k) => t.includes(k))
+        expect(hit, `${name}:${p} contiene un nombre real`).toBeUndefined()
+      }
+    }
+  })
+})
+
+describe('avisos de compatibilidad', () => {
+  it('avisa de Google Sheets solo si el export lleva especificaciones en el cuadro de texto', async () => {
+    const { exportNotices } = await import('../../src/lib/xlsx-patch/compat.ts')
+    const es = JSON.parse(readFileSync('src/i18n/es-CO/export.json', 'utf8')) as { notice: Record<string, string> }
+    expect(exportNotices(formatoTaller, sampleFill())).toEqual(['export.notice.sheetsTextbox'])
+    expect(exportNotices(formatoTaller, { cells: {} })).toEqual([])
+    expect(es.notice.sheetsTextbox).toContain('PDF')
   })
 })

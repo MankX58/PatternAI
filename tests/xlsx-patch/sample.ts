@@ -55,7 +55,7 @@ export const EXTRA_SHEETS: ExtraSheet[] = [
           [2, 'Pegar rubber band en escote', 'Recubridora', 'Folder', '12', 2.5],
           [3, 'Dobladillo de pierna', 'Zigzag 3 pasos', '-', '14', 2],
         ],
-        total: { label: 'TIEMPO TOTAL (min)', value: 5.7 },
+        total: { label: 'TIEMPO TOTAL (min)' },
       },
     ],
   },
@@ -66,12 +66,12 @@ export const EXTRA_SHEETS: ExtraSheet[] = [
     blocks: [
       {
         title: 'MATERIALES',
-        columns: [{ header: 'Descripción' }, { header: 'Cantidad', kind: 'number' }, { header: 'Costo unitario', kind: 'money' }, { header: 'Total', kind: 'money' }],
+        columns: [{ header: 'Descripción' }, { header: 'Cantidad', kind: 'number' }, { header: 'Costo unitario', kind: 'money' }, { header: 'Total', kind: 'money', formula: 'B{r}*C{r}' }],
         rows: [
           ['Licra shiny (m)', 0.9, 28000, 25200],
           ['Polilycra (m)', 0.6, 12000, 7200],
         ],
-        total: { label: 'TOTAL MATERIALES', value: 32400 },
+        total: { label: 'TOTAL MATERIALES' },
       },
     ],
   },
@@ -111,6 +111,7 @@ export function sampleFill(): Fill {
     })
   })
   return {
+    author: 'Taller Demo',
     cells,
     textboxes: { 'plano.specs': SPECS },
     images: { plano: { bytes: SKETCH_PORTRAIT }, 'paleta.0': { bytes: PALETTES[0]! }, 'paleta.1': { bytes: PALETTES[1]! }, 'paleta.2': { bytes: PALETTES[2]! } },

@@ -1,10 +1,11 @@
 // Export fiel: edita el xlsx original de la plantilla (no lo recrea). Ver PLAN.md §4.1.
 import { Pkg, sheetPath, type XDoc } from './pkg.ts'
-import { SharedStrings, countSharedStringCells, fontSizeOf, mergedRangeAt, textFits, writeCell, type CellValue } from './cells.ts'
+import { SharedStrings, countSharedStringCells, fitsInCell, writeCell, type CellValue } from './cells.ts'
 import { SheetGeometry, parseRange } from './geometry.ts'
 import { SheetDrawing, type Spec } from './drawing.ts'
 import { addExtraSheets, type ExtraSheet } from './extra-sheets.ts'
 import type { ImageInput } from './image.ts'
+import { sanitizeMetadata, syncAppSheets } from './metadata.ts'
 
 export type { Spec, ExtraSheet, ImageInput, CellValue }
 
@@ -42,6 +43,8 @@ export interface Fill {
   /** undefined = no tocar; null = quitar la imagen del slot. */
   images?: Record<string, ImageInput | null | undefined>
   extraSheets?: ExtraSheet[]
+  /** Autor de docProps y de los comentarios (la marca de la usuaria). Por defecto, "ConfeccIA". */
+  author?: string
 }
 
 export interface ExportResult {
@@ -74,14 +77,8 @@ export async function exportWorkbook(template: Uint8Array, mapping: Mapping, fil
     const res = writeCell(s.doc, sst, t.ref, out)
     if (res.skipped) warnings.push(res.skipped)
     pkg.touch(s.path)
-    if (typeof out === 'string' && out) {
-      const range = mergedRangeAt(s.doc, t.ref)
-      const pt = await fontSizeOf(pkg, s.doc, t.ref)
-      let h = 0
-      for (let r = range.from.row; r <= range.to.row; r++) h += s.geo.rowPtOf(r)
-      if (!textFits(s.geo, range, pt, out, h > pt * 1.6)) {
-        warnings.push(`El texto de ${t.ref} (${t.field}) puede no caber en su celda; revisa el alto de fila.`)
-      }
+    if (typeof out === 'string' && out && !(await fitsInCell(pkg, s.doc, sst, s.geo, t.ref, out))) {
+      warnings.push(`El texto de ${t.ref} (${t.field}) puede no caber en su celda; revisa el alto de fila.`)
     }
   }
 
@@ -117,6 +114,11 @@ export async function exportWorkbook(template: Uint8Array, mapping: Mapping, fil
     pkg.paths().filter((p) => /^xl\/worksheets\/sheet\d+\.xml$/.test(p)).map((p) => pkg.xml(p)),
   )
   sst.setCount(countSharedStringCells(allSheets))
+  sst.blankUnused(allSheets)
+
+  // 5. Metadatos: sin nombres ni rutas de la plantilla; app.xml con las hojas reales.
+  await sanitizeMetadata(pkg, fill.author?.trim() || 'ConfeccIA')
+  await syncAppSheets(pkg)
 
   return { bytes: await pkg.save(), warnings }
 }

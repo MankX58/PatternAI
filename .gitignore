@@ -35,3 +35,7 @@ reference/
 test-results/
 playwright-report/
 tmp/
+
+# Skills de terceros: no se versionan (ver README). Solo la nuestra.
+.claude/skills/*
+!.claude/skills/ficha-tecnica-modista/
