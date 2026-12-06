@@ -3,7 +3,8 @@
 import { NS, Pkg, REL, addRel, child, children, descendants, ensureContentType, root, type XEl } from './pkg.ts'
 import { indexToCol } from './geometry.ts'
 
-export type Cell = string | number | null
+/** Valor, o fórmula con su valor ya calculado (caché: LibreOffice no recalcula al abrir un xlsx). */
+export type Cell = string | number | null | { f: string; v: number }
 
 export interface Block {
   title: string
@@ -104,6 +105,20 @@ async function appendStyles(pkg: Pkg): Promise<StyleIds> {
   return ids
 }
 
+const valor = (c: Cell | undefined) => (typeof c === 'number' ? c : c !== null && typeof c === 'object' ? c.v : 0)
+
+/** Fila de cada bloque (encabezado, primera fila de datos y total) según cómo sheetXml arma la hoja. */
+export function filas(sheet: ExtraSheet): { datos: number; total: number }[] {
+  let r = 2 + (sheet.meta?.length ?? 0)
+  return sheet.blocks.map((b) => {
+    const datos = r + 3 // fila en blanco, sección y encabezado
+    r = datos + b.rows.length
+    const total = r
+    if (b.total) r++
+    return { datos, total }
+  })
+}
+
 function sheetXml(sheet: ExtraSheet, st: StyleIds): string {
   const ncols = Math.max(2, ...sheet.blocks.map((b) => b.columns.length))
   const last = indexToCol(ncols - 1)
@@ -111,6 +126,7 @@ function sheetXml(sheet: ExtraSheet, st: StyleIds): string {
   const merges: string[] = [`A1:${last}1`]
   let r = 1
   const cell = (ref: string, v: Cell, s: number, f?: string) => {
+    if (v !== null && typeof v === 'object') return cell(ref, v.v, s, v.f)
     if (f) return `<c r="${ref}" s="${s}"><f>${esc(f)}</f>${typeof v === 'number' ? `<v>${v}</v>` : ''}</c>`
     if (v === null || v === '') return `<c r="${ref}" s="${s}"/>`
     if (typeof v === 'number') return `<c r="${ref}" s="${s}"><v>${v}</v></c>`
@@ -146,7 +162,7 @@ function sheetXml(sheet: ExtraSheet, st: StyleIds): string {
       const lastCol = b.columns.length - 1
       const col = indexToCol(lastCol)
       const labelEnd = indexToCol(lastCol - 1)
-      const sum = b.rows.reduce((acc, row) => acc + (typeof row[lastCol] === 'number' ? (row[lastCol] as number) : 0), 0)
+      const sum = b.rows.reduce((acc, row) => acc + valor(row[lastCol]), 0)
       const cached = Math.round(sum * 1e6) / 1e6
       const formula = b.rows.length ? `SUM(${col}${firstData}:${col}${r - 1})` : undefined
       if (lastCol >= 2) merges.push(`A${r}:${labelEnd}${r}`)

@@ -78,10 +78,10 @@ export function armarCosteo(doc: FichaDoc, tabla: TablaCostos, mc: Partial<MisCo
 
 /** Agrega a la foto los precios de lo que la ficha ganó después (otra tela, un avío): sin tocar lo ya costeado. */
 export function completarCosteo(doc: FichaDoc, tabla: TablaCostos, mc: Partial<MisCostos> | undefined, c: Costeo): Costeo {
-  const faltan = claves(doc).filter((k) => !(k in c.precios))
-  if (!faltan.length) return c
   const nuevo = armarCosteo(doc, tabla, mc, c.fecha, undefined).precios
-  return { ...c, precios: { ...c.precios, ...Object.fromEntries(faltan.flatMap((k) => (nuevo[k] ? [[k, nuevo[k]]] : []))) } }
+  // Las máquinas sin precio en la tabla nunca entran: sin algo que agregar se devuelve la misma foto (el editor no se repite).
+  const agregar = Object.entries(nuevo).filter(([k]) => !(k in c.precios))
+  return agregar.length ? { ...c, precios: { ...c.precios, ...Object.fromEntries(agregar) } } : c
 }
 
 export interface Linea {

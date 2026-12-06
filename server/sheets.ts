@@ -8,6 +8,10 @@ import { IMAGE_MAX_BYTES, fichaDoc, imageSlot, nuevaFicha, slotGuardado, type Fi
 import { exportWorkbook, type CellValue, type Fill } from '../src/lib/xlsx-patch/index.ts'
 import { formatoTaller } from '../src/lib/xlsx-patch/formato-taller.ts'
 import { imageInfo } from '../src/lib/xlsx-patch/image.ts'
+import { armarCosteo, completarCosteo, escandallo } from '../src/costos/escandallo.ts'
+import { hojasCosto } from '../src/costos/hojas.ts'
+import { misCostos } from '../shared/schemas/costos.ts'
+import { cargarTabla } from './costos.ts'
 import type { Db } from './db/client.ts'
 import { brand, sheet, sheetImage, sheetVersion } from './db/schema.ts'
 import { HttpError, json, parseJson, type SessionUser } from './http.ts'
@@ -187,8 +191,13 @@ export async function exportSheet(db: Db, user: SessionUser, id: string) {
     .from(sheetImage)
     .where(and(eq(sheetImage.sheetId, id), eq(sheetImage.ownerId, user.id)))
   const images = Object.fromEntries(imgs.map((i) => [i.slot, new Uint8Array(Buffer.from(i.data, 'base64'))]))
-  const [b] = await db.select({ nombre: brand.nombre }).from(brand).where(eq(brand.ownerId, user.id)).limit(1)
-  const { bytes } = await exportWorkbook(await loadTemplate(), formatoTaller, fichaToFill(doc, images, b?.nombre))
+  const [b] = await db.select({ nombre: brand.nombre, datos: brand.datos }).from(brand).where(eq(brand.ownerId, user.id)).limit(1)
+  // Las tres hojas (3h) con la foto de precios de la ficha; una ficha de antes de la 3g se costea con los de hoy.
+  const tabla = await cargarTabla()
+  const mc = misCostos.safeParse((b?.datos as { costos?: unknown } | null)?.costos ?? {}).data
+  const costeo = doc.costeo ? completarCosteo(doc, tabla, mc, doc.costeo) : armarCosteo(doc, tabla, mc, new Date().toISOString().slice(0, 10))
+  const fill = { ...fichaToFill(doc, images, b?.nombre), extraSheets: hojasCosto(doc, escandallo(doc, costeo), costeo) }
+  const { bytes } = await exportWorkbook(await loadTemplate(), formatoTaller, fill)
   // ponytail: los avisos de texto que no cabe (warnings) aún no llegan a la UI
   return new Response(bytes as Uint8Array<ArrayBuffer>, {
     headers: {

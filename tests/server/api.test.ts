@@ -409,6 +409,8 @@ describe('/api/sheets', () => {
     expect(ws.getCell('F17').value).toBe(null) // lo vacío borra el texto de ejemplo de la plantilla
     expect(ws.getImages()).toHaveLength(1) // el plano; las paletas de ejemplo se quitan
     expect(wb.creator).toBe('Taller Uno')
+    // 3h: las tres hojas de materiales, procesos y costos van después de la del formato.
+    expect(wb.worksheets.map((w) => w.name)).toEqual(['Hoja1', 'Materiales', 'Procesos', 'Costos'])
   })
 
   it('duplica con imágenes y borra, solo la dueña (2i)', async () => {

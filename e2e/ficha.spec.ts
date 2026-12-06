@@ -98,9 +98,10 @@ test('crear la ficha desde un preset sin escribir nada más que los datos de la 
   await expect(page.getByLabel('Variante 2, Tela base, Color', { exact: true })).toHaveValue('Coral')
   await expect(page.getByRole('img', { name: 'Dibujo base del plano' })).toBeVisible()
   await expect(page.getByLabel('Parte', { exact: true }).first()).toHaveValue('Escote en V')
-  const molde = page.getByRole('region', { name: 'Corte, consumo y confección' })
+  const molde = page.getByRole('region', { name: 'Corte y medidas' })
   await expect(molde.getByRole('row', { name: /Delantero/ }).first()).toBeVisible()
-  await expect(molde.getByText('Calculado con las piezas del molde', { exact: false }).first()).toBeAttached()
+  const hojas = page.getByRole('region', { name: 'Materiales, procesos y costos' })
+  await expect(hojas.getByText('Calculado con las piezas del molde', { exact: false }).first()).toBeAttached()
 
   // Editar un dato lo marca como editado.
   await page.getByLabel(/^Colección/).fill('Invierno')
@@ -141,9 +142,9 @@ test('proyecto: ajustar el molde con medidas propias, duplicar, borrar y mis dat
   await expect(page.getByRole('button', { name: 'Crear ficha con este diseño' })).toBeEnabled({ timeout: 20_000 })
   await page.getByRole('button', { name: 'Crear ficha con este diseño' }).click()
   await expect(page.getByRole('heading', { name: 'Proyecto: molde y ficha' })).toBeVisible({ timeout: 20_000 })
-  // Metros de la tela principal en la tabla de consumo.
-  const metros = () => page.locator('.ficha-molde details').filter({ hasText: 'Consumo de tela' }).locator('td.medida').nth(1)
-  const consumoAntes = await metros().textContent()
+  // Metros de la tela principal en la pestaña Materiales.
+  const metros = () => page.getByRole('region', { name: 'Materiales, procesos y costos' }).getByLabel(/^Metros de /).first()
+  const consumoAntes = await metros().inputValue()
 
   // Molde del proyecto: talla L y una medida propia, guardado en la ficha.
   await page.getByRole('link', { name: 'Ajustar el molde' }).click()
@@ -159,8 +160,7 @@ test('proyecto: ajustar el molde con medidas propias, duplicar, borrar y mis dat
   const panel = page.getByRole('region', { name: 'Proyecto: molde y ficha' })
   await expect(panel).toContainText('molde en talla L')
   await expect(panel).toContainText('Con 1 medida propia.')
-  const consumoDespues = await metros().textContent()
-  expect(consumoDespues).not.toBe(consumoAntes)
+  await expect(metros()).not.toHaveValue(consumoAntes)
 
   // Variante: se duplica, se abre la copia y se puede borrar.
   const original = page.url()

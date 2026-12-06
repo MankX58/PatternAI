@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { costeo as esquemaCosteo, misCostos, tablaCostos } from '../../shared/schemas/costos.ts'
 import { fichaDoc, nuevaFicha, type FichaDoc } from '../../shared/schemas/ficha.ts'
 import { plantilla } from '../../shared/schemas/plantilla.ts'
-import { armarCosteo, costoMinuto, escandallo } from '../../src/costos/escandallo.ts'
+import { armarCosteo, completarCosteo, costoMinuto, escandallo } from '../../src/costos/escandallo.ts'
 
 const tabla = tablaCostos.parse(JSON.parse(readFileSync('catalog/costos/medellin.json', 'utf8')))
 const vb = plantilla.parse(JSON.parse(readFileSync('catalog/plantillas/vestido-de-bano.json', 'utf8')))
@@ -91,6 +91,16 @@ describe('Mis costos y precios propios', () => {
     const nomina = 3 * c.parametros.minuto * 12600
     expect(e.equilibrio!.fijos).toBeCloseTo(1_800_000 + nomina, 6)
     expect(e.equilibrio!.prendas).toBe(Math.ceil(e.equilibrio!.fijos / e.equilibrio!.margen))
+  })
+
+  it('completar la foto agrega solo lo nuevo y, si no hay nada, devuelve la misma (sin bucles en el editor)', () => {
+    const doc = ficha()
+    const c = armarCosteo(doc, tabla, undefined, '2026-12-06')
+    expect(completarCosteo(doc, tabla, undefined, c)).toBe(c) // zigzag y manual no tienen precio: no cuentan como faltantes
+    doc.procesos = [{ nombre: 'Bordado', cantidad: 1, precio: 'bordado' }]
+    const c2 = completarCosteo(doc, tabla, undefined, c)
+    expect(c2.precios.bordado).toMatchObject({ valor: 6500 })
+    expect(c2.fecha).toBe('2026-12-06')
   })
 
   it('taller satélite: la confección es el precio por prenda que pone la marca', () => {

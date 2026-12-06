@@ -11,6 +11,7 @@ import { avance } from '../ficha/avance.ts'
 import { componerPlano } from '../ficha/componer.ts'
 
 const CompositorPlano = lazy(() => import('../components/CompositorPlano.tsx'))
+const HojasFicha = lazy(() => import('../components/HojasFicha.tsx'))
 const VACIO: Croquis = { callouts: [], lupas: [] }
 
 type Estado = 'guardado' | 'pendiente' | 'guardando' | 'error' | 'conflicto'
@@ -419,13 +420,17 @@ export default function FichaEditor({ id }: { id: string }) {
         </div>
       </section>
 
-      {(doc.corte ?? doc.consumo ?? doc.operaciones) && (
+      {(doc.corte ?? doc.puntosMedida) && (
         <section className="ficha-molde" aria-labelledby="h-molde">
           <h2 id="h-molde">{t('editor.desdeMolde')}</h2>
           <p className="nota">{t('editor.desdeMoldeNota')}</p>
-          <Tablas d={doc} talla={doc.origen?.talla ?? 'M'} />
+          <Tablas d={{ corte: doc.corte, puntosMedida: doc.puntosMedida }} talla={doc.origen?.talla ?? 'M'} />
         </section>
       )}
+
+      <Suspense fallback={<p role="status">{t('hojas.preparando')}</p>}>
+        <HojasFicha doc={doc} cambiar={cambiar} />
+      </Suspense>
 
       <div className="proyecto-acciones">
         <button type="button" className="btn-texto" disabled={duplicando || estado !== 'guardado'} onClick={() => void duplicar()}>

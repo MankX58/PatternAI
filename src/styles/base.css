@@ -1203,3 +1203,23 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
   .mis-costos .tabla :is(th, td) { display: block; padding: 0; border: 0; }
   .mis-costos .tabla :is(th[scope='row'], td:nth-child(2)) { grid-column: 1 / -1; }
 }
+
+/* Materiales, procesos y costos en el editor (3h) */
+.hojas-ficha { display: grid; gap: var(--sp-2); }
+.hojas-ficha h3 { margin: var(--sp-3) 0 var(--sp-1); font-size: var(--t-m); }
+.hojas-ficha h3:first-child { margin-top: 0; }
+.tabla-desliza { overflow-x: auto; }
+.tabla-desliza .tabla { min-width: 640px; }
+.tabla-desliza th[scope="row"] input { min-width: 14rem; }
+.hojas-ficha .tabla select { width: 100%; min-height: 36px; }
+.hojas-ficha .tabla th[scope='row'] input { width: 100%; font-weight: 600; }
+.cantidad-unidad { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.cantidad-unidad input { width: 8ch; }
+.acciones-fila { white-space: nowrap; }
+.agregar-de-tabla { justify-self: start; min-height: 40px; margin-top: var(--sp-2); }
+.subtotal-hoja { margin: var(--sp-2) 0 0; font-weight: 700; text-align: right; }
+.tabla-costo .fila-total th, .tabla-costo .fila-total td { border-top: 2px solid var(--texto); font-weight: 700; font-size: var(--t-l); }
+.precios-venta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-2); }
+.precio-venta { display: grid; gap: 2px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--fondo); }
+.precio-venta strong { font: 700 var(--t-xl) / 1.2 var(--f-medida); }
+.hojas-pie { margin: 0; }
