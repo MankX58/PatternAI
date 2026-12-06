@@ -3,6 +3,7 @@
 // y lupas; cada sugerencia se ve sobre la foto y se deja o se quita con un clic. Sin IA la ficha sale igual.
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import Volver from '../components/Volver.tsx'
 import { AVIOS_SIN_PRECIO, type AnalisisFoto } from '../../shared/schemas/analisis.ts'
 import type { Marca } from '../../shared/schemas/marca.ts'
 import presetsJson from '../catalog/presets.json'
@@ -146,7 +147,7 @@ export default function FichaDesdeFoto() {
 
   return (
     <article className="foto-ficha">
-      <a className="btn-texto volver" href="#/fichas">{t('editor.volver')}</a>
+      <Volver href="#/fichas">{t('editor.volver')}</Volver>
       <h1>{t('foto.titulo')}</h1>
       <p className="nota">{t('foto.ayuda')}</p>
       {error && <p className="aviso" data-tipo="error" role="alert">{t(error)}</p>}

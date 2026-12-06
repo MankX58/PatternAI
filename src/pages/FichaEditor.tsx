@@ -1,6 +1,7 @@
 // Editor de la ficha (Formato Taller): autoguardado con control de rev, plano con números y lupas, y descarga del xlsx.
 import { Suspense, lazy, useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import Volver from '../components/Volver.tsx'
 import type { Croquis, FichaDoc, SlotGuardado } from '../../shared/schemas/ficha.ts'
 import { IMAGE_MAX_BYTES } from '../../shared/limits.ts'
 import { ApiError, api } from '../lib/api.ts'
@@ -252,7 +253,7 @@ export default function FichaEditor({ id }: { id: string }) {
 
   return (
     <article className="editor">
-      <a className="btn-texto volver" href="#/fichas">{t('editor.volver')}</a>
+      <Volver href="#/fichas">{t('editor.volver')}</Volver>
       <div className="encabezado-pagina">
         <h1>{doc.meta.ficha ? t('editor.titulo', { numero: doc.meta.ficha }) : t('editor.tituloNueva')}</h1>
         <p className="estado" role="status" data-estado={estado}>
@@ -355,7 +356,7 @@ export default function FichaEditor({ id }: { id: string }) {
                     />
                   </td>
                   <td>
-                    <button className="btn-texto" aria-label={t('editor.quitarTalla', { n: talla.nombre || i + 1 })} onClick={() => cambiar((d) => void d.tallas.splice(i, 1), 'tallas')}>×</button>
+                    <button className="btn-icono" data-variante="quitar" aria-label={t('editor.quitarTalla', { n: talla.nombre || i + 1 })} onClick={() => cambiar((d) => void d.tallas.splice(i, 1), 'tallas')}>×</button>
                   </td>
                 </tr>
               ))}
@@ -455,7 +456,7 @@ export default function FichaEditor({ id }: { id: string }) {
                     <span>{t('editor.specText')}</span>
                     <input value={s.text} maxLength={300} onChange={(e) => cambiar((d) => void (en(d.specs, i).text = e.target.value), 'specs')} />
                   </label>
-                  <button className="btn-texto" aria-label={t('editor.quitarSpec', { n: i + 1 })} onClick={() => cambiar((d) => {
+                  <button className="btn-icono" data-variante="quitar" aria-label={t('editor.quitarSpec', { n: i + 1 })} onClick={() => cambiar((d) => {
                     d.specs.splice(i, 1)
                     // Los números que siguen bajan uno, como la lista.
                     if (d.croquis) d.croquis.callouts = d.croquis.callouts.filter((c) => c.n !== i + 1).map((c) => (c.n > i + 1 ? { ...c, n: c.n - 1 } : c))
@@ -486,7 +487,7 @@ export default function FichaEditor({ id }: { id: string }) {
         <button type="button" className="btn-texto" disabled={duplicando || estado !== 'guardado'} onClick={() => void duplicar()}>
           {duplicando ? t('proyecto.duplicando') : t('proyecto.duplicar')}
         </button>
-        <button type="button" className="btn-texto" onClick={() => void borrar()}>{t('proyecto.borrar')}</button>
+        <button type="button" className="btn-texto" data-variante="peligro" onClick={() => void borrar()}>{t('proyecto.borrar')}</button>
       </div>
 
       <footer className="exportar">

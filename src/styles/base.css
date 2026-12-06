@@ -36,7 +36,15 @@ h1 { font-size: clamp(1.8rem, 1.2rem + 2.4vw, var(--t-2xl)); letter-spacing: -0.
 h2 { font-size: var(--t-xl); }
 h3 { font-size: var(--t-l); }
 
-a { color: var(--enlace); text-underline-offset: 0.2em; }
+/* Enlace dentro de un texto: tinta con un hilván punteado debajo (no el azul subrayado del navegador). */
+a { color: inherit; }
+a:not([class]) {
+  font-weight: 600;
+  text-decoration: underline dashed 1px var(--borde);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.2s;
+}
+a:not([class]):hover { text-decoration-color: var(--brand-primario); text-decoration-style: solid; }
 
 :focus-visible {
   outline: 3px solid var(--foco);
@@ -105,17 +113,49 @@ a.pieza:hover { filter: brightness(0.97); }
 /* clip-path recorta el contorno de foco: se dibuja dentro. */
 .btn-etiqueta:focus-visible { outline-offset: -5px; outline-color: var(--texto-btn); }
 
+/* Acción secundaria: una cinta delgada al lado del botón etiqueta. Nunca un enlace subrayado. */
 .btn-texto {
-  min-height: var(--toque);
-  min-width: var(--toque);
-  padding: 0 var(--sp-2);
-  border: 0;
-  background: none;
-  color: var(--enlace);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 40px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto);
+  font: 600 var(--t-s) / 1.2 var(--f-ui);
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.btn-texto:hover:not(:disabled) { background: var(--pieza); border-color: var(--brand-primario); color: var(--pieza-texto); }
+.btn-texto:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-texto[data-variante='peligro'] { color: var(--error); border-color: transparent; }
+.btn-texto[data-variante='peligro']:hover:not(:disabled) { background: none; border-color: var(--error); color: var(--error); }
+/* Solo un signo (×, ↑, −, +): redondo, sin borde hasta pasar el puntero. */
+.btn-icono {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texto-suave);
+  font: 400 1.25rem / 1 var(--f-ui);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.btn-icono:hover:not(:disabled) { background: var(--pieza); border-color: var(--borde); color: var(--texto); }
+.btn-icono[data-variante='quitar']:hover:not(:disabled) { color: var(--error); border-color: var(--error); background: transparent; }
+@media (pointer: coarse) {
+  .btn-texto { min-height: var(--toque); }
+  .btn-icono { width: var(--toque); height: var(--toque); }
 }
 
 /* Campos */
@@ -349,7 +389,7 @@ a.pieza:hover { filter: brightness(0.97); }
 .lista-fichas small { color: var(--texto-suave); }
 
 .editor section { margin-bottom: var(--sp-5); }
-.editor .volver { display: inline-flex; align-items: center; margin-left: calc(-1 * var(--sp-2)); }
+.volver { justify-self: start; width: fit-content; margin-bottom: var(--sp-3); }
 .estado { margin: 0; color: var(--texto-suave); font-size: var(--t-s); }
 .estado[data-estado='error'] { color: var(--error); }
 .rejilla {
@@ -431,7 +471,7 @@ a.pieza:hover { filter: brightness(0.97); }
 .spec > .spec-n { grid-area: n; align-self: start; margin-top: 22px; }
 .spec > .campo:nth-of-type(1) { grid-area: nombre; }
 .spec > .campo:nth-of-type(2) { grid-area: texto; }
-.spec > .btn-texto { grid-area: x; align-self: center; }
+.spec > .btn-icono { grid-area: x; align-self: center; }
 /* Número de la especificación: punteado si no está en el plano, en tinta si ya está. */
 .spec-n {
   display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
@@ -891,7 +931,7 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 /* Visor: el papel blanco sobre la mesa de corte. */
 .molde-visor { min-width: 0; }
 .molde-barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); margin-bottom: var(--sp-2); }
-.molde-barra .btn-texto { text-decoration: none; border-radius: 999px; font-weight: 600; }
+.molde-barra .btn-texto { border-color: transparent; min-width: 40px; }
 .molde-barra .btn-texto:hover { background: var(--pieza); }
 .molde-barra .btn-texto[aria-pressed='true'] { background: var(--pieza); color: var(--pieza-texto); }
 .molde-barra > .medida { min-width: 4ch; text-align: center; }
@@ -1092,9 +1132,20 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .crear-acciones .nota { flex-basis: 100%; margin: 0; }
 .marca-form { display: grid; gap: var(--sp-3); }
 .marca-form h3 { margin: 0; }
-/* Marca de tiza: de dónde salió un dato de la ficha. Lo editado a mano queda en gris. */
-.procedencia { display: inline-block; margin-left: var(--sp-1); padding: 0 6px; border: 1px dashed currentColor; border-radius: 999px; font: 400 var(--t-xs) / 1.5 var(--f-ui); color: var(--enlace); vertical-align: middle; }
-.procedencia[data-procedencia='usuaria'] { color: var(--texto-suave); }
+/* De dónde salió un dato: una nota pequeña a la derecha de la etiqueta, con un punto del color de su fuente.
+   Solo lo que propuso la IA pide atención (y trae su botón "Aceptar"). */
+.origen { display: inline-flex; align-items: center; gap: var(--sp-2); margin-left: var(--sp-2); vertical-align: middle; }
+.procedencia {
+  --punto: var(--borde);
+  display: inline-flex; align-items: center; gap: 5px;
+  font: 400 var(--t-xs) / 1.2 var(--f-ui); color: var(--texto-suave); letter-spacing: 0; white-space: nowrap;
+}
+.procedencia::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--punto); }
+.procedencia:is([data-procedencia='marca'], [data-procedencia='anterior']) { --punto: var(--brand-primario); }
+.procedencia:is([data-procedencia='plantilla'], [data-procedencia='preset'], [data-procedencia='molde']) { --punto: var(--enlace); }
+.procedencia[data-procedencia='usuaria']::before { background: none; border: 1px solid var(--texto-suave); }
+.campo > span:has(> .origen) { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sp-2); }
+.campo > span > .origen { margin-left: 0; }
 .ficha-origen a { font-weight: 600; }
 .ficha-molde { display: grid; gap: var(--sp-2); margin-top: var(--sp-4); }
 .marca-form .rejilla-campos { align-items: start; }
@@ -1143,12 +1194,12 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .casilla input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--brand-primario); }
 .foto-sugerencias .casilla:has(input:not(:checked)) span { color: var(--texto-suave); text-decoration: line-through; text-decoration-color: var(--borde); }
 .foto-ficha .crear-ficha { display: grid; gap: var(--sp-3); }
-.procedencia[data-procedencia='ia'] { color: var(--alfiler); }
+.procedencia[data-procedencia='ia'] { --punto: var(--acento); color: var(--acento); font-weight: 600; }
 .btn-aceptar-ia {
-  margin-left: var(--sp-1); min-height: 28px; padding: 0 10px; border: 1px solid var(--alfiler); border-radius: 999px;
-  background: none; color: var(--alfiler); font: 600 var(--t-xs) / 1 var(--f-ui); vertical-align: middle; cursor: pointer;
+  min-height: 28px; padding: 0 12px; border: 0; border-radius: 999px;
+  background: var(--acento); color: var(--fondo); font: 600 var(--t-xs) / 1 var(--f-ui); cursor: pointer; transition: filter 0.2s;
 }
-.btn-aceptar-ia:hover { background: var(--alfiler); color: #fff; }
+.btn-aceptar-ia:hover { filter: brightness(1.1); }
 /* Elegir el diseño parecido con imágenes: tarjeta con el elegido y ventana con la foto al lado de cada diseño. */
 .diseno-elegido {
   display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: var(--sp-3); width: 100%; min-height: 72px; padding: var(--sp-2);
@@ -1158,7 +1209,8 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .diseno-elegido > span { display: grid; justify-items: start; gap: 2px; }
 .diseno-elegido img, .diseno-opcion img, .diseno-ninguno { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 6px; background: #fff; }
 .diseno-ninguno { display: block; border: 1.5px dashed var(--borde); background: repeating-linear-gradient(-45deg, transparent 0 8px, rgb(0 0 0 / 0.04) 8px 9px); }
-.diseno-cambiar { color: var(--enlace); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.diseno-cambiar { margin-top: 2px; padding: 4px 12px; border: 1px solid var(--borde); border-radius: 999px; font: 600 var(--t-xs) / 1.2 var(--f-ui); }
+.diseno-elegido:hover .diseno-cambiar { background: var(--pieza); border-color: var(--brand-primario); }
 .diseno-elegido .procedencia { margin: 0; }
 .dialogo-disenos {
   width: min(1040px, calc(100vw - 24px)); max-height: min(88vh, 900px); padding: 0; border: 0; border-radius: 14px;
@@ -1212,6 +1264,8 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 
 /* Materiales, procesos y costos en el editor (3h) */
 .hojas-ficha { display: grid; gap: var(--sp-2); }
+/* Las pestañas se apoyan en el borde de la tarjeta (el margen anula el espacio de la rejilla), no se montan sobre ella. */
+.hojas-ficha > .separadores { margin-bottom: calc(-1 * var(--sp-2) - 1px); }
 .hojas-ficha h3 { margin: var(--sp-3) 0 var(--sp-1); font-size: var(--t-m); }
 .hojas-ficha h3:first-child { margin-top: 0; }
 .tabla-desliza { overflow-x: auto; }
@@ -1228,7 +1282,7 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .precios-venta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-2); }
 .precio-venta { display: grid; gap: 2px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--fondo); }
 .precio-venta strong { font: 700 var(--t-xl) / 1.2 var(--f-medida); }
-.hojas-pie { margin: 0; }
+.hojas-pie, .plantilla-tipo > .nota { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: 0; }
 
 /* ── Revisión de plantillas (3l) ─────────────────────────────────── */
 .revision { display: grid; gap: var(--sp-3); max-width: 960px; }

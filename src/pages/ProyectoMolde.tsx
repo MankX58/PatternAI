@@ -3,6 +3,7 @@
 // de baño) y respeta lo que la usuaria editó a mano.
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import Volver from '../components/Volver.tsx'
 import presetsJson from '../catalog/presets.json'
 import type { FichaDoc } from '../../shared/schemas/ficha.ts'
 import type { Preset } from '../catalog/buscar.ts'
@@ -37,7 +38,7 @@ export default function ProyectoMolde({ id }: { id: string }) {
   if (!doc) return <p role="status">{t('fichas.cargando')}</p>
   const origen = doc.origen
   const preset = presets.find((p) => p.slug === origen?.preset)
-  const volver = <a className="btn-texto volver" href={`#/fichas/${id}`}>{t('proyecto.volverFicha')}</a>
+  const volver = <Volver href={`#/fichas/${id}`}>{t('proyecto.volverFicha')}</Volver>
   if (!origen || !preset?.molde) return <>{volver}<p className="aviso">{t('proyecto.sinMolde')}</p></>
 
   const guardar = async (m: MoldeGuardado) => {

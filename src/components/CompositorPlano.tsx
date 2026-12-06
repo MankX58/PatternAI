@@ -97,7 +97,7 @@ export default function CompositorPlano({ src, croquis, specs, cambiar }: Props)
               <span>{t('plano.textoLupa', { letra: l.letra })}</span>
               <input value={l.texto} maxLength={140} placeholder={t('plano.textoLupaEjemplo')} onChange={(e) => lupa(i, { texto: e.target.value })} />
             </label>
-            <button type="button" className="btn-texto" aria-label={t('plano.quitarLupa', { letra: l.letra })}
+            <button type="button" className="btn-icono" data-variante="quitar" aria-label={t('plano.quitarLupa', { letra: l.letra })}
               onClick={() => cambiar({ ...croquis, lupas: croquis.lupas.filter((_, k) => k !== i) })}>×</button>
           </div>
         ))}

@@ -6,9 +6,9 @@ export default function Origen({ p, aceptar }: { p?: Procedencia; aceptar: () =>
   const { t } = useTranslation()
   if (!p) return null
   return (
-    <>
+    <span className="origen">
       <small className="procedencia" data-procedencia={p}>{t(`editor.procedencia.${p}`)}</small>
       {p === 'ia' && <button type="button" className="btn-aceptar-ia" onClick={aceptar}>{t('editor.aceptarIa')}</button>}
-    </>
+    </span>
   )
 }

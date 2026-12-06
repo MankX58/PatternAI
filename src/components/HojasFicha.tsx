@@ -80,7 +80,7 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
       <td><input aria-label={t('costos.mis.proveedorDe', { nombre })} maxLength={80} value={c.precios[clave]?.proveedor ?? ''} onChange={(ev) => ponerProveedor(clave, ev.target.value)} /></td>
     </>
   )
-  const quitar = (nombre: string, fn: () => void) => <button type="button" className="btn-texto" aria-label={t('hojas.quitar', { nombre })} onClick={fn}>×</button>
+  const quitar = (nombre: string, fn: () => void) => <button type="button" className="btn-icono" data-variante="quitar" aria-label={t('hojas.quitar', { nombre })} onClick={fn}>×</button>
   const telas = TABLA.items.filter((i) => i.categoria === 'tela')
   const agregable = (cats: string[]) => TABLA.items.filter((i) => cats.includes(i.categoria))
 
@@ -260,7 +260,7 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
                   <td>{puntadas ? <Num valor={o.largoCm} max={3000} etiqueta={t('hojas.largoDe', { n: i + 1 })} poner={(v) => cambiar((d) => { const x = d.operaciones?.[i]; if (x) { if (v) x.largoCm = v; else delete x.largoCm } }, 'operaciones')} /> : '—'}</td>
                   <td><Num valor={o.minutos} dec={2} max={240} etiqueta={t('hojas.minutosDe', { n: i + 1 })} placeholder={t('hojas.falta')} poner={(v) => cambiar((d) => { const x = d.operaciones?.[i]; if (x) { if (v === null) delete x.minutos; else x.minutos = v } }, 'operaciones')} /></td>
                   <td className="acciones-fila">
-                    {i > 0 && <button type="button" className="btn-texto" aria-label={t('hojas.subir', { n: i + 1 })} onClick={() => cambiar((d) => { const l = d.operaciones; if (l?.[i] && l[i - 1]) [l[i - 1], l[i]] = [l[i], l[i - 1]] as [typeof l[number], typeof l[number]] }, 'operaciones')}>↑</button>}
+                    {i > 0 && <button type="button" className="btn-icono" aria-label={t('hojas.subir', { n: i + 1 })} onClick={() => cambiar((d) => { const l = d.operaciones; if (l?.[i] && l[i - 1]) [l[i - 1], l[i]] = [l[i], l[i - 1]] as [typeof l[number], typeof l[number]] }, 'operaciones')}>↑</button>}
                     {quitar(o.operacion, () => cambiar((d) => void d.operaciones?.splice(i, 1), 'operaciones'))}
                   </td>
                 </tr>
@@ -381,7 +381,7 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
       <p className="nota hojas-pie">
         {t('hojas.preciosDel', { fecha: c.fecha.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3/$2/$1'), ciudad: TABLA.ciudad })}{' '}
         <button type="button" className="btn-texto" disabled={mc === null} onClick={() => cambiar((d) => void (d.costeo = armarCosteo(d, TABLA, mc ?? undefined, hoy(), d.costeo)))}>{t('hojas.actualizar')}</button>
-        {' · '}<a href="#/mis-costos">{t('nav.misCostos')}</a>
+        <a className="btn-texto" href="#/mis-costos">{t('nav.misCostos')}</a>
       </p>
     </section>
   )
