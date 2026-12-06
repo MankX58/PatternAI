@@ -435,6 +435,105 @@ El tiempo no depende del prompt: un "hola" al mismo modelo tardó 104 s y 156 s,
 | 3k | **PDF de la ficha.** Botón "Descargar PDF" en el editor: la hoja del taller (encabezado, descripción, especificaciones, plano compuesto, curva de tallas y color, variantes) y las hojas adicionales como tablas, en A4 o carta, dibujado en canvas con el PDF propio de la 2d (`src/molde/pdf.ts`, sin dependencias). Mismos datos y números que el Excel. |
 | 3l | **Revisión con la modista.** Página `#/revision` (y su PDF, con el mismo dibujante de tablas): por cada tipo de prenda, puntos de medida, operaciones en orden con máquina, puntada y minutos, avíos y consumo base, con una columna "Corrección" en blanco y una guía corta de qué mirar. La usuaria consigue a la modista; sus correcciones entran a las plantillas y se marcan `revisado: true`. |
 
+### 7.7 Fase 4 propuesta: "El taller completo" (por aprobar)
+
+Pedido de la usuaria (2026-12-06): funcionalidades nuevas que hagan que la app se destaque y que de verdad le ahorren trabajo a una modista o a un taller. Por ejemplo: ampliar el catálogo, o un editor o creador de moldes. Todo debe integrarse con lo que ya existe: el molde, la ficha, los costos y el diseño "El taller".
+
+Propuesta: seis funciones, cada una una subfase con punto de control.
+
+- **Orden recomendado:** 4a → 4b → 4c → 4d → 4e → 4f.
+- **Las fases que siguen:** el importador universal (Fase 4 original) y el chat con Gemini (Fase 5) pasan después.
+- **La Fase 6 se adelanta en parte:** las clientas y sus medidas entran en la 4c.
+- **Las reglas no cambian:**
+  - medidas, consumos y costos salen de cálculo determinista;
+  - las medidas de clientas no van a Gemini;
+  - todo dato queda aislado por `owner_id`.
+
+| Sub | Qué | Por qué importa |
+|---|---|---|
+| 4a | **Tizada automática** (ver el detalle abajo). | La tela es el costo más grande de una prenda. Hoy el consumo sale de un 85 % supuesto. Con la tizada, el consumo es el real de la producción y el taller sabe cuánta tela comprar. |
+| 4b | **Modo proyector** (ver el detalle abajo). | Cortar sin imprimir ni pegar hojas, que es lo que más tiempo quita con un molde en PDF. Pocas herramientas lo traen integrado. |
+| 4c | **Clientas y tallas de la marca** (ver el detalle abajo). | Cubre la costura a medida (modistas) y la producción con tallas propias (talleres). |
+| 4d | **Creador de faldas y vestidos** (ver el detalle abajo). | "Vestido" es el hueco más grande del catálogo: hoy hay 2 diseños y uno no tiene plano. La falda es la prenda que más se pide a medida. |
+| 4e | **Editor de ajustes del molde** (ver el detalle abajo). | Son los ajustes que una modista hace después de la prueba, sin redibujar el molde a mano. |
+| 4f | **Cotizar y compartir** (ver el detalle abajo). | Cierra el ciclo con la clienta, el proveedor y el satélite, por el canal que ya usan (WhatsApp, PDF). |
+
+**4a. Tizada automática.** En el molde (paso "Imprimir") y en la ficha (pestaña Materiales).
+- **Entradas:**
+  - el ancho de la tela, que sale de la ficha o de la tabla de precios;
+  - la curva de tallas con cantidades, que sale de la ficha;
+  - tela abierta o doblada.
+- **Acomodo:**
+  - Las piezas se acomodan solas sobre la tela con su contorno real, no con su caja.
+  - Respetan el hilo: se giran 0° o 180°.
+  - Las piezas al doblez se despliegan en la tela abierta.
+- **Resultado:**
+  - largo de la tizada, aprovechamiento (%) y consumo por prenda;
+  - ese consumo pasa a la ficha con procedencia `tizada` y cambia el costo de la tela.
+- **Editor:** se puede arrastrar y girar piezas a mano para mejorar el acomodo. El largo se recalcula.
+- **Salidas:** SVG o PDF 1:1 de la tizada para plóter, y la lista para el cortador.
+
+**4b. Modo proyector.** Botón "Proyectar" en el molde y en la tizada.
+- **Pantalla:** completa, fondo negro y líneas gruesas de alto contraste.
+- **Calibración:** se proyecta un cuadro de 10 cm, se mide con la regla sobre la mesa y se ajusta. La medida se guarda por proyector en el navegador.
+- **Controles:**
+  - mover la vista con el dedo o las flechas;
+  - girar 90°;
+  - ver una pieza a la vez;
+  - espejo, para la proyección trasera;
+  - grosor de línea.
+- **Sin servidor.** Funciona con el molde y con la tizada.
+
+**4c. Clientas y tallas de la marca.**
+- **Clientas:** tabla `clienta` con nombre, notas y medidas en mm con su fecha de toma, más el historial.
+  - **Guía visual para tomar cada medida:** una figura propia con cada medida numerada. Solo se piden las medidas que usa el diseño.
+  - "Molde para: Ana" dibuja cualquier diseño a su medida. El proyecto queda ligado a la clienta.
+  - Las clientas entran en el export y en el borrado de Mis datos.
+- **Tabla de tallas de la marca:** su S–XL o su 6–16, cada talla con sus medidas.
+  - Los botones de talla del molde y el escalado usan esa tabla en lugar de las muestras de FreeSewing.
+  - Así se cumple lo que quedó pendiente en la Fase 2.
+
+**4d. Creador de faldas y vestidos.** Diseños propios FreeSewing v4 (MIT), como el vestido de baño de la 2f. Cada uno trae plano paramétrico, paso a paso propio y plantilla de ficha.
+- **Falda:**
+  - estilos: recta o lápiz, línea A, evasé, semicircular, circular, con prenses y con godets;
+  - largo;
+  - remate de cintura: pretina, elástico o vista;
+  - cierre y bolsillos.
+- **Vestido:**
+  - un cuerpo base (bloque Bella o Breanna, ya en el catálogo) con escote y manga;
+  - la falda del creador, unida en la cintura o en corte imperio.
+
+**4e. Editor de ajustes del molde.**
+- **Ajustes por pieza**, sobre las líneas del propio molde:
+  - alargar o acortar a una altura (cortar y separar);
+  - ensanchar o entallar por el costado;
+  - subir o bajar escote y sisa.
+- **Marcas:** agregar piquetes, textos y la línea de hilo.
+- **Cómo se guardan:** los ajustes van con el proyecto y se pueden deshacer.
+- **Dónde se ven:** en la impresión, la tizada y el proyector.
+
+**4f. Cotizar y compartir.**
+- **Cotización para la clienta:** PDF de una página con el plano, el precio desde el escandallo, el abono y la fecha de entrega.
+- **Lista de compras:** agrupada por proveedor.
+- **Orden de corte para el satélite:** la tizada, la lista de corte y las cantidades por talla.
+- **Envío:** botón "Enviar por WhatsApp" con un enlace `wa.me`. Abre WhatsApp con el texto listo y lo envía ella; la app no manda nada.
+
+**Lo verificado (2026-12-06):**
+- **Para la tizada:** el molde ya entrega la caja y la posición de cada pieza (`Resultado.piezas`) y la lista de corte (`Resultado.corte`: cantidad, al doblez, en espejo, al hilo).
+- **Para el vestido:** Bella, Breanna, Sandy (circular) y Penelope (lápiz) ya están en el catálogo como bloques base y faldas. El vestido de baño propio confirma que se pueden escribir diseños propios.
+
+**Lo que falta verificar:**
+- Si un diseño propio puede heredar las piezas de Bella con `from` en FreeSewing v4. Se verifica en la doc vigente antes de la 4d. Si no se puede, el cuerpo base se escribe propio.
+- Si la tizada con el contorno real cabe en el tiempo de un Web Worker con cuentas grandes (por ejemplo, 5 tallas × 20 prendas). Si no cabe, se acomoda un juego y se repite.
+
+**Cómo se verifica cada una:**
+- **4a:** tests en Node de que ninguna pieza se pisa, que todo cabe en el ancho, que están todas las cantidades y que el consumo es mayor o igual que el área de las piezas. E2E: ficha → tizada → consumo nuevo en Materiales.
+- **4b:** E2E de calibración, donde el cuadro mide lo calibrado.
+- **4c:** aislamiento por usuaria en la API, y export y borrado de clientas.
+- **4d:** igual que la 2f: costados que cuadran, plano, paso a paso y ficha.
+- **4e:** el largo del molde cambia en lo pedido y nada más.
+- **4f:** PDF de cotización y texto de WhatsApp sin datos de otra clienta.
+
 ## 8. Riesgos
 
 | Riesgo | Mitigación |

@@ -144,6 +144,7 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
     - `#/revision` (`src/pages/Revision.tsx`, sin sesión; enlace "Imprimir para revisar con una modista" en la plantilla por revisar): guía (qué mirar, cómo anotar), prendas a imprimir (casillas, con su estado) y PDF A4/carta.
     - `src/ficha/revision.ts` (puro, probado): guía + por plantilla especificaciones, puntos de medida, operaciones (máquina, puntada, minutos), avíos y consumo en talla M con una columna "Corrección" vacía, más "Lo que falta". Lo dibuja `pdfFicha` sin ficha (`doc` opcional, `pie`); `Block` ganó `widths` y `altoMin` (solo el PDF: anchos por bloque y 8 mm para escribir a mano).
     - Las correcciones de la modista pasan a `catalog/plantillas/*.json` con `revisado: true` (falta que la usuaria consiga a la modista).
+- **Fase 4 propuesta "El taller completo" (PLAN.md §7.7): por aprobar.** 4a tizada automática, 4b modo proyector, 4c clientas y tallas de la marca, 4d creador de faldas y vestidos, 4e editor de ajustes del molde, 4f cotizar y compartir. No se escribe código hasta que la usuaria la apruebe.
 - **Falta configuración de la usuaria para probar el login real en el preview**: además de lo de 1c, `BETTER_AUTH_URL` = URL del preview o del dominio, y esa URL + `/api/auth/callback/google` en el cliente OAuth de Google.
 - El prototipo v1 (`src/*.jsx`) sigue en pie y se reemplaza por partes.
 
