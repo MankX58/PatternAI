@@ -12,7 +12,8 @@ import { authClient, entrar } from '../lib/auth-client.ts'
 import { componerPlano } from '../ficha/componer.ts'
 import { svgAPng } from '../lib/imagen.ts'
 import type { Resultado, ValorOpcion } from '../molde/motor.ts'
-import { TALLAS, tallaPorDefecto } from '../molde/tallas.ts'
+import { buscarTalla, tallaPorDefecto, tallasDe, type Talla } from '../molde/tallas.ts'
+import { leerPara, useTaller, type Para } from '../clientas/taller.ts'
 import { useMolde } from '../molde/useMolde.ts'
 import type { Callout } from '../planos/vestido-bano.ts'
 
@@ -28,13 +29,26 @@ interface Props {
 
 export default function CrearFicha(props: Props) {
   const [tallaId, setTallaId] = useState(() => tallaPorDefecto(props.preset.publico))
-  const talla = TALLAS.find((x) => x.id === tallaId)
+  const { tabla } = useTaller()
+  const lista = useMemo(() => tallasDe(tabla), [tabla])
+  const talla = buscarTalla(lista, tallaId)
+  // "Molde para" una clienta (4c): la ficha sale con sus medidas sobre la talla elegida.
+  const [para] = useState(leerPara)
   const opciones = useMemo(() => ({ ...props.preset.ajustes, ...props.opciones }), [props.preset.ajustes, props.opciones])
-  const panel = { ...props, opciones, tallaId, setTallaId, letra: talla?.letra ?? 'M' }
-  return props.preset.molde ? <ConMolde {...panel} medidas={talla?.medidas ?? {}} /> : <Panel {...panel} />
+  const medidas = useMemo(() => ({ ...talla?.medidas, ...para?.medidas }), [talla, para])
+  const panel = { ...props, opciones, lista, talla, setTallaId, para }
+  return props.preset.molde ? <ConMolde {...panel} medidas={medidas} /> : <Panel {...panel} />
 }
 
-type PanelProps = Props & { opciones: Record<string, ValorOpcion>; tallaId: string; setTallaId: (id: string) => void; letra: string; molde?: Resultado; dibujando?: boolean }
+type PanelProps = Props & {
+  opciones: Record<string, ValorOpcion>
+  lista: Talla[]
+  talla?: Talla
+  setTallaId: (id: string) => void
+  para?: Para
+  molde?: Resultado
+  dibujando?: boolean
+}
 
 function ConMolde({ medidas, ...p }: PanelProps & { medidas: Record<string, number> }) {
   const ajustes = useMemo(() => ({ measurements: medidas, options: p.opciones, sa: 10 }), [medidas, p.opciones])
@@ -42,22 +56,24 @@ function ConMolde({ medidas, ...p }: PanelProps & { medidas: Record<string, numb
   return <Panel {...p} molde={resultado} dibujando={cargando || !resultado} />
 }
 
-const lista = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean)
+const separar = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean)
 
-function Panel({ preset, opciones, callouts, detalles, planoSvg, tallaId, setTallaId, letra, molde, dibujando }: PanelProps) {
+function Panel({ preset, opciones, callouts, detalles, planoSvg, lista, talla, setTallaId, para, molde, dibujando }: PanelProps) {
   const { t } = useTranslation()
   const { data: session, isPending } = authClient.useSession()
   const [fase, setFase] = useState<'listo' | 'marca' | 'creando'>('listo')
   const [error, setError] = useState<string>()
   const [form, setForm] = useState({ nombre: '', responsable: '', coleccion: '', tallas: 'S, M, L, XL', colores: '' })
-  const grupo = TALLAS.find((x) => x.id === tallaId)?.grupo
+  const conPara = preset.molde && para && Object.keys(para.medidas).length > 0 ? para : undefined
 
   const armar = async (m: Marca) => {
     setFase('creando')
     setError(undefined)
     try {
       const doc = fichaDesdePreset({
-        preset, plantilla: plantillaDe(preset.tipo), marca: m, talla: letra, opciones, callouts, detalles,
+        preset, plantilla: plantillaDe(preset.tipo), marca: m, talla: talla?.letra ?? 'M', opciones, callouts, detalles,
+        ...(talla && { linea: talla.grupo }),
+        ...(conPara && { medidas: conPara.medidas, clienta: { id: conPara.id, nombre: conPara.nombre } }),
         molde: molde && { corte: molde.corte, piezas: molde.piezas },
         hoy: new Date().toLocaleDateString('sv'), // AAAA-MM-DD en hora local
         t: (k, o) => t(k, o ?? {}),
@@ -95,7 +111,7 @@ function Panel({ preset, opciones, callouts, detalles, planoSvg, tallaId, setTal
 
   const guardarMarca = async (e: FormEvent) => {
     e.preventDefault()
-    const r = esquemaMarca.safeParse({ ...form, tallas: lista(form.tallas), colores: lista(form.colores) })
+    const r = esquemaMarca.safeParse({ ...form, tallas: separar(form.tallas), colores: separar(form.colores) })
     if (!r.success) return setError('crear.marcaInvalida')
     try {
       await api.guardarMarca(r.data)
@@ -140,14 +156,15 @@ function Panel({ preset, opciones, callouts, detalles, planoSvg, tallaId, setTal
           {preset.molde && (
             <fieldset className="tallas-letras">
               <legend>{t('crear.talla')}</legend>
-              {TALLAS.filter((x) => x.grupo === grupo).map((x) => (
+              {lista.filter((x) => x.grupo === talla?.grupo).map((x) => (
                 <label key={x.id}>
-                  <input type="radio" name="talla-ficha" value={x.id} checked={x.id === tallaId} onChange={() => setTallaId(x.id)} />
+                  <input type="radio" name="talla-ficha" value={x.id} checked={x.id === talla?.id} onChange={() => setTallaId(x.id)} />
                   <span>{x.letra}</span>
                 </label>
               ))}
             </fieldset>
           )}
+          {conPara && <p className="nota">{t('clientas.fichaPara', { nombre: conPara.nombre })}</p>}
           <button type="button" className="btn-etiqueta" disabled={fase === 'creando' || dibujando} onClick={() => void crear()}>
             {fase === 'creando' ? t('crear.creando') : t('crear.boton')}
           </button>

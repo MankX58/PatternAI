@@ -19,6 +19,8 @@ export interface Entrada {
   linea?: 'dama' | 'caballero'
   /** Medidas propias en mm, si la usuaria cambió las de la talla (datos personales). */
   medidas?: Record<string, number>
+  /** La clienta de esas medidas (4c). */
+  clienta?: { id: string; nombre: string }
   opciones: Record<string, ValorOpcion>
   /** Especificaciones numeradas del plano paramétrico (si el preset lo tiene). */
   callouts?: Callout[]
@@ -97,7 +99,7 @@ export function fichaDesdePreset(e: Entrada): FichaDoc {
       nombre: corta(preset.nombre, 80),
       talla: e.talla,
       ...(e.linea && { linea: e.linea }),
-      ...(e.medidas && Object.keys(e.medidas).length > 0 && { medidas: e.medidas }),
+      ...(e.medidas && Object.keys(e.medidas).length > 0 && { medidas: e.medidas, ...(e.clienta && { clienta: { id: e.clienta.id, nombre: corta(e.clienta.nombre, 80) } }) }),
       opciones: Object.fromEntries(Object.entries(e.opciones).filter(([k, v]) => k.length <= 40 && (typeof v !== 'string' || v.length <= 40))),
     },
     corte: e.molde

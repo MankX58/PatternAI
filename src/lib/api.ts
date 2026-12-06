@@ -1,5 +1,6 @@
 // Cliente de la API propia (/api). La cookie de sesión viaja sola (mismo dominio).
 import type { AnalisisFoto } from '../../shared/schemas/analisis.ts'
+import type { Clienta, ClientaGuardada } from '../../shared/schemas/clienta.ts'
 import type { FichaDoc, SlotGuardado } from '../../shared/schemas/ficha.ts'
 import type { Marca } from '../../shared/schemas/marca.ts'
 
@@ -69,6 +70,11 @@ export const api = {
       headers: { 'content-type': foto.type, 'x-confirmo-prenda': 'si', ...(colores.length && { 'x-colores': colores.join(',') }) },
       body: foto,
     }),
+  /** Clientas (4c): medidas en mm, datos personales de la dueña de la cuenta. */
+  clientas: () => call<{ clientas: ClientaGuardada[] }>('/api/clientas'),
+  crearClienta: (c: Clienta) => call<{ clienta: ClientaGuardada }>('/api/clientas', jsonInit('POST', c)),
+  guardarClienta: (id: string, c: Clienta) => call<{ clienta: ClientaGuardada }>(`/api/clientas/${id}`, jsonInit('PUT', c)),
+  borrarClienta: (id: string) => call<null>(`/api/clientas/${id}`, { method: 'DELETE' }),
   misDatosUrl: '/api/me/export',
   borrarMisDatos: () => call<null>('/api/me', jsonInit('DELETE', { confirmar: 'BORRAR' })),
 }

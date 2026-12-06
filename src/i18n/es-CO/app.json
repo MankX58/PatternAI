@@ -6,7 +6,8 @@
     "misDatos": "Mis datos",
     "cuenta": "Tu cuenta",
     "principal": "Navegación principal",
-    "misCostos": "Mis costos"
+    "misCostos": "Mis costos",
+    "clientas": "Clientas y tallas"
   },
   "sesion": {
     "entrar": "Entrar con Google",
@@ -174,14 +175,16 @@
     "guardando": "Guardando…",
     "guardado": "Guardado en la ficha.",
     "errorGuardar": "No se pudo guardar. Si la ficha está abierta en otra pestaña, recarga e inténtalo de nuevo.",
-    "medidasNota": "Parten de la talla elegida. Al guardar, tus medidas quedan en esta ficha (son datos personales: no se envían a ningún servicio y las borras desde «Mis datos»)."
+    "medidasNota": "Parten de la talla elegida. Al guardar, tus medidas quedan en esta ficha (son datos personales: no se envían a ningún servicio y las borras desde «Mis datos»).",
+    "para": "Para {{nombre}}, con sus medidas."
   },
   "misDatos": {
     "titulo": "Mis datos",
     "intro": "Esto es lo que ConfeccIA guarda de ti, solo en tu cuenta:",
     "que": [
       "Tu cuenta de Google: nombre y correo.",
-      "Los datos de tu marca: nombre, responsable, colección, tallas y colores.",
+      "Los datos de tu marca: nombre, responsable, colección, tallas, colores y tu tabla de tallas.",
+      "Tus clientas, con sus medidas y el historial de tomas.",
       "Tus fichas, con su historial de cambios y sus imágenes.",
       "Las medidas propias que guardaste en el molde de una ficha."
     ],
@@ -190,7 +193,7 @@
     "descargarAyuda": "Un archivo JSON con todo lo de arriba, imágenes incluidas.",
     "descargar": "Descargar mis datos",
     "borrarTitulo": "Borrar todo",
-    "borrarAyuda": "Borra tu cuenta, tu marca y todas tus fichas con sus medidas e imágenes. No se puede deshacer: descarga tus datos antes si los quieres conservar.",
+    "borrarAyuda": "Borra tu cuenta, tu marca, tus clientas y todas tus fichas con sus medidas e imágenes. No se puede deshacer: descarga tus datos antes si los quieres conservar.",
     "escribe": "Escribe BORRAR para confirmar",
     "borrar": "Borrar todos mis datos",
     "borrando": "Borrando…"
@@ -419,7 +422,8 @@
     "vistaMolde": "Molde",
     "vistaTizada": "Tizada",
     "vistas": "Qué ver en la mesa",
-    "verTizada": "Ver cuánta tela gasta (tizada)"
+    "verTizada": "Ver cuánta tela gasta (tizada)",
+    "tallasMarcaNota": "Tallas de tu marca (las cambias en Clientas y tallas)."
   },
   "plano": {
     "titulo": "Plano",
@@ -861,5 +865,67 @@
     "ocultar": "Ocultar controles",
     "mostrar": "Mostrar controles",
     "ayuda": "Mueve el dibujo con el dedo o con las flechas (1 cm; con Mayús, 10 cm). R gira, E pone en espejo, H oculta los controles y Esc sale."
+  },
+  "clientas": {
+    "titulo": "Clientas y tallas",
+    "privacidad": "Las medidas de tus clientas son datos personales: solo tú las ves, no se envían a ningún servicio de inteligencia artificial y las borras o descargas desde Mis datos.",
+    "lista": "Tus clientas",
+    "nueva": "Nueva clienta",
+    "buscar": "Buscar clienta",
+    "cargando": "Cargando…",
+    "vacia": "Todavía no tienes clientas. Agrega la primera con sus medidas y luego elige un diseño para ella.",
+    "ultimaToma_one": "Medida el {{fecha}}: {{count}} medida",
+    "ultimaToma_other": "Medida el {{fecha}}: {{count}} medidas",
+    "sinMedidas": "Sin medidas todavía",
+    "guiaTitulo": "Cómo tomar las medidas",
+    "figura": "Figura con las medidas principales numeradas del 1 al 8",
+    "como": {
+      "chest": "Por la parte más llena del busto o del pecho, con la cinta derecha por la espalda.",
+      "waist": "Por la parte más angosta del torso, sin apretar.",
+      "seat": "Por la parte más llena de los glúteos, con los pies juntos.",
+      "neck": "Alrededor de la base del cuello, con un dedo entre la cinta y el cuello.",
+      "shoulderToShoulder": "Por la espalda, de la punta de un hombro a la del otro.",
+      "hpsToWaistBack": "Por la espalda, desde donde el hombro se une al cuello hasta la cintura.",
+      "shoulderToWrist": "Desde la punta del hombro hasta el hueso de la muñeca, con el brazo un poco doblado.",
+      "inseam": "Por dentro de la pierna, desde la entrepierna hasta el piso, sin zapatos."
+    },
+    "nombre": "Nombre",
+    "notas": "Notas",
+    "notasAyuda": "Por ejemplo: prefiere la cintura alta",
+    "medidas": "Medidas principales",
+    "otras": "Otras medidas",
+    "medida": "Medida",
+    "guardar": "Guardar clienta",
+    "guardando": "Guardando…",
+    "guardada": "Clienta guardada.",
+    "invalida": "Revisa el nombre y que cada medida esté entre 1 y 300 cm.",
+    "error": "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.",
+    "borrar": "Borrar clienta",
+    "confirmarBorrar": "¿Borrar a {{nombre}} con todas sus medidas? Las fichas hechas con sus medidas las conservan. No se puede deshacer.",
+    "hacerMolde": "Elegir un diseño para {{nombre}}",
+    "historial_one": "Historial de medidas ({{count}} toma)",
+    "historial_other": "Historial de medidas ({{count}} tomas)",
+    "moldePara": "Eligiendo un diseño para {{nombre}}: el molde abre con sus medidas.",
+    "quitarPara": "Dejar de usar sus medidas",
+    "medidasDe": "Medidas de",
+    "ninguna": "Ninguna clienta",
+    "medidasDeNombre_one": "Medidas de {{nombre}} ({{count}})",
+    "medidasDeNombre_other": "Medidas de {{nombre}} ({{count}})",
+    "guardarEn": "Guardar estas medidas en {{nombre}}",
+    "guardadas": "Medidas guardadas en la clienta.",
+    "fichaPara": "La ficha sale con las medidas de {{nombre}}.",
+    "tablaTitulo": "Tabla de tallas de tu marca",
+    "tablaAyuda": "Si tu marca tiene sus propias medidas por talla, escríbelas aquí: el molde, el escalado y la tizada usan estas tallas en vez de las estándar. Las medidas que no pongas salen de la talla de muestra más parecida.",
+    "tablaVacia": "Sin tabla propia: el molde usa las tallas estándar XS a 3XL.",
+    "nombreMarca": "Nombre de tu marca",
+    "talla": "Talla",
+    "nombreTalla": "Nombre de la talla {{n}}",
+    "quitarTalla": "Quitar",
+    "quitarTallaN": "Quitar la talla {{nombre}}",
+    "agregarTalla": "Agregar talla",
+    "empezarEstandar": "Empezar con XS a 3XL",
+    "guardarTabla": "Guardar tabla de tallas",
+    "quitarTabla": "Volver a las tallas estándar",
+    "tablaGuardada": "Tabla de tallas guardada."
   }
 }

@@ -300,6 +300,7 @@ export default function FichaEditor({ id }: { id: string }) {
             {t('editor.creadaDesde')} <a href={`#/catalogo/${doc.origen.preset}/ficha`}>{doc.origen.nombre}</a>
             {' · '}{t('editor.tallaOrigen', { talla: doc.origen.talla })}
           </p>
+          {doc.origen.clienta && doc.origen.medidas && <p>{t('proyecto.para', { nombre: doc.origen.clienta.nombre })}</p>}
           <p className="nota">
             {doc.origen.medidas && `${t('proyecto.aMedida', { count: Object.keys(doc.origen.medidas).length })} `}
             {t('proyecto.opciones', { count: Object.keys(doc.origen.opciones).length })}

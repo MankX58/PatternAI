@@ -53,6 +53,8 @@ export const fichaDoc = z
           .record(texto(40), z.number().min(1).max(3000))
           .refine((m) => Object.keys(m).length <= 60)
           .optional(),
+        /** Clienta para la que es el molde (4c): su id y su nombre. */
+        clienta: z.object({ id: texto(40), nombre: texto(80) }).strict().optional(),
       })
       .strict()
       .optional(),

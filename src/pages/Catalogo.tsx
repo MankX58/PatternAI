@@ -5,6 +5,7 @@ import presetsJson from '../catalog/presets.json'
 import { buscar, type Filtros, type Preset } from '../catalog/buscar.ts'
 import { PUBLICOS } from '../../catalog/es.ts'
 import { guardarBusqueda, leerBusqueda, leerVisto, olvidarVisto } from '../catalog/memoria.ts'
+import { leerPara, olvidarPara } from '../clientas/taller.ts'
 
 const presets = presetsJson as Preset[]
 const TELAS = ['punto', 'plana'] as const
@@ -22,6 +23,7 @@ export default function Catalogo() {
     olvidarVisto()
   }, [visto])
   const [abiertos, setAbiertos] = useState(false)
+  const [para, setPara] = useState(leerPara)
   const escritorio = useSyncExternalStore(
     (avisar) => {
       const m = window.matchMedia(ESCRITORIO)
@@ -79,6 +81,12 @@ export default function Catalogo() {
       <div className="catalogo-cabeza">
         <h1>{t('catalogo.titulo')}</h1>
         <p>{t('catalogo.intro')}</p>
+        {para && (
+          <p className="molde-para" role="status">
+            <span>{t('clientas.moldePara', { nombre: para.nombre })}</span>
+            <button type="button" className="btn-texto" onClick={() => { olvidarPara(); setPara(undefined) }}>{t('clientas.quitarPara')}</button>
+          </p>
+        )}
       </div>
 
       <div className="catalogo">

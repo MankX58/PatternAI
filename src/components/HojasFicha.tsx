@@ -13,6 +13,8 @@ import { plantillaPorNombre } from '../catalog/plantillas.ts'
 import presetsJson from '../catalog/presets.json'
 import type { Preset } from '../catalog/buscar.ts'
 import { consumoConTizada, tallasDeFicha } from '../ficha/tizadaFicha.ts'
+import { tallasDe } from '../molde/tallas.ts'
+import type { TablaTallas } from '../../shared/schemas/marca.ts'
 
 const Tizada = lazy(() => import('./Tizada.tsx'))
 const presets = presetsJson as Preset[]
@@ -56,14 +58,15 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
   const [pestana, setPestana] = useState<Pestana>('materiales')
   const [dir, setDir] = useState(1)
   const [mc, setMc] = useState<Partial<MisCostos> | undefined | null>(null) // null = cargando la marca
+  const [tabla, setTabla] = useState<TablaTallas>() // tabla de tallas de la marca (4c), para la tizada
   const [verTizada, setVerTizada] = useState(false)
   const [tizadaUsada, setTizadaUsada] = useState(false)
   // Tizada (4a): solo si la ficha viene de un diseño con molde.
   const preset = presets.find((p) => p.slug === doc.origen?.preset && p.molde)
-  const curva = preset && tallasDeFicha(doc, preset.publico, t('molde.aMedida'))
+  const curva = preset && tallasDeFicha(doc, preset.publico, doc.origen?.clienta?.nombre ?? t('molde.aMedida'), tallasDe(tabla))
 
   useEffect(() => {
-    api.marca().then(({ brand }) => setMc(brand?.costos), () => setMc(undefined))
+    api.marca().then(({ brand }) => { setMc(brand?.costos); setTabla(brand?.tablaTallas) }, () => setMc(undefined))
   }, [])
   // Foto de precios: una ficha de antes de la 3g la recibe; lo agregado después (otra tela, un avío) se completa.
   useEffect(() => {

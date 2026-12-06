@@ -10,7 +10,7 @@ import { testUtils, type TestHelpers } from 'better-auth/plugins'
 import { createApp, type Deps } from '../../server/app.ts'
 import { createAuth } from '../../server/auth.ts'
 import type { Db } from '../../server/db/client.ts'
-import { brand, schema, sheet, sheetVersion, user } from '../../server/db/schema.ts'
+import { brand, clienta, schema, sheet, sheetVersion, user } from '../../server/db/schema.ts'
 import ExcelJS from 'exceljs'
 import { testSketch } from '../helpers/png.ts'
 import { aiEnv, authEnv, type AiEnv } from '../../server/env.ts'
@@ -485,8 +485,62 @@ describe('mis datos: exportar y borrar todo (2i)', () => {
   })
 })
 
+describe('/api/clientas (4c)', () => {
+  const postJson = (path: string, body: unknown, auth?: Headers) =>
+    call(path, { method: 'POST', body: JSON.stringify(body), headers: { 'content-type': 'application/json' }, auth })
+  it('crea, guarda tomas de medidas, valida y aísla por usuaria', async () => {
+    const u = await login('clientas@example.com')
+    const otra = await login('clientas-otra@example.com')
+    expect((await call('/api/clientas')).status).toBe(401)
+    const r = await postJson('/api/clientas', { nombre: 'Ana', tomas: [{ fecha: '2026-12-01', medidas: { chest: 912, waist: 700 } }] }, u.headers)
+    expect(r.status).toBe(201)
+    const { clienta: ana } = await r.json()
+    expect(ana).toMatchObject({ nombre: 'Ana', notas: '', tomas: [{ fecha: '2026-12-01', medidas: { chest: 912, waist: 700 } }] })
+
+    // Medidas fuera de rango, claves que no son medidas, campos extra: 400.
+    for (const malo of [{ nombre: 'X', tomas: [{ fecha: '2026-12-01', medidas: { chest: 99999 } }] }, { nombre: 'X', tomas: [{ fecha: '2026-12-01', medidas: { color: 1 } }] }, { nombre: 'X', foto: 'a' }, { nombre: '' }])
+      expect((await postJson('/api/clientas', malo, u.headers)).status).toBe(400)
+
+    const tomas = [...ana.tomas, { fecha: '2026-12-06', medidas: { chest: 930, waist: 710 } }]
+    expect((await putJson(`/api/clientas/${ana.id}`, { nombre: 'Ana María', notas: 'Prefiere tiro alto', tomas }, u.headers)).status).toBe(200)
+
+    // La otra usuaria no la ve, no la edita ni la borra (404: no revela que existe).
+    expect((await (await call('/api/clientas', { auth: otra.headers })).json()).clientas).toEqual([])
+    expect((await putJson(`/api/clientas/${ana.id}`, { nombre: 'Robada' }, otra.headers)).status).toBe(404)
+    expect((await call(`/api/clientas/${ana.id}`, { method: 'DELETE', auth: otra.headers })).status).toBe(404)
+    expect((await call('/api/clientas/no-es-uuid', { method: 'DELETE', auth: u.headers })).status).toBe(404)
+
+    const lista = (await (await call('/api/clientas', { auth: u.headers })).json()).clientas
+    expect(lista).toHaveLength(1)
+    expect(lista[0]).toMatchObject({ nombre: 'Ana María', notas: 'Prefiere tiro alto' })
+    expect(lista[0].tomas).toHaveLength(2)
+
+    expect((await call(`/api/clientas/${ana.id}`, { method: 'DELETE', auth: u.headers })).status).toBe(204)
+    expect((await (await call('/api/clientas', { auth: u.headers })).json()).clientas).toEqual([])
+  })
+
+  it('las clientas entran en el export de Mis datos y se borran con la cuenta', async () => {
+    const u = await login('clientas-misdatos@example.com')
+    await postJson('/api/clientas', { nombre: 'Luz', tomas: [{ fecha: '2026-12-06', medidas: { hips: 1010 } }] }, u.headers)
+    const datos = await (await call('/api/me/export', { auth: u.headers })).json()
+    expect(datos.clientas).toHaveLength(1)
+    expect(datos.clientas[0]).toMatchObject({ nombre: 'Luz', tomas: [{ fecha: '2026-12-06', medidas: { hips: 1010 } }] })
+    const borrar = await call('/api/me', { method: 'DELETE', body: JSON.stringify({ confirmar: 'BORRAR' }), headers: { 'content-type': 'application/json' }, auth: u.headers })
+    expect(borrar.status).toBe(204)
+    expect(await db.select().from(clienta).where(eq(clienta.ownerId, u.id))).toHaveLength(0)
+  })
+
+  it('la tabla de tallas de la marca se guarda con medidas válidas', async () => {
+    const u = await login('tallas-marca@example.com')
+    const tabla = { linea: 'dama', tallas: [{ nombre: 'S', medidas: { chest: 880, waist: 700, seat: 960 } }, { nombre: 'M', medidas: { chest: 940 } }] }
+    expect((await putJson('/api/brand', { nombre: 'Taller T', tablaTallas: tabla }, u.headers)).status).toBe(200)
+    expect((await (await call('/api/brand', { auth: u.headers })).json()).brand.tablaTallas).toEqual(tabla)
+    expect((await putJson('/api/brand', { nombre: 'Taller T', tablaTallas: { linea: 'dama', tallas: [{ nombre: 'S', medidas: { chest: 5 } }] } }, u.headers)).status).toBe(400)
+  })
+})
+
 it('la sesión sembrada de E2E no llega a producción', () => {
-  for (const f of ['api/index.ts', 'server/app.ts', 'server/auth.ts', 'server/sheets.ts', 'server/mis-datos.ts']) {
+  for (const f of ['api/index.ts', 'server/app.ts', 'server/auth.ts', 'server/sheets.ts', 'server/mis-datos.ts', 'server/clientas.ts']) {
     const src = readFileSync(f, 'utf8')
     expect(src, f).not.toMatch(/dev-api|testUtils|\/api\/test\//)
   }

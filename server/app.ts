@@ -14,6 +14,7 @@ import { HttpError, errorResponse, json, parseJson, requireUser } from './http.t
 import { consume } from './rate-limit.ts'
 import { createSheet, deleteImage, deleteSheet, duplicateSheet, exportSheet, getImage, getSheet, listSheets, putImage, putSheet } from './sheets.ts'
 import { borrarMisDatos, exportarMisDatos } from './mis-datos.ts'
+import { borrarClienta, crearClienta, guardarClienta, listarClientas } from './clientas.ts'
 
 export interface Deps {
   db: () => Db
@@ -89,6 +90,19 @@ export function createApp(deps: Deps) {
         const user = await requireUser(deps.auth(), req)
         if (path === '/api/me/export' && method === 'GET') return await exportarMisDatos(deps.db(), user)
         if (path === '/api/me' && method === 'DELETE') return await borrarMisDatos(deps.db(), user, req)
+        throw new HttpError(405, 'method_not_allowed', 'Método no permitido.')
+      }
+
+      // Clientas (4c): /api/clientas y /api/clientas/:id.
+      const mc = /^\/api\/clientas(?:\/([^/]+))?$/.exec(path)
+      if (mc) {
+        const user = await requireUser(deps.auth(), req)
+        const db = deps.db()
+        const id = mc[1]
+        if (!id && method === 'GET') return await listarClientas(db, user)
+        if (!id && method === 'POST') return await crearClienta(db, user, req)
+        if (id && method === 'PUT') return await guardarClienta(db, user, id, req)
+        if (id && method === 'DELETE') return await borrarClienta(db, user, id)
         throw new HttpError(405, 'method_not_allowed', 'Método no permitido.')
       }
 

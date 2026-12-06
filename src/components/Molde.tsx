@@ -5,11 +5,14 @@
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MEDIDAS } from '../../catalog/es.ts'
+import { conToma, ultimas } from '../../shared/schemas/clienta.ts'
+import { leerPara, recargarTaller, useTaller } from '../clientas/taller.ts'
+import { api } from '../lib/api.ts'
 import type { Preset } from '../catalog/buscar.ts'
 import { COLORES_TALLAS, legible, type OpcionMeta, type Resultado, type ValorOpcion } from '../molde/motor.ts'
 import { PAPELES, planificar, type Pagina, type Papel } from '../molde/impresion.ts'
 import { pdfMolde } from '../molde/pdfMolde.ts'
-import { TALLAS, rotulo, tallaPorDefecto } from '../molde/tallas.ts'
+import { buscarTalla, rotulo, tallaPorDefecto, tallasDe } from '../molde/tallas.ts'
 import { useMolde } from '../molde/useMolde.ts'
 import { OPCIONES, miniaturaOpcion, opcionesPlano, type OpcionesVestidoBano } from '../planos/vestido-bano.ts'
 
@@ -29,12 +32,14 @@ export interface MoldeGuardado {
   medidas: Record<string, number>
   opciones: Record<string, ValorOpcion>
   resultado: Resultado
+  /** La clienta de esas medidas (4c), si salieron de una. */
+  clienta?: { id: string; nombre: string }
 }
 
 interface Props {
   preset: Preset
   /** Ajustes con los que abre (el molde guardado en un proyecto). */
-  inicial?: { tallaId?: string; propias?: Record<string, number>; opciones?: Record<string, ValorOpcion> }
+  inicial?: { tallaId?: string; propias?: Record<string, number>; opciones?: Record<string, ValorOpcion>; clienta?: { id: string; nombre: string } }
   /** En un proyecto: guarda estos ajustes en la ficha. */
   guardar?: (m: MoldeGuardado) => Promise<void>
   /** Avisa cada cambio de opciones (la página del diseño las comparte con el plano y la ficha). */
@@ -44,11 +49,17 @@ interface Props {
 export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
   const { t } = useTranslation()
   const [tallaId, setTallaId] = useState(() => inicial?.tallaId ?? tallaPorDefecto(preset.publico))
-  const [propias, setPropias] = useState<Record<string, number>>(inicial?.propias ?? {}) // mm; solo se guardan en un proyecto (guardar)
+  // "Molde para" una clienta (4c, desde la página Clientas): abre con sus medidas, salvo en un proyecto.
+  const [para] = useState(() => (guardar || inicial?.propias ? undefined : leerPara()))
+  const [propias, setPropias] = useState<Record<string, number>>(inicial?.propias ?? para?.medidas ?? {}) // mm; solo se guardan en un proyecto o en la clienta
+  const [clienta, setClienta] = useState(inicial?.clienta ?? (para && { id: para.id, nombre: para.nombre }))
+  const [enClienta, setEnClienta] = useState<'' | 'si' | 'listo' | 'error'>('')
+  const taller = useTaller()
+  const lista = useMemo(() => tallasDe(taller.tabla), [taller.tabla])
   const [opciones, setOpciones] = useState<Record<string, ValorOpcion>>(inicial?.opciones ?? {})
   useEffect(() => alCambiar?.(opciones), [opciones, alCambiar])
   const [guardando, setGuardando] = useState<'' | 'si' | 'listo' | 'error'>('')
-  const [herramienta, setHerramienta] = useState<'' | 'medidas' | 'escalado'>(() => (inicial?.propias && Object.keys(inicial.propias).length ? 'medidas' : ''))
+  const [herramienta, setHerramienta] = useState<'' | 'medidas' | 'escalado'>(() => ((inicial?.propias && Object.keys(inicial.propias).length) || para ? 'medidas' : ''))
   const [grupoVisto, setGrupoVisto] = useState<string>()
   const [direccion, setDireccion] = useState(1) // por dónde entra el contenido al cambiar de pestaña (1 = desde la derecha)
   const [margenCm, setMargenCm] = useState(1) // 0 = sin margen
@@ -77,13 +88,13 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
   }, [])
 
   const superponer = herramienta === 'escalado'
-  const talla = TALLAS.find((x) => x.id === tallaId) ?? TALLAS[0]
+  const talla = buscarTalla(lista, tallaId)
   const base = talla?.medidas
   const medidas = useMemo(() => ({ ...base, ...propias }), [base, propias])
   // Superponer: la talla elegida es la principal (en tinta) y las demás van en color, en orden de talla.
   const superpuestas = useMemo(
-    () => (superponer && talla ? [talla, ...TALLAS.filter((x) => x.grupo === talla.grupo && x.id !== talla.id && extra.includes(x.id))] : []),
-    [superponer, talla, extra],
+    () => (superponer && talla ? [talla, ...lista.filter((x) => x.grupo === talla.grupo && x.id !== talla.id && extra.includes(x.id))] : []),
+    [superponer, talla, extra, lista],
   )
   const ajustes = useMemo(
     () => ({
@@ -108,17 +119,37 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
     return [...g].sort(([a], [b]) => orden(a) - orden(b))
   }, [resultado])
   const cambiadas = Object.keys(propias).length
+  const clientaActiva = cambiadas ? clienta : undefined
+  const aMedida = clientaActiva?.nombre ?? t('molde.aMedida')
   // Tizada: el molde de la talla elegida (sin las superpuestas).
   const tallasTizada = useMemo(
-    () => [{ nombre: cambiadas ? t('molde.aMedida') : talla?.letra ?? '', ajustes: { measurements: medidas, options: opciones, sa: Math.round(margenCm * 10) }, cantidad: 1 }],
-    [cambiadas, t, talla, medidas, opciones, margenCm],
+    () => [{ nombre: cambiadas ? aMedida : talla?.letra ?? '', ajustes: { measurements: medidas, options: opciones, sa: Math.round(margenCm * 10) }, cantidad: 1 }],
+    [cambiadas, aMedida, talla, medidas, opciones, margenCm],
   )
   const nombreTallas = (superpuestas.length > 1 ? superpuestas.map((x) => x.letra).join('-') : cambiadas ? t('molde.aMedida') : talla?.letra ?? '').replace(/\s+/g, '-')
+  const elegirClienta = (id: string) => {
+    const c = taller.clientas.find((x) => x.id === id)
+    setClienta(c && { id: c.id, nombre: c.nombre })
+    setPropias(c ? ultimas(c) : {})
+    setEnClienta('')
+  }
+  const guardarEnClienta = async () => {
+    const c = taller.clientas.find((x) => x.id === clientaActiva?.id)
+    if (!c) return
+    setEnClienta('si')
+    try {
+      await api.guardarClienta(c.id, { nombre: c.nombre, notas: c.notas, tomas: conToma(c.tomas, propias, new Date().toLocaleDateString('sv')) })
+      await recargarTaller()
+      setEnClienta('listo')
+    } catch {
+      setEnClienta('error')
+    }
+  }
 
   const descargarPdf = async () => {
     if (!resultado) return
     setArmando('si')
-    const tallaTexto = superpuestas.length > 1 ? superpuestas.map((x) => x.letra).join(', ') : cambiadas ? t('molde.aMedida') : talla?.letra ?? ''
+    const tallaTexto = superpuestas.length > 1 ? superpuestas.map((x) => x.letra).join(', ') : cambiadas ? aMedida : talla?.letra ?? ''
     try {
       const blob = await pdfMolde(resultado.svg, resultado.ancho, resultado.alto, resultado.piezas, papel, {
         titulo: t('molde.tituloImpresion', { nombre: preset.nombre, talla: tallaTexto }),
@@ -261,7 +292,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
     if (!guardar || !resultado || !talla) return
     setGuardando('si')
     try {
-      await guardar({ tallaId: talla.id, letra: talla.letra, linea: talla.grupo, propias, medidas, opciones, resultado })
+      await guardar({ tallaId: talla.id, letra: talla.letra, linea: talla.grupo, propias, medidas, opciones, resultado, ...(clientaActiva && { clienta: clientaActiva }) })
       setGuardando('listo')
     } catch {
       setGuardando('error')
@@ -299,17 +330,21 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
             </fieldset>
             <fieldset className="tallas-letras">
               <legend className="visualmente-oculto">{t('molde.talla')}</legend>
-              {TALLAS.filter((x) => x.grupo === talla?.grupo).map((x) => (
+              {lista.filter((x) => x.grupo === talla?.grupo).map((x) => (
                 <label key={x.id} title={t(x.grupo === 'dama' ? 'molde.rotuloDama' : 'molde.rotuloCaballero', rotulo(x))}>
-                  <input type="radio" name="talla" value={x.id} checked={x.id === tallaId} onChange={() => { setTallaId(x.id); setPropias({}); setExtra(extra.filter((y) => y !== x.id)) }} />
+                  <input type="radio" name="talla" value={x.id} checked={x.id === talla?.id} onChange={() => { setTallaId(x.id); setPropias({}); setExtra(extra.filter((y) => y !== x.id)) }} />
                   <span>{x.letra}</span>
                 </label>
               ))}
             </fieldset>
             {talla && (
               <p className="cinta-medidas" aria-live="polite">
-                <span className="medida">{cambiadas ? t('molde.medidasPropias', { count: cambiadas }) : t(talla.grupo === 'dama' ? 'molde.rotuloDama' : 'molde.rotuloCaballero', rotulo(talla))}</span>
-                <small>{t('molde.tallasNota')}</small>
+                <span className="medida">
+                  {clientaActiva ? t('clientas.medidasDeNombre', { nombre: clientaActiva.nombre, count: cambiadas })
+                    : cambiadas ? t('molde.medidasPropias', { count: cambiadas })
+                    : t(talla.grupo === 'dama' ? 'molde.rotuloDama' : 'molde.rotuloCaballero', rotulo(talla))}
+                </span>
+                <small>{t(talla.marca ? 'molde.tallasMarcaNota' : 'molde.tallasNota')}</small>
               </p>
             )}
             <div className="herramientas">
@@ -318,6 +353,24 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
             </div>
             {herramienta === 'medidas' && <div className="panel-herramienta" id="h-medidas">
               <p className="nota">{t(guardar ? 'proyecto.medidasNota' : 'molde.medidasNota')}</p>
+              {taller.clientas.length > 0 && (
+                <div className="molde-clienta">
+                  <label className="campo">
+                    <span>{t('clientas.medidasDe')}</span>
+                    <select value={clientaActiva?.id ?? ''} onChange={(e) => elegirClienta(e.target.value)}>
+                      <option value="">{t('clientas.ninguna')}</option>
+                      {taller.clientas.map((c) => <option key={c.id} value={c.id}>{c.nombre}</option>)}
+                    </select>
+                  </label>
+                  {clientaActiva && (
+                    <button type="button" className="btn-texto" disabled={enClienta === 'si'} onClick={() => void guardarEnClienta()}>
+                      {t('clientas.guardarEn', { nombre: clientaActiva.nombre })}
+                    </button>
+                  )}
+                  <span role="status" className="nota">{enClienta === 'listo' ? t('clientas.guardadas') : ''}</span>
+                  {enClienta === 'error' && <p className="aviso" data-tipo="error" role="alert">{t('clientas.error')}</p>}
+                </div>
+              )}
               <div className="rejilla-campos">
                 {[...preset.medidas, ...preset.medidasOpcionales].map((k) => (
                   <label key={k} className="campo">
@@ -332,7 +385,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
             {superponer && talla && (
               <div className="panel-herramienta" id="h-escalado">
                 <div className="chips-tallas" role="group" aria-label={t('molde.tallasSuperponer')}>
-                  {TALLAS.filter((x) => x.grupo === talla.grupo && x.id !== talla.id).map((x) => (
+                  {lista.filter((x) => x.grupo === talla.grupo && x.id !== talla.id).map((x) => (
                     <label key={x.id} className="campo-check chip-talla">
                       <input type="checkbox" checked={extra.includes(x.id)} onChange={(e) => setExtra(e.target.checked ? [...extra, x.id] : extra.filter((y) => y !== x.id))} /> {x.letra}
                     </label>
@@ -342,7 +395,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
               </div>
             )}
           </>
-        ), cambiadas ? t('molde.aMedida') : undefined)}
+        ), cambiadas ? aMedida : undefined)}
 
         {paso(2, t('molde.paso2'), t('molde.paso2Nota'), grupos.length > 0 && (
           <>

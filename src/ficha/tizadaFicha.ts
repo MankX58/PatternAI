@@ -1,7 +1,7 @@
 // La tizada desde la ficha (4a): qué tallas van en la marcada y cómo queda el consumo. Puro (se prueba en Node).
 import type { FichaDoc } from '../../shared/schemas/ficha.ts'
 import type { Ajustes } from '../molde/motor.ts'
-import { TALLAS, tallaPorDefecto } from '../molde/tallas.ts'
+import { TALLAS, tallaPorDefecto, type Talla } from '../molde/tallas.ts'
 import type { Tizada } from '../molde/tizada.ts'
 
 type T = (clave: string, opciones?: Record<string, unknown>) => string
@@ -20,12 +20,13 @@ export interface TallasFicha {
   lote?: number
 }
 
-export function tallasDeFicha(doc: FichaDoc, publico: string, aMedida: string): TallasFicha {
+/** `lista`: las tallas del molde; con la tabla de la marca (4c), `tallasDe(tabla)`. */
+export function tallasDeFicha(doc: FichaDoc, publico: string, aMedida: string, lista: Talla[] = TALLAS): TallasFicha {
   const o = doc.origen
   const linea = o?.linea ?? (tallaPorDefecto(publico).startsWith('caballero') ? 'caballero' : 'dama')
-  const de = (l: string) => TALLAS.find((x) => x.grupo === linea && x.letra === letra(l))
+  const de = (l: string) => lista.find((x) => x.grupo === linea && (x.letra === l.trim() || x.letra === letra(l)))
   const ajustes = (medidas: Record<string, number>): Ajustes => ({ measurements: medidas, options: o?.opciones ?? {}, sa: MARGEN_FICHA })
-  const base = de(o?.talla ?? 'M') ?? de('M') ?? TALLAS[0]
+  const base = de(o?.talla ?? 'M') ?? de('M') ?? lista.find((x) => x.grupo === linea) ?? lista[0]
   if (!base) return { tallas: [], sinMolde: [] }
   const cantidades = doc.tallas.map((x) => x.cantidad).filter((n): n is number => typeof n === 'number')
   const lote = cantidades.length ? cantidades.reduce((a, b) => a + b, 0) : undefined

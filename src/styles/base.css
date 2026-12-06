@@ -1344,7 +1344,7 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .hojas-ficha > .separadores { margin-bottom: calc(-1 * var(--sp-2) - 1px); }
 .hojas-ficha h3 { margin: var(--sp-3) 0 var(--sp-1); font-size: var(--t-m); }
 .hojas-ficha h3:first-child { margin-top: 0; }
-.tabla-desliza { overflow-x: auto; }
+.tabla-desliza { position: relative; overflow-x: auto; }
 .tabla-desliza .tabla { min-width: 640px; }
 .tabla-desliza th[scope="row"] input { min-width: 14rem; }
 .hojas-ficha .tabla select { width: 100%; min-height: 36px; }
@@ -1447,3 +1447,39 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .proyector-cuadro { display: grid; place-items: center; outline: 3px solid #fff; outline-offset: -1.5px; font: 600 var(--t-l) var(--f-medida); }
 .proyector-calibrar .proyector-barra { top: auto; bottom: 0; }
 .proyector-mostrar { position: absolute; top: var(--sp-2); right: var(--sp-2); width: var(--toque); height: var(--toque); border: 1px solid #444; border-radius: 50%; background: #111; color: #aaa; }
+
+/* Clientas y tallas (4c) */
+.clientas { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); max-width: 1180px; }
+.clientas h1, .clientas h2 { margin: 0; }
+.clientas-cuerpo { display: grid; gap: var(--sp-4); align-items: start; }
+.clientas-cuerpo { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { .clientas-cuerpo { grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); } }
+.clientas-lado { display: grid; gap: var(--sp-2); }
+.clientas-cabeza { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; justify-content: space-between; }
+.clientas-lista { display: grid; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; }
+.clientas-lista button { display: grid; width: 100%; min-height: var(--toque); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); color: var(--texto); text-align: left; cursor: pointer; }
+.clientas-lista button small { color: var(--texto-suave); }
+.clientas-lista button[aria-current] { border-color: var(--brand-primario); box-shadow: inset 4px 0 0 var(--brand-primario); }
+.clienta, .clientas-guia, .tabla-marca { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
+.clienta form { display: grid; gap: var(--sp-3); }
+.clienta fieldset { margin: 0; padding: 0; border: 0; }
+.clienta legend { font-weight: 600; margin-bottom: var(--sp-1); }
+.guia-medidas { display: grid; gap: var(--sp-3); align-items: start; }
+@media (min-width: 720px) { .guia-medidas { grid-template-columns: 150px 1fr; } }
+.guia-medidas ol { margin: 0; padding-left: 1.4em; display: grid; gap: var(--sp-1); }
+.figura-medidas { width: 100%; max-width: 150px; justify-self: center; }
+.figura-cuerpo { fill: var(--fondo); stroke: var(--texto-suave); stroke-width: 1.4; }
+.figura-medida { fill: none; stroke: var(--acento); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.figura-n circle { fill: var(--acento); }
+.figura-n text { fill: #fff; font: 700 10px var(--f-ui); }
+.guia-n { display: inline-grid; place-items: center; width: 1.4em; height: 1.4em; margin-right: 0.35em; border-radius: 50%; background: var(--acento); color: #fff; font-size: var(--t-xs); font-weight: 700; }
+.clienta-historial .tabla { margin-top: var(--sp-2); }
+.clienta-historial thead th { white-space: nowrap; }
+.figura-medidas { max-width: 170px; }
+.tabla-marca .tabla input { width: 100%; min-width: 6ch; }
+/* position: relative: los textos ocultos (absolutos) quedan dentro de la caja que se desliza y no ensanchan la página. */
+.tabla-marca-scroll { position: relative; overflow-x: auto; }
+.tabla-marca .acciones, .clienta .acciones { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.tabla-marca .segmentado { justify-self: start; }
+.molde-para { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin: var(--sp-2) 0 0; padding: var(--sp-2) var(--sp-3); border-left: 4px solid var(--acento); background: var(--superficie); }
+.molde-clienta { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: end; margin-bottom: var(--sp-2); }

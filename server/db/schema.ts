@@ -167,6 +167,21 @@ export const sheetImage = pgTable(
   (t) => [primaryKey({ columns: [t.sheetId, t.slot] })],
 )
 
+/** Clientas (4c): medidas en mm con su historial de tomas (shared/schemas/clienta.ts). Datos personales. */
+export const clienta = pgTable(
+  'clienta',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    ownerId: owner(),
+    nombre: text('nombre').notNull(),
+    notas: text('notas').notNull().default(''),
+    tomas: jsonb('tomas').notNull().default([]),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index('clienta_owner_idx').on(t.ownerId)],
+)
+
 /** Favoritos del catálogo (reemplaza el localStorage del prototipo). preset_id = slug del preset. */
 export const favorite = pgTable(
   'favorite',
@@ -190,4 +205,4 @@ export const rateLimit = pgTable(
   (t) => [primaryKey({ columns: [t.ownerId, t.bucket, t.windowStart] })],
 )
 
-export const schema = { user, session, account, verification, brand, sheetTemplate, sheet, sheetVersion, sheetImage, favorite, rateLimit }
+export const schema = { user, session, account, verification, brand, sheetTemplate, sheet, sheetVersion, sheetImage, clienta, favorite, rateLimit }
