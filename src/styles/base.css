@@ -678,7 +678,7 @@ a.pieza:hover { filter: brightness(0.97); }
   .pagina:has(.molde) { max-width: 1440px; }
   .molde { grid-template-columns: clamp(380px, 34vw, 500px) minmax(0, 1fr); align-items: start; }
   .molde-visor, .pasos-molde { position: sticky; top: calc(var(--alto-cabecera) + var(--sp-3)); }
-  .pasos-molde { max-height: calc(100vh - var(--alto-cabecera) - 2 * var(--sp-3)); overflow: auto; overscroll-behavior: contain; padding-right: var(--sp-2); scrollbar-width: thin; }
+  .pasos-molde { max-height: calc(100vh - var(--alto-cabecera) - 2 * var(--sp-3)); overflow: auto; overscroll-behavior: contain; }
   .molde-mesa { height: calc(100vh - var(--alto-cabecera) - 190px); min-height: 420px; max-height: none; }
 }
 @media (min-width: 1200px) {
@@ -1241,3 +1241,18 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .revision-prendas legend { font-weight: 700; margin-bottom: var(--sp-2); }
 .revision-prendas .casilla { grid-template-columns: auto 1fr auto; align-items: center; }
 @media (max-width: 519px) { .revision-guia div { grid-template-columns: 1fr; gap: 0; } }
+
+/* Paneles fijos con su propio desplazamiento (molde, editor, ficha y plano): barra delgada y sin riel, que solo se
+   ve al pasar el mouse o al usar el teclado dentro; el hueco queda reservado para que nada salte. */
+@media (min-width: 960px) {
+  .pasos-molde, .editor > .editor-lateral, .mesa-ficha-panel {
+    scrollbar-width: thin;
+    scrollbar-gutter: stable;
+    scrollbar-color: transparent transparent;
+  }
+  .pasos-molde:is(:hover, :focus-within), .editor > .editor-lateral:is(:hover, :focus-within), .mesa-ficha-panel:is(:hover, :focus-within) {
+    scrollbar-color: var(--borde) transparent;
+  }
+  /* Aire entre los controles y la barra (va aquí: la regla base de .pasos-molde, más abajo que el bloque del molde, fija el padding). */
+  .pasos-molde { padding-right: var(--sp-4); }
+}
