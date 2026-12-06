@@ -54,12 +54,18 @@ export function camino(d: Dibujo, tramos: Tramo[]): Pa {
   return pa
 }
 
+/** Si el contorno (cerrado del último punto al primero) va en sentido horario en pantalla: área con signo > 0. */
+export const horario = (ts: Tramo[]) =>
+  ts.reduce((s, t) => s + t.a.x * t.b.y - t.b.x * t.a.y, 0) + ((ts.at(-1)?.b.x ?? 0) * (ts[0]?.a.y ?? 0) - (ts[0]?.a.x ?? 0) * (ts.at(-1)?.b.y ?? 0)) > 0
+
 /**
  * Contorno de una media pieza: `borde` va del centro (arriba o abajo) al otro extremo del centro. Al doblez, el centro
  * es el doblez y no lleva margen; si no, la pieza se corta doble con costura en el centro.
  */
 export function pieza(d: Dibujo, borde: Tramo[], o: { alDoblez: boolean; clase?: string }) {
-  const { paths, sa, macro } = d
+  const { paths, macro } = d
+  // El offset de FreeSewing va a la derecha del camino: en sentido horario (en pantalla, y hacia abajo) cae adentro.
+  const sa = horario(borde) ? -d.sa : d.sa
   const clase = o.clase ?? 'fabric'
   const b = camino(d, borde).hide()
   const inicio = punto(d, borde[0]?.a ?? { x: 0, y: 0 })

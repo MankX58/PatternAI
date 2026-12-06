@@ -249,7 +249,8 @@ const strap = {
     const largo = options.tirante === 'halter' ? subidas + m.neck * 0.35 + 250 : (subidas + Number(store.get('e.subida'))) * Number(options.strapLength)
     const [a, b, c, e] = [new Point(0, 0), new Point(ancho * 2, 0), new Point(ancho * 2, largo), new Point(0, largo)]
     paths.seam = new Path().move(a).line(b).line(c).line(e).close().setClass('fabric')
-    if (sa) paths.sa = paths.seam.offset(sa).setClass('fabric sa')
+    // El contorno va en sentido horario: el offset positivo de FreeSewing caería adentro.
+    if (sa) paths.sa = paths.seam.offset(-sa).setClass('fabric sa')
     paths.doblez = new Path().move(new Point(ancho, 0)).line(new Point(ancho, largo)).setClass('help')
     macro('grainline', { from: new Point(ancho * 0.5, largo * 0.15), to: new Point(ancho * 0.5, largo * 0.85) })
     macro('title', { at: new Point(ancho * 1.5, largo * 0.3), nr: 4, title: options.tirante === 'halter' ? 'halterStrap' : 'strap', rotation: 90, scale: 0.5, brand: 'ConfeccIA' })
