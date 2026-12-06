@@ -1483,3 +1483,17 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .tabla-marca .segmentado { justify-self: start; }
 .molde-para { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin: var(--sp-2) 0 0; padding: var(--sp-2) var(--sp-3); border-left: 4px solid var(--acento); background: var(--superficie); }
 .molde-clienta { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: end; margin-bottom: var(--sp-2); }
+
+/* Ajustes de la prueba (4e): la guía del ajuste se dibuja con tiza sobre el molde. */
+.molde-hoja { position: relative; width: fit-content; margin: 0 auto; }
+.molde-hoja[data-tocar] { cursor: crosshair; }
+.guia-ajuste { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.guia-caja { fill: none; stroke: var(--acento); stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.guia-linea { fill: color-mix(in srgb, var(--acento) 10%, transparent); stroke: var(--acento); stroke-width: 2; vector-effect: non-scaling-stroke; }
+line.guia-linea { stroke-dasharray: 8 4; }
+.guia-punto { fill: var(--acento); }
+.ajustes-molde { display: grid; gap: var(--sp-3); }
+.ajustes-molde .segmentado, .ajustes-molde > .btn-etiqueta { justify-self: start; }
+.ajustes-titulo { font-size: var(--t-s); margin: var(--sp-2) 0 0; }
+.ajustes-lista { list-style: decimal inside; padding: 0; margin: 0; display: grid; }
+.ajustes-lista li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-1) 0; border-bottom: 1px dashed var(--borde); font-size: var(--t-s); }

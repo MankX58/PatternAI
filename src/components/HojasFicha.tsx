@@ -156,7 +156,7 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
           {verTizada && (
             <div id="tizada-ficha">
               <Suspense fallback={<p role="status">{t('tizada.calculando')}</p>}>
-                <Tizada slug={preset.slug} nombre={preset.nombre} tallas={curva.tallas} lote={curva.lote} anchoCm={doc.consumo?.[0]?.anchoCm}
+                <Tizada slug={preset.slug} nombre={preset.nombre} tallas={curva.tallas} ajustesMolde={doc.origen?.ajustes} lote={curva.lote} anchoCm={doc.consumo?.[0]?.anchoCm}
                   usar={({ tizada, metros, anchoCm }) => {
                     cambiar((d) => {
                       d.consumo = consumoConTizada(d.consumo ?? [], tizada, metros, anchoCm, (k, o) => t(k, o ?? {}))

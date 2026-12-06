@@ -3,6 +3,7 @@
 // (arrastrando o con las flechas). Se usa en el molde (una talla) y en la ficha (la curva de tallas).
 import { Suspense, lazy, useCallback, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import type { AjusteMolde } from '../../shared/schemas/ajustes.ts'
 import type { Ajustes } from '../molde/motor.ts'
 import { Mesa, dOcupada, dPieza, forma, girar180, metrosPorPrenda, rotulo, svgTizada, voltear, type PiezaTizada, type Tizada as TTizada } from '../molde/tizada.ts'
 import { useTizada } from '../molde/useMolde.ts'
@@ -18,6 +19,8 @@ interface Props {
   nombre: string
   /** El molde en cada talla y cuántas prendas de cada una van en la tizada. */
   tallas: { nombre: string; ajustes: Ajustes; cantidad: number }[]
+  /** Ajustes de la prueba sobre el molde (4e). */
+  ajustesMolde?: AjusteMolde[]
   /** Molde de una talla: la usuaria elige cuántas prendas. */
   prendasEditable?: boolean
   anchoCm?: number
@@ -27,7 +30,7 @@ interface Props {
   usar?: (u: UsoTizada) => void
 }
 
-export default function Tizada({ slug, nombre, tallas, prendasEditable, anchoCm: anchoInicial = 150, lote, usar }: Props) {
+export default function Tizada({ slug, nombre, tallas, ajustesMolde, prendasEditable, anchoCm: anchoInicial = 150, lote, usar }: Props) {
   const { t } = useTranslation()
   const [anchoCm, setAnchoCm] = useState(anchoInicial)
   const [doblada, setDoblada] = useState(false)
@@ -36,9 +39,9 @@ export default function Tizada({ slug, nombre, tallas, prendasEditable, anchoCm:
   const [prendas, setPrendas] = useState(1)
   const pedido = useMemo(
     () => (anchoCm >= 30 && anchoCm <= 400
-      ? { tallas: tallas.map((x) => ({ ...x, cantidad: prendasEditable ? prendas : x.cantidad })), opciones: { anchoMm: anchoCm * 10, doblada, unSentido, ...(material && { material }) } }
+      ? { tallas: tallas.map((x) => ({ ...x, cantidad: prendasEditable ? prendas : x.cantidad })), opciones: { anchoMm: anchoCm * 10, doblada, unSentido, ...(material && { material }) }, ...(ajustesMolde?.length && { ajustesMolde }) }
       : undefined),
-    [tallas, prendasEditable, prendas, anchoCm, doblada, unSentido, material],
+    [tallas, ajustesMolde, prendasEditable, prendas, anchoCm, doblada, unSentido, material],
   )
   const { cargando, tizada, error } = useTizada(slug, pedido)
 

@@ -46,7 +46,7 @@ export default function ProyectoMolde({ id }: { id: string }) {
     const planoOps = pl && opcionesDe(pl, m.opciones)
     const plano = pl && planoOps && pl.dibujar(planoOps, { marcas: false })
     const nuevo = actualizarFicha(doc, {
-      preset, plantilla: plantillaDe(preset.tipo), talla: m.letra, linea: m.linea, medidas: m.propias, ...(m.clienta && { clienta: m.clienta }),
+      preset, plantilla: plantillaDe(preset.tipo), talla: m.letra, linea: m.linea, medidas: m.propias, ...(m.clienta && { clienta: m.clienta }), ajustes: m.ajustes,
       opciones: { ...preset.ajustes, ...m.opciones }, callouts: plano?.callouts, croquis: pl && plano && pl.croquis(plano.callouts), detalles: pl && planoOps && detallesDe(pl, planoOps, t),
       molde: { corte: m.resultado.corte, piezas: m.resultado.piezas },
       t: (k, o) => t(k, o ?? {}),
@@ -69,7 +69,7 @@ export default function ProyectoMolde({ id }: { id: string }) {
       <h1>{t('proyecto.moldeTitulo', { nombre: origen.nombre })}</h1>
       <p className="nota">{t('proyecto.moldeAyuda')}</p>
       <Suspense fallback={<p role="status">{t('molde.dibujando')}</p>}>
-        <Molde preset={preset} inicial={{ tallaId: `${linea}-${origen.talla}`, propias: origen.medidas, opciones: origen.opciones, ...(origen.clienta && { clienta: origen.clienta }) }} guardar={guardar} />
+        <Molde preset={preset} inicial={{ tallaId: `${linea}-${origen.talla}`, propias: origen.medidas, opciones: origen.opciones, ...(origen.clienta && { clienta: origen.clienta }), ajustes: origen.ajustes }} guardar={guardar} />
       </Suspense>
     </article>
   )

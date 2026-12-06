@@ -1011,5 +1011,63 @@
     "guardarTabla": "Guardar tabla de tallas",
     "quitarTabla": "Volver a las tallas estándar",
     "tablaGuardada": "Tabla de tallas guardada."
+  },
+  "ajustes": {
+    "abrir": "Ajustar después de la prueba",
+    "abrirCon_one": "Ajustes de la prueba ({{count}})",
+    "abrirCon_other": "Ajustes de la prueba ({{count}})",
+    "nota": "Lo que marcaste en la prueba, sobre el molde: alargar, entallar, bajar el escote o agregar marcas. Se ven en la impresión, la tizada y el proyector. Fuera de un proyecto solo valen mientras esta página está abierta.",
+    "notaProyecto": "Lo que marcaste en la prueba, sobre el molde: alargar, entallar, bajar el escote o agregar marcas. Se guardan con la ficha al tocar \"Guardar en la ficha\".",
+    "queHacer": "Qué ajustar",
+    "tipo": {
+      "largo": "Alargar o acortar",
+      "ancho": "Ensanchar o entallar",
+      "zona": "Escote o sisa",
+      "piquete": "Piquete",
+      "texto": "Texto",
+      "hilo": "Línea de hilo"
+    },
+    "toca": "Toca el molde donde va el ajuste, o elige la pieza aquí abajo.",
+    "donde": {
+      "largo": "{{n}}: la pieza se corta en la línea y se separa (o se recoge) desde ahí hacia abajo.",
+      "ancho": "{{n}}: la pieza se abre en la línea y se corre lo que está a la derecha.",
+      "zona": "{{n}}: se corre lo que está dentro del círculo, más cerca del punto, más.",
+      "piquete": "{{n}}: el piquete va en el punto.",
+      "texto": "{{n}}: el texto va centrado en el punto.",
+      "hilo": "{{n}}: la línea de hilo va vertical, centrada en el punto."
+    },
+    "pieza": "Pieza",
+    "elegirPieza": "Elige una pieza",
+    "piezaQuitada": "Pieza que ya no está",
+    "desdeIzquierda": "Desde el borde izquierdo",
+    "desdeArriba": "Desde el borde de arriba",
+    "sentido": "Hacia dónde",
+    "alargar": "Alargar",
+    "acortar": "Acortar",
+    "ensanchar": "Ensanchar",
+    "entallar": "Entallar",
+    "bajar": "Bajar",
+    "subir": "Subir",
+    "cuanto": "Cuánto",
+    "arriba": "Arriba",
+    "abajo": "Abajo",
+    "radio": "Alcance",
+    "texto": "Texto en la pieza",
+    "largoHilo": "Largo de la línea",
+    "aplicar": "Aplicar el ajuste",
+    "aplicados_one": "{{count}} ajuste aplicado",
+    "aplicados_other": "{{count}} ajustes aplicados",
+    "quitar": "Quitar: {{cual}}",
+    "dice": {
+      "alargar": "{{n}}: alargar {{cm}} cm a {{a}} cm del borde de arriba",
+      "acortar": "{{n}}: acortar {{cm}} cm a {{a}} cm del borde de arriba",
+      "ensanchar": "{{n}}: ensanchar {{arriba}} cm arriba y {{abajo}} cm abajo, a {{a}} cm del borde izquierdo",
+      "entallar": "{{n}}: entallar {{arriba}} cm arriba y {{abajo}} cm abajo, a {{a}} cm del borde izquierdo",
+      "bajar": "{{n}}: bajar {{cm}} cm en ({{x}}; {{y}}) cm",
+      "subir": "{{n}}: subir {{cm}} cm en ({{x}}; {{y}}) cm",
+      "piquete": "{{n}}: piquete en ({{x}}; {{y}}) cm",
+      "texto": "{{n}}: texto \"{{texto}}\"",
+      "hilo": "{{n}}: línea de hilo"
+    }
   }
 }

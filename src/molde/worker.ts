@@ -2,9 +2,11 @@
 import { DISENOS } from './disenos.gen.ts'
 import { dibujar, type Ajustes, type Diccionario, type Disenho, type Resultado, type TextosDiseno } from './motor.ts'
 import { tizada, type OpcionesTizada, type Tizada } from './tizada.ts'
+import { aplicarAjustes } from './ajustesMolde.ts'
+import type { AjusteMolde } from '../../shared/schemas/ajustes.ts'
 
-/** Tizada (4a): el molde en cada talla y cuántas prendas de cada una. */
-export type PedidoTizada = { tallas: { nombre: string; ajustes: Ajustes; cantidad: number }[]; opciones: OpcionesTizada }
+/** Tizada (4a): el molde en cada talla y cuántas prendas de cada una, con los ajustes de la prueba (4e). */
+export type PedidoTizada = { tallas: { nombre: string; ajustes: Ajustes; cantidad: number }[]; opciones: OpcionesTizada; ajustesMolde?: AjusteMolde[] }
 export type Pedido = { id: number; slug: string; ajustes: Ajustes } | { id: number; slug: string; tizada: PedidoTizada }
 export type Respuesta = { id: number; ok: true; resultado: Resultado } | { id: number; ok: true; tizada: Tizada } | { id: number; ok: false; error: string }
 
@@ -43,7 +45,7 @@ self.onmessage = async (e: MessageEvent<Pedido>) => {
     const { D, dic } = await cargar(slug)
     if ('tizada' in e.data) {
       const p = e.data.tizada
-      const tallas = p.tallas.map((t) => ({ ...dibujar(D, slug, t.ajustes, dic), nombre: t.nombre, cantidad: t.cantidad }))
+      const tallas = p.tallas.map((t) => ({ ...aplicarAjustes(dibujar(D, slug, t.ajustes, dic), p.ajustesMolde), nombre: t.nombre, cantidad: t.cantidad }))
       self.postMessage({ id, ok: true, tizada: tizada(tallas, p.opciones) } satisfies Respuesta)
     } else self.postMessage({ id, ok: true, resultado: dibujar(D, slug, e.data.ajustes, dic) } satisfies Respuesta)
   } catch (err) {

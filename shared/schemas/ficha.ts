@@ -1,5 +1,6 @@
 // Documento de una ficha (Formato Taller, página 1). Fuente de los tipos del cliente y de la validación del servidor.
 import { z } from 'zod'
+import { ajustesMolde } from './ajustes.ts'
 import { costeo } from './costos.ts'
 import { avio, consumo, operacion, procesoExterno, puntoMedida } from './plantilla.ts'
 
@@ -55,6 +56,8 @@ export const fichaDoc = z
           .optional(),
         /** Clienta para la que es el molde (4c): su id y su nombre. */
         clienta: z.object({ id: texto(40), nombre: texto(80) }).strict().optional(),
+        /** Ajustes de la prueba sobre el molde (4e), en orden. */
+        ajustes: ajustesMolde.optional(),
       })
       .strict()
       .optional(),

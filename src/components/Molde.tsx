@@ -5,6 +5,7 @@
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MEDIDAS } from '../../catalog/es.ts'
+import type { AjusteMolde } from '../../shared/schemas/ajustes.ts'
 import { conToma, ultimas } from '../../shared/schemas/clienta.ts'
 import { leerPara, recargarTaller, useTaller } from '../clientas/taller.ts'
 import { api } from '../lib/api.ts'
@@ -14,6 +15,8 @@ import { PAPELES, planificar, type Pagina, type Papel } from '../molde/impresion
 import { pdfMolde } from '../molde/pdfMolde.ts'
 import { buscarTalla, rotulo, tallaPorDefecto, tallasDe } from '../molde/tallas.ts'
 import { useMolde } from '../molde/useMolde.ts'
+import { aplicarAjustes } from '../molde/ajustesMolde.ts'
+import AjustesMolde, { GuiaAjuste, type Guia } from './AjustesMolde.tsx'
 import { opcionesDe, planoDe } from '../planos/index.ts'
 
 const Tizada = lazy(() => import('./Tizada.tsx'))
@@ -34,12 +37,14 @@ export interface MoldeGuardado {
   resultado: Resultado
   /** La clienta de esas medidas (4c), si salieron de una. */
   clienta?: { id: string; nombre: string }
+  /** Ajustes de la prueba (4e); `resultado` ya los trae aplicados. */
+  ajustes: AjusteMolde[]
 }
 
 interface Props {
   preset: Preset
   /** Ajustes con los que abre (el molde guardado en un proyecto). */
-  inicial?: { tallaId?: string; propias?: Record<string, number>; opciones?: Record<string, ValorOpcion>; clienta?: { id: string; nombre: string } }
+  inicial?: { tallaId?: string; propias?: Record<string, number>; opciones?: Record<string, ValorOpcion>; clienta?: { id: string; nombre: string }; ajustes?: AjusteMolde[] }
   /** En un proyecto: guarda estos ajustes en la ficha. */
   guardar?: (m: MoldeGuardado) => Promise<void>
   /** Avisa cada cambio de opciones (la página del diseño las comparte con el plano y la ficha). */
@@ -69,6 +74,10 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
   const [extra, setExtra] = useState<string[]>([]) // otras tallas a superponer (ids)
   const [vista, setVista] = useState<'molde' | 'tizada'>('molde')
   const [proyectar, setProyectar] = useState(false)
+  // Ajustes de la prueba (4e): se aplican sobre el molde dibujado; todo lo de abajo usa el molde ajustado.
+  const [prueba, setPrueba] = useState<AjusteMolde[]>(inicial?.ajustes ?? [])
+  const [verAjustes, setVerAjustes] = useState(Boolean(inicial?.ajustes?.length))
+  const [guia, setGuia] = useState<Guia>({ tipo: 'largo', r: 60 })
   const cerrarProyector = useCallback(() => setProyectar(false), [])
   const visor = useRef<HTMLDivElement>(null)
   const visorRef = useRef<HTMLDivElement>(null)
@@ -105,7 +114,8 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
     }),
     [medidas, opciones, margenCm, superpuestas],
   )
-  const { cargando, resultado, error } = useMolde(preset.slug, ajustes)
+  const { cargando, resultado: dibujado, error } = useMolde(preset.slug, ajustes)
+  const resultado = useMemo(() => dibujado && aplicarAjustes(dibujado, prueba), [dibujado, prueba])
 
   const svgUrl = useMemo(() => (resultado ? URL.createObjectURL(new Blob([resultado.svg], { type: 'image/svg+xml' })) : undefined), [resultado])
   useEffect(() => () => { if (svgUrl) URL.revokeObjectURL(svgUrl) }, [svgUrl])
@@ -293,7 +303,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
     if (!guardar || !resultado || !talla) return
     setGuardando('si')
     try {
-      await guardar({ tallaId: talla.id, letra: talla.letra, linea: talla.grupo, propias, medidas, opciones, resultado, ...(clientaActiva && { clienta: clientaActiva }) })
+      await guardar({ tallaId: talla.id, letra: talla.letra, linea: talla.grupo, propias, medidas, opciones, resultado, ajustes: prueba, ...(clientaActiva && { clienta: clientaActiva }) })
       setGuardando('listo')
     } catch {
       setGuardando('error')
@@ -420,6 +430,16 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
               </div>
             </div>
             {Object.keys(opciones).length > 0 && <button type="button" className="btn-texto" onClick={() => setOpciones({})}>{t('molde.restablecer')}</button>}
+            <div className="herramientas">
+              <button type="button" className="btn-herramienta" aria-expanded={verAjustes} aria-controls="h-ajustes" onClick={() => setVerAjustes(!verAjustes)}>
+                {prueba.length ? t('ajustes.abrirCon', { count: prueba.length }) : t('ajustes.abrir')}
+              </button>
+            </div>
+            {verAjustes && resultado && (
+              <div className="panel-herramienta" id="h-ajustes">
+                <AjustesMolde piezas={resultado.piezas} ajustes={prueba} cambiar={setPrueba} guia={guia} setGuia={setGuia} guardable={Boolean(guardar)} />
+              </div>
+            )}
           </>
         ), totalCambios ? t('molde.cambios', { count: totalCambios }) : undefined)}
 
@@ -486,7 +506,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
         {vista === 'tizada' && (
           <div id="panel-tizada" role="tabpanel" aria-labelledby="vista-tizada" className="molde-tizada">
             <Suspense fallback={<p role="status">{t('tizada.calculando')}</p>}>
-              <Tizada slug={preset.slug} nombre={preset.nombre} tallas={tallasTizada} prendasEditable />
+              <Tizada slug={preset.slug} nombre={preset.nombre} tallas={tallasTizada} ajustesMolde={prueba} prendasEditable />
             </Suspense>
           </div>
         )}
@@ -512,7 +532,18 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
         {resultado && resultado.errores.length > 0 && <p className="aviso" role="alert">{t('molde.avisoMedidas')}</p>}
         <div className="tapete molde-mesa" ref={visor} aria-label={t('molde.mesa')} role="region">
           {svgUrl && resultado && mesa && (
-            <img key={svgUrl} className="molde-papel" src={svgUrl} alt={t('molde.alt', { nombre: preset.nombre })} width={Math.round(resultado.ancho * PX_MM * escala)} height={Math.round(resultado.alto * PX_MM * escala)} />
+            // Con los ajustes abiertos, tocar el molde elige la pieza y el punto del ajuste.
+            <div className="molde-hoja" data-tocar={verAjustes || undefined} onClick={(e) => {
+              if (!verAjustes) return
+              const caja = e.currentTarget.getBoundingClientRect()
+              const k = caja.width / resultado.ancho
+              const [x, y] = [(e.clientX - caja.left) / k, (e.clientY - caja.top) / k]
+              const p = resultado.piezas.find((q) => x >= q.x && x <= q.x + q.ancho && y >= q.y && y <= q.y + q.alto)
+              if (p) setGuia({ ...guia, punto: { pieza: p.id, x: Math.round(x - p.x), y: Math.round(y - p.y) } })
+            }}>
+              <img key={svgUrl} className="molde-papel" src={svgUrl} alt={t('molde.alt', { nombre: preset.nombre })} width={Math.round(resultado.ancho * PX_MM * escala)} height={Math.round(resultado.alto * PX_MM * escala)} />
+              {verAjustes && <GuiaAjuste guia={guia} piezas={resultado.piezas} ancho={resultado.ancho} alto={resultado.alto} />}
+            </div>
           )}
         </div>
         {resultado && resultado.piezas.length > 0 && (

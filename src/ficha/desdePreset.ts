@@ -1,6 +1,7 @@
 // "Crear ficha desde este preset" (2h): arma la ficha completa sin escribir nada a mano.
 // Puro (se prueba en Node): recibe el preset, su plantilla de tipo de prenda, los datos de la marca y el molde ya dibujado.
 // Cada parte anota su procedencia; los cálculos son deterministas (nada sale de un LLM).
+import type { AjusteMolde } from '../../shared/schemas/ajustes.ts'
 import type { Croquis, FichaDoc, Procedencia } from '../../shared/schemas/ficha.ts'
 import type { Marca } from '../../shared/schemas/marca.ts'
 import type { Plantilla } from '../../shared/schemas/plantilla.ts'
@@ -21,6 +22,8 @@ export interface Entrada {
   medidas?: Record<string, number>
   /** La clienta de esas medidas (4c). */
   clienta?: { id: string; nombre: string }
+  /** Ajustes de la prueba sobre el molde (4e). */
+  ajustes?: AjusteMolde[]
   opciones: Record<string, ValorOpcion>
   /** Especificaciones numeradas del plano paramétrico (si el preset lo tiene). */
   callouts?: Callout[]
@@ -102,6 +105,7 @@ export function fichaDesdePreset(e: Entrada): FichaDoc {
       talla: e.talla,
       ...(e.linea && { linea: e.linea }),
       ...(e.medidas && Object.keys(e.medidas).length > 0 && { medidas: e.medidas, ...(e.clienta && { clienta: { id: e.clienta.id, nombre: corta(e.clienta.nombre, 80) } }) }),
+      ...(e.ajustes?.length && { ajustes: e.ajustes }),
       opciones: Object.fromEntries(Object.entries(e.opciones).filter(([k, v]) => k.length <= 40 && (typeof v !== 'string' || v.length <= 40))),
     },
     corte: e.molde
