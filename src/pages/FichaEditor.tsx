@@ -1,7 +1,7 @@
 // Editor de la ficha (Formato Taller): autoguardado con control de rev, plano con números y lupas, y descarga del xlsx.
 import { Suspense, lazy, useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { Croquis, FichaDoc } from '../../shared/schemas/ficha.ts'
+import type { Croquis, FichaDoc, SlotGuardado } from '../../shared/schemas/ficha.ts'
 import { IMAGE_MAX_BYTES } from '../../shared/limits.ts'
 import { ApiError, api } from '../lib/api.ts'
 import { reencodar } from '../lib/imagen.ts'
@@ -37,6 +37,8 @@ export default function FichaEditor({ id }: { id: string }) {
   const [errorImagen, setErrorImagen] = useState<string>()
   const [duplicando, setDuplicando] = useState(false)
   const [descargando, setDescargando] = useState(false)
+  const [papel, setPapel] = useState<'a4' | 'carta'>('a4')
+  const [haciendoPdf, setHaciendoPdf] = useState(false)
   /** Campos cuyo texto puede no caber en su celda del Excel (cabecera x-avisos del export, 3j). */
   const [noCaben, setNoCaben] = useState<string[]>([])
   const rev = useRef(0)
@@ -206,6 +208,24 @@ export default function FichaEditor({ id }: { id: string }) {
       setEstado('error')
     } finally {
       setDescargando(false)
+    }
+  }
+  // PDF (3k): en el navegador, con las imágenes guardadas y la misma foto de precios del Excel.
+  const descargarPdf = async () => {
+    setHaciendoPdf(true)
+    try {
+      const [{ pdfFicha, hojasDeFicha }, f, marca] = await Promise.all([import('../ficha/pdfFicha.ts'), api.leer(id), api.marca().catch(() => ({ brand: null }))])
+      const v = Date.now()
+      const blob = (slot: SlotGuardado) => (f.images.includes(slot) ? fetch(api.imagenUrl(id, slot, v)).then((r) => (r.ok ? r.blob() : undefined)) : undefined)
+      const [plano, ...paletas] = await Promise.all([blob('plano'), blob('paleta.0'), blob('paleta.1'), blob('paleta.2')])
+      const archivo = await pdfFicha({ doc, plano, paletas, hojas: hojasDeFicha(doc, marca.brand?.costos, new Date().toLocaleDateString('sv')), papel, t: (k) => t(k) })
+      const url = URL.createObjectURL(archivo)
+      Object.assign(document.createElement('a'), { href: url, download: `ficha-${(doc.meta.ficha || 'sin-numero').normalize('NFD').replace(/[^\w-]+/g, '-').slice(0, 40)}.pdf` }).click()
+      setTimeout(() => URL.revokeObjectURL(url), 10_000)
+    } catch {
+      setEstado('error')
+    } finally {
+      setHaciendoPdf(false)
     }
   }
   /** Campo del mapping del Excel → id y nombre del campo en el editor. */
@@ -470,9 +490,25 @@ export default function FichaEditor({ id }: { id: string }) {
       </div>
 
       <footer className="exportar">
-        <button type="button" className="btn-etiqueta" disabled={estado !== 'guardado' || descargando} onClick={() => void descargar()}>
-          {descargando ? t('editor.exportando') : t('editor.exportar')}
-        </button>
+        <div className="exportar-fila">
+          <button type="button" className="btn-etiqueta" disabled={estado !== 'guardado' || descargando} onClick={() => void descargar()}>
+            {descargando ? t('editor.exportando') : t('editor.exportar')}
+          </button>
+        </div>
+        <div className="exportar-fila">
+          <fieldset className="segmentado">
+            <legend className="visualmente-oculto">{t('editor.pdfPapel')}</legend>
+            {(['a4', 'carta'] as const).map((p) => (
+              <label key={p}>
+                <input type="radio" name="papel-pdf" checked={papel === p} onChange={() => setPapel(p)} />
+                <span>{t(`editor.papel.${p}`)}</span>
+              </label>
+            ))}
+          </fieldset>
+          <button type="button" className="btn-etiqueta" disabled={estado !== 'guardado' || haciendoPdf} onClick={() => void descargarPdf()}>
+            {haciendoPdf ? t('editor.haciendoPdf') : t('editor.pdf')}
+          </button>
+        </div>
         <p className="nota">{t('editor.exportarAyuda')}</p>
         {noCaben.length > 0 && (
           <div className="aviso" role="status">

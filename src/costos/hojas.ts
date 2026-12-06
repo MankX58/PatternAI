@@ -22,6 +22,8 @@ const MAQUINAS: Record<string, string> = {
 const LO_PONE = 'Lo pone la marca'
 const r2 = (n: number) => Math.round(n * 100) / 100
 const r4 = (n: number) => Math.round(n * 10000) / 10000
+/** Número con coma decimal (es-CO) dentro de un texto. */
+const co = (n: number) => r2(n).toLocaleString('es-CO')
 const fecha = (s: string) => s.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3/$2/$1')
 const nota = (l: Linea) => l.proveedor ?? (l.precio === null ? LO_PONE : '')
 
@@ -38,8 +40,8 @@ export function hojaCorte(doc: FichaDoc): ExtraSheet | null {
   if (corte.length)
     blocks.push({
       title: `Lista de corte${doc.origen?.talla ? ` (molde en talla ${doc.origen.talla})` : ''}`,
-      columns: [{ header: 'Pieza' }, { header: 'Cantidad', kind: 'number' }, { header: 'Tela' }, { header: 'Cómo se corta' }],
-      rows: corte.map((c) => [c.pieza, c.cantidad, c.material, c.como]),
+      columns: [{ header: 'Pieza' }, { header: 'Tela' }, { header: 'Cómo se corta' }, { header: 'Cantidad', kind: 'number' }],
+      rows: corte.map((c) => [c.pieza, c.material, c.como, c.cantidad]),
     })
   if (puntos.length)
     blocks.push({
@@ -70,7 +72,7 @@ export function hojasCosto(doc: FichaDoc, e: Escandallo, c: Costeo): ExtraSheet[
     widths: [34, 30, 14, 12, 14, 16],
     blocks: [
       {
-        title: `Textiles (metros con ${r2(p.merma * 100)} % de merma)`,
+        title: `Textiles (metros con ${co(p.merma * 100)} % de merma)`,
         columns: [{ header: 'Material' }, { header: 'Proveedor o nota' }, { header: 'Metros', kind: 'number' }, { header: 'Precio por m', kind: 'money' }, { header: 'Total', kind: 'money', formula: 'C{r}*D{r}' }],
         rows: e.telas.map((l) => [l.nombre, nota(l), r4(l.cantidad ?? 0), l.precio, r2(l.total ?? 0)]),
         total: { label: 'Total textiles' },
@@ -82,7 +84,7 @@ export function hojasCosto(doc: FichaDoc, e: Escandallo, c: Costeo): ExtraSheet[
         total: { label: 'Total avíos' },
       },
       {
-        title: `Hilos (largo de costura × factor de la puntada + ${r2(p.desperdicioHilo * 100)} % de desperdicio)`,
+        title: `Hilos (largo de costura × factor de la puntada + ${co(p.desperdicioHilo * 100)} % de desperdicio)`,
         columns: [{ header: 'Hilo' }, { header: 'Metros', kind: 'number' }, { header: 'Precio por m', kind: 'money2' }, { header: 'Total', kind: 'money', formula: 'B{r}*C{r}' }],
         rows: e.hilos.map((l) => [l.nombre, r2(l.cantidad ?? 0), l.precio === null ? null : r4(l.precio), r2(l.total ?? 0)]),
         total: { label: 'Total hilos' },
@@ -119,7 +121,7 @@ export function hojasCosto(doc: FichaDoc, e: Escandallo, c: Costeo): ExtraSheet[
   const costos: ExtraSheet = {
     name: 'Costos',
     title: 'COSTOS Y PRECIO DE VENTA',
-    meta: [...meta, ['Confección', p.confeccion === 'satelite' ? 'Taller satélite (precio por prenda)' : `Nómina: minuto a $ ${r2(p.minuto)}, eficiencia ${r2(p.eficiencia * 100)} %`]],
+    meta: [...meta, ['Confección', p.confeccion === 'satelite' ? 'Taller satélite (precio por prenda)' : `Nómina: minuto a $ ${co(p.minuto)}, eficiencia ${co(p.eficiencia * 100)} %`]],
     widths: [30, 46, 16],
     blocks: [],
   }
@@ -146,7 +148,7 @@ export function hojasCosto(doc: FichaDoc, e: Escandallo, c: Costeo): ExtraSheet[
       ['Procesos externos', 'Hoja Procesos', { f: ref('Procesos', 'F', fX), v: r2(e.subtotal.procesos) }],
       ['Confección', p.confeccion === 'satelite' ? (c.satelite === null ? LO_PONE : 'Precio del taller satélite') : 'Minutos ÷ eficiencia × costo del minuto', confeccion],
       ['Corte', c.corteMinutos === null ? LO_PONE : `${c.corteMinutos} min ÷ eficiencia × costo del minuto`, r2(e.confeccion.corte ?? 0)],
-      ['Gastos del taller (CIF)', p.fijosMes === null ? `${r2(p.gastosGenerales * 100)} % sobre la confección` : 'Gastos del mes ÷ minutos producidos', gastos],
+      ['Gastos del taller (CIF)', p.fijosMes === null ? `${co(p.gastosGenerales * 100)} % sobre la confección` : 'Gastos del mes ÷ minutos producidos', gastos],
       ['Depreciación de máquinas', 'Precio ÷ vida útil, por minuto de uso', r2(e.cif.depreciacion)],
     ] as Cell[][],
     total: { label: 'Costo por prenda' },
@@ -155,13 +157,13 @@ export function hojasCosto(doc: FichaDoc, e: Escandallo, c: Costeo): ExtraSheet[
   costos.blocks = [
     bloqueCosto,
     {
-      title: `Precio de venta sugerido (IVA ${r2(p.iva * 100)} % aparte)`,
+      title: `Precio de venta sugerido (IVA ${co(p.iva * 100)} % aparte)`,
       columns: [{ header: 'Precio' }, { header: 'Factor sobre el costo' }, { header: 'Valor', kind: 'money' }],
       rows: [
-        ['Al por mayor', `× ${p.mayorista}`, venta(p.mayorista, false)],
-        ['Al por mayor con IVA', `× ${p.mayorista} × ${1 + p.iva}`, venta(p.mayorista, true)],
-        ['Al detal', `× ${p.detal}`, venta(p.detal, false)],
-        ['Al detal con IVA', `× ${p.detal} × ${1 + p.iva}`, venta(p.detal, true)],
+        ['Al por mayor', `× ${co(p.mayorista)}`, venta(p.mayorista, false)],
+        ['Al por mayor con IVA', `× ${co(p.mayorista)} × ${co(1 + p.iva)}`, venta(p.mayorista, true)],
+        ['Al detal', `× ${co(p.detal)}`, venta(p.detal, false)],
+        ['Al detal con IVA', `× ${co(p.detal)} × ${co(1 + p.iva)}`, venta(p.detal, true)],
       ],
     },
     {

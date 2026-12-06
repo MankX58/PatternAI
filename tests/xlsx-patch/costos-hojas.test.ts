@@ -47,7 +47,7 @@ describe('hojas Corte y medidas, Materiales, Procesos y Costos', () => {
     const formula = (v: ExcelJS.CellValue) => v as ExcelJS.CellFormulaValue
 
     // Corte y medidas: una columna vacía por talla para la medida de la prenda terminada (no se inventa).
-    expect(buscar('Corte y medidas', 'Delantero').getCell(4).value).toBe('al doblez')
+    expect(buscar('Corte y medidas', 'Delantero').getCell(3).value).toBe('al doblez')
     const pm = buscar('Corte y medidas', vb.puntosMedida[0]!.codigo)
     expect(pm.getCell(2).value).toBe(vb.puntosMedida[0]!.nombre)
     expect([pm.getCell(5).value, pm.getCell(6).value, pm.getCell(7).value]).toEqual([null, null, null])

@@ -1,5 +1,5 @@
 // Flujo de punta a punta: sesión sembrada (solo NODE_ENV=test) → nueva ficha → autoguardado → reabrir → xlsx.
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import JSZip from 'jszip'
 import { testSketch } from '../tests/helpers/png.ts'
@@ -129,6 +129,19 @@ test('crear la ficha desde un preset sin escribir nada más que los datos de la 
   expect(zip.file(/xl\/media\//)).toHaveLength(1) // el plano
   const drawings = await Promise.all(zip.file(/xl\/drawings\/drawing\d+\.xml$/).map((f) => f.async('string')))
   expect(drawings.join('')).toContain('Escote en V')
+
+  // PDF (3k): la hoja del taller y las cuatro hojas adicionales, a tamaño A4 o carta exacto.
+  for (const [papel, caja] of [['A4', '595.276 841.89'], ['Carta', '612 792']] as const) {
+    await page.getByRole('group', { name: 'Papel del PDF' }).getByRole('radio', { name: papel }).check()
+    const [pdf] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar PDF' }).click()])
+    expect(pdf.suggestedFilename()).toBe('ficha-VB-001.pdf')
+    const texto = readFileSync(await pdf.path()).toString('latin1')
+    expect(texto.startsWith('%PDF-1.4')).toBe(true)
+    const paginas = texto.match(/\/MediaBox \[0 0 [\d.]+ [\d.]+\]/g) ?? []
+    expect(paginas.length).toBeGreaterThanOrEqual(5)
+    expect(paginas.every((m) => m.endsWith(`${caja}]`))).toBe(true)
+    if (papel === 'A4') writeFileSync(`test-results/ficha-${info.project.name}.pdf`, readFileSync(await pdf.path()))
+  }
 
   // Segunda vez: la marca ya está, la ficha sale directo.
   await page.goto('/#/catalogo/vestido-bano-enterizo/ficha')

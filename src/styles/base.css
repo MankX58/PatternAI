@@ -474,6 +474,7 @@ a.pieza:hover { filter: brightness(0.97); }
   border-top: 2px dashed var(--borde);
   padding-top: var(--sp-4);
 }
+.exportar-fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); }
 
 /* ── Catálogo ─────────────────────────────────────────────────────── */
 /* ── Catálogo ────────────────────────────────────────────────────────

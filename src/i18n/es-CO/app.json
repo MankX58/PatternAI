@@ -133,11 +133,18 @@
     "bocetoAlt": "Boceto de la ficha",
     "subiendo": "Subiendo…",
     "exportar": "Descargar Excel",
-    "exportarAyuda": "Se descarga en el formato de tu taller, listo para abrir en Excel.",
+    "exportarAyuda": "El Excel sale en el formato de tu taller; el PDF trae la misma hoja y las hojas de corte, materiales, procesos y costos, listo para imprimir.",
     "aceptarIa": "Aceptar",
     "exportando": "Preparando el Excel…",
     "noCabe": "El Excel se descargó, pero este texto puede no caber en su celda. Acórtalo o revisa el alto de la fila en Excel:",
-    "campoVariante": "Variante {{n}}, {{rol}}: {{campo}}"
+    "campoVariante": "Variante {{n}}, {{rol}}: {{campo}}",
+    "pdf": "Descargar PDF",
+    "haciendoPdf": "Armando el PDF…",
+    "pdfPapel": "Papel del PDF",
+    "papel": {
+      "a4": "A4",
+      "carta": "Carta"
+    }
   },
   "proyecto": {
     "titulo": "Proyecto: molde y ficha",
@@ -740,5 +747,29 @@
     "preciosDel": "Precios del {{fecha}} ({{ciudad}}).",
     "actualizar": "Actualizar a los precios de hoy",
     "falta": "Falta"
+  },
+  "pdfFicha": {
+    "titulo": "FICHA TÉCNICA",
+    "fecha": "FECHA:",
+    "responsable": "RESPONSABLE:",
+    "ficha": "FICHA No.",
+    "marca": "MARCA",
+    "linea": "LÍNEA:",
+    "coleccion": "COLECCIÓN",
+    "tipo": "TIPO PRENDA",
+    "descripcion": "DESCRIPCIÓN:",
+    "planos": "PLANOS TÉCNICOS",
+    "curvaTallas": "CURVA DE TALLAS",
+    "curvaColor": "CURVA DE COLOR",
+    "talla": "TALLA",
+    "cantidad": "CANTIDAD",
+    "color": "COLOR",
+    "codigo": "CÓDIGO",
+    "hilo": "HILO",
+    "variantes": "VARIANTES DE COLOR",
+    "telaBase": "TELA BASE",
+    "telaComp": "TELA COMP",
+    "continua": "continúa",
+    "pagina": "página {{n}} de {{total}}"
   }
 }
