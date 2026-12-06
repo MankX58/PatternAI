@@ -681,6 +681,11 @@ a.pieza:hover { filter: brightness(0.97); }
   .pasos-molde { max-height: calc(100vh - var(--alto-cabecera) - 2 * var(--sp-3)); overflow: auto; overscroll-behavior: contain; padding-right: var(--sp-2); scrollbar-width: thin; }
   .molde-mesa { height: calc(100vh - var(--alto-cabecera) - 190px); min-height: 420px; max-height: none; }
 }
+@media (min-width: 1200px) {
+  /* Pedido de la usuaria: en pantallas de 1366–1536 px el panel quedaba pegado al borde. El visor cede ancho y
+     el conjunto queda centrado con margen a los lados; el panel conserva su ancho. */
+  .pagina:has(.molde) { max-width: min(1280px, 88vw); }
+}
 .pasos-molde {
   --cinta: 18px;
   list-style: none;
