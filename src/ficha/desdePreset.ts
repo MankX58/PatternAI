@@ -54,7 +54,7 @@ export function consumoDesdeMolde(corte: Corte[], piezas: Pieza[], base: Plantil
     const ref = base.find((b) => esForro(b.material) === esForro(material)) ?? base[0]
     const anchoCm = ref?.anchoCm ?? 150
     const metros = Math.ceil((mm2 / (anchoCm * 10) / 1000 / APROVECHAMIENTO) * 20) / 20
-    return { material: corta(mayuscula(material), 60), anchoCm, metros: Math.min(10, Math.max(0.05, metros)), nota: t('crear.consumoNota', { pct: APROVECHAMIENTO * 100 }) }
+    return { material: corta(mayuscula(material), 60), anchoCm, metros: Math.min(10, Math.max(0.05, metros)), nota: t('crear.consumoNota', { pct: APROVECHAMIENTO * 100 }), ...(ref?.precio !== undefined && { precio: ref.precio }) }
   })
 }
 

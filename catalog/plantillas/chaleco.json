@@ -4,7 +4,7 @@
   "prefijo": "CL",
   "tipos": ["chaleco"],
   "linea": "Outerwear",
-  "version": 1,
+  "version": 2,
   "revisado": false,
   "puntosMedida": [
     { "codigo": "A", "nombre": "Ancho de pecho", "comoMedir": "2,5 cm debajo de la sisa, cerrado, de costado a costado.", "tolerancia": 1 },
@@ -20,24 +20,26 @@
     { "label": "Ajuste", "text": "Hebilla de ajuste en la espalda, si el modelo la lleva." }
   ],
   "operaciones": [
-    { "operacion": "Fusionar entretela de delanteros", "maquina": "plancha" },
-    { "operacion": "Hacer bolsillos", "maquina": "plana" },
-    { "operacion": "Unir hombros de tela y de forro", "maquina": "plana" },
-    { "operacion": "Unir forro y tela por bordes y sisas", "maquina": "plana" },
-    { "operacion": "Voltear y cerrar costados", "maquina": "plana" },
-    { "operacion": "Pespuntar bordes", "maquina": "plana" },
-    { "operacion": "Hacer ojales y pegar botones", "maquina": "ojaladora" },
-    { "operacion": "Revisar, planchar y empacar", "maquina": "manual" }
+    { "operacion": "Fusionar entretela de delanteros", "maquina": "plancha", "minutos": 2.0 },
+    { "operacion": "Hacer bolsillos", "maquina": "plana", "puntada": "301", "minutos": 8.0, "largoCm": 70 },
+    { "operacion": "Unir hombros de tela y de forro", "maquina": "plana", "puntada": "301", "minutos": 2.0, "largoCm": 50 },
+    { "operacion": "Unir forro y tela por bordes y sisas", "maquina": "plana", "puntada": "301", "minutos": 6.0, "largoCm": 350 },
+    { "operacion": "Voltear y cerrar costados", "maquina": "plana", "puntada": "301", "minutos": 4.0, "largoCm": 100 },
+    { "operacion": "Pespuntar bordes", "maquina": "plana", "puntada": "301", "minutos": 3.0, "largoCm": 260 },
+    { "operacion": "Hacer ojales y pegar botones", "maquina": "ojaladora", "minutos": 2.0 },
+    { "operacion": "Revisar, planchar y empacar", "maquina": "manual", "minutos": 2.5 }
   ],
+  "tiempos": { "minimo": 25, "maximo": 40, "confianza": "baja", "nota": "Sin fuente para esta prenda: rango derivado de la chaqueta forrada de Scanerp (66–98), sin mangas ni cuello.", "fuentes": [{ "url": "https://scanerp.pro/blog/sam-values-basic-garments-reference-table.html", "sitio": "Scanerp", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Botones delanteros", "cantidad": null, "unidad": "un" },
-    { "nombre": "Hebilla de ajuste", "cantidad": 1, "unidad": "un", "nota": "Si el modelo la lleva." },
-    { "nombre": "Entretela fusionable", "cantidad": 0.4, "unidad": "m" },
-    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+    { "nombre": "Botones delanteros", "cantidad": null, "unidad": "un", "precio": null },
+    { "nombre": "Hebilla de ajuste", "cantidad": 1, "unidad": "un", "nota": "Si el modelo la lleva.", "precio": null },
+    { "nombre": "Entretela fusionable", "cantidad": 0.4, "unidad": "m", "precio": "entretela" },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un", "precio": "marquilla-marca" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },
+    { "nombre": "Bolsa de empaque", "cantidad": 1, "unidad": "un", "precio": "bolsa-empaque" }
   ],
   "consumo": [
-    { "material": "Tela principal", "anchoCm": 150, "metros": 0.7 },
-    { "material": "Forro", "anchoCm": 150, "metros": 0.7 }
+    { "material": "Tela principal", "anchoCm": 160, "metros": 0.66, "precio": "dril-vulcano" },
+    { "material": "Forro", "anchoCm": 150, "metros": 0.7, "precio": "forro-poliester" }
   ]
 }

@@ -4,7 +4,7 @@
   "prefijo": "FA",
   "tipos": ["falda"],
   "linea": "Casualwear",
-  "version": 1,
+  "version": 2,
   "revisado": false,
   "puntosMedida": [
     { "codigo": "A", "nombre": "Contorno de cintura", "comoMedir": "Pretina cerrada, de borde a borde; × 2.", "tolerancia": 1 },
@@ -22,24 +22,26 @@
     { "label": "Ruedo", "text": "Ruedo a 3 cm con puntada invisible; en vuelo, ruedo de 0,6 cm." }
   ],
   "operaciones": [
-    { "operacion": "Fusionar entretela de pretina", "maquina": "plancha" },
-    { "operacion": "Hacer pinzas", "maquina": "plana" },
-    { "operacion": "Filetear bordes", "maquina": "fileteadora" },
-    { "operacion": "Pegar cremallera invisible", "maquina": "plana" },
-    { "operacion": "Cerrar costados", "maquina": "plana" },
-    { "operacion": "Pegar pretina o vista", "maquina": "plana" },
-    { "operacion": "Hacer ruedo", "maquina": "plana" },
-    { "operacion": "Hacer ojal y pegar botón", "maquina": "ojaladora" },
-    { "operacion": "Revisar, planchar y empacar", "maquina": "manual" }
+    { "operacion": "Fusionar entretela de pretina", "maquina": "plancha", "minutos": 0.5 },
+    { "operacion": "Hacer pinzas", "maquina": "plana", "puntada": "301", "minutos": 1.0, "largoCm": 50 },
+    { "operacion": "Filetear bordes", "maquina": "fileteadora", "puntada": "504", "minutos": 2.0, "largoCm": 340 },
+    { "operacion": "Pegar cremallera invisible", "maquina": "plana", "puntada": "301", "minutos": 2.0, "largoCm": 40 },
+    { "operacion": "Cerrar costados", "maquina": "plana", "puntada": "301", "minutos": 1.2, "largoCm": 120 },
+    { "operacion": "Pegar pretina o vista", "maquina": "plana", "puntada": "301", "minutos": 2.5, "largoCm": 145 },
+    { "operacion": "Hacer ruedo", "maquina": "plana", "puntada": "301", "minutos": 1.5, "largoCm": 100 },
+    { "operacion": "Hacer ojal y pegar botón", "maquina": "ojaladora", "minutos": 0.6 },
+    { "operacion": "Revisar, planchar y empacar", "maquina": "manual", "minutos": 1.5 }
   ],
+  "tiempos": { "minimo": 10, "maximo": 20, "confianza": "baja", "nota": "Sin fuente para esta prenda: rango derivado del pantalón (19–34): sin bolsillos, bragueta ni entrepierna.", "fuentes": [{ "url": "https://scanerp.pro/blog/sam-values-basic-garments-reference-table.html", "sitio": "Scanerp", "fecha": "2026-12-06" }, { "url": "https://app.inti.gob.ar/textil/tiempoCostura.pdf", "sitio": "INTI", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Cremallera invisible", "cantidad": 1, "unidad": "un", "nota": "18 a 20 cm." },
-    { "nombre": "Botón o gancho de pretina", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Entretela fusionable", "cantidad": 0.15, "unidad": "m" },
-    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+    { "nombre": "Cremallera invisible", "cantidad": 1, "unidad": "un", "nota": "18 a 20 cm.", "precio": "cremallera-20cm" },
+    { "nombre": "Botón o gancho de pretina", "cantidad": 1, "unidad": "un", "precio": null },
+    { "nombre": "Entretela fusionable", "cantidad": 0.15, "unidad": "m", "precio": "entretela" },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un", "precio": "marquilla-marca" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },
+    { "nombre": "Bolsa de empaque", "cantidad": 1, "unidad": "un", "precio": "bolsa-empaque" }
   ],
   "consumo": [
-    { "material": "Tela principal", "anchoCm": 150, "metros": 0.8, "nota": "Falda recta a la rodilla; en vuelo completo, cerca de 2 m." }
+    { "material": "Tela principal", "anchoCm": 160, "metros": 0.75, "nota": "Falda recta a la rodilla; en vuelo completo, cerca de 2 m.", "precio": "dril-vulcano" }
   ]
 }

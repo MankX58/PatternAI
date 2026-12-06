@@ -4,7 +4,7 @@
   "prefijo": "CH",
   "tipos": ["chaqueta-abrigo"],
   "linea": "Outerwear",
-  "version": 1,
+  "version": 2,
   "revisado": false,
   "puntosMedida": [
     { "codigo": "A", "nombre": "Ancho de pecho", "comoMedir": "2,5 cm debajo de la sisa, cerrada, de costado a costado.", "tolerancia": 1 },
@@ -24,28 +24,30 @@
     { "label": "Costuras", "text": "Costuras abiertas y planchadas; pespunte de borde a 0,6 cm." }
   ],
   "operaciones": [
-    { "operacion": "Fusionar entretelas", "maquina": "plancha" },
-    { "operacion": "Hacer bolsillos", "maquina": "plana" },
-    { "operacion": "Unir pinzas, costados y hombros de la tela", "maquina": "plana" },
-    { "operacion": "Armar y pegar cuello", "maquina": "plana" },
-    { "operacion": "Armar y pegar mangas", "maquina": "plana" },
-    { "operacion": "Armar el forro", "maquina": "plana" },
-    { "operacion": "Unir forro con vistas", "maquina": "plana" },
-    { "operacion": "Hacer ruedos y cerrar el forro", "maquina": "plana" },
-    { "operacion": "Planchar costuras abiertas", "maquina": "plancha" },
-    { "operacion": "Hacer ojales y pegar botones", "maquina": "ojaladora" },
-    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual" }
+    { "operacion": "Fusionar entretelas", "maquina": "plancha", "minutos": 4.0 },
+    { "operacion": "Hacer bolsillos", "maquina": "plana", "puntada": "301", "minutos": 12.0, "largoCm": 120 },
+    { "operacion": "Unir pinzas, costados y hombros de la tela", "maquina": "plana", "puntada": "301", "minutos": 6.0, "largoCm": 210 },
+    { "operacion": "Armar y pegar cuello", "maquina": "plana", "puntada": "301", "minutos": 8.0, "largoCm": 135 },
+    { "operacion": "Armar y pegar mangas", "maquina": "plana", "puntada": "301", "minutos": 10.0, "largoCm": 340 },
+    { "operacion": "Armar el forro", "maquina": "plana", "puntada": "301", "minutos": 8.0, "largoCm": 370 },
+    { "operacion": "Unir forro con vistas", "maquina": "plana", "puntada": "301", "minutos": 5.0, "largoCm": 185 },
+    { "operacion": "Hacer ruedos y cerrar el forro", "maquina": "plana", "puntada": "301", "minutos": 5.0, "largoCm": 185 },
+    { "operacion": "Planchar costuras abiertas", "maquina": "plancha", "minutos": 5.0 },
+    { "operacion": "Hacer ojales y pegar botones", "maquina": "ojaladora", "minutos": 3.0 },
+    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual", "minutos": 4.0 }
   ],
+  "tiempos": { "minimo": 66, "maximo": 98, "confianza": "media", "nota": "Chaqueta sin estructura 66–75 y blazer forrado 85–98 (Scanerp). Reparto por operación propio.", "fuentes": [{ "url": "https://scanerp.pro/blog/sam-values-basic-garments-reference-table.html", "sitio": "Scanerp", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Botones delanteros", "cantidad": null, "unidad": "un", "nota": "Según el modelo, más uno de repuesto." },
-    { "nombre": "Entretela fusionable", "cantidad": 0.8, "unidad": "m" },
-    { "nombre": "Hombreras", "cantidad": 2, "unidad": "un", "nota": "Si el modelo las lleva." },
-    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+    { "nombre": "Botones delanteros", "cantidad": null, "unidad": "un", "nota": "Según el modelo, más uno de repuesto.", "precio": null },
+    { "nombre": "Entretela fusionable", "cantidad": 0.8, "unidad": "m", "precio": "entretela" },
+    { "nombre": "Hombreras", "cantidad": 2, "unidad": "un", "nota": "Si el modelo las lleva.", "precio": null },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un", "precio": "marquilla-marca" },
+    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un", "precio": "marquilla-talla" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },
+    { "nombre": "Bolsa de empaque", "cantidad": 1, "unidad": "un", "precio": "bolsa-empaque" }
   ],
   "consumo": [
-    { "material": "Tela principal", "anchoCm": 150, "metros": 2 },
-    { "material": "Forro", "anchoCm": 150, "metros": 1.6 }
+    { "material": "Tela principal", "anchoCm": 160, "metros": 1.88, "precio": "dril-vulcano" },
+    { "material": "Forro", "anchoCm": 150, "metros": 1.6, "precio": "forro-poliester" }
   ]
 }

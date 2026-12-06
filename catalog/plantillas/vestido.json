@@ -4,7 +4,7 @@
   "prefijo": "VE",
   "tipos": ["vestido"],
   "linea": "Casualwear",
-  "version": 1,
+  "version": 2,
   "revisado": false,
   "puntosMedida": [
     { "codigo": "A", "nombre": "Ancho de busto", "comoMedir": "2,5 cm debajo de la sisa, cerrado, de costado a costado.", "tolerancia": 1 },
@@ -25,26 +25,28 @@
     { "label": "Ruedo", "text": "Ruedo a 2 cm con puntada invisible, o de 0,6 cm en vuelo." }
   ],
   "operaciones": [
-    { "operacion": "Fusionar entretela de vistas", "maquina": "plancha" },
-    { "operacion": "Hacer pinzas", "maquina": "plana" },
-    { "operacion": "Unir hombros", "maquina": "plana" },
-    { "operacion": "Unir cuerpo y falda en la cintura", "maquina": "plana" },
-    { "operacion": "Pegar cremallera invisible", "maquina": "plana" },
-    { "operacion": "Cerrar costados", "maquina": "plana" },
-    { "operacion": "Terminar escote y sisas o pegar mangas", "maquina": "plana" },
-    { "operacion": "Filetear costuras", "maquina": "fileteadora" },
-    { "operacion": "Hacer ruedos", "maquina": "plana" },
-    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual" }
+    { "operacion": "Fusionar entretela de vistas", "maquina": "plancha", "minutos": 1.0 },
+    { "operacion": "Hacer pinzas", "maquina": "plana", "puntada": "301", "minutos": 2.0, "largoCm": 70 },
+    { "operacion": "Unir hombros", "maquina": "plana", "puntada": "301", "minutos": 0.8, "largoCm": 25 },
+    { "operacion": "Unir cuerpo y falda en la cintura", "maquina": "plana", "puntada": "301", "minutos": 2.0, "largoCm": 75 },
+    { "operacion": "Pegar cremallera invisible", "maquina": "plana", "puntada": "301", "minutos": 3.0, "largoCm": 100 },
+    { "operacion": "Cerrar costados", "maquina": "plana", "puntada": "301", "minutos": 2.0, "largoCm": 170 },
+    { "operacion": "Terminar escote y sisas o pegar mangas", "maquina": "plana", "puntada": "301", "minutos": 7.0, "largoCm": 230 },
+    { "operacion": "Filetear costuras", "maquina": "fileteadora", "puntada": "504", "minutos": 3.0, "largoCm": 600 },
+    { "operacion": "Hacer ruedos", "maquina": "plana", "puntada": "301", "minutos": 2.0, "largoCm": 120 },
+    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual", "minutos": 3.5 }
   ],
+  "tiempos": { "minimo": 25, "maximo": 45, "confianza": "baja", "nota": "Sin fuente para esta prenda: rango derivado de la camisa (20–45) y la falda.", "fuentes": [{ "url": "https://scanerp.pro/blog/sam-values-basic-garments-reference-table.html", "sitio": "Scanerp", "fecha": "2026-12-06" }, { "url": "https://app.inti.gob.ar/textil/tiempoCostura.pdf", "sitio": "INTI", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Cremallera invisible", "cantidad": 1, "unidad": "un", "nota": "40 a 55 cm según el largo de talle." },
-    { "nombre": "Entretela fusionable", "cantidad": 0.25, "unidad": "m" },
-    { "nombre": "Gancho y presilla", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+    { "nombre": "Cremallera invisible", "cantidad": 1, "unidad": "un", "nota": "40 a 55 cm según el largo de talle.", "precio": null },
+    { "nombre": "Entretela fusionable", "cantidad": 0.25, "unidad": "m", "precio": "entretela" },
+    { "nombre": "Gancho y presilla", "cantidad": 1, "unidad": "un", "precio": null },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un", "precio": "marquilla-marca" },
+    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un", "precio": "marquilla-talla" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },
+    { "nombre": "Bolsa de empaque", "cantidad": 1, "unidad": "un", "precio": "bolsa-empaque" }
   ],
   "consumo": [
-    { "material": "Tela principal", "anchoCm": 150, "metros": 2.2, "nota": "Vestido a la rodilla con manga corta." }
+    { "material": "Tela principal", "anchoCm": 145, "metros": 2.28, "nota": "Vestido a la rodilla con manga corta.", "precio": "chalis" }
   ]
 }

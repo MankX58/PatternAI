@@ -4,7 +4,7 @@
   "prefijo": "PA",
   "tipos": ["pantalon", "short"],
   "linea": "Casualwear",
-  "version": 1,
+  "version": 2,
   "revisado": false,
   "puntosMedida": [
     { "codigo": "A", "nombre": "Contorno de cintura", "comoMedir": "Pretina cerrada, de borde a borde; × 2.", "tolerancia": 1 },
@@ -26,30 +26,32 @@
     { "label": "Ruedo", "text": "Ruedo de bota a 3 cm, invisible o pespuntado." }
   ],
   "operaciones": [
-    { "operacion": "Fusionar entretela de pretina y aletilla", "maquina": "plancha" },
-    { "operacion": "Hacer pinzas o prenses", "maquina": "plana" },
-    { "operacion": "Hacer bolsillos traseros", "maquina": "plana" },
-    { "operacion": "Hacer bolsillos delanteros", "maquina": "plana" },
-    { "operacion": "Pegar cremallera y armar bragueta", "maquina": "plana" },
-    { "operacion": "Cerrar tiro trasero", "maquina": "plana" },
-    { "operacion": "Cerrar costados", "maquina": "fileteadora" },
-    { "operacion": "Cerrar entrepierna", "maquina": "fileteadora" },
-    { "operacion": "Pegar pretina", "maquina": "plana" },
-    { "operacion": "Pegar pasadores", "maquina": "presilladora" },
-    { "operacion": "Hacer ruedo de bota", "maquina": "plana" },
-    { "operacion": "Hacer ojal y pegar botón", "maquina": "ojaladora" },
-    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual" }
+    { "operacion": "Fusionar entretela de pretina y aletilla", "maquina": "plancha", "minutos": 0.6 },
+    { "operacion": "Hacer pinzas o prenses", "maquina": "plana", "puntada": "301", "minutos": 1.0, "largoCm": 40 },
+    { "operacion": "Hacer bolsillos traseros", "maquina": "plana", "puntada": "301", "minutos": 4.0, "largoCm": 100 },
+    { "operacion": "Hacer bolsillos delanteros", "maquina": "plana", "puntada": "301", "minutos": 4.0, "largoCm": 150 },
+    { "operacion": "Pegar cremallera y armar bragueta", "maquina": "plana", "puntada": "301", "minutos": 3.0, "largoCm": 60 },
+    { "operacion": "Cerrar tiro trasero", "maquina": "plana", "puntada": "301", "minutos": 0.8, "largoCm": 35 },
+    { "operacion": "Cerrar costados", "maquina": "fileteadora", "puntada": "514", "minutos": 1.6, "largoCm": 210 },
+    { "operacion": "Cerrar entrepierna", "maquina": "fileteadora", "puntada": "514", "minutos": 1.6, "largoCm": 150 },
+    { "operacion": "Pegar pretina", "maquina": "plana", "puntada": "301", "minutos": 3.0, "largoCm": 180 },
+    { "operacion": "Pegar pasadores", "maquina": "presilladora", "minutos": 1.2 },
+    { "operacion": "Hacer ruedo de bota", "maquina": "plana", "puntada": "301", "minutos": 1.2, "largoCm": 80 },
+    { "operacion": "Hacer ojal y pegar botón", "maquina": "ojaladora", "minutos": 0.6 },
+    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual", "minutos": 2.0 }
   ],
+  "tiempos": { "minimo": 19, "maximo": 34, "confianza": "media", "nota": "Pantalón: Scanerp 22–34; INTI de trabajo 19–25 y jean 22–30. Reparto por operación propio.", "fuentes": [{ "url": "https://scanerp.pro/blog/sam-values-basic-garments-reference-table.html", "sitio": "Scanerp", "fecha": "2026-12-06" }, { "url": "https://app.inti.gob.ar/textil/tiempoCostura.pdf", "sitio": "INTI", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Cremallera", "cantidad": 1, "unidad": "un", "nota": "Largo según el tiro: 15 a 18 cm." },
-    { "nombre": "Botón o gancho de pretina", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Entretela fusionable", "cantidad": 0.15, "unidad": "m" },
-    { "nombre": "Tela de bolsillo (popelina)", "cantidad": 0.3, "unidad": "m" },
-    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+    { "nombre": "Cremallera", "cantidad": 1, "unidad": "un", "nota": "Largo según el tiro: 15 a 18 cm.", "precio": "cremallera-20cm" },
+    { "nombre": "Botón o gancho de pretina", "cantidad": 1, "unidad": "un", "precio": null },
+    { "nombre": "Entretela fusionable", "cantidad": 0.15, "unidad": "m", "precio": "entretela" },
+    { "nombre": "Tela de bolsillo (popelina)", "cantidad": 0.3, "unidad": "m", "precio": "popelina" },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un", "precio": "marquilla-marca" },
+    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un", "precio": "marquilla-talla" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },
+    { "nombre": "Bolsa de empaque", "cantidad": 1, "unidad": "un", "precio": "bolsa-empaque" }
   ],
   "consumo": [
-    { "material": "Tela principal", "anchoCm": 150, "metros": 1.2, "nota": "Pantalón largo; un short gasta cerca de 0,6 m." }
+    { "material": "Tela principal", "anchoCm": 160, "metros": 1.13, "nota": "Pantalón largo; un short gasta cerca de 0,6 m.", "precio": "dril-vulcano" }
   ]
 }

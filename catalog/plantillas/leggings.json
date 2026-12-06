@@ -4,7 +4,7 @@
   "prefijo": "LG",
   "tipos": ["leggings"],
   "linea": "Activewear",
-  "version": 1,
+  "version": 2,
   "revisado": false,
   "puntosMedida": [
     { "codigo": "A", "nombre": "Contorno de cintura", "comoMedir": "Pretina relajada, de borde a borde; × 2.", "tolerancia": 1 },
@@ -24,21 +24,23 @@
     { "label": "Ruedo", "text": "Ruedo de bota a 2 cm con recubridora." }
   ],
   "operaciones": [
-    { "operacion": "Pegar rombo de entrepierna", "maquina": "fileteadora" },
-    { "operacion": "Cerrar entrepierna", "maquina": "fileteadora" },
-    { "operacion": "Cerrar tiro", "maquina": "fileteadora" },
-    { "operacion": "Armar pretina", "maquina": "fileteadora" },
-    { "operacion": "Pegar pretina", "maquina": "fileteadora" },
-    { "operacion": "Hacer ruedo de bota", "maquina": "recubridora" },
-    { "operacion": "Pegar etiquetas", "maquina": "plana" },
-    { "operacion": "Revisar, despitar y empacar", "maquina": "manual" }
+    { "operacion": "Pegar rombo de entrepierna", "maquina": "fileteadora", "puntada": "514", "minutos": 0.8, "largoCm": 40 },
+    { "operacion": "Cerrar entrepierna", "maquina": "fileteadora", "puntada": "514", "minutos": 1.4, "largoCm": 145 },
+    { "operacion": "Cerrar tiro", "maquina": "fileteadora", "puntada": "514", "minutos": 0.8, "largoCm": 65 },
+    { "operacion": "Armar pretina", "maquina": "fileteadora", "puntada": "514", "minutos": 0.6, "largoCm": 10 },
+    { "operacion": "Pegar pretina", "maquina": "fileteadora", "puntada": "514", "minutos": 1.6, "largoCm": 72 },
+    { "operacion": "Hacer ruedo de bota", "maquina": "recubridora", "puntada": "406", "minutos": 1.2, "largoCm": 45 },
+    { "operacion": "Pegar etiquetas", "maquina": "plana", "puntada": "301", "minutos": 0.65, "largoCm": 8 },
+    { "operacion": "Revisar, despitar y empacar", "maquina": "manual", "minutos": 1.2 }
   ],
+  "tiempos": { "minimo": 8, "maximo": 14, "confianza": "baja", "nota": "Sin fuente para esta prenda: rango derivado del jogger de Scanerp (9–13), sin bolsillos.", "fuentes": [{ "url": "https://scanerp.pro/blog/sam-values-basic-garments-reference-table.html", "sitio": "Scanerp", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Resorte de pretina 30 mm", "cantidad": null, "unidad": "m", "nota": "Cerca del 85 % del contorno de cintura de la prenda." },
-    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+    { "nombre": "Resorte de pretina 30 mm", "cantidad": null, "unidad": "m", "nota": "Cerca del 85 % del contorno de cintura de la prenda.", "precio": "elastico-plano" },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un", "precio": "marquilla-marca" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },
+    { "nombre": "Bolsa de empaque", "cantidad": 1, "unidad": "un", "precio": "bolsa-empaque" }
   ],
   "consumo": [
-    { "material": "Licra deportiva", "anchoCm": 150, "metros": 0.9 }
+    { "material": "Licra deportiva", "anchoCm": 170, "metros": 0.8, "precio": "suplex" }
   ]
 }

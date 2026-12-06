@@ -4,7 +4,7 @@
   "prefijo": "VB",
   "tipos": ["vestido-de-bano"],
   "linea": "Beachwear",
-  "version": 1,
+  "version": 2,
   "revisado": false,
   "puntosMedida": [
     { "codigo": "A", "nombre": "Contorno de busto", "comoMedir": "Prenda extendida sin estirar, 2,5 cm debajo de la sisa, de costado a costado; × 2.", "tolerancia": 1 },
@@ -25,25 +25,27 @@
     { "label": "Costuras", "text": "Fileteadora de 4 hilos con hilo de poliéster." }
   ],
   "operaciones": [
-    { "operacion": "Hilvanar el forro al delantero", "maquina": "plana" },
-    { "operacion": "Cerrar entrepierna con el forro de entrepierna", "maquina": "fileteadora" },
-    { "operacion": "Cerrar costados", "maquina": "fileteadora" },
-    { "operacion": "Armar y voltear tirantes", "maquina": "fileteadora" },
-    { "operacion": "Pegar resorte de piernas", "maquina": "fileteadora" },
-    { "operacion": "Pegar resorte de escote, sisas y espalda", "maquina": "fileteadora" },
-    { "operacion": "Doblar y pespuntar resortes", "maquina": "recubridora" },
-    { "operacion": "Pegar tirantes a la espalda", "maquina": "zigzag" },
-    { "operacion": "Revisar, despitar y empacar", "maquina": "manual" }
+    { "operacion": "Hilvanar el forro al delantero", "maquina": "plana", "puntada": "301", "minutos": 3.0, "largoCm": 160 },
+    { "operacion": "Cerrar entrepierna con el forro de entrepierna", "maquina": "fileteadora", "puntada": "514", "minutos": 2.0, "largoCm": 25 },
+    { "operacion": "Cerrar costados", "maquina": "fileteadora", "puntada": "514", "minutos": 2.5, "largoCm": 45 },
+    { "operacion": "Armar y voltear tirantes", "maquina": "fileteadora", "puntada": "514", "minutos": 3.0, "largoCm": 80 },
+    { "operacion": "Pegar resorte de piernas", "maquina": "fileteadora", "puntada": "514", "minutos": 5.5, "largoCm": 110 },
+    { "operacion": "Pegar resorte de escote, sisas y espalda", "maquina": "fileteadora", "puntada": "514", "minutos": 6.5, "largoCm": 160 },
+    { "operacion": "Doblar y pespuntar resortes", "maquina": "recubridora", "puntada": "406", "minutos": 9.0, "largoCm": 270 },
+    { "operacion": "Pegar tirantes a la espalda", "maquina": "zigzag", "puntada": "304", "minutos": 3.0, "largoCm": 16 },
+    { "operacion": "Revisar, despitar y empacar", "maquina": "manual", "minutos": 4.0 }
   ],
+  "tiempos": { "minimo": 30, "maximo": 45, "confianza": "media", "nota": "Taller pequeño en Bogotá (tesis, tablas 45–49): 19,66 min de fileteadora y elástico + 19,34 de plana; sin el corte (10,76) ni la decoración artesanal.", "fuentes": [{ "url": "https://repository.uamerica.edu.co/bitstream/20.500.11839/7704/1/3122755-2019-2-II.pdf", "sitio": "Universidad de América (tesis, 2019)", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Resorte de baño 8 mm", "cantidad": null, "unidad": "m", "nota": "Escote, sisas y espalda: cerca del 85 a 90 % de la abertura." },
-    { "nombre": "Resorte de baño 10 mm", "cantidad": null, "unidad": "m", "nota": "Piernas: cerca del 80 % de la abertura." },
-    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Protector higiénico", "cantidad": 1, "unidad": "un" }
+    { "nombre": "Resorte de baño 8 mm", "cantidad": null, "unidad": "m", "nota": "Escote, sisas y espalda: cerca del 85 a 90 % de la abertura.", "precio": "elastico-bano" },
+    { "nombre": "Resorte de baño 10 mm", "cantidad": null, "unidad": "m", "nota": "Piernas: cerca del 80 % de la abertura.", "precio": "elastico-bano" },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un", "precio": "marquilla-marca" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },
+    { "nombre": "Protector higiénico", "cantidad": 1, "unidad": "un", "precio": null },
+    { "nombre": "Bolsa de empaque", "cantidad": 1, "unidad": "un", "precio": "bolsa-empaque" }
   ],
   "consumo": [
-    { "material": "Licra de baño", "anchoCm": 150, "metros": 0.6 },
-    { "material": "Forro de baño", "anchoCm": 150, "metros": 0.35 }
+    { "material": "Licra de baño", "anchoCm": 150, "metros": 0.6, "precio": "licra-bano" },
+    { "material": "Forro de baño", "anchoCm": 150, "metros": 0.35, "precio": "forro-bano" }
   ]
 }

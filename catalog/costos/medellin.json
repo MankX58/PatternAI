@@ -1,0 +1,152 @@
+{
+  "id": "medellin",
+  "ciudad": "Medellín y Valle de Aburrá",
+  "moneda": "COP",
+  "consultado": "2026-12-06",
+  "nomina": {
+    "anio": 2026,
+    "salarioMinimo": {
+      "valor": 1750905,
+      "confianza": "alta",
+      "fuentes": [
+        { "url": "https://normograma.mintic.gov.co/mintic/compilacion/docs/decreto_0159_2026.htm", "sitio": "Decreto transitorio 0159 de 2026", "fecha": "2026-12-06" },
+        { "url": "https://www.larepublica.co/economia/mintrabajo-publico-decreto-transitorio-que-mantiene-minimo-de-1-75-millones-en-2026-4331878", "sitio": "La República", "fecha": "2026-12-06" }
+      ],
+      "nota": "El de 2027 se decreta en diciembre de 2026: actualizar entonces."
+    },
+    "auxilioTransporte": {
+      "valor": 249095,
+      "confianza": "alta",
+      "fuentes": [{ "url": "https://normativa.colpensiones.gov.co/colpens/compilacion/docs/decreto_1470_2025.htm", "sitio": "Decreto 1470 de 2025", "fecha": "2026-12-06" }]
+    },
+    "horasMes": {
+      "valor": 210,
+      "confianza": "alta",
+      "fuentes": [
+        { "url": "https://www.larepublica.co/economia/hoy-empieza-a-regir-reduccion-de-la-jornada-laboral-que-sera-de-42-horas-semanales-4436098", "sitio": "La República", "fecha": "2026-12-06" },
+        { "url": "https://www.elpais.com.co/economia/reduccion-de-jornada-laboral-2026-cuantas-horas-se-trabajaran-al-dia-y-cuanto-valdra-la-hora-3050.html", "sitio": "El País", "fecha": "2026-12-06" }
+      ],
+      "nota": "42 horas a la semana desde el 15-jul-2026 (Ley 2101)."
+    },
+    "cargaExonerado": {
+      "valor": 0.58,
+      "confianza": "alta",
+      "fuentes": [{ "url": "https://blog.alegra.com/colombia/costo-de-contratar-un-empleado-con-salario-minimo/", "sitio": "Alegra", "fecha": "2026-11-20" }],
+      "nota": "Sobre el salario; ya incluye auxilio de transporte, prestaciones, seguridad social sin salud, caja y dotación (total 2.765.572 al mes)."
+    },
+    "cargaNoExonerado": {
+      "valor": 0.71,
+      "confianza": "media",
+      "fuentes": [{ "url": "https://blog.alegra.com/colombia/costo-de-contratar-un-empleado-con-salario-minimo/", "sitio": "Alegra", "fecha": "2026-11-20" }],
+      "nota": "Cálculo propio: la carga exonerada + salud 8,5 %, SENA 2 % e ICBF 3 % (≈ 3.001.944 al mes)."
+    }
+  },
+  "energiaKwh": {
+    "valor": 1275,
+    "confianza": "alta",
+    "fuentes": [{ "url": "https://www.epm.com.co/content/dam/epm/clientes-y-usuarios/energia/tarifas-energia/Tarifas%202026/11.PublicacionTarifasNoviembre182026_ANT_OM.pdf", "sitio": "EPM, tarifas de noviembre de 2026", "fecha": "2026-12-06" }],
+    "nota": "Industrial y comercial, nivel 1: 1.275,36 $/kWh más cargo fijo de 9.630 $. Residencial estrato 4: 1.062,80 $/kWh."
+  },
+  "arriendoM2Mes": {
+    "valor": 39200,
+    "confianza": "media",
+    "fuentes": [{ "url": "https://www.coltebienes.com/precios/bodegas-en-arriendo", "sitio": "Coltebienes", "fecha": "2026-12-06" }],
+    "nota": "Bodegas en Medellín, mediana; la mitad central va de 33.600 a 50.000. Itagüí 35.800, Sabaneta 36.300."
+  },
+  "hilo": {
+    "factores": {
+      "301": { "valor": 2.5, "confianza": "alta", "fuentes": [{ "url": "https://www.coats.com/en/info-hub/thread-consumption-guide/", "sitio": "Coats", "fecha": "2026-12-06" }, { "url": "https://textilelearner.net/sewing-thread-consumption-formula", "sitio": "Textile Learner", "fecha": "2026-12-06" }] },
+      "304": { "valor": 7, "confianza": "alta", "fuentes": [{ "url": "https://www.coats.com/en/info-hub/thread-consumption-guide/", "sitio": "Coats", "fecha": "2026-12-06" }] },
+      "401": { "valor": 5.5, "confianza": "alta", "fuentes": [{ "url": "https://www.coats.com/en/info-hub/thread-consumption-guide/", "sitio": "Coats", "fecha": "2026-12-06" }] },
+      "406": { "valor": 18, "confianza": "alta", "fuentes": [{ "url": "https://www.coats.com/en/info-hub/thread-consumption-guide/", "sitio": "Coats", "fecha": "2026-12-06" }, { "url": "https://textilelearner.net/sewing-thread-consumption-formula", "sitio": "Textile Learner", "fecha": "2026-12-06" }] },
+      "504": { "valor": 14, "confianza": "alta", "fuentes": [{ "url": "https://www.coats.com/en/info-hub/thread-consumption-guide/", "sitio": "Coats", "fecha": "2026-12-06" }, { "url": "https://textilelearner.net/sewing-thread-consumption-formula", "sitio": "Textile Learner", "fecha": "2026-12-06" }] },
+      "514": { "valor": 18, "confianza": "media", "fuentes": [{ "url": "https://www.coats.com/en/info-hub/thread-consumption-guide/", "sitio": "Coats", "fecha": "2026-12-06" }], "nota": "Coats no trae la 514: se usa la de la 512 (18), la más parecida. Otra fuente da 17,5." },
+      "516": { "valor": 20, "confianza": "alta", "fuentes": [{ "url": "https://www.coats.com/en/info-hub/thread-consumption-guide/", "sitio": "Coats", "fecha": "2026-12-06" }] },
+      "602": { "valor": 25, "confianza": "alta", "fuentes": [{ "url": "https://www.coats.com/en/info-hub/thread-consumption-guide/", "sitio": "Coats", "fecha": "2026-12-06" }] },
+      "605": { "valor": 28, "confianza": "alta", "fuentes": [{ "url": "https://www.coats.com/en/info-hub/thread-consumption-guide/", "sitio": "Coats", "fecha": "2026-12-06" }] }
+    },
+    "desperdicio": {
+      "valor": 0.15,
+      "confianza": "alta",
+      "fuentes": [{ "url": "https://www.coats.com/en/info-hub/thread-consumption-guide/", "sitio": "Coats", "fecha": "2026-12-06" }],
+      "nota": "Coats recomienda sumar del 10 al 15 % por empates, rotura y cambio de cono."
+    }
+  },
+  "mermaTela": {
+    "valor": 0.04,
+    "confianza": "media",
+    "fuentes": [{ "url": "https://www.gat.com.co/es/recursos/playbooks/analisis-economico-para-crear-tu-marca-de-moda", "sitio": "GAT", "fecha": "2026-12-06" }],
+    "nota": "La fuente da del 3 al 5 %: se usa el punto medio."
+  },
+  "precioVenta": {
+    "mayorista": {
+      "valor": 2,
+      "confianza": "media",
+      "fuentes": [{ "url": "https://www.gat.com.co/es/recursos/playbooks/analisis-economico-para-crear-tu-marca-de-moda", "sitio": "GAT", "fecha": "2026-12-06" }],
+      "nota": "Mínimo ×2 sobre el costo (entre ×1,9 y ×2,2)."
+    },
+    "detal": {
+      "valor": 3,
+      "confianza": "media",
+      "fuentes": [
+        { "url": "https://www.gat.com.co/es/recursos/playbooks/analisis-economico-para-crear-tu-marca-de-moda", "sitio": "GAT", "fecha": "2026-12-06" },
+        { "url": "https://www.gat.com.co/es/recursos/negocios-de-moda-podcast/como-calcular-los-precios-de-tu-ropa-con-gema-murillo", "sitio": "GAT", "fecha": "2026-12-06" }
+      ],
+      "nota": "Entre ×3 y ×4 sobre el costo; una marca que vende al detal y al por mayor usa de ×4 a ×6."
+    },
+    "iva": {
+      "valor": 0.19,
+      "confianza": "alta",
+      "fuentes": [{ "url": "https://www.gat.com.co/es/recursos/negocios-de-moda-podcast/como-calcular-los-precios-de-tu-ropa-con-gema-murillo", "sitio": "GAT", "fecha": "2026-12-06" }],
+      "nota": "Va aparte: precio con IVA = precio × 1,19."
+    }
+  },
+  "items": [
+    { "id": "dril-vulcano", "nombre": "Dril Vulcano 100 % algodón", "categoria": "tela", "unidad": "m", "mediana": 20000, "min": 19500, "max": 20500, "anchoCm": 160, "proveedor": "Telas de Colombia, Medellín", "nota": "Precio de 6 a 15 m; más de 15 m: 19.500; hasta 5 m: 20.500.", "confianza": "alta", "fuentes": [{ "url": "https://telascolombia.com.co/dril.html", "sitio": "Telas de Colombia", "fecha": "2026-12-06" }] },
+    { "id": "dril-orion", "nombre": "Dril Orión 65/35", "categoria": "tela", "unidad": "m", "mediana": 15000, "min": 14600, "max": 15400, "anchoCm": 160, "proveedor": "Telas de Colombia, Medellín", "nota": "Precio de 6 a 15 m.", "confianza": "alta", "fuentes": [{ "url": "https://telascolombia.com.co/dril.html", "sitio": "Telas de Colombia", "fecha": "2026-12-06" }] },
+    { "id": "indigo", "nombre": "Índigo 10,7 oz", "categoria": "tela", "unidad": "m", "mediana": 20400, "min": 19100, "max": 35000, "anchoCm": 174, "proveedor": "Telas de Colombia, Medellín", "nota": "Precio de 6 a 15 m; hasta 5 m cuesta 35.000.", "confianza": "alta", "fuentes": [{ "url": "https://telascolombia.com.co/indigo.html", "sitio": "Telas de Colombia", "fecha": "2026-12-06" }] },
+    { "id": "pique", "nombre": "Piqué Loto", "categoria": "tela", "unidad": "m", "mediana": 16500, "min": 15800, "max": 17000, "anchoCm": 180, "proveedor": "Telas de Colombia, Medellín", "nota": "Precio de 6 a 15 m.", "confianza": "alta", "fuentes": [{ "url": "https://telascolombia.com.co/pique.html", "sitio": "Telas de Colombia", "fecha": "2026-12-06" }] },
+    { "id": "licra-bano", "nombre": "Licra de baño (nylon y elastano)", "categoria": "tela", "unidad": "m", "mediana": 32900, "min": 26950, "max": 80049, "anchoCm": 150, "proveedor": "Textti (en línea)", "nota": "Textti: licra nylon 32.900, polilicra 26.950, licra italiana 38.000. En Mercado Libre la mediana es 38.000.", "confianza": "media", "fuentes": [{ "url": "https://textti.com/tienda/licra-nylon/", "sitio": "Textti", "fecha": "2026-12-06" }, { "url": "https://textti.com/telas-para-vestidos-de-bano/", "sitio": "Textti", "fecha": "2026-12-06" }, { "url": "https://listado.mercadolibre.com.co/precio-tela-de-lycra-para-trajes-de-bano", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+    { "id": "forro-bano", "nombre": "Forro de vestido de baño", "categoria": "tela", "unidad": "m", "mediana": null, "anchoCm": 150, "nota": "Las tiendas de Medellín lo cotizan por WhatsApp: lo pone la marca.", "confianza": "baja", "fuentes": [] },
+    { "id": "powernet", "nombre": "Powernet", "categoria": "tela", "unidad": "m", "mediana": 35650, "anchoCm": 150, "proveedor": "Textti (en línea)", "nota": "Precio desde.", "confianza": "media", "fuentes": [{ "url": "https://textti.com/telas-para-vestidos-de-bano/", "sitio": "Textti", "fecha": "2026-12-06" }] },
+    { "id": "suplex", "nombre": "Suplex 80/20", "categoria": "tela", "unidad": "m", "mediana": 38200, "anchoCm": 170, "proveedor": "Textti (en línea)", "confianza": "media", "fuentes": [{ "url": "https://textti.com/telas-para-vestidos-de-bano/", "sitio": "Textti", "fecha": "2026-12-06" }] },
+    { "id": "jersey-algodon", "nombre": "Jersey de algodón", "categoria": "tela", "unidad": "m", "mediana": 38200, "anchoCm": 160, "proveedor": "Textti (en línea)", "confianza": "media", "fuentes": [{ "url": "https://textti.com/telas/", "sitio": "Textti", "fecha": "2026-12-06" }] },
+    { "id": "algodon-licrado", "nombre": "Algodón licrado 95/5", "categoria": "tela", "unidad": "m", "mediana": 28700, "anchoCm": 180, "proveedor": "Textti (en línea)", "nota": "Se vende por kilo (77.000 $/kg): el precio por metro es cálculo propio.", "confianza": "baja", "fuentes": [{ "url": "https://textti.com/telas/", "sitio": "Textti", "fecha": "2026-12-06" }] },
+    { "id": "lino", "nombre": "Lino Olán", "categoria": "tela", "unidad": "m", "mediana": 34500, "min": 12713, "max": 48300, "anchoCm": 140, "proveedor": "Textti (en línea)", "nota": "En Mercado Libre la mediana es 33.350.", "confianza": "media", "fuentes": [{ "url": "https://textti.com/telas/", "sitio": "Textti", "fecha": "2026-12-06" }, { "url": "https://listado.mercadolibre.com.co/tela-lino-metro-para-ropa", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+    { "id": "popelina", "nombre": "Popelina 65/35", "categoria": "tela", "unidad": "m", "mediana": 18550, "anchoCm": 150, "proveedor": "Textti (en línea)", "confianza": "media", "fuentes": [{ "url": "https://textti.com/telas/", "sitio": "Textti", "fecha": "2026-12-06" }] },
+    { "id": "chalis", "nombre": "Chalis", "categoria": "tela", "unidad": "m", "mediana": 26000, "min": 24180, "anchoCm": 145, "proveedor": "Textti (en línea)", "nota": "24.180 por cantidad.", "confianza": "media", "fuentes": [{ "url": "https://textti.com/tienda/chalis/", "sitio": "Textti", "fecha": "2026-12-06" }] },
+    { "id": "tul", "nombre": "Tul", "categoria": "tela", "unidad": "m", "mediana": 9550, "min": 8882, "anchoCm": 170, "proveedor": "Textti (en línea)", "confianza": "media", "fuentes": [{ "url": "https://textti.com/tienda/tul/", "sitio": "Textti", "fecha": "2026-12-06" }] },
+    { "id": "dacron", "nombre": "Dacrón", "categoria": "tela", "unidad": "m", "mediana": 12700, "min": 11811, "anchoCm": 150, "proveedor": "Textti (en línea)", "confianza": "media", "fuentes": [{ "url": "https://textti.com/tienda/dacron/", "sitio": "Textti", "fecha": "2026-12-06" }] },
+    { "id": "perchado", "nombre": "Perchado (algodón y poliéster)", "categoria": "tela", "unidad": "m", "mediana": 26000, "min": 24800, "max": 58950, "anchoCm": 150, "proveedor": "Textti (en línea)", "nota": "Textti: Mónaco 26.000, Imperial 46.150. En Mercado Libre la mediana es 28.980.", "confianza": "media", "fuentes": [{ "url": "https://textti.com/telas/", "sitio": "Textti", "fecha": "2026-12-06" }, { "url": "https://listado.mercadolibre.com.co/algodon-perchado-por-metros", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+    { "id": "rib", "nombre": "Rib", "categoria": "tela", "unidad": "m", "mediana": 32350, "anchoCm": 150, "proveedor": "Textti (en línea)", "confianza": "media", "fuentes": [{ "url": "https://textti.com/telas/", "sitio": "Textti", "fecha": "2026-12-06" }] },
+    { "id": "forro-poliester", "nombre": "Forro de poliéster", "categoria": "tela", "unidad": "m", "mediana": null, "anchoCm": 150, "nota": "Sin precio verificado: lo pone la marca.", "confianza": "baja", "fuentes": [] },
+
+    { "id": "hilo-poliester", "nombre": "Hilo de poliéster, cono de 5.000 yd", "categoria": "hilo", "unidad": "cono", "mediana": 9900, "min": 7908, "max": 18900, "metrosPorUnidad": 4572, "proveedor": "Mercado Libre", "nota": "Para la aguja (puntadas 301 y 304).", "confianza": "media", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/conos-de-hilo-para-coser", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+    { "id": "hilaza", "nombre": "Hilaza de poliéster", "categoria": "hilo", "unidad": "100g", "mediana": 5209, "min": 3690, "max": 5633, "metrosPorUnidad": 6000, "proveedor": "Mercado Libre", "nota": "Para los loopers de fileteadora, recubridora y collarín. Metros: cálculo propio para 150 denier (9.000 m pesan 150 g).", "confianza": "baja", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/hilazas-para-fileteadoras", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+
+    { "id": "elastico-plano", "nombre": "Elástico plano de 2 a 4 cm", "categoria": "avio", "unidad": "m", "mediana": 664, "min": 486, "max": 1420, "proveedor": "Mercado Libre", "confianza": "media", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/elastico-para-ropa", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+    { "id": "elastico-bano", "nombre": "Elástico de baño de 8 a 10 mm", "categoria": "avio", "unidad": "m", "mediana": null, "nota": "Ningún anuncio dice que sea para baño (resiste cloro y sal): lo pone la marca.", "confianza": "baja", "fuentes": [] },
+    { "id": "entretela", "nombre": "Entretela fusionable", "categoria": "avio", "unidad": "m", "mediana": 4450, "min": 2600, "max": 8000, "proveedor": "Mercado Libre", "confianza": "media", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/entretela-fusionable", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+    { "id": "boton-camisa", "nombre": "Botón camisero", "categoria": "avio", "unidad": "u", "mediana": 110, "min": 104, "max": 124, "proveedor": "Mercado Libre", "confianza": "media", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/botones-para-camisa", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+    { "id": "cremallera-20cm", "nombre": "Cremallera de 10 a 20 cm", "categoria": "avio", "unidad": "u", "mediana": 1775, "min": 1500, "max": 2200, "proveedor": "Mercado Libre", "confianza": "media", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/cremalleras", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+    { "id": "cremallera-metro", "nombre": "Cremallera de nylon por metro", "categoria": "avio", "unidad": "m", "mediana": 993, "proveedor": "Mercado Libre", "nota": "Sin deslizador.", "confianza": "baja", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/cremallera-por-metro", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+    { "id": "cremallera-jean", "nombre": "Cremallera metálica de jean", "categoria": "avio", "unidad": "u", "mediana": 12000, "proveedor": "Mercado Libre", "nota": "Un solo anuncio comparable.", "confianza": "baja", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/cierres-para-jeans", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+    { "id": "marquilla-marca", "nombre": "Marquilla de marca estampada", "categoria": "avio", "unidad": "u", "mediana": 130, "min": 102, "max": 170, "proveedor": "Mercado Libre", "confianza": "media", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/marquillas-tejidas", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+    { "id": "marquilla-talla", "nombre": "Marquilla de talla", "categoria": "avio", "unidad": "u", "mediana": null, "nota": "Sin precio verificado: lo pone la marca.", "confianza": "baja", "fuentes": [] },
+    { "id": "etiqueta-composicion", "nombre": "Etiqueta de composición en satín", "categoria": "avio", "unidad": "u", "mediana": 78, "min": 60, "max": 99, "proveedor": "Mercado Libre", "confianza": "media", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/marquillas-en-satin", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+    { "id": "copas-brasier", "nombre": "Copas de brasier", "categoria": "avio", "unidad": "par", "mediana": 8148, "min": 6603, "max": 9693, "proveedor": "Mercado Libre", "nota": "Punto medio del rango de pocos anuncios.", "confianza": "baja", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/copas-para-brasier", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+    { "id": "cordon", "nombre": "Cordón de 3 a 5 mm", "categoria": "avio", "unidad": "m", "mediana": 369, "min": 178, "max": 600, "proveedor": "Mercado Libre", "confianza": "media", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/cordon-para-sudadera", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+    { "id": "ojalete", "nombre": "Ojalete con arandela", "categoria": "avio", "unidad": "u", "mediana": 89, "min": 45, "max": 129, "proveedor": "Mercado Libre", "confianza": "media", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/ojaletes", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+
+    { "id": "bolsa-empaque", "nombre": "Bolsa de empaque con adhesivo", "categoria": "empaque", "unidad": "u", "mediana": 167, "min": 153, "max": 260, "proveedor": "Mercado Libre", "confianza": "media", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/bolsas-para-empacar-ropa", "sitio": "Mercado Libre", "fecha": "2026-12-06" }] },
+
+    { "id": "serigrafia", "nombre": "Serigrafía de 1 color", "categoria": "proceso", "unidad": "u", "mediana": 3500, "min": 2000, "max": 5000, "proveedor": "Talleres de El Hueco, Medellín", "nota": "Punto medio del rango publicado.", "confianza": "media", "fuentes": [{ "url": "https://elhueco.com.co/bordados-y-estampados-al-por-mayor-medellin/", "sitio": "El Hueco", "fecha": "2026-06-20" }] },
+    { "id": "dtf", "nombre": "Estampado DTF", "categoria": "proceso", "unidad": "u", "mediana": 8500, "min": 5000, "max": 12000, "proveedor": "Talleres de El Hueco, Medellín", "nota": "Punto medio del rango publicado.", "confianza": "media", "fuentes": [{ "url": "https://elhueco.com.co/bordados-y-estampados-al-por-mayor-medellin/", "sitio": "El Hueco", "fecha": "2026-06-20" }] },
+    { "id": "bordado", "nombre": "Bordado de logo pequeño", "categoria": "proceso", "unidad": "u", "mediana": 6500, "min": 4000, "max": 9000, "proveedor": "Talleres de El Hueco, Medellín", "nota": "Punto medio del rango publicado.", "confianza": "media", "fuentes": [{ "url": "https://elhueco.com.co/bordados-y-estampados-al-por-mayor-medellin/", "sitio": "El Hueco", "fecha": "2026-06-20" }] },
+
+    { "id": "maquina-plana", "nombre": "Máquina plana industrial", "categoria": "maquina", "unidad": "u", "mediana": 1600000, "min": 1360900, "max": 4129900, "vidaUtilAnios": 10, "nota": "Mecatrónica en Mercado Libre; en Homecenter de 3.029.900 a 4.129.900. Vida útil: tasa máxima del 10 % anual (art. 137 del Estatuto Tributario).", "confianza": "media", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/maquina-plana-mecatronica", "sitio": "Mercado Libre", "fecha": "2026-12-06" }, { "url": "https://www.homecenter.com.co/homecenter-co/search?Ntt=maquina%20industrial%20coser", "sitio": "Homecenter", "fecha": "2026-12-06" }, { "url": "https://estatuto.co/137", "sitio": "Estatuto Tributario, art. 137", "fecha": "2026-12-06" }] },
+    { "id": "maquina-fileteadora", "nombre": "Fileteadora de 4 hilos", "categoria": "maquina", "unidad": "u", "mediana": 1855900, "min": 1115890, "max": 3179900, "vidaUtilAnios": 10, "nota": "Homecenter: 3.179.900. Se descartó un anuncio de 19,9 millones.", "confianza": "media", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/fileteadora-industrial-4-hilos", "sitio": "Mercado Libre", "fecha": "2026-12-06" }, { "url": "https://www.homecenter.com.co/homecenter-co/search?Ntt=maquina%20industrial%20coser", "sitio": "Homecenter", "fecha": "2026-12-06" }, { "url": "https://estatuto.co/137", "sitio": "Estatuto Tributario, art. 137", "fecha": "2026-12-06" }] },
+    { "id": "maquina-recubridora", "nombre": "Recubridora", "categoria": "maquina", "unidad": "u", "mediana": 3200000, "min": 2450000, "max": 9990000, "vidaUtilAnios": 10, "confianza": "media", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/maquinas-recubridoras-a-la-venta", "sitio": "Mercado Libre", "fecha": "2026-12-06" }, { "url": "https://estatuto.co/137", "sitio": "Estatuto Tributario, art. 137", "fecha": "2026-12-06" }] },
+    { "id": "maquina-collarin", "nombre": "Collarín", "categoria": "maquina", "unidad": "u", "mediana": 2945000, "min": 2426604, "max": 5000000, "vidaUtilAnios": 10, "confianza": "media", "fuentes": [{ "url": "https://listado.mercadolibre.com.co/maquina-collarin", "sitio": "Mercado Libre", "fecha": "2026-12-06" }, { "url": "https://estatuto.co/137", "sitio": "Estatuto Tributario, art. 137", "fecha": "2026-12-06" }] }
+  ]
+}

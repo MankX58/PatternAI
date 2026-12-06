@@ -4,7 +4,7 @@
   "prefijo": "RI",
   "tipos": ["ropa-interior"],
   "linea": "Intimatewear",
-  "version": 1,
+  "version": 2,
   "revisado": false,
   "puntosMedida": [
     { "codigo": "A", "nombre": "Contorno de cintura", "comoMedir": "Borde superior relajado, de costado a costado; × 2.", "tolerancia": 1 },
@@ -23,21 +23,23 @@
     { "label": "Costuras", "text": "Fileteadora de 4 hilos; pespuntes con zigzag o recubridora." }
   ],
   "operaciones": [
-    { "operacion": "Pegar refuerzo de entrepierna", "maquina": "fileteadora" },
-    { "operacion": "Cerrar un costado", "maquina": "fileteadora" },
-    { "operacion": "Pegar resorte de piernas", "maquina": "zigzag" },
-    { "operacion": "Pegar resorte de pretina", "maquina": "zigzag" },
-    { "operacion": "Cerrar el otro costado", "maquina": "fileteadora" },
-    { "operacion": "Presillar costados", "maquina": "presilladora" },
-    { "operacion": "Revisar, despitar y empacar", "maquina": "manual" }
+    { "operacion": "Pegar refuerzo de entrepierna", "maquina": "fileteadora", "puntada": "514", "minutos": 0.5, "largoCm": 25 },
+    { "operacion": "Cerrar un costado", "maquina": "fileteadora", "puntada": "514", "minutos": 0.3, "largoCm": 10 },
+    { "operacion": "Pegar resorte de piernas", "maquina": "zigzag", "puntada": "304", "minutos": 1.2, "largoCm": 110 },
+    { "operacion": "Pegar resorte de pretina", "maquina": "zigzag", "puntada": "304", "minutos": 0.9, "largoCm": 70 },
+    { "operacion": "Cerrar el otro costado", "maquina": "fileteadora", "puntada": "514", "minutos": 0.3, "largoCm": 10 },
+    { "operacion": "Presillar costados", "maquina": "presilladora", "minutos": 0.4 },
+    { "operacion": "Revisar, despitar y empacar", "maquina": "manual", "minutos": 0.6 }
   ],
+  "tiempos": { "minimo": 3, "maximo": 6, "confianza": "media", "nota": "Bóxer: Scanerp 4–6. El panty se toma igual.", "fuentes": [{ "url": "https://scanerp.pro/blog/sam-values-basic-garments-reference-table.html", "sitio": "Scanerp", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Resorte de pretina", "cantidad": null, "unidad": "m", "nota": "Cerca del 85 % del contorno de cintura de la prenda." },
-    { "nombre": "Resorte de pierna", "cantidad": null, "unidad": "m", "nota": "Cerca del 85 % de la abertura de pierna." },
-    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+    { "nombre": "Resorte de pretina", "cantidad": null, "unidad": "m", "nota": "Cerca del 85 % del contorno de cintura de la prenda.", "precio": "elastico-plano" },
+    { "nombre": "Resorte de pierna", "cantidad": null, "unidad": "m", "nota": "Cerca del 85 % de la abertura de pierna.", "precio": null },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },
+    { "nombre": "Bolsa de empaque", "cantidad": 1, "unidad": "un", "precio": "bolsa-empaque" }
   ],
   "consumo": [
-    { "material": "Punto licrado", "anchoCm": 150, "metros": 0.25 },
-    { "material": "Algodón para refuerzo", "anchoCm": 150, "metros": 0.05 }
+    { "material": "Punto licrado", "anchoCm": 180, "metros": 0.21, "precio": "algodon-licrado" },
+    { "material": "Algodón para refuerzo", "anchoCm": 160, "metros": 0.05, "precio": "jersey-algodon" }
   ]
 }

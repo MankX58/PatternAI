@@ -4,7 +4,7 @@
   "prefijo": "CA",
   "tipos": ["camisa"],
   "linea": "Casualwear",
-  "version": 1,
+  "version": 2,
   "revisado": false,
   "puntosMedida": [
     { "codigo": "A", "nombre": "Ancho de pecho", "comoMedir": "2,5 cm debajo de la sisa, abotonada, de costado a costado.", "tolerancia": 1 },
@@ -25,28 +25,30 @@
     { "label": "Ruedo", "text": "Ruedo de bajo a 0,6 cm doblado dos veces." }
   ],
   "operaciones": [
-    { "operacion": "Fusionar entretelas de cuello, pie, tapeta y puños", "maquina": "plancha" },
-    { "operacion": "Armar y pespuntar tapeta", "maquina": "plana" },
-    { "operacion": "Pegar canesú y unir hombros", "maquina": "plana" },
-    { "operacion": "Armar cuello y pie de cuello", "maquina": "plana" },
-    { "operacion": "Pegar cuello", "maquina": "plana" },
-    { "operacion": "Hacer aletillas de manga", "maquina": "plana" },
-    { "operacion": "Pegar mangas", "maquina": "plana" },
-    { "operacion": "Cerrar costados y mangas", "maquina": "fileteadora" },
-    { "operacion": "Armar y pegar puños", "maquina": "plana" },
-    { "operacion": "Hacer ruedo de bajo", "maquina": "plana" },
-    { "operacion": "Hacer ojales", "maquina": "ojaladora" },
-    { "operacion": "Pegar botones", "maquina": "botonadora" },
-    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual" }
+    { "operacion": "Fusionar entretelas de cuello, pie, tapeta y puños", "maquina": "plancha", "minutos": 1.5 },
+    { "operacion": "Armar y pespuntar tapeta", "maquina": "plana", "puntada": "301", "minutos": 1.6, "largoCm": 150 },
+    { "operacion": "Pegar canesú y unir hombros", "maquina": "plana", "puntada": "301", "minutos": 2.4, "largoCm": 150 },
+    { "operacion": "Armar cuello y pie de cuello", "maquina": "plana", "puntada": "301", "minutos": 3.5, "largoCm": 250 },
+    { "operacion": "Pegar cuello", "maquina": "plana", "puntada": "301", "minutos": 2.5, "largoCm": 85 },
+    { "operacion": "Hacer aletillas de manga", "maquina": "plana", "puntada": "301", "minutos": 2.0, "largoCm": 60 },
+    { "operacion": "Pegar mangas", "maquina": "plana", "puntada": "301", "minutos": 2.4, "largoCm": 200 },
+    { "operacion": "Cerrar costados y mangas", "maquina": "fileteadora", "puntada": "514", "minutos": 1.8, "largoCm": 210 },
+    { "operacion": "Armar y pegar puños", "maquina": "plana", "puntada": "301", "minutos": 3.0, "largoCm": 145 },
+    { "operacion": "Hacer ruedo de bajo", "maquina": "plana", "puntada": "301", "minutos": 1.0, "largoCm": 105 },
+    { "operacion": "Hacer ojales", "maquina": "ojaladora", "minutos": 1.2 },
+    { "operacion": "Pegar botones", "maquina": "botonadora", "minutos": 1.0 },
+    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual", "minutos": 2.0 }
   ],
+  "tiempos": { "minimo": 20, "maximo": 45, "confianza": "media", "nota": "Camisa: Scanerp 22,3; INTI 30–45 (de trabajo 20–26). Reparto por operación propio.", "fuentes": [{ "url": "https://scanerp.pro/blog/sam-values-basic-garments-reference-table.html", "sitio": "Scanerp", "fecha": "2026-12-06" }, { "url": "https://app.inti.gob.ar/textil/tiempoCostura.pdf", "sitio": "INTI", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Botón de 11 mm (camisa)", "cantidad": null, "unidad": "un", "nota": "Tapeta, pie de cuello y puños, más uno de repuesto." },
-    { "nombre": "Entretela fusionable", "cantidad": 0.3, "unidad": "m" },
-    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+    { "nombre": "Botón de 11 mm (camisa)", "cantidad": null, "unidad": "un", "nota": "Tapeta, pie de cuello y puños, más uno de repuesto.", "precio": "boton-camisa" },
+    { "nombre": "Entretela fusionable", "cantidad": 0.3, "unidad": "m", "precio": "entretela" },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un", "precio": "marquilla-marca" },
+    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un", "precio": "marquilla-talla" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },
+    { "nombre": "Bolsa de empaque", "cantidad": 1, "unidad": "un", "precio": "bolsa-empaque" }
   ],
   "consumo": [
-    { "material": "Tejido plano", "anchoCm": 150, "metros": 1.5 }
+    { "material": "Tejido plano", "anchoCm": 150, "metros": 1.5, "precio": "popelina" }
   ]
 }

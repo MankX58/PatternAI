@@ -4,7 +4,7 @@
   "prefijo": "CT",
   "tipos": ["camiseta-top"],
   "linea": "Casualwear",
-  "version": 1,
+  "version": 2,
   "revisado": false,
   "puntosMedida": [
     { "codigo": "A", "nombre": "Ancho de pecho", "comoMedir": "2,5 cm debajo de la sisa, de costado a costado.", "tolerancia": 1 },
@@ -24,23 +24,26 @@
     { "label": "Costuras", "text": "Fileteadora de 4 hilos." }
   ],
   "operaciones": [
-    { "operacion": "Unir hombros con refuerzo", "maquina": "fileteadora" },
-    { "operacion": "Pegar ribete de cuello", "maquina": "fileteadora" },
-    { "operacion": "Pespuntar cuello", "maquina": "collarin" },
-    { "operacion": "Pegar mangas", "maquina": "fileteadora" },
-    { "operacion": "Cerrar costados y mangas", "maquina": "fileteadora" },
-    { "operacion": "Hacer ruedo de mangas y de bajo", "maquina": "recubridora" },
-    { "operacion": "Pegar etiquetas", "maquina": "plana" },
-    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual" }
+    { "operacion": "Unir hombros con refuerzo", "maquina": "fileteadora", "puntada": "514", "minutos": 0.45, "largoCm": 26 },
+    { "operacion": "Pegar ribete de cuello", "maquina": "fileteadora", "puntada": "514", "minutos": 0.7, "largoCm": 50 },
+    { "operacion": "Pespuntar cuello", "maquina": "collarin", "puntada": "602", "minutos": 0.6, "largoCm": 50 },
+    { "operacion": "Pegar cinta de espalda de cuello", "maquina": "collarin", "puntada": "602", "minutos": 0.55, "largoCm": 18 },
+    { "operacion": "Pegar mangas", "maquina": "fileteadora", "puntada": "514", "minutos": 1.1, "largoCm": 96 },
+    { "operacion": "Cerrar costados y mangas", "maquina": "fileteadora", "puntada": "514", "minutos": 1.2, "largoCm": 120 },
+    { "operacion": "Hacer ruedo de mangas y de bajo", "maquina": "recubridora", "puntada": "406", "minutos": 1.75, "largoCm": 176 },
+    { "operacion": "Pegar etiquetas", "maquina": "plana", "puntada": "301", "minutos": 0.65, "largoCm": 8 },
+    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual", "minutos": 0.5 }
   ],
+  "tiempos": { "minimo": 6, "maximo": 12, "confianza": "alta", "nota": "Camiseta básica: Scanerp 8,5; INTI 6–9; GAT 8–12. Minutos por operación de Scanerp.", "fuentes": [{ "url": "https://scanerp.pro/blog/sam-values-basic-garments-reference-table.html", "sitio": "Scanerp", "fecha": "2026-12-06" }, { "url": "https://app.inti.gob.ar/textil/tiempoCostura.pdf", "sitio": "INTI", "fecha": "2026-12-06" }, { "url": "https://www.gat.com.co/es/recursos/playbooks/que-es-la-maquila", "sitio": "GAT", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Cinta de refuerzo de hombro", "cantidad": null, "unidad": "m" },
-    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+    { "nombre": "Cinta de refuerzo de hombro", "cantidad": null, "unidad": "m", "precio": null },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un", "precio": "marquilla-marca" },
+    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un", "precio": "marquilla-talla" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },
+    { "nombre": "Bolsa de empaque", "cantidad": 1, "unidad": "un", "precio": "bolsa-empaque" }
   ],
   "consumo": [
-    { "material": "Punto", "anchoCm": 160, "metros": 0.75 },
-    { "material": "Rib para cuello", "anchoCm": 100, "metros": 0.05 }
+    { "material": "Punto", "anchoCm": 160, "metros": 0.75, "precio": "jersey-algodon" },
+    { "material": "Rib para cuello", "anchoCm": 150, "metros": 0.04, "precio": "rib" }
   ]
 }

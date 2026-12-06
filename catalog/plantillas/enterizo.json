@@ -4,7 +4,7 @@
   "prefijo": "EN",
   "tipos": ["enterizo"],
   "linea": "Casualwear",
-  "version": 1,
+  "version": 2,
   "revisado": false,
   "puntosMedida": [
     { "codigo": "A", "nombre": "Ancho de busto o pecho", "comoMedir": "2,5 cm debajo de la sisa, de costado a costado.", "tolerancia": 1 },
@@ -23,24 +23,26 @@
     { "label": "Ruedo", "text": "Ruedo de bota a 3 cm." }
   ],
   "operaciones": [
-    { "operacion": "Hacer bolsillos", "maquina": "plana" },
-    { "operacion": "Armar el cuerpo (pinzas, hombros o tirantes)", "maquina": "plana" },
-    { "operacion": "Armar el pantalón (tiro, costados, entrepierna)", "maquina": "fileteadora" },
-    { "operacion": "Unir cuerpo y pantalón en la cintura", "maquina": "plana" },
-    { "operacion": "Pegar cremallera o armar cierre", "maquina": "plana" },
-    { "operacion": "Terminar escote y sisas", "maquina": "plana" },
-    { "operacion": "Hacer ruedos", "maquina": "plana" },
-    { "operacion": "Hacer ojales y pegar botones", "maquina": "ojaladora" },
-    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual" }
+    { "operacion": "Hacer bolsillos", "maquina": "plana", "puntada": "301", "minutos": 6.0, "largoCm": 150 },
+    { "operacion": "Armar el cuerpo (pinzas, hombros o tirantes)", "maquina": "plana", "puntada": "301", "minutos": 5.0, "largoCm": 125 },
+    { "operacion": "Armar el pantalón (tiro, costados, entrepierna)", "maquina": "fileteadora", "puntada": "514", "minutos": 4.5, "largoCm": 370 },
+    { "operacion": "Unir cuerpo y pantalón en la cintura", "maquina": "plana", "puntada": "301", "minutos": 2.5, "largoCm": 90 },
+    { "operacion": "Pegar cremallera o armar cierre", "maquina": "plana", "puntada": "301", "minutos": 3.0, "largoCm": 100 },
+    { "operacion": "Terminar escote y sisas", "maquina": "plana", "puntada": "301", "minutos": 5.0, "largoCm": 280 },
+    { "operacion": "Hacer ruedos", "maquina": "plana", "puntada": "301", "minutos": 1.5, "largoCm": 80 },
+    { "operacion": "Hacer ojales y pegar botones", "maquina": "ojaladora", "minutos": 1.5 },
+    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual", "minutos": 3.0 }
   ],
+  "tiempos": { "minimo": 30, "maximo": 50, "confianza": "baja", "nota": "Sin fuente para esta prenda: rango derivado del pantalón (19–34) más el cuerpo.", "fuentes": [{ "url": "https://scanerp.pro/blog/sam-values-basic-garments-reference-table.html", "sitio": "Scanerp", "fecha": "2026-12-06" }, { "url": "https://app.inti.gob.ar/textil/tiempoCostura.pdf", "sitio": "INTI", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Cremallera o botones", "cantidad": null, "unidad": "un", "nota": "Según el modelo." },
-    { "nombre": "Resorte de cintura", "cantidad": null, "unidad": "m", "nota": "Si la cintura lleva jareta." },
-    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+    { "nombre": "Cremallera o botones", "cantidad": null, "unidad": "un", "nota": "Según el modelo.", "precio": null },
+    { "nombre": "Resorte de cintura", "cantidad": null, "unidad": "m", "nota": "Si la cintura lleva jareta.", "precio": "elastico-plano" },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un", "precio": "marquilla-marca" },
+    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un", "precio": "marquilla-talla" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },
+    { "nombre": "Bolsa de empaque", "cantidad": 1, "unidad": "un", "precio": "bolsa-empaque" }
   ],
   "consumo": [
-    { "material": "Tela principal", "anchoCm": 150, "metros": 2.6 }
+    { "material": "Tela principal", "anchoCm": 160, "metros": 2.44, "precio": "dril-vulcano" }
   ]
 }

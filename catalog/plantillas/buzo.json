@@ -4,7 +4,7 @@
   "prefijo": "BZ",
   "tipos": ["buzo"],
   "linea": "Casualwear",
-  "version": 1,
+  "version": 2,
   "revisado": false,
   "puntosMedida": [
     { "codigo": "A", "nombre": "Ancho de pecho", "comoMedir": "2,5 cm debajo de la sisa, de costado a costado.", "tolerancia": 1 },
@@ -23,26 +23,30 @@
     { "label": "Costuras", "text": "Fileteadora de 4 hilos; pespuntes con recubridora." }
   ],
   "operaciones": [
-    { "operacion": "Pegar bolsillo canguro", "maquina": "recubridora" },
-    { "operacion": "Unir hombros o mangas ranglan", "maquina": "fileteadora" },
-    { "operacion": "Armar capota o cuello", "maquina": "fileteadora" },
-    { "operacion": "Pegar capota o cuello", "maquina": "fileteadora" },
-    { "operacion": "Pegar mangas", "maquina": "fileteadora" },
-    { "operacion": "Cerrar costados y mangas", "maquina": "fileteadora" },
-    { "operacion": "Pegar puños y pretina", "maquina": "fileteadora" },
-    { "operacion": "Presillar bolsillo", "maquina": "presilladora" },
-    { "operacion": "Pegar etiquetas", "maquina": "plana" },
-    { "operacion": "Revisar, despitar y empacar", "maquina": "manual" }
+    { "operacion": "Pegar bolsillo canguro", "maquina": "recubridora", "puntada": "406", "minutos": 2.0, "largoCm": 90 },
+    { "operacion": "Unir hombros o mangas ranglan", "maquina": "fileteadora", "puntada": "514", "minutos": 1.0, "largoCm": 30 },
+    { "operacion": "Armar capota o cuello", "maquina": "fileteadora", "puntada": "514", "minutos": 2.5, "largoCm": 70 },
+    { "operacion": "Pegar capota o cuello", "maquina": "fileteadora", "puntada": "514", "minutos": 2.0, "largoCm": 50 },
+    { "operacion": "Pespuntar borde de capota", "maquina": "recubridora", "puntada": "406", "minutos": 1.2, "largoCm": 60 },
+    { "operacion": "Pegar mangas", "maquina": "fileteadora", "puntada": "514", "minutos": 1.6, "largoCm": 105 },
+    { "operacion": "Cerrar costados y mangas", "maquina": "fileteadora", "puntada": "514", "minutos": 2.2, "largoCm": 210 },
+    { "operacion": "Pegar puños y pretina", "maquina": "fileteadora", "puntada": "514", "minutos": 2.4, "largoCm": 145 },
+    { "operacion": "Presillar bolsillo", "maquina": "presilladora", "minutos": 0.6 },
+    { "operacion": "Poner ojaletas y pasar cordón", "maquina": "manual", "minutos": 1.5 },
+    { "operacion": "Pegar etiquetas", "maquina": "plana", "puntada": "301", "minutos": 0.65, "largoCm": 8 },
+    { "operacion": "Revisar, despitar y empacar", "maquina": "manual", "minutos": 1.5 }
   ],
+  "tiempos": { "minimo": 18, "maximo": 24, "confianza": "media", "nota": "Buzo con capota (hoodie): Scanerp 18–24. Reparto por operación propio.", "fuentes": [{ "url": "https://scanerp.pro/blog/sam-values-basic-garments-reference-table.html", "sitio": "Scanerp", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Cordón de capota", "cantidad": 1.4, "unidad": "m" },
-    { "nombre": "Ojaleta metálica", "cantidad": 2, "unidad": "un" },
-    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un" },
-    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+    { "nombre": "Cordón de capota", "cantidad": 1.4, "unidad": "m", "precio": "cordon" },
+    { "nombre": "Ojaleta metálica", "cantidad": 2, "unidad": "un", "precio": "ojalete" },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un", "precio": "marquilla-marca" },
+    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un", "precio": "marquilla-talla" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },
+    { "nombre": "Bolsa de empaque", "cantidad": 1, "unidad": "un", "precio": "bolsa-empaque" }
   ],
   "consumo": [
-    { "material": "Perchado o french terry", "anchoCm": 180, "metros": 1.2 },
-    { "material": "Rib 2×1", "anchoCm": 100, "metros": 0.25 }
+    { "material": "Perchado o french terry", "anchoCm": 150, "metros": 1.45, "precio": "perchado" },
+    { "material": "Rib 2×1", "anchoCm": 150, "metros": 0.17, "precio": "rib" }
   ]
 }
