@@ -522,7 +522,7 @@ a.pieza:hover { filter: brightness(0.97); }
 .catalogo-cabeza { max-width: 46rem; margin-bottom: var(--sp-4); }
 .catalogo-cabeza h1 { margin-bottom: var(--sp-2); }
 .catalogo-cabeza p { margin: 0; color: var(--texto-suave); font-size: var(--t-l); line-height: 1.4; }
-.buscador { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-1); }
+.buscador { display: grid; }
 .buscar {
   display: flex;
   align-items: center;
@@ -548,35 +548,38 @@ a.pieza:hover { filter: brightness(0.97); }
   outline: none;
 }
 .buscar input::placeholder { color: var(--texto-suave); opacity: 1; }
-/* Chips livianos: sin borde, 34 px a la vista; el área táctil crece con ::after hasta 44 px. */
-.chip {
+/* Tipos de prenda: en escritorio, una lista lateral fija (nombre a la izquierda, cuántos patrones a la derecha; el
+   elegido con una costura del color de la marca). En móvil, una fila de pestañas que se desliza, como Molde / Paso a
+   paso / Ficha. Para, tela y dificultad van sobre los resultados como selectores segmentados (un riel por grupo). */
+.catalogo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+.catalogo .buscador { margin: 0; }
+.filtro {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 34px;
-  padding: 0 14px;
   border: 0;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--texto) 7%, transparent);
+  background: none;
   color: var(--texto);
-  font: 500 var(--t-s) / 1 var(--f-ui);
+  font: 500 var(--t-s) / 1.2 var(--f-ui);
   white-space: nowrap;
   cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
-.chip::after { content: ''; position: absolute; inset: -5px 0; }
-.chip:hover { background: color-mix(in srgb, var(--texto) 13%, transparent); }
-.chip-mas { background: none; box-shadow: inset 0 0 0 1px var(--borde); color: var(--texto-suave); }
-.chip[aria-pressed='true'] { background: var(--brand-primario); color: var(--brand-primario-texto); font-weight: 600; }
-.chip .medida { font-size: var(--t-xs); font-weight: 400; color: var(--texto-suave); }
-.chip[aria-pressed='true'] .medida { color: inherit; opacity: 0.75; }
-.fila-tipos { display: flex; flex-wrap: wrap; gap: 10px 6px; }
-@media (max-width: 719px) {
-  /* Una sola fila que se desliza: los tipos no empujan los resultados hacia abajo. */
-  .fila-tipos { flex-wrap: nowrap; overflow-x: auto; scroll-padding-inline: var(--sp-3); margin: 0 calc(-1 * var(--sp-3)); padding: 5px var(--sp-3); scrollbar-width: none; scroll-snap-type: x proximity; }
-  .fila-tipos .chip { flex: none; scroll-snap-align: start; }
-}
-/* Filtros: una línea discreta; cada grupo con su nombre al lado y una costura punteada entre grupos. */
+.filtro .medida { font-size: var(--t-xs); font-weight: 400; color: var(--texto-suave); }
+.filtro[aria-pressed='true'] { font-weight: 600; }
+.filtro-titulo { margin: 0; font: 600 var(--t-s) / 1.2 var(--f-ui); color: var(--texto-suave); }
+
+/* Selectores segmentados: el nombre del grupo al lado y sus opciones dentro de un riel delgado. */
+.filtros { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+.filtros fieldset { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.filtros legend { float: left; padding: 0; font: 600 var(--t-xs) / 1.2 var(--f-ui); color: var(--texto-suave); }
+.segmentos { display: flex; min-width: 0; padding: 3px; border: 1px solid var(--borde); border-radius: 999px; overflow-x: auto; scrollbar-width: none; }
+.segmentos .filtro { min-height: 32px; padding: 0 12px; border-radius: 999px; color: var(--texto-suave); }
+.segmentos .filtro::after { content: ''; position: absolute; inset: -6px 0; }
+.segmentos .filtro:hover { color: var(--texto); background: color-mix(in srgb, var(--texto) 7%, transparent); }
+.segmentos .filtro[aria-pressed='true'] { background: var(--brand-primario); color: var(--brand-primario-texto); }
+.segmentos .filtro[aria-pressed='true'] .medida { color: inherit; opacity: 0.75; }
 .filtros-plegables summary {
   display: inline-flex;
   align-items: center;
@@ -592,16 +595,46 @@ a.pieza:hover { filter: brightness(0.97); }
 .filtros-plegables[open] summary::before { transform: rotate(45deg) translate(-2px, -2px); }
 .filtros-plegables summary:hover { color: var(--texto); }
 .filtros-plegables .contador { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--acento); color: var(--fondo); font-size: var(--t-xs); }
-.filtros { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); padding: 2px 0 var(--sp-1); }
-.filtros fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
-/* Leyenda flotante: deja de ser la leyenda especial del fieldset y se alinea con los chips. */
-.filtros legend { float: left; margin-right: var(--sp-1); padding: 0; font-size: var(--t-xs); font-weight: 600; color: var(--texto-suave); }
-@media (min-width: 720px) {
-  .filtros fieldset + fieldset { padding-left: var(--sp-4); border-left: 1px dashed var(--borde); }
+
+@media (max-width: 959px) {
+  .fila-tipos .filtro-titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fila-tipos {
+    display: flex; overflow-x: auto; margin: 0 calc(-1 * var(--sp-3)); padding: 0 var(--sp-3);
+    border-bottom: 1px solid var(--borde); scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--sp-3);
+  }
+  .fila-tipos .filtro { flex: none; min-height: var(--toque); padding: 0 var(--sp-3); border-bottom: 3px solid transparent; color: var(--texto-suave); font-weight: 600; scroll-snap-align: start; }
+  .fila-tipos .filtro:hover { color: var(--texto); }
+  .fila-tipos .filtro[aria-pressed='true'] { color: var(--texto); border-bottom-color: var(--acento); }
+  /* En el celular cada grupo va en su renglón: nombre arriba y el riel debajo (se desliza si no cabe). */
+  .filtros { display: grid; gap: var(--sp-3); padding-bottom: var(--sp-1); }
+  .filtros fieldset { display: grid; gap: 4px; }
+  .filtros legend { float: none; }
+  .segmentos { justify-self: start; max-width: 100%; }
+  .segmentos .filtro { flex: none; min-height: 36px; }
 }
-@media (max-width: 719px) {
-  .filtros { flex-direction: column; }
-  .filtros legend { flex-basis: 100%; }
+@media (min-width: 960px) {
+  .pagina:has(> .catalogo) { max-width: 1280px; }
+  .catalogo {
+    grid-template-columns: 224px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr;
+    grid-template-areas: 'lado buscar' 'lado filtros' 'lado resumen' 'lado lista'; align-items: start; column-gap: var(--sp-5); row-gap: var(--sp-3);
+  }
+  .catalogo .buscador { grid-area: buscar; }
+  .catalogo-filtros { grid-area: filtros; }
+  .catalogo .resumen-resultados { grid-area: resumen; margin-top: calc(-1 * var(--sp-2)); }
+  .catalogo .lista-presets, .catalogo > .aviso { grid-area: lista; }
+  .catalogo-lado {
+    grid-area: lado; position: sticky; top: calc(var(--alto-cabecera) + var(--sp-3));
+    max-height: calc(100vh - var(--alto-cabecera) - 2 * var(--sp-3)); overflow-y: auto; padding: 4px var(--sp-2) var(--sp-3) 0;
+    scrollbar-width: thin; scrollbar-gutter: stable; scrollbar-color: transparent transparent;
+  }
+  .catalogo-lado:is(:hover, :focus-within) { scrollbar-color: var(--borde) transparent; }
+  .fila-tipos { display: grid; gap: 1px; }
+  .fila-tipos .filtro-titulo { margin-bottom: var(--sp-1); padding-left: 12px; }
+  .fila-tipos .filtro { justify-content: space-between; width: 100%; min-height: 34px; padding: 0 10px 0 12px; border-radius: var(--radio); text-align: left; }
+  .fila-tipos .filtro > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+  .fila-tipos .filtro:hover { background: color-mix(in srgb, var(--texto) 7%, transparent); }
+  .fila-tipos .filtro[aria-pressed='true'] { background: color-mix(in srgb, var(--brand-primario) 16%, transparent); }
+  .fila-tipos .filtro[aria-pressed='true']::before { content: ''; position: absolute; left: 0; top: 7px; bottom: 7px; width: 3px; border-radius: 3px; background: var(--brand-primario); }
 }
 .resumen-resultados { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--toque); }
 .resumen-resultados p { margin: 0; color: var(--texto-suave); }
@@ -992,8 +1025,7 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .btn-etiqueta { transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), filter 0.2s; transform-origin: 15px 50%; }
 .btn-etiqueta:hover:not(:disabled) { transform: rotate(-3deg); }
 .btn-etiqueta:active:not(:disabled) { transform: rotate(1deg) scale(0.98); }
-.chip { transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s; }
-.chip:active { transform: scale(0.96); }
+.filtro:active { transform: scale(0.97); }
 .pestanas a { transition: color 0.2s, border-color 0.25s; }
 .pestanas a:hover { color: var(--texto); border-bottom-color: var(--borde); }
 
