@@ -2,7 +2,7 @@
 // Los pasos están siempre a la vista con su control principal; lo secundario (medidas de clienta, escalado,
 // cada grupo de opciones, cómo armarlo) se abre con un botón, de a uno.
 // El dibujo lo hace un Web Worker (useMolde); aquí solo están los controles y el visor.
-import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MEDIDAS } from '../../catalog/es.ts'
 import type { Preset } from '../catalog/buscar.ts'
@@ -14,6 +14,7 @@ import { useMolde } from '../molde/useMolde.ts'
 import { OPCIONES, miniaturaOpcion, opcionesPlano, type OpcionesVestidoBano } from '../planos/vestido-bano.ts'
 
 const Tizada = lazy(() => import('./Tizada.tsx'))
+const Proyector = lazy(() => import('./Proyector.tsx'))
 
 const MARGENES = [0, 0.6, 1, 1.5, 2] // cm
 const PX_MM = 96 / 25.4 // 100 % = tamaño real en pantalla (aproximado: depende del monitor)
@@ -56,6 +57,8 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
   const [armando, setArmando] = useState<'' | 'si' | 'error'>('')
   const [extra, setExtra] = useState<string[]>([]) // otras tallas a superponer (ids)
   const [vista, setVista] = useState<'molde' | 'tizada'>('molde')
+  const [proyectar, setProyectar] = useState(false)
+  const cerrarProyector = useCallback(() => setProyectar(false), [])
   const visor = useRef<HTMLDivElement>(null)
   const visorRef = useRef<HTMLDivElement>(null)
   // Tamaño útil de la mesa. Se mide antes de pintar (layout effect) y el molde no se dibuja hasta tenerlo:
@@ -267,6 +270,11 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
 
   return (
     <div className="molde" data-vista={vista}>
+      {proyectar && resultado && (
+        <Suspense fallback={null}>
+          <Proyector svg={resultado.svg} piezas={resultado.piezas} alCerrar={cerrarProyector} />
+        </Suspense>
+      )}
       {guardar && (
         <div className="molde-guardar" role="group" aria-label={t('proyecto.guardarGrupo')}>
           <p className="nota">{t(superponer ? 'proyecto.sinSuperponer' : 'proyecto.guardarNota')}</p>
@@ -397,6 +405,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
                 {armando === 'si' ? t('molde.armandoPdf') : t('molde.descargarPdf')}
               </button>
               <a className="btn-texto" href={svgUrl} download={`${preset.slug}-${nombreTallas}.svg`}>{t('molde.descargarSvg')}</a>
+              <button type="button" className="btn-texto" onClick={() => setProyectar(true)}>{t('proyector.proyectar')}</button>
             </div>
             {armando === 'error' && <p className="aviso" data-tipo="error" role="alert">{t('molde.errorPdf')}</p>}
             <button type="button" className="btn-herramienta" aria-pressed={vista === 'tizada'} onClick={() => { setVista('tizada'); visorRef.current?.scrollIntoView({ block: 'nearest' }) }}>{t('molde.verTizada')}</button>

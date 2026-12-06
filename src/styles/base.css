@@ -1431,3 +1431,19 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
   /* En el celular la tizada necesita la pantalla: el visor deja de quedarse fijo arriba. */
   .molde[data-vista='tizada'] .molde-visor { position: static; box-shadow: none; }
 }
+
+/* ── Proyector (4b): pantalla completa en negro, líneas claras a tamaño real ── */
+.proyector { position: fixed; inset: 0; z-index: 1000; overflow: hidden; background: #000; color: #fff; touch-action: none; cursor: move; outline: none; }
+.proyector-dibujo { position: absolute; left: 50%; top: 50%; max-width: none; user-select: none; pointer-events: none; }
+.proyector-barra { position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); background: rgb(20 20 20 / 0.88); font: var(--t-s) / 1.3 var(--f-ui); cursor: default; }
+.proyector-barra button, .proyector-barra select, .proyector-barra input { min-height: var(--toque); padding: 0 var(--sp-3); border: 1px solid #666; border-radius: 999px; background: #1c1c1c; color: #fff; font: inherit; }
+.proyector-barra input { width: 6rem; border-radius: var(--radio); }
+.proyector-barra button[aria-pressed='true'], .proyector-listo { background: #fff !important; color: #000 !important; }
+.proyector-barra button:disabled { opacity: 0.4; }
+.proyector-barra label { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.proyector-barra p { flex-basis: 100%; margin: 0; color: #ccc; }
+.proyector-ayuda { font-size: var(--t-xs); }
+.proyector-calibrar { position: absolute; inset: 0; display: grid; place-items: center; }
+.proyector-cuadro { display: grid; place-items: center; outline: 3px solid #fff; outline-offset: -1.5px; font: 600 var(--t-l) var(--f-medida); }
+.proyector-calibrar .proyector-barra { top: auto; bottom: 0; }
+.proyector-mostrar { position: absolute; top: var(--sp-2); right: var(--sp-2); width: var(--toque); height: var(--toque); border: 1px solid #444; border-radius: 50%; background: #111; color: #aaa; }

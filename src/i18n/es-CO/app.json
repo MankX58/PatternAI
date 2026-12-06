@@ -833,5 +833,33 @@
     "calcularNota": "Acomoda las piezas del molde sobre la tela por su contorno real, una prenda de cada talla de la curva, y mide cuánta tela gasta cada una.",
     "sinMolde": "Sin molde para {{tallas}}: la tizada no las incluye.",
     "usado": "Listo: el consumo de la tizada quedó en la ficha."
+  },
+  "proyector": {
+    "titulo": "Proyector",
+    "proyectar": "Proyectar en la mesa",
+    "nombrePorDefecto": "Mi proyector",
+    "calibrar": "Calibrar",
+    "calibrarNota": "Mide con una regla el cuadro proyectado sobre la mesa. Escribe cuánto mide, o ajústalo con − y + hasta que mida 10 cm exactos.",
+    "mide": "Mide",
+    "ajustar": "Ajustar",
+    "achicar": "Un poco más pequeño",
+    "agrandar": "Un poco más grande",
+    "nombre": "Nombre del proyector",
+    "listo": "Listo, mide 10 cm",
+    "salir": "Salir",
+    "dibujo": "Molde a tamaño real",
+    "controles": "Controles del proyector",
+    "pieza": "Pieza",
+    "todas": "Todas las piezas",
+    "girar": "Girar 90°",
+    "espejo": "Espejo",
+    "menosGrosor": "Líneas más delgadas",
+    "masGrosor": "Líneas más gruesas",
+    "grosor": "Línea de {{px}} px",
+    "centrar": "Centrar",
+    "perfil": "Proyector calibrado",
+    "ocultar": "Ocultar controles",
+    "mostrar": "Mostrar controles",
+    "ayuda": "Mueve el dibujo con el dedo o con las flechas (1 cm; con Mayús, 10 cm). R gira, E pone en espejo, H oculta los controles y Esc sale."
   }
 }

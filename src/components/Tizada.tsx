@@ -1,12 +1,13 @@
 // Tizada (4a): las piezas del molde acomodadas en la tela por su contorno, con el largo de tela que gastan.
 // La arma el Worker (useTizada); aquí se eligen la tela y el doblez, y se pueden mover o girar piezas a mano
 // (arrastrando o con las flechas). Se usa en el molde (una talla) y en la ficha (la curva de tallas).
-import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { Suspense, lazy, useCallback, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Ajustes } from '../molde/motor.ts'
 import { Mesa, dOcupada, dPieza, forma, girar180, metrosPorPrenda, rotulo, svgTizada, voltear, type PiezaTizada, type Tizada as TTizada } from '../molde/tizada.ts'
 import { useTizada } from '../molde/useMolde.ts'
 
+const Proyector = lazy(() => import('./Proyector.tsx'))
 const ANCHOS = [90, 110, 140, 150, 160]
 const co = (n: number, dec = 2) => n.toLocaleString('es-CO', { minimumFractionDigits: dec, maximumFractionDigits: dec })
 
@@ -48,6 +49,8 @@ export default function Tizada({ slug, nombre, tallas, prendasEditable, anchoCm:
   const [elegida, setElegida] = useState<number>()
   const [arrastre, setArrastre] = useState<{ i: number; x: number; y: number; ok: boolean }>()
   const [aviso, setAviso] = useState('')
+  const [proyectar, setProyectar] = useState(false)
+  const cerrarProyector = useCallback(() => setProyectar(false), [])
   const svg = useRef<SVGSVGElement>(null)
   const inicio = useRef<{ px: number; py: number; x: number; y: number }>(undefined)
 
@@ -130,10 +133,11 @@ export default function Tizada({ slug, nombre, tallas, prendasEditable, anchoCm:
     }
   }
 
+  const svgDescarga = () => (editada ? svgTizada(editada, { doblez: t('tizada.doblez'), orillo: t('tizada.orillo'), titulo: t('tizada.tituloSvg', { nombre }) }) : '')
   const descargar = () => {
     if (!editada) return
     const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([svgTizada(editada, { doblez: t('tizada.doblez'), orillo: t('tizada.orillo'), titulo: t('tizada.tituloSvg', { nombre }) })], { type: 'image/svg+xml' }))
+    a.href = URL.createObjectURL(new Blob([svgDescarga()], { type: 'image/svg+xml' }))
     a.download = `${slug}-tizada-${anchoCm}cm.svg`
     a.click()
     setTimeout(() => URL.revokeObjectURL(a.href), 10_000)
@@ -152,6 +156,11 @@ export default function Tizada({ slug, nombre, tallas, prendasEditable, anchoCm:
 
   return (
     <section className="tizada" aria-labelledby="h-tizada">
+      {proyectar && editada && (
+        <Suspense fallback={null}>
+          <Proyector svg={svgDescarga()} alCerrar={cerrarProyector} />
+        </Suspense>
+      )}
       <h3 id="h-tizada" className="visualmente-oculto">{t('tizada.titulo')}</h3>
       <div className="tizada-controles">
         <label className="campo">
@@ -237,6 +246,7 @@ export default function Tizada({ slug, nombre, tallas, prendasEditable, anchoCm:
             <button type="button" className="btn-texto" disabled={elegida === undefined || unSentido} onClick={() => elegida !== undefined && girar(elegida)}>{t('tizada.girar')}</button>
             <button type="button" className="btn-texto" disabled={piezas === tizada?.piezas} onClick={() => { setPiezas(tizada?.piezas ?? []); setAviso('') }}>{t('tizada.reacomodar')}</button>
             <button type="button" className="btn-texto" onClick={descargar}>{t('tizada.descargar')}</button>
+            <button type="button" className="btn-texto" onClick={() => setProyectar(true)}>{t('proyector.proyectar')}</button>
           </div>
           <details className="tizada-lista">
             <summary>{t('tizada.listaCortador')}</summary>
