@@ -73,6 +73,15 @@ test('vestido de baño propio: talla, escote, PDF en carta y paso a paso', async
   await expect(page.locator('.corte table')).toContainText('Forro de entrepierna')
   await expect(page.getByText(/Paso a paso escrito para ConfeccIA/)).toBeVisible()
   await expect(page.getByText(/0 de 9 pasos hechos/)).toBeVisible()
+
+  // El plano y la ficha toman las opciones del molde, y al revés.
+  await page.getByRole('link', { name: 'Ficha y plano' }).click()
+  await expect(page.locator('.especificaciones li').first()).toContainText('Escote en V')
+  await page.getByLabel('Tirantes').selectOption('halter')
+  await page.getByRole('link', { name: 'Molde', exact: true }).click()
+  await page.locator('summary', { hasText: 'Estilo' }).click()
+  await expect(page.getByLabel('Escote')).toHaveValue('v')
+  await expect(page.getByLabel('Tirantes')).toHaveValue('halter')
   expect(errors).toEqual([])
 })
 

@@ -31,13 +31,16 @@ interface Props {
   inicial?: { tallaId?: string; propias?: Record<string, number>; opciones?: Record<string, ValorOpcion> }
   /** En un proyecto: guarda estos ajustes en la ficha. */
   guardar?: (m: MoldeGuardado) => Promise<void>
+  /** Avisa cada cambio de opciones (la página del diseño las comparte con el plano y la ficha). */
+  alCambiar?: (opciones: Record<string, ValorOpcion>) => void
 }
 
-export default function Molde({ preset, inicial, guardar }: Props) {
+export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
   const { t } = useTranslation()
   const [tallaId, setTallaId] = useState(() => inicial?.tallaId ?? tallaPorDefecto(preset.publico))
   const [propias, setPropias] = useState<Record<string, number>>(inicial?.propias ?? {}) // mm; solo se guardan en un proyecto (guardar)
   const [opciones, setOpciones] = useState<Record<string, ValorOpcion>>(inicial?.opciones ?? {})
+  useEffect(() => alCambiar?.(opciones), [opciones, alCambiar])
   const [guardando, setGuardando] = useState<'' | 'si' | 'listo' | 'error'>('')
   const [margenCm, setMargenCm] = useState(1) // 0 = sin margen
   const [zoom, setZoom] = useState<number | 'ajustar'>('ajustar')

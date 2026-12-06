@@ -6,7 +6,8 @@ import type { Preset } from '../catalog/buscar.ts'
 import { MEDIDAS } from '../../catalog/es.ts'
 import PlanoParametrico from '../components/PlanoParametrico.tsx'
 import { leerBusqueda, marcarVisto } from '../catalog/memoria.ts'
-import { POR_DEFECTO, detallesPlano, planoVestidoBano, type OpcionesVestidoBano } from '../planos/vestido-bano.ts'
+import type { ValorOpcion } from '../molde/motor.ts'
+import { detallesPlano, opcionesPlano, planoVestidoBano, type OpcionesVestidoBano } from '../planos/vestido-bano.ts'
 
 const Molde = lazy(() => import('../components/Molde.tsx'))
 const PasoAPaso = lazy(() => import('../components/PasoAPaso.tsx'))
@@ -18,9 +19,12 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
   const { t } = useTranslation()
   const p = presets.find((x) => x.slug === slug)
   useEffect(() => marcarVisto(slug), [slug])
-  // Opciones del plano paramétrico: las comparten el plano y la ficha que se crea.
-  const [o, setO] = useState<OpcionesVestidoBano>(POR_DEFECTO)
+  // Opciones del molde: las comparten el molde, el plano paramétrico y la ficha que se crea, al pasar de una pestaña a otra.
+  const [opciones, setOpciones] = useState<Record<string, ValorOpcion>>({})
+  const o = useMemo(() => opcionesPlano(opciones), [opciones])
+  const setO = (n: OpcionesVestidoBano) => setOpciones({ ...opciones, ...n })
   const plano = useMemo(() => planoVestidoBano(o), [o])
+  const opcionesFicha = useMemo(() => (p?.parametrico ? { ...opciones, ...o } : opciones), [p?.parametrico, opciones, o])
   if (!p) return <p className="aviso" data-tipo="error" role="alert">{t('catalogo.noEncontrado')}</p>
   const tieneMolde = p.molde
   const activa = pestana ?? (tieneMolde ? 'molde' : 'ficha')
@@ -60,7 +64,7 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
       ) : activa === 'molde' ? (
         tieneMolde ? (
           <Suspense fallback={<p role="status">{t('molde.dibujando')}</p>}>
-            <Molde preset={p} />
+            <Molde preset={p} inicial={{ opciones }} alCambiar={setOpciones} />
           </Suspense>
         ) : (
           <p className="aviso">{t('catalogo.sinPatron')}</p>
@@ -104,7 +108,7 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
           </div>
         </div>
         <Suspense fallback={null}>
-          {p.parametrico ? <CrearFicha preset={p} opciones={o} callouts={plano.callouts} planoSvg={plano.svg} detalles={detallesPlano(o, t)} /> : <CrearFicha preset={p} />}
+          {p.parametrico ? <CrearFicha preset={p} opciones={opcionesFicha} callouts={plano.callouts} planoSvg={plano.svg} detalles={detallesPlano(o, t)} /> : <CrearFicha preset={p} opciones={opcionesFicha} />}
           <PlantillaTipo tipo={p.tipo} />
         </Suspense>
         </>
