@@ -2,7 +2,6 @@
 // sin escribir nada a mano (la marca ya está guardada).
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import { abrirPaso } from './pasos-molde.ts'
 import JSZip from 'jszip'
 
 test('cierre de la Fase 2: buscar, talla, escote, molde en carta, paso a paso y ficha en xlsx', async ({ page, context }, info) => {
@@ -22,13 +21,11 @@ test('cierre de la Fase 2: buscar, talla, escote, molde en carta, paso a paso y 
 
   // 2. Cambiar el escote.
   const src = await molde.getAttribute('src')
-  await abrirPaso(page, 'Diseño')
-  await page.locator('summary', { hasText: 'Estilo' }).click()
+  await page.getByRole('tab', { name: 'Estilo' }).click()
   await page.getByRole('group', { name: 'Escote' }).getByRole('radio', { name: 'En V' }).check()
   await expect.poll(() => molde.getAttribute('src')).not.toBe(src)
 
   // 3. Imprimir en carta: hoja de 612 × 792 pt y cuadro de prueba de 5 cm medido en la imagen de la portada.
-  await abrirPaso(page, 'Imprimir')
   await page.getByRole('radio', { name: /^Carta/ }).check()
   const d = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Descargar PDF para imprimir' }).click()

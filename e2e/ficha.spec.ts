@@ -145,7 +145,7 @@ test('proyecto: ajustar el molde con medidas propias, duplicar, borrar y mis dat
   await page.getByRole('link', { name: 'Ajustar el molde' }).click()
   await expect(page.getByRole('heading', { name: /Molde de la ficha/ })).toBeVisible()
   await page.getByRole('radio', { name: 'L', exact: true }).check()
-  await page.getByText('Usar medidas de una clienta', { exact: true }).click()
+  await page.getByRole('button', { name: 'Medidas de una clienta' }).click()
   await page.getByLabel(/Contorno de glúteo/).fill('130')
   const guardar = page.getByRole('button', { name: 'Guardar en la ficha' })
   await expect(guardar).toBeEnabled({ timeout: 20_000 }) // deshabilitado mientras se redibuja

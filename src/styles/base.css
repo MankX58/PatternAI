@@ -558,16 +558,16 @@ a.pieza:hover { filter: brightness(0.97); }
   padding: 0 0 0 calc(var(--cinta) + 30px);
   position: relative;
   display: grid;
-  gap: var(--sp-2);
+  gap: 0;
   align-content: start;
 }
 /* La cinta: kraft con una raya cada centímetro y una más larga cada cinco. */
-.pasos-molde::before {
+/* Va en cada paso (y no en la lista) para que siga hasta abajo cuando el panel se desplaza. */
+.pasos-molde > .paso::before {
   content: '';
   position: absolute;
-  inset: 4px auto 0 8px;
+  inset: 0 auto 0 calc(8px - var(--cinta) - 30px);
   width: var(--cinta);
-  border-radius: 3px;
   background:
     repeating-linear-gradient(to bottom, var(--pieza-costura) 0 1.5px, transparent 1.5px calc(var(--cm) * 5)) left / 100% 100% no-repeat,
     repeating-linear-gradient(to bottom, var(--pieza-costura) 0 1px, transparent 1px var(--cm)) left / 45% 100% no-repeat,
@@ -577,21 +577,17 @@ a.pieza:hover { filter: brightness(0.97); }
 }
 @keyframes desenrollar { from { transform: scaleY(0); } }
 .paso { position: relative; animation: subir 0.45s calc(var(--i) * 90ms + 150ms) both; }
-/* Cada paso es un pliegue: el título dice qué está elegido; abierto, muestra su nota y sus controles. */
-.paso > details { border-bottom: 1px dashed var(--borde); }
-.paso-titulo { list-style: none; display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; cursor: pointer; }
-.paso-titulo::-webkit-details-marker { display: none; }
+/* Cada paso, siempre abierto: título, una línea de ayuda y su control principal. Lo secundario va en botones. */
+.paso { padding: var(--sp-2) 0 var(--sp-4); border-bottom: 1px dashed var(--borde); }
+.paso:last-child { border-bottom: 0; }
+.pasos-molde > .paso:first-child::before { top: 4px; border-radius: 3px 3px 0 0; }
+.pasos-molde > .paso:last-child::before { border-radius: 0 0 3px 3px; }
+.paso-titulo { display: flex; align-items: center; gap: var(--sp-3); min-height: 36px; }
 .paso-nombre { margin: 0; font-size: var(--t-l); }
-.paso-valor {
-  margin-left: auto; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  padding: 2px var(--sp-2); border-radius: 4px; background: var(--pieza); color: var(--pieza-texto);
-  font: 600 var(--t-s) / 1.5 var(--f-ui);
-}
-.paso-titulo:hover .paso-nombre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-details[open] > .paso-titulo .paso-valor { background: none; color: var(--texto-suave); }
-.paso-molde-cuerpo { display: grid; gap: var(--sp-3); padding: 0 0 var(--sp-4); }
-.paso-molde-cuerpo > .nota { margin: 0; }
-.paso:not(:has(details[open])) .paso-n { background: var(--superficie); color: var(--texto); box-shadow: 0 0 0 3px var(--fondo), inset 0 0 0 1.5px var(--brand-primario); }
+.paso-valor { margin-left: auto; padding: 2px var(--sp-2); border-radius: 4px; background: var(--pieza); color: var(--pieza-texto); font: 600 var(--t-xs) / 1.5 var(--f-ui); white-space: nowrap; }
+.paso-molde-nota { margin: 0 0 var(--sp-3); font-size: var(--t-s); }
+.paso-molde-cuerpo { display: grid; gap: var(--sp-3); min-width: 0; }
+.paso-molde-cuerpo > * { min-width: 0; }
 .paso-n {
   position: absolute;
   left: calc(-1 * (var(--cinta) + 30px) + 2px);
@@ -605,7 +601,38 @@ details[open] > .paso-titulo .paso-valor { background: none; color: var(--texto-
   font: 600 var(--t-m) / 1 var(--f-display);
   box-shadow: 0 0 0 3px var(--fondo);
 }
-.como-armar { font-size: var(--t-m); margin: var(--sp-2) 0 0; }
+.como-armar > summary { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; cursor: pointer; font-weight: 600; color: var(--texto-suave); list-style: none; }
+.como-armar > summary::-webkit-details-marker { display: none; }
+.como-armar > summary::before { content: '+'; font: 400 var(--t-m) / 1 var(--f-medida); transition: transform 0.2s; }
+.como-armar[open] > summary::before { transform: rotate(45deg); }
+.como-armar[open] > summary { color: var(--texto); }
+.como-armar .armar { margin-top: var(--sp-2); }
+/* Herramientas de la talla: botones que abren su panel debajo, de a uno. */
+.herramientas { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.btn-herramienta {
+  display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 40px; padding: 0 var(--sp-3);
+  border: 1px dashed var(--borde); border-radius: 999px; background: none; color: var(--texto);
+  font: 600 var(--t-s) / 1.2 var(--f-ui); cursor: pointer; transition: border-color 0.2s, background 0.2s;
+}
+.btn-herramienta::before { content: '+'; font: 400 var(--t-m) / 1 var(--f-medida); transition: transform 0.2s; }
+.btn-herramienta:hover { border-color: var(--brand-primario); }
+.btn-herramienta[aria-expanded='true'] { border-style: solid; border-color: var(--brand-primario); background: var(--superficie); }
+.btn-herramienta[aria-expanded='true']::before { transform: rotate(45deg); }
+.btn-herramienta:focus-visible, .separadores button:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.panel-herramienta { display: grid; gap: var(--sp-2); padding: var(--sp-3); border: 1px solid var(--brand-primario); border-radius: var(--radio); background: var(--superficie); animation: subir 0.25s both; }
+.panel-herramienta .rejilla-campos { padding-bottom: 0; }
+/* Grupos de opciones: separadores de costurero; el elegido se une con su cajón de abajo. */
+.separadores { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: calc(-1 * var(--sp-3) - 1px); position: relative; z-index: 1; }
+.separadores button {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 var(--sp-3);
+  border: 1px solid var(--borde); border-bottom-color: transparent; border-radius: var(--radio) var(--radio) 0 0;
+  background: var(--fondo); color: var(--texto-suave); font: 600 var(--t-s) / 1.2 var(--f-ui); cursor: pointer;
+}
+.separadores button:hover { color: var(--texto); }
+.separadores button[aria-selected='true'] { background: var(--superficie); color: var(--texto); border-color: var(--brand-primario); border-bottom-color: var(--superficie); }
+.punto-cambio { width: 8px; height: 8px; border-radius: 50%; background: var(--acento); }
+.grupo-opciones { padding: var(--sp-3); border: 1px solid var(--borde); border-radius: 0 var(--radio) var(--radio) var(--radio); background: var(--superficie); }
+.separadores:has(button[aria-selected='true']) + .grupo-opciones { border-color: var(--brand-primario); }
 
 /* Radios con forma de botón: el input queda encima, invisible, y el span se pinta. */
 .segmentado, .tallas-letras, .papeles { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -629,10 +656,12 @@ details[open] > .paso-titulo .paso-valor { background: none; color: var(--texto-
 }
 .tallas-letras label:hover span { border-color: var(--brand-primario); transform: translateY(-2px); }
 .tallas-letras input:checked + span { background: var(--brand-primario); border-color: var(--brand-primario); color: var(--brand-primario-texto); animation: pop 0.25s; }
-.tallas-letras:not(.margenes) { display: grid; grid-template-columns: repeat(7, minmax(var(--toque), 1fr)); }
+.tallas-letras:not(.margenes) { display: grid; grid-template-columns: repeat(auto-fit, minmax(38px, 1fr)); gap: 4px; }
+.tallas-letras:not(.margenes) span { min-width: 0; padding: 0; font-size: var(--t-s); }
 .tallas-letras label { display: grid; }
-@media (max-width: 480px) { .tallas-letras:not(.margenes) { grid-template-columns: repeat(4, 1fr); } }
-.margenes span { font-family: var(--f-ui); font-size: var(--t-s); }
+.margenes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.margenes label { display: grid; }
+.margenes span { min-width: 0; padding: 2px; font-family: var(--f-ui); font-size: var(--t-xs); line-height: 1.15; text-align: center; }
 .segmentado input:focus-visible + span, .tallas-letras input:focus-visible + span, .papeles input:focus-visible ~ strong { outline: 3px solid var(--foco); outline-offset: 2px; }
 @keyframes pop { 50% { transform: scale(1.12); } }
 
@@ -646,7 +675,10 @@ details[open] > .paso-titulo .paso-valor { background: none; color: var(--texto-
   color: var(--pieza-texto);
   border-radius: 3px;
   font-size: var(--t-s);
+  display: grid;
+  gap: 2px;
 }
+.cinta-medidas small { font: var(--t-xs) / 1.35 var(--f-ui); opacity: 0.8; }
 
 .grupo-molde { border: 1px solid var(--borde); border-radius: var(--radio); padding: 0 var(--sp-3); background: var(--superficie); transition: border-color 0.2s; }
 .grupo-molde[open] { border-color: var(--brand-primario); }
@@ -671,11 +703,10 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .opcion-chips span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--sp-3); border: 1px solid var(--borde); border-radius: 999px; background: var(--superficie); font-weight: 600; font-size: var(--t-s); transition: background 0.2s, color 0.2s, border-color 0.2s; }
 .opcion-chips input:checked + span { background: var(--brand-primario); border-color: var(--brand-primario); color: var(--brand-primario-texto); }
 /* Tarjetas con el dibujo de cada opción (frente o espalda del plano). */
-.opcion-dibujos { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: var(--sp-2); }
+.opcion-dibujos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .opcion-dibujos legend { grid-column: 1 / -1; }
 .opcion-dibujos label { display: grid; gap: 4px; padding: 4px 4px var(--sp-1); border: 1px solid var(--borde); border-radius: var(--radio); background: #fbf8f2; text-align: center; transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s; }
-.opcion-dibujos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 18% 40%; }
-.opcion-dibujos img[data-vista='espalda'] { object-position: 82% 40%; }
+.opcion-dibujos img { width: 100%; aspect-ratio: 19 / 27; }
 .opcion-dibujos span { font-size: var(--t-xs); font-weight: 600; color: var(--tinta); }
 .opcion-dibujos label:hover { transform: translateY(-2px); border-color: var(--brand-primario); }
 .opcion-dibujos label:has(input:checked) { border-color: var(--brand-primario); box-shadow: inset 0 0 0 2px var(--brand-primario); }

@@ -1,5 +1,6 @@
-// Molde en pantalla, guiado en 4 pasos plegables (talla → diseño → margen → imprimir) junto a la mesa de corte.
-// Solo un paso abierto a la vez; cada uno dice en su título lo que está elegido.
+// Molde en pantalla, guiado en 4 pasos (talla → diseño → margen → imprimir) junto a la mesa de corte.
+// Los pasos están siempre a la vista con su control principal; lo secundario (medidas de clienta, escalado,
+// cada grupo de opciones, cómo armarlo) se abre con un botón, de a uno.
 // El dibujo lo hace un Web Worker (useMolde); aquí solo están los controles y el visor.
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -44,12 +45,12 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
   const [opciones, setOpciones] = useState<Record<string, ValorOpcion>>(inicial?.opciones ?? {})
   useEffect(() => alCambiar?.(opciones), [opciones, alCambiar])
   const [guardando, setGuardando] = useState<'' | 'si' | 'listo' | 'error'>('')
-  const [abierto, setAbierto] = useState(1) // paso abierto (0 = ninguno)
+  const [herramienta, setHerramienta] = useState<'' | 'medidas' | 'escalado'>(() => (inicial?.propias && Object.keys(inicial.propias).length ? 'medidas' : ''))
+  const [grupoVisto, setGrupoVisto] = useState<string>()
   const [margenCm, setMargenCm] = useState(1) // 0 = sin margen
   const [zoom, setZoom] = useState<number | 'ajustar'>('ajustar')
   const [papel, setPapel] = useState<Papel>('carta')
   const [armando, setArmando] = useState<'' | 'si' | 'error'>('')
-  const [superponer, setSuperponer] = useState(false)
   const [extra, setExtra] = useState<string[]>([]) // otras tallas a superponer (ids)
   const visor = useRef<HTMLDivElement>(null)
   const [anchoVisor, setAnchoVisor] = useState(800)
@@ -62,6 +63,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
     return () => ro.disconnect()
   }, [])
 
+  const superponer = herramienta === 'escalado'
   const talla = TALLAS.find((x) => x.id === tallaId) ?? TALLAS[0]
   const base = talla?.medidas
   const medidas = useMemo(() => ({ ...base, ...propias }), [base, propias])
@@ -131,7 +133,11 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
     const m = new Map<string, string>()
     if (!planoBase) return m
     for (const [k, vs] of Object.entries(OPCIONES))
-      for (const x of vs) m.set(`${k}:${x}`, `data:image/svg+xml;charset=utf-8,${encodeURIComponent(planoVestidoBano({ ...planoBase, [k]: x }).svg)}`)
+      for (const x of vs) {
+        // Solo la vista que cambia: el frente (x 0–200) o, para la espalda, la mitad derecha.
+        const svg = planoVestidoBano({ ...planoBase, [k]: x }, { marcas: false }).svg.replace('viewBox="0 0 400 285"', `viewBox="${k === 'espalda' ? 205 : 5} 10 190 270"`)
+        m.set(`${k}:${x}`, `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`)
+      }
     return m
   }, [planoBase])
   const miniatura = (k: string, x: string) => miniaturas.get(`${k}:${x}`)
@@ -163,7 +169,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
           {(o.lista ?? []).map((x) => (
             <label key={x}>
               <input type="radio" name={id} value={x} checked={String(v) === x} onChange={() => poner(x)} />
-              <img src={miniatura(o.nombre, x)} alt="" data-vista={o.nombre === 'espalda' ? 'espalda' : 'frente'} />
+              <img src={miniatura(o.nombre, x)} alt="" />
               <span>{o.etiquetas?.[x] ?? x}</span>
             </label>
           ))}
@@ -213,25 +219,27 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
     )
   }
 
-  const paso = (n: number, titulo: string, valor: string, nota: string, cuerpo: ReactNode) => (
-    <li className="paso" style={{ '--i': n } as CSSProperties}>
-      <details open={abierto === n} onToggle={(e) => { if (e.currentTarget.open) setAbierto(n); else if (abierto === n) setAbierto(0) }}>
-        <summary className="paso-titulo">
-          <span className="paso-n" aria-hidden="true">{n}</span>
-          <h2 className="paso-nombre">{titulo}</h2>
-          <span className="paso-valor">{valor}</span>
-        </summary>
-        <div className="paso-molde-cuerpo">
-          <p className="nota">{nota}</p>
-          {cuerpo}
-        </div>
-      </details>
+  const paso = (n: number, titulo: string, nota: string, cuerpo: ReactNode, valor?: string) => (
+    <li className="paso" style={{ '--i': n } as CSSProperties} aria-labelledby={`paso-molde-${n}`}>
+      <div className="paso-titulo">
+        <span className="paso-n" aria-hidden="true">{n}</span>
+        <h2 className="paso-nombre" id={`paso-molde-${n}`}>{titulo}</h2>
+        {valor && <span className="paso-valor">{valor}</span>}
+      </div>
+      <p className="nota paso-molde-nota">{nota}</p>
+      <div className="paso-molde-cuerpo">{cuerpo}</div>
     </li>
   )
+  /** Botón que abre una herramienta secundaria debajo (una a la vez). */
+  const boton = (k: 'medidas' | 'escalado', texto: string) => (
+    <button type="button" className="btn-herramienta" aria-expanded={herramienta === k} aria-controls={`h-${k}`}
+      onClick={() => { setHerramienta(herramienta === k ? '' : k); if (k === 'escalado') setPropias({}) }}>
+      {texto}
+    </button>
+  )
   const totalCambios = grupos.reduce((n, [, ops]) => n + cambiosGrupo(ops), 0)
-  const valorTalla = superpuestas.length > 1 ? superpuestas.map((x) => x.letra).join(', ') : cambiadas ? t('molde.aMedida') : `${t(`molde.${talla?.grupo ?? 'dama'}`)} ${talla?.letra ?? ''}`
-  const valorMargen = margenCm ? `${String(margenCm).replace('.', ',')} cm` : t('molde.sinMargenOpcion')
-  const valorPapel = resultado ? `${t(`molde.papeles.${papel}`)}${papel === 'plotter' ? '' : `, ${t('molde.paginas', { count: paginas(papel) })}`}` : ''
+  // Pestaña de opciones a la vista: la elegida, o Estilo, o la primera.
+  const grupoActivo = grupos.find(([g]) => g === grupoVisto)?.[0] ?? grupos.find(([g]) => g === 'style')?.[0] ?? grupos[0]?.[0]
 
   const guardarEnFicha = async () => {
     if (!guardar || !resultado || !talla) return
@@ -257,7 +265,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
         </div>
       )}
       <ol className="pasos-molde" aria-label={t('molde.pasos')}>
-        {paso(1, t('molde.paso1'), valorTalla, t('molde.paso1Nota'), (
+        {paso(1, t('molde.paso1'), t('molde.paso1Nota'), (
           <>
             <fieldset className="segmentado">
               <legend className="visualmente-oculto">{t('molde.linea')}</legend>
@@ -278,13 +286,16 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
               ))}
             </fieldset>
             {talla && (
-              <p className="cinta-medidas medida" aria-live="polite">
-                {cambiadas ? t('molde.medidasPropias', { count: cambiadas }) : t(talla.grupo === 'dama' ? 'molde.rotuloDama' : 'molde.rotuloCaballero', rotulo(talla))}
+              <p className="cinta-medidas" aria-live="polite">
+                <span className="medida">{cambiadas ? t('molde.medidasPropias', { count: cambiadas }) : t(talla.grupo === 'dama' ? 'molde.rotuloDama' : 'molde.rotuloCaballero', rotulo(talla))}</span>
+                <small>{t('molde.tallasNota')}</small>
               </p>
             )}
-            <p className="nota">{t('molde.tallasNota')}</p>
-            {!superponer && <details className="grupo-molde">
-              <summary>{cambiadas ? t('molde.medidasPropias', { count: cambiadas }) : t('molde.medidas')}</summary>
+            <div className="herramientas">
+              {boton('medidas', t('molde.medidas'))}
+              {boton('escalado', t('molde.superponer'))}
+            </div>
+            {herramienta === 'medidas' && <div className="panel-herramienta" id="h-medidas">
               <p className="nota">{t(guardar ? 'proyecto.medidasNota' : 'molde.medidasNota')}</p>
               <div className="rejilla-campos">
                 {[...preset.medidas, ...preset.medidasOpcionales].map((k) => (
@@ -296,12 +307,9 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
                 ))}
               </div>
               {cambiadas > 0 && <button type="button" className="btn-texto" onClick={() => setPropias({})}>{t('molde.volverTalla')}</button>}
-            </details>}
-            <label className="campo campo-check">
-              <input type="checkbox" checked={superponer} onChange={(e) => { setSuperponer(e.target.checked); setPropias({}) }} /> <span>{t('molde.superponerVarias')}</span>
-            </label>
+            </div>}
             {superponer && talla && (
-              <>
+              <div className="panel-herramienta" id="h-escalado">
                 <div className="chips-tallas" role="group" aria-label={t('molde.tallasSuperponer')}>
                   {TALLAS.filter((x) => x.grupo === talla.grupo && x.id !== talla.id).map((x) => (
                     <label key={x.id} className="campo-check chip-talla">
@@ -310,31 +318,35 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
                   ))}
                 </div>
                 <p className="nota">{t('molde.superponerNota')}</p>
-              </>
+              </div>
             )}
           </>
-        ))}
+        ), cambiadas ? t('molde.aMedida') : undefined)}
 
-        {paso(2, t('molde.paso2'), totalCambios ? t('molde.cambios', { count: totalCambios }) : t('molde.comoViene'), t('molde.paso2Nota'), (
+        {paso(2, t('molde.paso2'), t('molde.paso2Nota'), grupos.length > 0 && (
           <>
-            {grupos.map(([g, ops]) => {
-              const n = cambiosGrupo(ops)
-              return (
-                <details key={g} className="grupo-molde">
-                  <summary>
-                    {t(`molde.grupo.${g}`, { defaultValue: legible(g) })}
-                    <span className="medida contador">{ops.length}</span>
-                    {n > 0 && <span className="cambios">{t('molde.cambios', { count: n })}</span>}
-                  </summary>
-                  <div className="lista-campos">{ops.map(control)}</div>
-                </details>
-              )
-            })}
+            {/* Los grupos de opciones como separadores de un costurero: uno a la vista, los demás a un toque. */}
+            {grupos.length > 1 && (
+              <div className="separadores" role="tablist" aria-label={t('molde.gruposOpciones')}>
+                {grupos.map(([g, ops]) => {
+                  const n = cambiosGrupo(ops)
+                  return (
+                    <button key={g} type="button" role="tab" id={`tab-${g}`} aria-selected={g === grupoActivo} aria-controls="grupo-opciones" onClick={() => setGrupoVisto(g)}>
+                      {t(`molde.grupo.${g}`, { defaultValue: legible(g) })}
+                      {n > 0 && <span className="punto-cambio" title={t('molde.cambios', { count: n })}><span className="visualmente-oculto">{t('molde.cambios', { count: n })}</span></span>}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+            <div className="lista-campos grupo-opciones" id="grupo-opciones" role={grupos.length > 1 ? 'tabpanel' : undefined} aria-labelledby={grupos.length > 1 ? `tab-${grupoActivo}` : undefined}>
+              {grupos.find(([g]) => g === grupoActivo)?.[1].map(control)}
+            </div>
             {Object.keys(opciones).length > 0 && <button type="button" className="btn-texto" onClick={() => setOpciones({})}>{t('molde.restablecer')}</button>}
           </>
-        ))}
+        ), totalCambios ? t('molde.cambios', { count: totalCambios }) : undefined)}
 
-        {paso(3, t('molde.paso3'), valorMargen, t('molde.paso3Nota'), (
+        {paso(3, t('molde.paso3'), t('molde.paso3Nota'), (
           <fieldset className="tallas-letras margenes">
             <legend className="visualmente-oculto">{t('molde.margen')}</legend>
             {MARGENES.map((cm) => (
@@ -346,7 +358,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
           </fieldset>
         ))}
 
-        {paso(4, t('molde.paso4'), valorPapel, t('molde.paso4Nota'), resultado && svgUrl && (
+        {paso(4, t('molde.paso4'), t('molde.paso4Nota'), resultado && svgUrl && (
           <>
             <fieldset className="papeles">
               <legend className="visualmente-oculto">{t('molde.papel')}</legend>
@@ -371,12 +383,14 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
               <a className="btn-texto" href={svgUrl} download={`${preset.slug}-${nombreTallas}.svg`}>{t('molde.descargarSvg')}</a>
             </div>
             {armando === 'error' && <p className="aviso" data-tipo="error" role="alert">{t('molde.errorPdf')}</p>}
-            <h3 className="como-armar">{t('molde.comoArmar')}</h3>
-            <ol className="armar">
-              {(t('molde.armar', { returnObjects: true }) as string[]).map((x, i) => (
-                <li key={i}><Ilustracion n={i} />{x}</li>
-              ))}
-            </ol>
+            <details className="como-armar">
+              <summary>{t('molde.comoArmar')}</summary>
+              <ol className="armar">
+                {(t('molde.armar', { returnObjects: true }) as string[]).map((x, i) => (
+                  <li key={i}><Ilustracion n={i} />{x}</li>
+                ))}
+              </ol>
+            </details>
           </>
         ))}
       </ol>

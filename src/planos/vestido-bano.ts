@@ -88,7 +88,8 @@ function mitad(cx: number, o: OpcionesVestidoBano, vista: 'frente' | 'espalda') 
   return { d, entrepierna, puntos }
 }
 
-export function planoVestidoBano(opciones: Partial<OpcionesVestidoBano> = {}): { svg: string; callouts: Callout[] } {
+/** `marcas: false` dibuja la prenda sola, sin los números (miniaturas y dibujo base del compositor del plano, 3c). */
+export function planoVestidoBano(opciones: Partial<OpcionesVestidoBano> = {}, { marcas = true } = {}): { svg: string; callouts: Callout[] } {
   const o = { ...POR_DEFECTO, ...opciones }
   const fr = mitad(F, o, 'frente')
   const es = mitad(E, o, 'espalda')
@@ -130,7 +131,7 @@ export function planoVestidoBano(opciones: Partial<OpcionesVestidoBano> = {}): {
     vista('vb-espalda', es.d, E) +
     forro(F, fr.entrepierna) +
     lazo +
-    callouts.map(marcador).join('') +
+    (marcas ? callouts.map(marcador).join('') : '') +
     `<text x="${F}" y="282" text-anchor="middle" font-size="9" font-family="sans-serif" fill="currentColor" stroke="none">Frente</text>` +
     `<text x="${E}" y="282" text-anchor="middle" font-size="9" font-family="sans-serif" fill="currentColor" stroke="none">Espalda</text>` +
     `</svg>\n`
