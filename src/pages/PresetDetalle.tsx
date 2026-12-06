@@ -7,7 +7,7 @@ import { MEDIDAS } from '../../catalog/es.ts'
 import PlanoParametrico, { OpcionesPlano } from '../components/PlanoParametrico.tsx'
 import { leerBusqueda, marcarVisto } from '../catalog/memoria.ts'
 import type { ValorOpcion } from '../molde/motor.ts'
-import { detallesPlano, opcionesPlano, planoVestidoBano, type OpcionesVestidoBano } from '../planos/vestido-bano.ts'
+import { detallesDe, opcionesDe, planoDe, type Opciones } from '../planos/index.ts'
 
 const Molde = lazy(() => import('../components/Molde.tsx'))
 const PasoAPaso = lazy(() => import('../components/PasoAPaso.tsx'))
@@ -21,10 +21,11 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
   useEffect(() => marcarVisto(slug), [slug])
   // Opciones del molde: las comparten el molde, el plano paramétrico y la ficha que se crea, al pasar de una pestaña a otra.
   const [opciones, setOpciones] = useState<Record<string, ValorOpcion>>({})
-  const o = useMemo(() => opcionesPlano(opciones), [opciones])
-  const setO = (n: OpcionesVestidoBano) => setOpciones({ ...opciones, ...n })
-  const plano = useMemo(() => planoVestidoBano(o), [o])
-  const opcionesFicha = useMemo(() => (p?.parametrico ? { ...opciones, ...o } : opciones), [p?.parametrico, opciones, o])
+  const pl = planoDe(slug)
+  const o = useMemo(() => (pl ? opcionesDe(pl, opciones) : {}), [pl, opciones])
+  const cambiar = (n: Opciones) => setOpciones((prev) => ({ ...prev, ...n }))
+  const plano = useMemo(() => pl?.dibujar(o), [pl, o])
+  const opcionesFicha = useMemo(() => (pl ? { ...opciones, ...o } : opciones), [pl, opciones, o])
   if (!p) return <p className="aviso" data-tipo="error" role="alert">{t('catalogo.noEncontrado')}</p>
   const tieneMolde = p.molde
   const activa = pestana ?? (tieneMolde ? 'molde' : 'ficha')
@@ -74,7 +75,7 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
           {/* Mesa de la ficha: el dibujo a la izquierda; lo que se elige y el botón, a la derecha y siempre a mano. */}
           <div className="mesa-ficha">
             <div className="mesa-ficha-dibujo">
-              {p.parametrico ? (
+              {plano ? (
                 <PlanoParametrico nombre={p.nombre} svg={plano.svg} callouts={plano.callouts} />
               ) : (
                 <div className="laminas-ficha">
@@ -94,9 +95,13 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
             <aside className="mesa-ficha-panel" aria-labelledby="h-configurar">
               <h2 id="h-configurar">{t('catalogo.configurar')}</h2>
               <p className="nota">{p.descripcion}</p>
-              {p.parametrico && <OpcionesPlano o={o} setO={setO} />}
+              {pl && <OpcionesPlano plano={pl} o={o} cambiar={cambiar} />}
               <Suspense fallback={null}>
-                {p.parametrico ? <CrearFicha preset={p} opciones={opcionesFicha} callouts={plano.callouts} planoSvg={planoVestidoBano(o, { marcas: false }).svg} detalles={detallesPlano(o, t)} /> : <CrearFicha preset={p} opciones={opcionesFicha} />}
+                {pl && plano ? (
+                  <CrearFicha preset={p} opciones={opcionesFicha} callouts={plano.callouts} croquis={pl.croquis(plano.callouts)} planoSvg={pl.dibujar(o, { marcas: false }).svg} detalles={detallesDe(pl, o, t)} />
+                ) : (
+                  <CrearFicha preset={p} opciones={opcionesFicha} />
+                )}
               </Suspense>
             </aside>
           </div>

@@ -1,0 +1,104 @@
+{
+  "t": "Falda a tu medida (creador)",
+  "d": "Falda recta, lápiz, en A, evasé, semicircular, circular, con prenses o con godets; largo, remate de cintura, cierre y bolsillos a elegir.",
+  "p": {
+    "front": "Delantero",
+    "back": "Espalda",
+    "waistband": "Pretina",
+    "casing": "Jareta del elástico",
+    "facingFront": "Vista delantera",
+    "facingBack": "Vista de la espalda",
+    "pocketBag": "Bolsa del bolsillo",
+    "patchPocket": "Bolsillo de parche",
+    "godet": "Godet",
+    "base": "Base"
+  },
+  "s": {
+    "cremallera": "Cremallera"
+  },
+  "o": {
+    "estilo": {
+      "t": "Estilo"
+    },
+    "estilo.recta": {
+      "t": "Recta"
+    },
+    "estilo.lapiz": {
+      "t": "Lápiz"
+    },
+    "estilo.a": {
+      "t": "En A"
+    },
+    "estilo.evase": {
+      "t": "Evasé"
+    },
+    "estilo.semicircular": {
+      "t": "Semicircular"
+    },
+    "estilo.circular": {
+      "t": "Circular"
+    },
+    "estilo.prenses": {
+      "t": "Con prenses"
+    },
+    "estilo.godets": {
+      "t": "Con godets"
+    },
+    "largo": {
+      "t": "Largo"
+    },
+    "largo.mini": {
+      "t": "Mini"
+    },
+    "largo.rodilla": {
+      "t": "A la rodilla"
+    },
+    "largo.midi": {
+      "t": "Midi"
+    },
+    "largo.tobillo": {
+      "t": "Al tobillo"
+    },
+    "remate": {
+      "t": "Cintura"
+    },
+    "remate.pretina": {
+      "t": "Pretina"
+    },
+    "remate.elastico": {
+      "t": "Elástico"
+    },
+    "remate.vista": {
+      "t": "Vista (sin pretina)"
+    },
+    "cierre": {
+      "t": "Cierre"
+    },
+    "cierre.atras": {
+      "t": "Cremallera atrás"
+    },
+    "cierre.costado": {
+      "t": "Cremallera al costado"
+    },
+    "bolsillos": {
+      "t": "Bolsillos"
+    },
+    "bolsillos.ninguno": {
+      "t": "Sin bolsillos"
+    },
+    "bolsillos.costura": {
+      "t": "En la costura"
+    },
+    "bolsillos.parche": {
+      "t": "De parche"
+    },
+    "waistEase": {
+      "t": "Holgura en la cintura",
+      "d": "Lo que la falda mide de más en la cintura. Entre 1 % y 3 % queda cómoda sin bolsas."
+    },
+    "hipEase": {
+      "t": "Holgura en la cadera",
+      "d": "Lo que la falda mide de más en la cadera. Una falda lápiz lleva poca (2 %–4 %); una recta, algo más."
+    }
+  }
+}

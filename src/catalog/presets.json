@@ -2253,6 +2253,51 @@
     "hash": "416231575b0d"
   },
   {
+    "slug": "falda-creador",
+    "nombre": "Falda a tu medida",
+    "tipo": "falda",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Falda que se arma eligiendo estilo (recta, lápiz, en A, evasé, semicircular, circular, con prenses o con godets), largo, cintura, cierre y bolsillos. El plano y el molde cambian con cada opción.",
+    "sinonimos": [
+      "falda",
+      "falda recta",
+      "falda lápiz",
+      "falda en a",
+      "falda evasé",
+      "falda circular",
+      "falda plisada",
+      "falda de prenses",
+      "falda godet",
+      "enagua"
+    ],
+    "nombreOriginal": "Falda a tu medida",
+    "dificultad": 2,
+    "tags": [],
+    "tecnicas": [],
+    "medidas": [
+      "waist",
+      "seat",
+      "waistToSeat",
+      "waistToKnee",
+      "waistToFloor"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 7,
+    "plano": true,
+    "parametrico": true,
+    "molde": true,
+    "license": "MIT",
+    "author": "ConfeccIA",
+    "source_url": "https://github.com/MankX58/PatternAI/blob/main/src/molde/propios/falda-creador.ts",
+    "attribution": "Diseño propio de ConfeccIA (licencia MIT).",
+    "origen": {
+      "paquete": "confeccia",
+      "version": "1"
+    },
+    "hash": "af0a8df94bf6"
+  },
+  {
     "slug": "sandy",
     "nombre": "Falda circular Sandy",
     "tipo": "falda",
@@ -2382,6 +2427,62 @@
       "version": "4.10.2"
     },
     "hash": "fc00238c5dea"
+  },
+  {
+    "slug": "vestido-creador",
+    "nombre": "Vestido a tu medida",
+    "tipo": "vestido",
+    "publico": "mujer",
+    "tela": "plana",
+    "descripcion": "Vestido de cuerpo con pinzas y falda, armado eligiendo escote, manga, unión en la cintura o corte imperio, falda, largo, cierre y bolsillos. El plano y el molde cambian con cada opción.",
+    "sinonimos": [
+      "vestido",
+      "traje",
+      "vestido de fiesta",
+      "vestido casual",
+      "vestido imperio",
+      "vestido con manga",
+      "vestido circular",
+      "batola"
+    ],
+    "nombreOriginal": "Vestido a tu medida",
+    "dificultad": 3,
+    "tags": [],
+    "tecnicas": [],
+    "medidas": [
+      "chest",
+      "waist",
+      "underbust",
+      "neck",
+      "shoulderToShoulder",
+      "shoulderSlope",
+      "hpsToWaistFront",
+      "hpsToWaistBack",
+      "hpsToBust",
+      "bustSpan",
+      "waistToArmpit",
+      "waistToUnderbust",
+      "biceps",
+      "shoulderToWrist",
+      "seat",
+      "waistToSeat",
+      "waistToKnee",
+      "waistToFloor"
+    ],
+    "medidasOpcionales": [],
+    "opciones": 10,
+    "plano": true,
+    "parametrico": true,
+    "molde": true,
+    "license": "MIT",
+    "author": "ConfeccIA",
+    "source_url": "https://github.com/MankX58/PatternAI/blob/main/src/molde/propios/vestido-creador.ts",
+    "attribution": "Diseño propio de ConfeccIA (licencia MIT).",
+    "origen": {
+      "paquete": "confeccia",
+      "version": "1"
+    },
+    "hash": "b0805a0fd096"
   },
   {
     "slug": "sophie",

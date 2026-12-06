@@ -2,7 +2,7 @@
 // como tarjetas con el dibujo de cada valor. Las opciones viven en la página: el molde y la ficha usan las mismas.
 import { useMemo, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
-import { OPCIONES, miniaturaOpcion, type Callout, type OpcionesVestidoBano } from '../planos/vestido-bano.ts'
+import { clavesDe, type Callout, type Opciones, type Plano } from '../planos/index.ts'
 
 interface Props {
   nombre: string
@@ -35,22 +35,21 @@ export default function PlanoParametrico({ nombre, svg, callouts }: Props) {
   )
 }
 
-const CLAVES = Object.keys(OPCIONES) as (keyof OpcionesVestidoBano)[]
-
-/** Opciones del vestido de baño como tarjetas con el dibujo de cada valor. */
-export function OpcionesPlano({ o, setO }: { o: OpcionesVestidoBano; setO: (o: OpcionesVestidoBano) => void }) {
+/** Opciones del plano como tarjetas con el dibujo de cada valor. */
+/** `cambiar` recibe solo la opción que cambió (se suma al estado más reciente: dos toques seguidos no se pisan). */
+export function OpcionesPlano({ plano, o, cambiar }: { plano: Plano; o: Opciones; cambiar: (cambio: Opciones) => void }) {
   const { t } = useTranslation()
-  const dibujos = useMemo(() => new Map(CLAVES.flatMap((k) => OPCIONES[k].map((v) => [`${k}:${v}`, miniaturaOpcion(o, k, v)] as const))), [o])
+  const dibujos = useMemo(() => new Map(Object.entries(plano.opciones).flatMap(([k, vs]) => vs.map((v) => [`${k}:${v}`, plano.miniatura(o, k, v)] as const))), [plano, o])
   return (
     <div className="opciones-plano" role="group" aria-label={t('plano.opciones')}>
-      {CLAVES.map((k) => (
+      {clavesDe(plano, o).map((k) => (
         <fieldset className="opcion-dibujos" key={k}>
-          <legend>{t(`plano.vestidoBano.${k}.titulo`)}</legend>
-          {OPCIONES[k].map((v) => (
+          <legend>{t(`plano.${plano.clave}.${k}.titulo`)}</legend>
+          {(plano.opciones[k] ?? []).map((v) => (
             <label key={v}>
-              <input type="radio" name={`plano-${k}`} value={v} checked={o[k] === v} onChange={() => setO({ ...o, [k]: v })} />
+              <input type="radio" name={`plano-${k}`} value={v} checked={o[k] === v} onChange={() => cambiar({ [k]: v })} />
               <img src={dibujos.get(`${k}:${v}`)} alt="" />
-              <span>{t(`plano.vestidoBano.${k}.${v}`)}</span>
+              <span>{t(`plano.${plano.clave}.${k}.${v}`)}</span>
             </label>
           ))}
         </fieldset>

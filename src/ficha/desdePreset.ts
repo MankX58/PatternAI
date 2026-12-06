@@ -1,12 +1,12 @@
 // "Crear ficha desde este preset" (2h): arma la ficha completa sin escribir nada a mano.
 // Puro (se prueba en Node): recibe el preset, su plantilla de tipo de prenda, los datos de la marca y el molde ya dibujado.
 // Cada parte anota su procedencia; los cálculos son deterministas (nada sale de un LLM).
-import type { FichaDoc, Procedencia } from '../../shared/schemas/ficha.ts'
+import type { Croquis, FichaDoc, Procedencia } from '../../shared/schemas/ficha.ts'
 import type { Marca } from '../../shared/schemas/marca.ts'
 import type { Plantilla } from '../../shared/schemas/plantilla.ts'
 import type { Preset } from '../catalog/buscar.ts'
 import type { Corte, Pieza, ValorOpcion } from '../molde/motor.ts'
-import { croquisDe, type Callout } from '../planos/vestido-bano.ts'
+import type { Callout } from '../planos/vestido-bano.ts'
 
 type T = (clave: string, opciones?: Record<string, unknown>) => string
 
@@ -24,6 +24,8 @@ export interface Entrada {
   opciones: Record<string, ValorOpcion>
   /** Especificaciones numeradas del plano paramétrico (si el preset lo tiene). */
   callouts?: Callout[]
+  /** Los números de esas especificaciones sobre el plano (`Plano.croquis`). */
+  croquis?: Croquis
   /** Opciones elegidas en palabras ("Escote: Corazón"), para la descripción. */
   detalles?: string[]
   /** Molde dibujado en la talla y con las opciones de arriba. */
@@ -93,7 +95,7 @@ export function fichaDesdePreset(e: Entrada): FichaDoc {
     variantes: de('variantes', 'marca', [0, 1, 2].map((i) => ({ base: { color: marca.colores[i] ?? '', codigo: '', hilo: '' }, comp: { color: '', codigo: '', hilo: '' } }))),
     specs: de('specs', e.callouts?.length ? 'preset' : 'plantilla', specs),
     // Los números del plano, donde los dibuja el plano paramétrico; luego se mueven en el editor (3c).
-    croquis: e.callouts?.length ? de('croquis', 'preset', croquisDe(e.callouts)) : undefined,
+    croquis: e.callouts?.length && e.croquis ? de('croquis', 'preset', e.croquis) : undefined,
     origen: {
       preset: preset.slug,
       nombre: corta(preset.nombre, 80),

@@ -14,7 +14,7 @@ import { PAPELES, planificar, type Pagina, type Papel } from '../molde/impresion
 import { pdfMolde } from '../molde/pdfMolde.ts'
 import { buscarTalla, rotulo, tallaPorDefecto, tallasDe } from '../molde/tallas.ts'
 import { useMolde } from '../molde/useMolde.ts'
-import { OPCIONES, miniaturaOpcion, opcionesPlano, type OpcionesVestidoBano } from '../planos/vestido-bano.ts'
+import { opcionesDe, planoDe } from '../planos/index.ts'
 
 const Tizada = lazy(() => import('./Tizada.tsx'))
 const Proyector = lazy(() => import('./Proyector.tsx'))
@@ -177,15 +177,16 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
     }
   }
   const paginas = (p: Papel) => (resultado ? planificar(resultado.piezas, resultado.ancho, resultado.alto, p).length + (p === 'plotter' ? 0 : 1) : 0)
-  // Miniaturas del plano para cada valor de las opciones del vestido de baño (se recalculan al cambiar las demás).
-  const planoBase = useMemo(() => (preset.parametrico ? opcionesPlano(opciones) : undefined), [preset.parametrico, opciones])
+  // Miniaturas del plano para cada valor de las opciones de un diseño con plano paramétrico (se recalculan al cambiar las demás).
+  const plano = planoDe(preset.slug)
+  const planoBase = useMemo(() => plano && opcionesDe(plano, opciones), [plano, opciones])
   const miniaturas = useMemo(() => {
     const m = new Map<string, string>()
-    if (!planoBase) return m
-    for (const [k, vs] of Object.entries(OPCIONES))
-      for (const x of vs) m.set(`${k}:${x}`, miniaturaOpcion(planoBase, k as keyof OpcionesVestidoBano, x))
+    if (!plano || !planoBase) return m
+    for (const [k, vs] of Object.entries(plano.opciones))
+      for (const x of vs) m.set(`${k}:${x}`, plano.miniatura(planoBase, k, x))
     return m
-  }, [planoBase])
+  }, [plano, planoBase])
   const miniatura = (k: string, x: string) => miniaturas.get(`${k}:${x}`)
   const cambiosGrupo = (ops: OpcionMeta[]) => ops.filter((o) => o.nombre in opciones && opciones[o.nombre] !== o.dflt).length
   const ocupado = cargando || armando === 'si'
@@ -207,8 +208,8 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
           <input id={id} type="checkbox" checked={Boolean(v)} onChange={(e) => poner(e.target.checked)} /> {etiqueta()}
         </label>
       )
-    // Opciones del vestido de baño: tarjetas con el plano dibujado con esa opción.
-    if (o.tipo === 'list' && preset.parametrico && o.nombre in OPCIONES)
+    // Opciones del plano paramétrico: tarjetas con el plano dibujado con esa opción.
+    if (o.tipo === 'list' && plano && o.nombre in plano.opciones)
       return (
         <fieldset key={o.nombre} className="opcion-dibujos" title={ayuda}>
           <legend>{o.titulo}</legend>

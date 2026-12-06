@@ -6,7 +6,7 @@ test('buscar vestido de baño, filtrar y ver la atribución del preset', async (
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Catálogo de patrones' })).toBeVisible()
-  await expect(page.getByRole('status')).toHaveText(/74 patrones/)
+  await expect(page.getByRole('status')).toHaveText(/76 patrones/)
 
   await page.getByRole('searchbox', { name: 'Buscar patrón' }).fill('vestido de baño')
   await expect(page.getByRole('status')).toHaveText('5 patrones')
@@ -19,7 +19,7 @@ test('buscar vestido de baño, filtrar y ver la atribución del preset', async (
   await expect(page.getByRole('status')).toHaveText('2 patrones')
   await expect(page.locator('.preset').first()).toContainText('Vestido de baño enterizo clásico')
   await page.getByRole('button', { name: 'Quitar filtros' }).click()
-  await expect(page.getByRole('status')).toHaveText(/74 patrones/)
+  await expect(page.getByRole('status')).toHaveText(/76 patrones/)
 
   await page.getByRole('searchbox', { name: 'Buscar patrón' }).fill('vestido de baño')
   await onyx.click()

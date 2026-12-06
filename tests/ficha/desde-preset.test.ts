@@ -11,7 +11,7 @@ import type { Preset } from '../../src/catalog/buscar.ts'
 import { APROVECHAMIENTO, actualizarFicha, consumoDesdeMolde, fichaDesdePreset } from '../../src/ficha/desdePreset.ts'
 import { dibujar, type Diccionario, type Disenho } from '../../src/molde/motor.ts'
 import VB from '../../src/molde/propios/vestido-bano-enterizo.ts'
-import { planoVestidoBano } from '../../src/planos/vestido-bano.ts'
+import { croquisDe, planoVestidoBano } from '../../src/planos/vestido-bano.ts'
 import { TALLAS } from '../../src/molde/tallas.ts'
 
 const leer = <T>(f: string) => JSON.parse(readFileSync(f, 'utf8')) as T
@@ -36,7 +36,7 @@ describe('ficha desde un preset', () => {
     const molde = dibujar(VB as Disenho, 'vestido-bano-enterizo', { measurements: M, options: opciones, sa: 10 }, dic('vestido-bano-enterizo', false))
     const { callouts } = planoVestidoBano(opciones)
     const detalles = ['Escote: En V', 'Tirantes: Halter']
-    const doc = fichaDesdePreset({ preset: preset('vestido-bano-enterizo'), plantilla: plantilla('vestido-de-bano'), marca: laMarca, talla: 'M', opciones, callouts, detalles, molde, hoy: '2026-12-05', t })
+    const doc = fichaDesdePreset({ preset: preset('vestido-bano-enterizo'), plantilla: plantilla('vestido-de-bano'), marca: laMarca, talla: 'M', opciones, callouts, croquis: croquisDe(callouts), detalles, molde, hoy: '2026-12-05', t })
 
     expect(fichaDoc.safeParse(doc).success).toBe(true)
     expect(doc.meta).toMatchObject({ marca: 'Taller Uno', responsable: 'Ana', coleccion: 'Verano 2027', fecha: '2026-12-05', tipoPrenda: 'Vestido de baño', linea: 'Beachwear - Femenino' })

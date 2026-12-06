@@ -7,8 +7,10 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { designs } from '@freesewing/collection'
 import { cisFemaleAdult34, cisMaleAdult38 } from '@freesewing/models'
 import { DISENOS, MEDIDAS, TIPOS, type Enriquecimiento } from '../catalog/es.ts'
-import { OPCIONES, planoVestidoBano } from '../src/planos/vestido-bano.ts'
+import { PLANOS } from '../src/planos/index.ts'
 import VestidoBano from '../src/molde/propios/vestido-bano-enterizo.ts'
+import FaldaCreador from '../src/molde/propios/falda-creador.ts'
+import VestidoCreador from '../src/molde/propios/vestido-creador.ts'
 
 const EXCLUIDOS = new Set(['library']) // no es una prenda: partes reutilizables para otros diseños
 const OUT_JSON = 'src/catalog/presets.json'
@@ -90,6 +92,43 @@ export function miniatura(svg: string): string {
 
 const hashOf = (o: unknown) => createHash('sha256').update(JSON.stringify(o)).digest('hex').slice(0, 12)
 
+/** Diseños propios: su molde (FreeSewing v4) y su plano paramétrico (src/planos/index.ts). */
+const PROPIOS = [
+  {
+    diseno: VestidoBano,
+    slug: 'vestido-bano-enterizo',
+    nombre: 'Vestido de baño enterizo clásico',
+    tipo: 'vestido-de-bano',
+    publico: 'mujer',
+    tela: 'punto',
+    descripcion: 'Vestido de baño de una pieza, con tirantes o halter, sin mangas. Escote, tirantes, espalda y pierna se eligen y cambian el plano y el molde.',
+    sinonimos: ['vestido de baño', 'traje de baño', 'enterizo de baño', 'bañador', 'malla', 'ropa de baño'],
+    dificultad: 3,
+  },
+  {
+    diseno: FaldaCreador,
+    slug: 'falda-creador',
+    nombre: 'Falda a tu medida',
+    tipo: 'falda',
+    publico: 'mujer',
+    tela: 'plana',
+    descripcion: 'Falda que se arma eligiendo estilo (recta, lápiz, en A, evasé, semicircular, circular, con prenses o con godets), largo, cintura, cierre y bolsillos. El plano y el molde cambian con cada opción.',
+    sinonimos: ['falda', 'falda recta', 'falda lápiz', 'falda en a', 'falda evasé', 'falda circular', 'falda plisada', 'falda de prenses', 'falda godet', 'enagua'],
+    dificultad: 2,
+  },
+  {
+    diseno: VestidoCreador,
+    slug: 'vestido-creador',
+    nombre: 'Vestido a tu medida',
+    tipo: 'vestido',
+    publico: 'mujer',
+    tela: 'plana',
+    descripcion: 'Vestido de cuerpo con pinzas y falda, armado eligiendo escote, manga, unión en la cintura o corte imperio, falda, largo, cierre y bolsillos. El plano y el molde cambian con cada opción.',
+    sinonimos: ['vestido', 'traje', 'vestido de fiesta', 'vestido casual', 'vestido imperio', 'vestido con manga', 'vestido circular', 'batola'],
+    dificultad: 3,
+  },
+] as const
+
 export function buildCatalog(): { presets: Preset[]; thumbs: Map<string, string>; planos: Map<string, string> } {
   const all = designs as unknown as Record<string, DesignClass>
   const faltan = Object.keys(all).filter((id) => !EXCLUIDOS.has(id) && !DISENOS[id])
@@ -131,35 +170,39 @@ export function buildCatalog(): { presets: Preset[]; thumbs: Map<string, string>
     thumbs.set(slug, miniatura(new D({ measurements, options: es.ajustes ?? {}, sa: 0, complete: false, paperless: false }).draft().render()))
   }
   // Presets propios (ConfeccIA, MIT): cubren huecos de FreeSewing, con plano paramétrico y molde propio.
-  const vbConfig = (VestidoBano as DesignClass).patternConfig ?? {}
-  const vb = {
-    slug: 'vestido-bano-enterizo',
-    nombre: 'Vestido de baño enterizo clásico',
-    tipo: 'vestido-de-bano',
-    publico: 'mujer',
-    tela: 'punto',
-    descripcion: 'Vestido de baño de una pieza, con tirantes o halter, sin mangas. Escote, tirantes, espalda y pierna se eligen y cambian el plano y el molde.',
-    sinonimos: ['vestido de baño', 'traje de baño', 'enterizo de baño', 'bañador', 'malla', 'ropa de baño'],
-    nombreOriginal: 'Vestido de baño enterizo clásico',
-    dificultad: 3,
-    tags: [],
-    tecnicas: [],
-    medidas: vbConfig.measurements ?? [],
-    medidasOpcionales: vbConfig.optionalMeasurements ?? [],
-    opciones: Object.keys(vbConfig.options ?? OPCIONES).length,
-    plano: true,
-    parametrico: true,
-    molde: true,
-    license: 'MIT' as const,
-    author: 'ConfeccIA',
-    source_url: 'https://github.com/MankX58/PatternAI/blob/main/src/molde/propios/vestido-bano-enterizo.ts',
-    attribution: 'Diseño propio de ConfeccIA (licencia MIT).',
-    origen: { paquete: 'confeccia', version: '1' },
-  } satisfies Omit<Preset, 'hash'>
-  presets.push({ ...vb, hash: hashOf(vb) })
-  const { svg } = planoVestidoBano()
-  thumbs.set(vb.slug, svg)
-  planos.set(vb.slug, svg)
+  for (const { diseno, ...p } of PROPIOS) {
+    const config = (diseno as DesignClass).patternConfig ?? {}
+    const pl = PLANOS[p.slug]
+    if (!pl) throw new Error(`Diseño propio sin plano: ${p.slug}`)
+    const propio = {
+      slug: p.slug,
+      nombre: p.nombre,
+      tipo: p.tipo,
+      publico: p.publico,
+      tela: p.tela,
+      descripcion: p.descripcion,
+      sinonimos: [...p.sinonimos],
+      nombreOriginal: p.nombre,
+      dificultad: p.dificultad,
+      tags: [],
+      tecnicas: [],
+      medidas: config.measurements ?? [],
+      medidasOpcionales: config.optionalMeasurements ?? [],
+      opciones: Object.keys(config.options ?? pl.opciones).length,
+      plano: true,
+      parametrico: true,
+      molde: true,
+      license: 'MIT' as const,
+      author: 'ConfeccIA',
+      source_url: `https://github.com/MankX58/PatternAI/blob/main/src/molde/propios/${p.slug}.ts`,
+      attribution: 'Diseño propio de ConfeccIA (licencia MIT).',
+      origen: { paquete: 'confeccia', version: '1' },
+    } satisfies Omit<Preset, 'hash'>
+    presets.push({ ...propio, hash: hashOf(propio) })
+    const { svg } = pl.dibujar(pl.porDefecto)
+    thumbs.set(p.slug, svg)
+    planos.set(p.slug, svg)
+  }
   presets.sort((a, b) => TIPOS.indexOf(a.tipo) - TIPOS.indexOf(b.tipo) || a.nombre.localeCompare(b.nombre, 'es'))
   return { presets, thumbs, planos }
 }
@@ -186,7 +229,9 @@ export function coverageReport(presets: Preset[]): string {
     '',
     '**Vestido de baño enterizo clásico** (tirantes, escote, sin mangas): FreeSewing no tiene ninguno. Hay un preset propio (`vestido-bano-enterizo`) con plano paramétrico, especificaciones y molde propio (FreeSewing v4, MIT). Onyx es un enterizo tipo surf con manga ranglan; Bee es solo el top de un bikini y no hay panty de bikini. Es el hueco más importante para el formato de referencia.',
     '',
-    'También son débiles, aunque tengan 2 o más: vestidos (solo 2), bebé e infantil (no hay tallas de niño), uniformes y dotación (ninguno), maternidad (ninguno) y tallas grandes (el motor ajusta por medidas, pero no hay presets curados).',
+    '**Faldas y vestidos a medida (4d):** dos creadores propios (`falda-creador`, `vestido-creador`) arman el molde y el plano con las opciones que se eligen (estilo, largo, escote, manga, cintura, cierre, bolsillos).',
+    '',
+    'También son débiles, aunque tengan 2 o más: bebé e infantil (no hay tallas de niño), uniformes y dotación (ninguno), maternidad (ninguno) y tallas grandes (el motor ajusta por medidas, pero no hay presets curados).',
     '',
     'Se cubren en la 2c con plantillas por tipo de prenda y combinando moldes base (cuerpo + falda, manga, cuello).',
     '',

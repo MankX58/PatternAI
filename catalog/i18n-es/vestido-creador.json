@@ -1,0 +1,126 @@
+{
+  "t": "Vestido a tu medida (creador)",
+  "d": "Vestido de cuerpo con pinzas, escote y manga a elegir, y la falda del creador unida en la cintura o en corte imperio.",
+  "p": {
+    "bodiceFront": "Delantero del cuerpo",
+    "bodiceBack": "Espalda del cuerpo",
+    "sleeve": "Manga",
+    "skirtFront": "Delantero de la falda",
+    "skirtBack": "Espalda de la falda",
+    "bias": "Sesgo",
+    "pocketBag": "Bolsa del bolsillo",
+    "base": "Base"
+  },
+  "s": {
+    "cremallera": "Cremallera",
+    "biasEscote": "Sesgo del escote",
+    "biasSisa": "Sesgo del escote y las sisas"
+  },
+  "o": {
+    "escote": {
+      "t": "Escote"
+    },
+    "escote.redondo": {
+      "t": "Redondo"
+    },
+    "escote.v": {
+      "t": "En V"
+    },
+    "escote.cuadrado": {
+      "t": "Cuadrado"
+    },
+    "escote.bote": {
+      "t": "Bote"
+    },
+    "manga": {
+      "t": "Manga"
+    },
+    "manga.sisa": {
+      "t": "Sin manga"
+    },
+    "manga.corta": {
+      "t": "Corta"
+    },
+    "manga.tresCuartos": {
+      "t": "Tres cuartos"
+    },
+    "manga.larga": {
+      "t": "Larga"
+    },
+    "union": {
+      "t": "Unión de la falda"
+    },
+    "union.cintura": {
+      "t": "En la cintura"
+    },
+    "union.imperio": {
+      "t": "Corte imperio"
+    },
+    "estilo": {
+      "t": "Falda"
+    },
+    "estilo.recta": {
+      "t": "Recta"
+    },
+    "estilo.a": {
+      "t": "En A"
+    },
+    "estilo.evase": {
+      "t": "Evasé"
+    },
+    "estilo.semicircular": {
+      "t": "Semicircular"
+    },
+    "estilo.circular": {
+      "t": "Circular"
+    },
+    "estilo.prenses": {
+      "t": "Con prenses"
+    },
+    "largo": {
+      "t": "Largo"
+    },
+    "largo.mini": {
+      "t": "Mini"
+    },
+    "largo.rodilla": {
+      "t": "A la rodilla"
+    },
+    "largo.midi": {
+      "t": "Midi"
+    },
+    "largo.tobillo": {
+      "t": "Al tobillo"
+    },
+    "cierre": {
+      "t": "Cierre"
+    },
+    "cierre.atras": {
+      "t": "Cremallera atrás"
+    },
+    "cierre.costado": {
+      "t": "Cremallera al costado"
+    },
+    "bolsillos": {
+      "t": "Bolsillos"
+    },
+    "bolsillos.ninguno": {
+      "t": "Sin bolsillos"
+    },
+    "bolsillos.costura": {
+      "t": "En la costura"
+    },
+    "chestEase": {
+      "t": "Holgura en el busto",
+      "d": "Lo que el cuerpo mide de más en el busto. Un vestido ajustado lleva 6 %–8 %; uno suelto, 10 %–14 %."
+    },
+    "waistEase": {
+      "t": "Holgura en la cintura",
+      "d": "Lo que el vestido mide de más en la cintura (o en el bajo busto, si es corte imperio)."
+    },
+    "hipEase": {
+      "t": "Holgura en la cadera",
+      "d": "Lo que la falda mide de más en la cadera."
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "falda-creador",
+  "titulo": "Falda a tu medida: paso a paso",
+  "idioma": "es",
+  "propio": true,
+  "fuente": "https://github.com/MankX58/PatternAI/blob/main/catalog/pasos-es/falda-creador.md",
+  "revisado": false,
+  "dudas": [
+    "confirmar con la modista si prefiere coser los godets con la falda abierta (antes de los costados) o ya cerrada."
+  ],
+  "intro": "<aside class=\"nota-paso\" data-tipo=\"nota\"><h4>Antes de empezar</h4><ul><li><strong>Tela:</strong> tela plana de peso medio (dril liviano, popelina, lino, gabardina). Para la semicircular y la circular, una tela que caiga bien (viscosa, crepé, chalis).</li><li><strong>Entretela:</strong> termoadhesiva liviana para la pretina o las vistas.</li><li><strong>Cierre:</strong> cremallera invisible de 20 cm (no la lleva la falda con elástico) y un botón para la pretina.</li><li><strong>Elástico:</strong> si eliges cintura con elástico, elástico de 3 cm del largo de la cintura menos unos 5 cm.</li><li><strong>Forro:</strong> si eliges bolsillos en la costura, forro o popelina para las bolsas.</li><li><strong>Máquina:</strong> máquina plana y fileteadora (o zigzag para orillar). Prensatelas para cremallera invisible.</li></ul></aside><p>El molde ya trae 1 cm de margen de costura en todos los bordes, también en el ruedo.</p>",
+  "secciones": [
+    {
+      "titulo": "Paso 1: Corta las piezas",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Corta las piezas con la lista de corte de arriba. El delantero va <strong>al doblez</strong>. La espalda va al doblez si la cremallera va al costado o si la cintura lleva elástico; si la cremallera va atrás, se cortan dos espaldas.</p><p>Pasa a la tela los piquetes de la cadera, de la cremallera y de los bolsillos, y marca con tiza las pinzas o los prenses.</p><aside class=\"nota-paso\" data-tipo=\"cuidado\"><p>En la falda semicircular y en la circular, parte del ruedo queda al sesgo y se estira. Corta con la tela bien plana y sin colgar del borde de la mesa.</p></aside>"
+    },
+    {
+      "titulo": "Paso 2: Pinzas o prenses",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p><strong>Pinzas:</strong> dobla la pinza derecho con derecho, uniendo sus dos líneas, y cose desde la cintura hasta la punta. Remata la punta sin retroceder (deja los hilos largos y anúdalos). Plancha las pinzas hacia el centro.</p><p><strong>Prenses:</strong> dobla cada prense por sus líneas, llevando el doblez hacia el costado, e hilvánalo en la cintura. Pespunta cada prense por el derecho, cerca del doblez, desde la cintura hasta la marca de media cadera. Plancha los prenses abiertos hacia el ruedo.</p>"
+    },
+    {
+      "titulo": "Paso 3: Bolsillos",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p><strong>En la costura:</strong> cose una bolsa al costado del delantero y otra al de la espalda, derecho con derecho, entre los dos piquetes. Orilla y plancha las bolsas hacia afuera.</p><p><strong>De parche:</strong> dobla 1 cm hacia adentro el borde de arriba del bolsillo dos veces y pespunta. Plancha el resto del contorno hacia adentro, con las esquinas redondeadas. Ponlo en el delantero donde está la marca y pespunta a 0,5 cm del borde, rematando con un triángulo en las esquinas de arriba.</p>"
+    },
+    {
+      "titulo": "Paso 4: Godets",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Si la falda lleva godets, abre la ranura de cada pieza hasta la punta marcada. Cose un lado del godet a un lado de la ranura, derecho con derecho, desde el ruedo hasta la punta, y luego el otro lado. En la punta, la costura debe llegar justo al vértice: cose con puntada corta los últimos 2 cm.</p>"
+    },
+    {
+      "titulo": "Paso 5: Cremallera invisible",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Pon la cremallera antes de cerrar la costura donde va (el centro de la espalda o el costado izquierdo):</p><ol><li>Orilla los dos bordes de esa costura.</li><li>Abre la cremallera y ponla sobre el derecho de un lado, con los dientes sobre la línea de costura y el tope a 1 cm de la cintura (o a la altura de la pretina, si la lleva).</li><li>Cose con el prensatelas de cremallera invisible lo más cerca posible de los dientes, hasta el tirador.</li><li>Haz lo mismo en el otro lado, cuidando que la cintura quede pareja.</li><li>Cierra la cremallera y cose el resto de la costura desde el final de la cremallera hasta el ruedo.</li></ol>"
+    },
+    {
+      "titulo": "Paso 6: Costados",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Une el delantero y la espalda por los costados, derecho con derecho, haciendo coincidir el piquete de la cadera. Si hay bolsillos en la costura, cose alrededor de las bolsas. Orilla con la fileteadora y plancha las costuras.</p>"
+    },
+    {
+      "titulo": "Paso 7: Cintura",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p><strong>Pretina:</strong> pega la entretela a la pretina. Cósela a la cintura derecho con derecho, dejando el cruce de 3 cm en el lado que abre. Dóblala por la mitad a lo largo, cierra las puntas y voltéala. Por dentro, dobla el margen y pespunta por el derecho, justo en la costura de unión. Haz el ojal en la punta que cruza y pega el botón.</p><p><strong>Elástico:</strong> cierra la jareta en anillo y cósela a la cintura, derecho con derecho. Dóblala hacia adentro y pespunta dejando 4 cm abiertos. Mete el elástico con un gancho nodriza, une sus puntas con zigzag y cierra la abertura.</p><p><strong>Vista:</strong> pega la entretela a las vistas y únelas por los costados. Cóselas a la cintura derecho con derecho, recorta el margen en las curvas y pespunta la vista al margen (pespunte de fijación) para que no se salga. Voltéala hacia adentro y fija sus puntas a la cremallera a mano.</p>"
+    },
+    {
+      "titulo": "Paso 8: Ruedo",
+      "nivel": 2,
+      "paso": true,
+      "html": "<p>Pruébate la falda o pruébasela a la clienta y empareja el largo si hace falta. Dobla el ruedo 0,5 cm hacia adentro dos veces y pespunta.</p><aside class=\"nota-paso\" data-tipo=\"consejo\"><p>En la falda semicircular y en la circular, cuelga la falda en un gancho 24 horas antes de hacer el ruedo: el sesgo se estira con el peso. Después vuelve a marcar el largo desde el piso y corta lo que sobre.</p></aside>"
+    }
+  ]
+}

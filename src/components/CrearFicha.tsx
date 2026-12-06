@@ -15,13 +15,15 @@ import type { Resultado, ValorOpcion } from '../molde/motor.ts'
 import { buscarTalla, tallaPorDefecto, tallasDe, type Talla } from '../molde/tallas.ts'
 import { leerPara, useTaller, type Para } from '../clientas/taller.ts'
 import { useMolde } from '../molde/useMolde.ts'
-import type { Callout } from '../planos/vestido-bano.ts'
+import type { Croquis } from '../../shared/schemas/ficha.ts'
+import type { Callout } from '../planos/index.ts'
 
 interface Props {
   preset: Preset
   /** Opciones elegidas en el plano paramétrico (las mismas del molde). */
   opciones?: Record<string, ValorOpcion>
   callouts?: Callout[]
+  croquis?: Croquis
   detalles?: string[]
   /** Plano paramétrico ya dibujado, sin números (los pone el compositor); si no, se usa el plano fijo del catálogo. */
   planoSvg?: string
@@ -58,7 +60,7 @@ function ConMolde({ medidas, ...p }: PanelProps & { medidas: Record<string, numb
 
 const separar = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean)
 
-function Panel({ preset, opciones, callouts, detalles, planoSvg, lista, talla, setTallaId, para, molde, dibujando }: PanelProps) {
+function Panel({ preset, opciones, callouts, croquis, detalles, planoSvg, lista, talla, setTallaId, para, molde, dibujando }: PanelProps) {
   const { t } = useTranslation()
   const { data: session, isPending } = authClient.useSession()
   const [fase, setFase] = useState<'listo' | 'marca' | 'creando'>('listo')
@@ -71,7 +73,7 @@ function Panel({ preset, opciones, callouts, detalles, planoSvg, lista, talla, s
     setError(undefined)
     try {
       const doc = fichaDesdePreset({
-        preset, plantilla: plantillaDe(preset.tipo), marca: m, talla: talla?.letra ?? 'M', opciones, callouts, detalles,
+        preset, plantilla: plantillaDe(preset.tipo), marca: m, talla: talla?.letra ?? 'M', opciones, callouts, croquis, detalles,
         ...(talla && { linea: talla.grupo }),
         ...(conPara && { medidas: conPara.medidas, clienta: { id: conPara.id, nombre: conPara.nombre } }),
         molde: molde && { corte: molde.corte, piezas: molde.piezas },

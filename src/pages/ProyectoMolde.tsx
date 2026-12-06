@@ -13,7 +13,7 @@ import { actualizarFicha } from '../ficha/desdePreset.ts'
 import { ApiError, api } from '../lib/api.ts'
 import { componerPlano } from '../ficha/componer.ts'
 import { svgAPng } from '../lib/imagen.ts'
-import { detallesPlano, opcionesPlano, planoVestidoBano } from '../planos/vestido-bano.ts'
+import { detallesDe, opcionesDe, planoDe } from '../planos/index.ts'
 
 const Molde = lazy(() => import('../components/Molde.tsx'))
 const presets = presetsJson as Preset[]
@@ -42,11 +42,12 @@ export default function ProyectoMolde({ id }: { id: string }) {
   if (!origen || !preset?.molde) return <>{volver}<p className="aviso">{t('proyecto.sinMolde')}</p></>
 
   const guardar = async (m: MoldeGuardado) => {
-    const planoOps = preset.parametrico ? opcionesPlano(m.opciones) : undefined
-    const plano = planoOps && planoVestidoBano(planoOps, { marcas: false })
+    const pl = planoDe(preset.slug)
+    const planoOps = pl && opcionesDe(pl, m.opciones)
+    const plano = pl && planoOps && pl.dibujar(planoOps, { marcas: false })
     const nuevo = actualizarFicha(doc, {
       preset, plantilla: plantillaDe(preset.tipo), talla: m.letra, linea: m.linea, medidas: m.propias, ...(m.clienta && { clienta: m.clienta }),
-      opciones: { ...preset.ajustes, ...m.opciones }, callouts: plano?.callouts, detalles: planoOps && detallesPlano(planoOps, t),
+      opciones: { ...preset.ajustes, ...m.opciones }, callouts: plano?.callouts, croquis: pl && plano && pl.croquis(plano.callouts), detalles: pl && planoOps && detallesDe(pl, planoOps, t),
       molde: { corte: m.resultado.corte, piezas: m.resultado.piezas },
       t: (k, o) => t(k, o ?? {}),
     })

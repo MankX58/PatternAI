@@ -473,6 +473,90 @@
         "alta": "Alta",
         "short": "Tipo short"
       }
+    },
+    "falda": {
+      "estilo": {
+        "titulo": "Estilo",
+        "recta": "Recta",
+        "lapiz": "Lápiz",
+        "a": "En A",
+        "evase": "Evasé",
+        "semicircular": "Semicircular",
+        "circular": "Circular",
+        "prenses": "Con prenses",
+        "godets": "Con godets"
+      },
+      "largo": {
+        "titulo": "Largo",
+        "mini": "Mini",
+        "rodilla": "A la rodilla",
+        "midi": "Midi",
+        "tobillo": "Al tobillo"
+      },
+      "remate": {
+        "titulo": "Cintura",
+        "pretina": "Pretina",
+        "elastico": "Elástico",
+        "vista": "Vista (sin pretina)"
+      },
+      "cierre": {
+        "titulo": "Cierre",
+        "atras": "Cremallera atrás",
+        "costado": "Cremallera al costado"
+      },
+      "bolsillos": {
+        "titulo": "Bolsillos",
+        "ninguno": "Sin bolsillos",
+        "costura": "En la costura",
+        "parche": "De parche"
+      }
+    },
+    "vestido": {
+      "escote": {
+        "titulo": "Escote",
+        "redondo": "Redondo",
+        "v": "En V",
+        "cuadrado": "Cuadrado",
+        "bote": "Bote"
+      },
+      "manga": {
+        "titulo": "Manga",
+        "sisa": "Sin manga",
+        "corta": "Corta",
+        "tresCuartos": "Tres cuartos",
+        "larga": "Larga"
+      },
+      "union": {
+        "titulo": "Unión de la falda",
+        "cintura": "En la cintura",
+        "imperio": "Corte imperio"
+      },
+      "estilo": {
+        "titulo": "Falda",
+        "recta": "Recta",
+        "a": "En A",
+        "evase": "Evasé",
+        "semicircular": "Semicircular",
+        "circular": "Circular",
+        "prenses": "Con prenses"
+      },
+      "largo": {
+        "titulo": "Largo",
+        "mini": "Mini",
+        "rodilla": "A la rodilla",
+        "midi": "Midi",
+        "tobillo": "Al tobillo"
+      },
+      "cierre": {
+        "titulo": "Cierre",
+        "atras": "Cremallera atrás",
+        "costado": "Cremallera al costado"
+      },
+      "bolsillos": {
+        "titulo": "Bolsillos",
+        "ninguno": "Sin bolsillos",
+        "costura": "En la costura"
+      }
     }
   },
   "catalogo": {
