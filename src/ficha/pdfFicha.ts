@@ -45,6 +45,8 @@ export interface EntradaPdfFicha {
   /** Pie de página y título del PDF cuando no hay ficha. */
   pie?: string
   hojas: ExtraSheet[]
+  /** Páginas con una imagen al final (la tizada de la orden de corte, 4f); acostada si es más ancha que alta. */
+  anexos?: { titulo: string; imagen: Blob }[]
   papel: PapelFicha
   /** Rótulos del formato del taller (FECHA, MARCA…), por clave de i18n `pdfFicha.*`. */
   t: (k: string) => string
@@ -63,7 +65,7 @@ async function bitmap(b?: Blob) {
 
 type Dibujo = (ctx: CanvasRenderingContext2D) => void
 
-export async function pdfFicha({ doc, plano, paletas, hojas, papel, t, pie }: EntradaPdfFicha): Promise<Blob> {
+export async function pdfFicha({ doc, plano, paletas, hojas, anexos = [], papel, t, pie }: EntradaPdfFicha): Promise<Blob> {
   const { ancho, alto } = PAPEL[papel]
   const W = ancho - 2 * M
   await document.fonts.load(`12px ${FUENTE}`).catch(() => undefined)
@@ -320,6 +322,26 @@ export async function pdfFicha({ doc, plano, paletas, hojas, papel, t, pie }: En
         else fila(b.columns.map((_, i) => (i === 0 ? tot.label : i === u ? valor : '')), { peso: 700, kinds: b.columns.map((_, i) => (i === u ? kind : undefined)) })
       }
     }
+  }
+
+  for (const a of anexos) {
+    const img = await bitmap(a.imagen)
+    if (!img) continue
+    paginas.push([
+      () => texto(a.titulo, M + W / 2, M + 4, 5, { peso: 700, alinear: 'center' }),
+      () => {
+        // La tizada es larga: si es más ancha que alta, va acostada a lo largo de la hoja.
+        const [x, y, w, h] = [M, M + 12, W, fondo - M - 12]
+        const girar = img.width > img.height
+        const [iw, ih] = girar ? [img.height, img.width] : [img.width, img.height]
+        const s = Math.min(w / iw, h / ih)
+        ctx.save()
+        ctx.translate((x + w / 2) * K, (y + (ih * s) / 2) * K)
+        if (girar) ctx.rotate(Math.PI / 2)
+        ctx.drawImage(img, (-img.width * s * K) / 2, (-img.height * s * K) / 2, img.width * s * K, img.height * s * K)
+        ctx.restore()
+      },
+    ])
   }
 
   // ---- Dibujar ----

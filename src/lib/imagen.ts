@@ -25,8 +25,9 @@ export async function svgAPng(svg: string, lado = 1600): Promise<Blob> {
   const escala = lado / Math.max(w, h)
   const ancho = Math.round(w * escala)
   const alto = Math.round(h * escala)
-  // Sin width/height el navegador lo pinta a 300×150: se fijan al tamaño final para que el trazo salga nítido.
-  const conTamano = svg.replace(/^<svg\b/, `<svg width="${ancho}" height="${alto}"`)
+  // Sin width/height el navegador lo pinta a 300×150: se fijan al tamaño final para que el trazo salga nítido
+  // (en lugar de los que traiga, como los mm de la tizada: un atributo repetido invalida el SVG).
+  const conTamano = svg.replace(/^<svg\b[^>]*>/, (tag) => tag.replace(/\s(width|height)="[^"]*"/g, '').replace(/^<svg\b/, `<svg width="${ancho}" height="${alto}"`))
   const img = new Image()
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(conTamano)}`
   await img.decode()

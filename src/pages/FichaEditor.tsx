@@ -14,6 +14,7 @@ import { componerPlano } from '../ficha/componer.ts'
 
 const CompositorPlano = lazy(() => import('../components/CompositorPlano.tsx'))
 const HojasFicha = lazy(() => import('../components/HojasFicha.tsx'))
+const Compartir = lazy(() => import('../components/Compartir.tsx'))
 const VACIO: Croquis = { callouts: [], lupas: [] }
 
 type Estado = 'guardado' | 'pendiente' | 'guardando' | 'error' | 'conflicto'
@@ -482,6 +483,9 @@ export default function FichaEditor({ id }: { id: string }) {
 
       <Suspense fallback={<p role="status">{t('hojas.preparando')}</p>}>
         <HojasFicha doc={doc} cambiar={cambiar} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Compartir doc={doc} id={id} papel={papel} />
       </Suspense>
 
       <div className="proyecto-acciones">
