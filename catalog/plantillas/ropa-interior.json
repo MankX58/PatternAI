@@ -1,0 +1,41 @@
+{
+  "id": "ropa-interior",
+  "nombre": "Ropa interior",
+  "tipos": ["ropa-interior"],
+  "version": 1,
+  "revisado": false,
+  "puntosMedida": [
+    { "codigo": "A", "nombre": "Contorno de cintura", "comoMedir": "Borde superior relajado, de costado a costado; × 2.", "tolerancia": 1 },
+    { "codigo": "B", "nombre": "Contorno de cintura estirado", "comoMedir": "Borde superior estirado al máximo sin deformar; × 2.", "tolerancia": 1.5 },
+    { "codigo": "C", "nombre": "Contorno de cadera", "comoMedir": "8 cm debajo del borde superior; × 2.", "tolerancia": 1 },
+    { "codigo": "D", "nombre": "Tiro delantero", "comoMedir": "Del borde superior a la costura de entrepierna, por el centro.", "tolerancia": 0.5 },
+    { "codigo": "E", "nombre": "Tiro trasero", "comoMedir": "Del borde superior a la costura de entrepierna, por el centro de la espalda.", "tolerancia": 0.5 },
+    { "codigo": "F", "nombre": "Ancho de entrepierna", "comoMedir": "Ancho del refuerzo en su parte más angosta.", "tolerancia": 0.5 },
+    { "codigo": "G", "nombre": "Abertura de pierna", "comoMedir": "Contorno con el resorte puesto, sin estirar.", "tolerancia": 1 }
+  ],
+  "specs": [
+    { "label": "Tela", "text": "Punto con elastano (algodón licrado o microfibra)." },
+    { "label": "Refuerzo", "text": "Entrepierna con refuerzo de algodón 100 %." },
+    { "label": "Pretina", "text": "Resorte de pretina o elástico de encaje al filo." },
+    { "label": "Piernas", "text": "Resorte de pierna o borde de encaje, pegado con zigzag." },
+    { "label": "Costuras", "text": "Fileteadora de 4 hilos; pespuntes con zigzag o recubridora." }
+  ],
+  "operaciones": [
+    { "operacion": "Pegar refuerzo de entrepierna", "maquina": "fileteadora" },
+    { "operacion": "Cerrar un costado", "maquina": "fileteadora" },
+    { "operacion": "Pegar resorte de piernas", "maquina": "zigzag" },
+    { "operacion": "Pegar resorte de pretina", "maquina": "zigzag" },
+    { "operacion": "Cerrar el otro costado", "maquina": "fileteadora" },
+    { "operacion": "Presillar costados", "maquina": "presilladora" },
+    { "operacion": "Revisar, despitar y empacar", "maquina": "manual" }
+  ],
+  "avios": [
+    { "nombre": "Resorte de pretina", "cantidad": null, "unidad": "m", "nota": "Cerca del 85 % del contorno de cintura de la prenda." },
+    { "nombre": "Resorte de pierna", "cantidad": null, "unidad": "m", "nota": "Cerca del 85 % de la abertura de pierna." },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+  ],
+  "consumo": [
+    { "material": "Punto licrado", "anchoCm": 150, "metros": 0.25 },
+    { "material": "Algodón para refuerzo", "anchoCm": 150, "metros": 0.05 }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "pantalon",
+  "nombre": "Pantalón o short",
+  "tipos": ["pantalon", "short"],
+  "version": 1,
+  "revisado": false,
+  "puntosMedida": [
+    { "codigo": "A", "nombre": "Contorno de cintura", "comoMedir": "Pretina cerrada, de borde a borde; × 2.", "tolerancia": 1 },
+    { "codigo": "B", "nombre": "Contorno de cadera", "comoMedir": "18 cm debajo de la pretina, de costado a costado; × 2.", "tolerancia": 1 },
+    { "codigo": "C", "nombre": "Tiro delantero", "comoMedir": "De la costura de entrepierna al borde de la pretina, por el centro, incluida la pretina.", "tolerancia": 0.5 },
+    { "codigo": "D", "nombre": "Tiro trasero", "comoMedir": "De la costura de entrepierna al borde de la pretina, por el centro de la espalda.", "tolerancia": 0.5 },
+    { "codigo": "E", "nombre": "Largo de entrepierna", "comoMedir": "De la costura de entrepierna al ruedo, por la costura interna.", "tolerancia": 1 },
+    { "codigo": "F", "nombre": "Ancho de muslo", "comoMedir": "2,5 cm debajo de la entrepierna, perpendicular a la pierna.", "tolerancia": 0.5 },
+    { "codigo": "G", "nombre": "Ancho de rodilla", "comoMedir": "A media entrepierna, perpendicular a la pierna (no aplica en short).", "tolerancia": 0.5 },
+    { "codigo": "H", "nombre": "Ancho de bota", "comoMedir": "En el ruedo, de borde a borde.", "tolerancia": 0.5 },
+    { "codigo": "I", "nombre": "Largo total", "comoMedir": "Del borde de la pretina al ruedo, por el costado.", "tolerancia": 1 }
+  ],
+  "specs": [
+    { "label": "Tela", "text": "Tejido plano (dril, gabardina, lino) o denim." },
+    { "label": "Pretina", "text": "Pretina entretelada con botón o gancho y pasadores." },
+    { "label": "Bragueta", "text": "Cremallera con aletilla y pespunte en J." },
+    { "label": "Bolsillos", "text": "Delanteros sesgados o en J; traseros de ribete o de parche." },
+    { "label": "Costuras", "text": "Entrepierna y costados en fileteadora; tiro con doble pespunte." },
+    { "label": "Ruedo", "text": "Ruedo de bota a 3 cm, invisible o pespuntado." }
+  ],
+  "operaciones": [
+    { "operacion": "Fusionar entretela de pretina y aletilla", "maquina": "plancha" },
+    { "operacion": "Hacer pinzas o prenses", "maquina": "plana" },
+    { "operacion": "Hacer bolsillos traseros", "maquina": "plana" },
+    { "operacion": "Hacer bolsillos delanteros", "maquina": "plana" },
+    { "operacion": "Pegar cremallera y armar bragueta", "maquina": "plana" },
+    { "operacion": "Cerrar tiro trasero", "maquina": "plana" },
+    { "operacion": "Cerrar costados", "maquina": "fileteadora" },
+    { "operacion": "Cerrar entrepierna", "maquina": "fileteadora" },
+    { "operacion": "Pegar pretina", "maquina": "plana" },
+    { "operacion": "Pegar pasadores", "maquina": "presilladora" },
+    { "operacion": "Hacer ruedo de bota", "maquina": "plana" },
+    { "operacion": "Hacer ojal y pegar botón", "maquina": "ojaladora" },
+    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual" }
+  ],
+  "avios": [
+    { "nombre": "Cremallera", "cantidad": 1, "unidad": "un", "nota": "Largo según el tiro: 15 a 18 cm." },
+    { "nombre": "Botón o gancho de pretina", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Entretela fusionable", "cantidad": 0.15, "unidad": "m" },
+    { "nombre": "Tela de bolsillo (popelina)", "cantidad": 0.3, "unidad": "m" },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+  ],
+  "consumo": [
+    { "material": "Tela principal", "anchoCm": 150, "metros": 1.2, "nota": "Pantalón largo; un short gasta cerca de 0,6 m." }
+  ]
+}

@@ -9,6 +9,7 @@ import { leerBusqueda, marcarVisto } from '../catalog/memoria.ts'
 
 const Molde = lazy(() => import('../components/Molde.tsx'))
 const PasoAPaso = lazy(() => import('../components/PasoAPaso.tsx'))
+const PlantillaTipo = lazy(() => import('../components/PlantillaTipo.tsx'))
 const presets = presetsJson as Preset[]
 
 export default function PresetDetalle({ slug, pestana }: { slug: string; pestana?: 'molde' | 'ficha' | 'pasos' }) {
@@ -60,6 +61,7 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
           <p className="aviso">{t('catalogo.sinPatron')}</p>
         )
       ) : (
+        <>
         <div className="dos-columnas">
           {p.parametrico ? (
             <PlanoParametrico nombre={p.nombre} />
@@ -96,6 +98,10 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
             )}
           </div>
         </div>
+        <Suspense fallback={null}>
+          <PlantillaTipo tipo={p.tipo} />
+        </Suspense>
+        </>
       )}
     </article>
   )

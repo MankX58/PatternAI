@@ -1,0 +1,46 @@
+{
+  "id": "buzo",
+  "nombre": "Buzo o saco",
+  "tipos": ["buzo"],
+  "version": 1,
+  "revisado": false,
+  "puntosMedida": [
+    { "codigo": "A", "nombre": "Ancho de pecho", "comoMedir": "2,5 cm debajo de la sisa, de costado a costado.", "tolerancia": 1 },
+    { "codigo": "B", "nombre": "Ancho de pretina de bajo", "comoMedir": "Pretina relajada, de costado a costado.", "tolerancia": 1 },
+    { "codigo": "C", "nombre": "Largo total", "comoMedir": "Del punto más alto del hombro al borde de la pretina, por el delantero.", "tolerancia": 1 },
+    { "codigo": "D", "nombre": "Largo de manga", "comoMedir": "Del hombro al borde del puño (en ranglan, desde el cuello).", "tolerancia": 1 },
+    { "codigo": "E", "nombre": "Ancho de puño", "comoMedir": "Puño relajado, de borde a borde.", "tolerancia": 0.5 },
+    { "codigo": "F", "nombre": "Sisa", "comoMedir": "En línea recta, del hombro a la axila.", "tolerancia": 0.5 },
+    { "codigo": "G", "nombre": "Alto de capota", "comoMedir": "Del punto de unión en el hombro al punto más alto de la capota.", "tolerancia": 1 }
+  ],
+  "specs": [
+    { "label": "Tela", "text": "Perchado, french terry o felpa." },
+    { "label": "Puños y pretina", "text": "En rib 2×1, doblados y pegados con fileteadora." },
+    { "label": "Capota", "text": "Forrada o con ribete, con o sin cordón." },
+    { "label": "Bolsillo", "text": "Canguro pespuntado a 0,6 cm, con presillas en las esquinas." },
+    { "label": "Costuras", "text": "Fileteadora de 4 hilos; pespuntes con recubridora." }
+  ],
+  "operaciones": [
+    { "operacion": "Pegar bolsillo canguro", "maquina": "recubridora" },
+    { "operacion": "Unir hombros o mangas ranglan", "maquina": "fileteadora" },
+    { "operacion": "Armar capota o cuello", "maquina": "fileteadora" },
+    { "operacion": "Pegar capota o cuello", "maquina": "fileteadora" },
+    { "operacion": "Pegar mangas", "maquina": "fileteadora" },
+    { "operacion": "Cerrar costados y mangas", "maquina": "fileteadora" },
+    { "operacion": "Pegar puños y pretina", "maquina": "fileteadora" },
+    { "operacion": "Presillar bolsillo", "maquina": "presilladora" },
+    { "operacion": "Pegar etiquetas", "maquina": "plana" },
+    { "operacion": "Revisar, despitar y empacar", "maquina": "manual" }
+  ],
+  "avios": [
+    { "nombre": "Cordón de capota", "cantidad": 1.4, "unidad": "m" },
+    { "nombre": "Ojaleta metálica", "cantidad": 2, "unidad": "un" },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+  ],
+  "consumo": [
+    { "material": "Perchado o french terry", "anchoCm": 180, "metros": 1.2 },
+    { "material": "Rib 2×1", "anchoCm": 100, "metros": 0.25 }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "vestido-de-bano",
+  "nombre": "Vestido de baño",
+  "tipos": ["vestido-de-bano"],
+  "version": 1,
+  "revisado": false,
+  "puntosMedida": [
+    { "codigo": "A", "nombre": "Contorno de busto", "comoMedir": "Prenda extendida sin estirar, 2,5 cm debajo de la sisa, de costado a costado; × 2.", "tolerancia": 1 },
+    { "codigo": "B", "nombre": "Contorno de cintura", "comoMedir": "En la parte más angosta del cuerpo, de costado a costado; × 2.", "tolerancia": 1 },
+    { "codigo": "C", "nombre": "Contorno de cadera", "comoMedir": "En la parte más ancha, por encima de la abertura de pierna; × 2.", "tolerancia": 1 },
+    { "codigo": "D", "nombre": "Largo total", "comoMedir": "Del punto más alto del hombro o tirante a la entrepierna, por el delantero.", "tolerancia": 1 },
+    { "codigo": "E", "nombre": "Ancho de entrepierna", "comoMedir": "Ancho del forro de entrepierna en la costura.", "tolerancia": 0.5 },
+    { "codigo": "F", "nombre": "Abertura de pierna", "comoMedir": "Contorno de la pierna con el resorte puesto, sin estirar.", "tolerancia": 1 },
+    { "codigo": "G", "nombre": "Profundidad de escote", "comoMedir": "Del tirante al centro del escote delantero, en línea recta.", "tolerancia": 0.5 },
+    { "codigo": "H", "nombre": "Largo de tirante", "comoMedir": "Largo terminado, sin estirar.", "tolerancia": 0.5 }
+  ],
+  "specs": [
+    { "label": "Tela", "text": "Licra de baño (poliamida o poliéster con 15 a 20 % de elastano), estiramiento mayor a lo ancho." },
+    { "label": "Forro", "text": "Delantero y forro de entrepierna en forro de vestido de baño." },
+    { "label": "Escote y sisas", "text": "Resorte de 8 mm al filo, doblado hacia adentro y pespuntado con zigzag o recubridora." },
+    { "label": "Piernas", "text": "Resorte de 8 a 10 mm, con más tensión en la espalda." },
+    { "label": "Tirantes", "text": "Tubulares, cosidos al delantero y al revés de la espalda con zigzag en cuadro." },
+    { "label": "Costuras", "text": "Fileteadora de 4 hilos con hilo de poliéster." }
+  ],
+  "operaciones": [
+    { "operacion": "Hilvanar el forro al delantero", "maquina": "plana" },
+    { "operacion": "Cerrar entrepierna con el forro de entrepierna", "maquina": "fileteadora" },
+    { "operacion": "Cerrar costados", "maquina": "fileteadora" },
+    { "operacion": "Armar y voltear tirantes", "maquina": "fileteadora" },
+    { "operacion": "Pegar resorte de piernas", "maquina": "fileteadora" },
+    { "operacion": "Pegar resorte de escote, sisas y espalda", "maquina": "fileteadora" },
+    { "operacion": "Doblar y pespuntar resortes", "maquina": "recubridora" },
+    { "operacion": "Pegar tirantes a la espalda", "maquina": "zigzag" },
+    { "operacion": "Revisar, despitar y empacar", "maquina": "manual" }
+  ],
+  "avios": [
+    { "nombre": "Resorte de baño 8 mm", "cantidad": null, "unidad": "m", "nota": "Escote, sisas y espalda: cerca del 85 a 90 % de la abertura." },
+    { "nombre": "Resorte de baño 10 mm", "cantidad": null, "unidad": "m", "nota": "Piernas: cerca del 80 % de la abertura." },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Protector higiénico", "cantidad": 1, "unidad": "un" }
+  ],
+  "consumo": [
+    { "material": "Licra de baño", "anchoCm": 150, "metros": 0.6 },
+    { "material": "Forro de baño", "anchoCm": 150, "metros": 0.35 }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "camiseta-top",
+  "nombre": "Camiseta o top",
+  "tipos": ["camiseta-top"],
+  "version": 1,
+  "revisado": false,
+  "puntosMedida": [
+    { "codigo": "A", "nombre": "Ancho de pecho", "comoMedir": "2,5 cm debajo de la sisa, de costado a costado.", "tolerancia": 1 },
+    { "codigo": "B", "nombre": "Ancho de ruedo", "comoMedir": "En el ruedo, de costado a costado.", "tolerancia": 1 },
+    { "codigo": "C", "nombre": "Largo total", "comoMedir": "Del punto más alto del hombro al ruedo, por el delantero.", "tolerancia": 1 },
+    { "codigo": "D", "nombre": "Ancho de hombros", "comoMedir": "De costura de hombro a costura de hombro, por la espalda.", "tolerancia": 0.5 },
+    { "codigo": "E", "nombre": "Largo de manga", "comoMedir": "Del hombro al ruedo de la manga, por encima.", "tolerancia": 0.5 },
+    { "codigo": "F", "nombre": "Sisa", "comoMedir": "En línea recta, del hombro a la axila.", "tolerancia": 0.5 },
+    { "codigo": "G", "nombre": "Ancho de cuello", "comoMedir": "De costura a costura del cuello, en el hombro.", "tolerancia": 0.5 },
+    { "codigo": "H", "nombre": "Profundidad de cuello delantero", "comoMedir": "De la línea de hombros al borde del cuello, por el centro.", "tolerancia": 0.5 }
+  ],
+  "specs": [
+    { "label": "Tela", "text": "Punto (jersey, rib o piqué) con o sin elastano." },
+    { "label": "Cuello", "text": "Ribete en rib, pegado con collarín o fileteadora y pespuntado." },
+    { "label": "Hombros", "text": "Reforzados con cinta o sesgo." },
+    { "label": "Ruedos", "text": "Ruedo de bajo y de manga a 2 cm con recubridora." },
+    { "label": "Costuras", "text": "Fileteadora de 4 hilos." }
+  ],
+  "operaciones": [
+    { "operacion": "Unir hombros con refuerzo", "maquina": "fileteadora" },
+    { "operacion": "Pegar ribete de cuello", "maquina": "fileteadora" },
+    { "operacion": "Pespuntar cuello", "maquina": "collarin" },
+    { "operacion": "Pegar mangas", "maquina": "fileteadora" },
+    { "operacion": "Cerrar costados y mangas", "maquina": "fileteadora" },
+    { "operacion": "Hacer ruedo de mangas y de bajo", "maquina": "recubridora" },
+    { "operacion": "Pegar etiquetas", "maquina": "plana" },
+    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual" }
+  ],
+  "avios": [
+    { "nombre": "Cinta de refuerzo de hombro", "cantidad": null, "unidad": "m" },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+  ],
+  "consumo": [
+    { "material": "Punto", "anchoCm": 160, "metros": 0.75 },
+    { "material": "Rib para cuello", "anchoCm": 100, "metros": 0.05 }
+  ]
+}

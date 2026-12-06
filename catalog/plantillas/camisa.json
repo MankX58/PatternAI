@@ -1,0 +1,50 @@
+{
+  "id": "camisa",
+  "nombre": "Camisa o blusa",
+  "tipos": ["camisa"],
+  "version": 1,
+  "revisado": false,
+  "puntosMedida": [
+    { "codigo": "A", "nombre": "Ancho de pecho", "comoMedir": "2,5 cm debajo de la sisa, abotonada, de costado a costado.", "tolerancia": 1 },
+    { "codigo": "B", "nombre": "Ancho de cintura", "comoMedir": "En la cintura marcada, de costado a costado.", "tolerancia": 1 },
+    { "codigo": "C", "nombre": "Ancho de ruedo", "comoMedir": "En el ruedo, de costado a costado.", "tolerancia": 1 },
+    { "codigo": "D", "nombre": "Largo total espalda", "comoMedir": "Del centro de la costura del cuello al ruedo, por la espalda.", "tolerancia": 1 },
+    { "codigo": "E", "nombre": "Ancho de hombros", "comoMedir": "De costura de hombro a costura de hombro, por la espalda.", "tolerancia": 0.5 },
+    { "codigo": "F", "nombre": "Largo de manga", "comoMedir": "Del hombro al borde del puño.", "tolerancia": 0.5 },
+    { "codigo": "G", "nombre": "Contorno de puño", "comoMedir": "Puño abotonado, del borde del botón al centro del ojal.", "tolerancia": 0.5 },
+    { "codigo": "H", "nombre": "Contorno de cuello", "comoMedir": "Del centro del botón al extremo del ojal, con el cuello extendido.", "tolerancia": 0.5 }
+  ],
+  "specs": [
+    { "label": "Tela", "text": "Tejido plano (popelina, oxford, lino, viscosa)." },
+    { "label": "Cuello", "text": "Cuello con pie, entretelado con entretela fusionable." },
+    { "label": "Tapeta", "text": "Tapeta delantera entretelada con botones y ojales verticales." },
+    { "label": "Puños", "text": "Puños entretelados con aletilla de manga y un botón." },
+    { "label": "Costuras", "text": "Costura francesa o cerrada en fileteadora, pespunte a 1 mm." },
+    { "label": "Ruedo", "text": "Ruedo de bajo a 0,6 cm doblado dos veces." }
+  ],
+  "operaciones": [
+    { "operacion": "Fusionar entretelas de cuello, pie, tapeta y puños", "maquina": "plancha" },
+    { "operacion": "Armar y pespuntar tapeta", "maquina": "plana" },
+    { "operacion": "Pegar canesú y unir hombros", "maquina": "plana" },
+    { "operacion": "Armar cuello y pie de cuello", "maquina": "plana" },
+    { "operacion": "Pegar cuello", "maquina": "plana" },
+    { "operacion": "Hacer aletillas de manga", "maquina": "plana" },
+    { "operacion": "Pegar mangas", "maquina": "plana" },
+    { "operacion": "Cerrar costados y mangas", "maquina": "fileteadora" },
+    { "operacion": "Armar y pegar puños", "maquina": "plana" },
+    { "operacion": "Hacer ruedo de bajo", "maquina": "plana" },
+    { "operacion": "Hacer ojales", "maquina": "ojaladora" },
+    { "operacion": "Pegar botones", "maquina": "botonadora" },
+    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual" }
+  ],
+  "avios": [
+    { "nombre": "Botón de 11 mm (camisa)", "cantidad": null, "unidad": "un", "nota": "Tapeta, pie de cuello y puños, más uno de repuesto." },
+    { "nombre": "Entretela fusionable", "cantidad": 0.3, "unidad": "m" },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+  ],
+  "consumo": [
+    { "material": "Tejido plano", "anchoCm": 150, "metros": 1.5 }
+  ]
+}

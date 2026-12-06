@@ -1,0 +1,48 @@
+{
+  "id": "vestido",
+  "nombre": "Vestido",
+  "tipos": ["vestido"],
+  "version": 1,
+  "revisado": false,
+  "puntosMedida": [
+    { "codigo": "A", "nombre": "Ancho de busto", "comoMedir": "2,5 cm debajo de la sisa, cerrado, de costado a costado.", "tolerancia": 1 },
+    { "codigo": "B", "nombre": "Ancho de cintura", "comoMedir": "En la cintura marcada, de costado a costado.", "tolerancia": 1 },
+    { "codigo": "C", "nombre": "Ancho de cadera", "comoMedir": "18 cm debajo de la cintura, de costado a costado.", "tolerancia": 1 },
+    { "codigo": "D", "nombre": "Contorno de ruedo", "comoMedir": "Por el borde del ruedo, siguiendo la curva; × 2.", "tolerancia": 2 },
+    { "codigo": "E", "nombre": "Largo total", "comoMedir": "Del punto más alto del hombro al ruedo, por el delantero.", "tolerancia": 1 },
+    { "codigo": "F", "nombre": "Talle delantero", "comoMedir": "Del punto más alto del hombro a la costura de cintura.", "tolerancia": 0.5 },
+    { "codigo": "G", "nombre": "Ancho de hombros", "comoMedir": "De costura de hombro a costura de hombro, por la espalda.", "tolerancia": 0.5 },
+    { "codigo": "H", "nombre": "Largo de manga", "comoMedir": "Del hombro al ruedo de la manga (si lleva).", "tolerancia": 0.5 }
+  ],
+  "specs": [
+    { "label": "Tela", "text": "Tejido plano con caída (viscosa, crepé, lino) o punto." },
+    { "label": "Forro", "text": "Forro de cuerpo si la tela transparenta." },
+    { "label": "Escote", "text": "Terminado con vista entretelada o con sesgo." },
+    { "label": "Cierre", "text": "Cremallera invisible en el centro de la espalda." },
+    { "label": "Costuras", "text": "Costuras abiertas y fileteadas, o fileteadora en punto." },
+    { "label": "Ruedo", "text": "Ruedo a 2 cm con puntada invisible, o de 0,6 cm en vuelo." }
+  ],
+  "operaciones": [
+    { "operacion": "Fusionar entretela de vistas", "maquina": "plancha" },
+    { "operacion": "Hacer pinzas", "maquina": "plana" },
+    { "operacion": "Unir hombros", "maquina": "plana" },
+    { "operacion": "Unir cuerpo y falda en la cintura", "maquina": "plana" },
+    { "operacion": "Pegar cremallera invisible", "maquina": "plana" },
+    { "operacion": "Cerrar costados", "maquina": "plana" },
+    { "operacion": "Terminar escote y sisas o pegar mangas", "maquina": "plana" },
+    { "operacion": "Filetear costuras", "maquina": "fileteadora" },
+    { "operacion": "Hacer ruedos", "maquina": "plana" },
+    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual" }
+  ],
+  "avios": [
+    { "nombre": "Cremallera invisible", "cantidad": 1, "unidad": "un", "nota": "40 a 55 cm según el largo de talle." },
+    { "nombre": "Entretela fusionable", "cantidad": 0.25, "unidad": "m" },
+    { "nombre": "Gancho y presilla", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+  ],
+  "consumo": [
+    { "material": "Tela principal", "anchoCm": 150, "metros": 2.2, "nota": "Vestido a la rodilla con manga corta." }
+  ]
+}

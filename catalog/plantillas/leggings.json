@@ -1,0 +1,42 @@
+{
+  "id": "leggings",
+  "nombre": "Leggings",
+  "tipos": ["leggings"],
+  "version": 1,
+  "revisado": false,
+  "puntosMedida": [
+    { "codigo": "A", "nombre": "Contorno de cintura", "comoMedir": "Pretina relajada, de borde a borde; × 2.", "tolerancia": 1 },
+    { "codigo": "B", "nombre": "Contorno de cadera", "comoMedir": "18 cm debajo de la pretina, sin estirar; × 2.", "tolerancia": 1 },
+    { "codigo": "C", "nombre": "Tiro delantero", "comoMedir": "De la costura de entrepierna al borde de la pretina, por el centro.", "tolerancia": 0.5 },
+    { "codigo": "D", "nombre": "Tiro trasero", "comoMedir": "De la costura de entrepierna al borde de la pretina, por el centro de la espalda.", "tolerancia": 0.5 },
+    { "codigo": "E", "nombre": "Largo de entrepierna", "comoMedir": "De la costura de entrepierna al ruedo.", "tolerancia": 1 },
+    { "codigo": "F", "nombre": "Ancho de muslo", "comoMedir": "2,5 cm debajo de la entrepierna, sin estirar.", "tolerancia": 0.5 },
+    { "codigo": "G", "nombre": "Ancho de bota", "comoMedir": "En el ruedo, sin estirar.", "tolerancia": 0.5 },
+    { "codigo": "H", "nombre": "Alto de pretina", "comoMedir": "Del borde superior a la costura de la pretina.", "tolerancia": 0.3 }
+  ],
+  "specs": [
+    { "label": "Tela", "text": "Licra deportiva o suplex con 15 a 20 % de elastano, opaca al estirar." },
+    { "label": "Pretina", "text": "Pretina ancha doble, con resorte por dentro o sin él." },
+    { "label": "Entrepierna", "text": "Refuerzo en rombo para que no transparente." },
+    { "label": "Costuras", "text": "Fileteadora de 4 hilos o plana-plana (flatseamer)." },
+    { "label": "Ruedo", "text": "Ruedo de bota a 2 cm con recubridora." }
+  ],
+  "operaciones": [
+    { "operacion": "Pegar rombo de entrepierna", "maquina": "fileteadora" },
+    { "operacion": "Cerrar entrepierna", "maquina": "fileteadora" },
+    { "operacion": "Cerrar tiro", "maquina": "fileteadora" },
+    { "operacion": "Armar pretina", "maquina": "fileteadora" },
+    { "operacion": "Pegar pretina", "maquina": "fileteadora" },
+    { "operacion": "Hacer ruedo de bota", "maquina": "recubridora" },
+    { "operacion": "Pegar etiquetas", "maquina": "plana" },
+    { "operacion": "Revisar, despitar y empacar", "maquina": "manual" }
+  ],
+  "avios": [
+    { "nombre": "Resorte de pretina 30 mm", "cantidad": null, "unidad": "m", "nota": "Cerca del 85 % del contorno de cintura de la prenda." },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+  ],
+  "consumo": [
+    { "material": "Licra deportiva", "anchoCm": 150, "metros": 0.9 }
+  ]
+}

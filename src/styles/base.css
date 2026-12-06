@@ -670,3 +670,14 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .nota-paso > :first-child { margin-top: 0; }
 .nota-paso > :last-child { margin-bottom: 0; }
 .video a { font-weight: 600; }
+
+/* Plantilla de ficha por tipo de prenda (2g) */
+.plantilla-tipo { display: grid; gap: var(--sp-2); margin-top: var(--sp-5); max-width: 72ch; }
+.plantilla-tipo h2 { margin-bottom: 0; }
+.plantilla-tipo .tabla { margin-bottom: var(--sp-3); }
+.plantilla-specs { display: grid; gap: var(--sp-2); margin: 0 0 var(--sp-3); }
+.plantilla-specs dt { font-weight: 600; }
+.plantilla-specs dd { margin: 0; }
+.plantilla-como { display: block; font-weight: 400; }
+.plantilla-tipo tbody th { color: var(--texto); }
+.plantilla-tipo td.medida { white-space: nowrap; }

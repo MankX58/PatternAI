@@ -1,0 +1,26 @@
+{
+  "id": "generica",
+  "nombre": "Genérica",
+  "tipos": ["bloque-base", "bebe", "accesorio", "historico-disfraz", "juguete"],
+  "version": 1,
+  "revisado": false,
+  "puntosMedida": [
+    { "codigo": "A", "nombre": "Ancho", "comoMedir": "En la parte más ancha de la pieza terminada.", "tolerancia": 1 },
+    { "codigo": "B", "nombre": "Largo", "comoMedir": "Del punto más alto al más bajo de la pieza terminada.", "tolerancia": 1 }
+  ],
+  "specs": [
+    { "label": "Tela", "text": "Según el diseño." },
+    { "label": "Costuras", "text": "Fileteadora o costura abierta según la tela." }
+  ],
+  "operaciones": [
+    { "operacion": "Cortar y marcar piezas", "maquina": "manual" },
+    { "operacion": "Armar según el paso a paso", "maquina": "plana" },
+    { "operacion": "Revisar, despitar y empacar", "maquina": "manual" }
+  ],
+  "avios": [
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" }
+  ],
+  "consumo": [
+    { "material": "Tela principal", "anchoCm": 150, "metros": 1, "nota": "Referencia; se calcula desde el molde." }
+  ]
+}

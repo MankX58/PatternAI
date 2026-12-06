@@ -1,0 +1,49 @@
+{
+  "id": "chaqueta-abrigo",
+  "nombre": "Chaqueta o abrigo",
+  "tipos": ["chaqueta-abrigo"],
+  "version": 1,
+  "revisado": false,
+  "puntosMedida": [
+    { "codigo": "A", "nombre": "Ancho de pecho", "comoMedir": "2,5 cm debajo de la sisa, cerrada, de costado a costado.", "tolerancia": 1 },
+    { "codigo": "B", "nombre": "Ancho de cintura", "comoMedir": "En la cintura marcada, cerrada, de costado a costado.", "tolerancia": 1 },
+    { "codigo": "C", "nombre": "Ancho de ruedo", "comoMedir": "En el ruedo, cerrada, de costado a costado.", "tolerancia": 1 },
+    { "codigo": "D", "nombre": "Largo total espalda", "comoMedir": "Del centro de la costura del cuello al ruedo.", "tolerancia": 1 },
+    { "codigo": "E", "nombre": "Ancho de hombros", "comoMedir": "De costura de hombro a costura de hombro, por la espalda.", "tolerancia": 0.5 },
+    { "codigo": "F", "nombre": "Largo de manga", "comoMedir": "Del hombro al borde de la manga.", "tolerancia": 1 },
+    { "codigo": "G", "nombre": "Ancho de bíceps", "comoMedir": "2,5 cm debajo de la sisa, perpendicular al largo de la manga.", "tolerancia": 0.5 }
+  ],
+  "specs": [
+    { "label": "Tela", "text": "Tejido plano de peso medio o alto (paño, dril, gabardina)." },
+    { "label": "Forro", "text": "Forro completo de cuerpo y mangas, con pliegue de holgura en la espalda." },
+    { "label": "Entretela", "text": "Delanteros, vistas, cuello y bocas de bolsillo con entretela fusionable." },
+    { "label": "Cierre", "text": "Botones con ojales o cremallera separable." },
+    { "label": "Bolsillos", "text": "Bolsillos de ribete o de parche según el modelo." },
+    { "label": "Costuras", "text": "Costuras abiertas y planchadas; pespunte de borde a 0,6 cm." }
+  ],
+  "operaciones": [
+    { "operacion": "Fusionar entretelas", "maquina": "plancha" },
+    { "operacion": "Hacer bolsillos", "maquina": "plana" },
+    { "operacion": "Unir pinzas, costados y hombros de la tela", "maquina": "plana" },
+    { "operacion": "Armar y pegar cuello", "maquina": "plana" },
+    { "operacion": "Armar y pegar mangas", "maquina": "plana" },
+    { "operacion": "Armar el forro", "maquina": "plana" },
+    { "operacion": "Unir forro con vistas", "maquina": "plana" },
+    { "operacion": "Hacer ruedos y cerrar el forro", "maquina": "plana" },
+    { "operacion": "Planchar costuras abiertas", "maquina": "plancha" },
+    { "operacion": "Hacer ojales y pegar botones", "maquina": "ojaladora" },
+    { "operacion": "Revisar, despitar, planchar y empacar", "maquina": "manual" }
+  ],
+  "avios": [
+    { "nombre": "Botones delanteros", "cantidad": null, "unidad": "un", "nota": "Según el modelo, más uno de repuesto." },
+    { "nombre": "Entretela fusionable", "cantidad": 0.8, "unidad": "m" },
+    { "nombre": "Hombreras", "cantidad": 2, "unidad": "un", "nota": "Si el modelo las lleva." },
+    { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un" },
+    { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un" }
+  ],
+  "consumo": [
+    { "material": "Tela principal", "anchoCm": 150, "metros": 2 },
+    { "material": "Forro", "anchoCm": 150, "metros": 1.6 }
+  ]
+}
