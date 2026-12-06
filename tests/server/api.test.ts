@@ -410,6 +410,9 @@ describe('/api/sheets', () => {
     const base = await call(`/api/sheets/${id}/images/plano.base`, { method: 'PUT', body: SKETCH, headers: { 'content-type': 'image/png' }, auth: u.headers })
     expect(base.status).toBe(200)
     expect((await (await call(`/api/sheets/${id}`, { auth: u.headers })).json()).images.sort()).toEqual(['plano', 'plano.base'])
+    // La lista de Mis fichas trae la miniatura (el dibujo limpio primero) y los colores de la tela base.
+    const [resumen] = (await (await call('/api/sheets', { auth: u.headers })).json()).sheets
+    expect(resumen).toMatchObject({ imagen: 'plano.base', colores: [{ color: 'Negro', codigo: 'N01' }], patron: null })
 
     const r = await call(`/api/sheets/${id}/export`, { auth: u.headers })
     expect(r.status).toBe(200)

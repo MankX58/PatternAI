@@ -380,13 +380,50 @@ a.pieza:hover { filter: brightness(0.97); }
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--sp-5) var(--sp-4);
 }
-.lista-fichas .pieza { display: grid; gap: var(--sp-1); }
-.ficha-numero { font: 600 var(--t-l) / 1.2 var(--f-display); }
-.ficha-desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lista-fichas small { color: var(--texto-suave); }
+/* Tarjeta de ficha: la lámina con su dibujo (o la foto) y el número prendido como etiqueta; debajo, qué prenda es,
+   sus colores, sus tallas y cuándo se editó. */
+.ficha-tarjeta { display: grid; align-content: start; gap: 4px; color: inherit; text-decoration: none; }
+.ficha-lamina {
+  position: relative; display: block; aspect-ratio: 4 / 3; margin-bottom: var(--sp-1); overflow: hidden;
+  background: #fbf8f2; border: 1px solid var(--borde); border-radius: var(--radio);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+/* multiply: el fondo blanco del PNG del plano se funde con el papel. */
+.ficha-lamina img { display: block; width: 100%; height: 100%; padding: 36px var(--sp-3) var(--sp-2); object-fit: contain; mix-blend-mode: multiply; }
+.ficha-tarjeta:is(:hover, :focus-visible) .ficha-lamina { transform: translateY(-4px) rotate(-0.6deg); box-shadow: 0 12px 22px -12px rgb(0 0 0 / 0.45); }
+.ficha-tarjeta:hover .ficha-titulo { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+/* Sin dibujo: papel cuadriculado con las letras del número, como una pieza aún sin trazar. */
+.ficha-sin-dibujo {
+  display: grid; place-items: center; height: 100%; color: #cbbca5; font: 600 3.2rem / 1 var(--f-display); letter-spacing: 0.02em;
+  background-image: linear-gradient(rgb(30 27 24 / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(30 27 24 / 0.05) 1px, transparent 1px);
+  background-size: 20px 20px; outline: 1.5px dashed #d8cbb6; outline-offset: -14px;
+}
+.ficha-numero {
+  position: absolute; top: 8px; left: 8px; padding: 3px 10px; border: 1px dashed var(--pieza-costura); border-radius: 4px;
+  background: var(--pieza); color: var(--pieza-texto); font: 600 var(--t-s) / 1.2 var(--f-medida);
+}
+.ficha-titulo { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font: 600 var(--t-l) / 1.2 var(--f-display); }
+.ficha-detalle { overflow: hidden; color: var(--texto-suave); font-size: var(--t-s); text-overflow: ellipsis; white-space: nowrap; }
+.ficha-pie { display: flex; align-items: center; gap: var(--sp-2); margin-top: 2px; color: var(--texto-suave); font-size: var(--t-xs); }
+.ficha-colores { display: inline-flex; padding-left: 3px; }
+.ficha-colores i { width: 16px; height: 16px; margin-left: -3px; border: 1px solid var(--borde); border-radius: 50%; box-shadow: 0 0 0 2px var(--fondo); }
+.ficha-colores i[data-sin-color] { background: repeating-linear-gradient(-45deg, var(--borde) 0 2px, transparent 2px 4px); }
+.ficha-tallas { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: 0.03em; }
+.ficha-fecha { flex: none; margin-left: auto; }
+.lista-fichas > li { animation: subir 0.45s calc(min(var(--i, 0), 12) * 45ms) both; }
+.buscar-fichas { max-width: 30rem; margin-bottom: var(--sp-4); }
+@media (max-width: 719px) {
+  .lista-fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-3); }
+  .ficha-lamina { aspect-ratio: 1; }
+  .ficha-lamina img { padding: 34px var(--sp-2) var(--sp-2); }
+  .ficha-titulo { font-size: var(--t-m); }
+  .ficha-numero { font-size: var(--t-xs); }
+  .ficha-pie { flex-wrap: wrap; gap: 4px var(--sp-2); }
+  .ficha-fecha { flex-basis: 100%; margin-left: 0; }
+}
 
 .editor section { margin-bottom: var(--sp-5); }
 .volver { justify-self: start; width: fit-content; margin-bottom: var(--sp-3); }

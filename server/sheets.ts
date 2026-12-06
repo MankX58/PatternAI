@@ -2,7 +2,7 @@
 // Toda consulta filtra por owner_id de la sesión.
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { and, desc, eq } from 'drizzle-orm'
+import { and, desc, eq, inArray } from 'drizzle-orm'
 import { z } from 'zod'
 import { IMAGE_MAX_BYTES, fichaDoc, imageSlot, nuevaFicha, slotGuardado, type FichaDoc, type ImageSlot, type SlotGuardado } from '../shared/schemas/ficha.ts'
 import { exportWorkbook, type CellValue, type Fill } from '../src/lib/xlsx-patch/index.ts'
@@ -44,8 +44,29 @@ export async function listSheets(db: Db, user: SessionUser) {
     .where(eq(sheet.ownerId, user.id))
     .orderBy(desc(sheet.updatedAt))
     .limit(200) // ponytail: sin paginar; paginar cuando una usuaria pase de 200 fichas
+  // Para reconocer cada ficha en la lista: qué dibujo tiene (el limpio, si existe), sus colores y de qué patrón salió.
+  const imgs = await db
+    .select({ sheetId: sheetImage.sheetId, slot: sheetImage.slot })
+    .from(sheetImage)
+    .where(and(eq(sheetImage.ownerId, user.id), inArray(sheetImage.slot, ['plano', 'plano.base'])))
+  const imagen = new Map<string, SlotGuardado>()
+  for (const i of imgs) if (i.slot === 'plano.base' || !imagen.has(i.sheetId)) imagen.set(i.sheetId, i.slot as SlotGuardado)
   // Las tallas van en el resumen para sugerirlas en la próxima ficha (3e).
-  return json({ sheets: rows.map((r) => ({ id: r.id, rev: r.rev, updatedAt: r.updatedAt, meta: (r.doc as FichaDoc).meta, tallas: (r.doc as FichaDoc).tallas })) })
+  return json({
+    sheets: rows.map((r) => {
+      const d = r.doc as FichaDoc
+      return {
+        id: r.id,
+        rev: r.rev,
+        updatedAt: r.updatedAt,
+        meta: d.meta,
+        tallas: d.tallas,
+        colores: d.variantes.map((v) => v.base).filter((v) => v.color.trim() || v.codigo.trim()).map(({ color, codigo }) => ({ color, codigo })),
+        patron: d.origen?.nombre ?? null,
+        imagen: imagen.get(r.id) ?? null,
+      }
+    }),
+  })
 }
 
 /** Sin cuerpo: ficha en blanco. Con `{ doc }`: ficha ya armada en el navegador desde un preset (2h). */

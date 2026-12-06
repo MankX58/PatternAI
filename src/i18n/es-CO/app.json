@@ -31,9 +31,13 @@
     "irCatalogo": "Elegir un diseño",
     "sinNumero": "Ficha sin número",
     "sinDescripcion": "Sin descripción",
-    "editada": "Editada el {{fecha}}",
     "cargando": "Cargando fichas…",
-    "desdeFoto": "Ficha desde una foto"
+    "desdeFoto": "Ficha desde una foto",
+    "buscar": "Buscar en tus fichas",
+    "buscarAyuda": "Número, prenda, colección…",
+    "sinResultados": "Ninguna ficha coincide con esa búsqueda.",
+    "coleccion": "colección {{nombre}}",
+    "colores": "Colores: {{colores}}"
   },
   "avance": {
     "titulo": "Avance de la ficha",

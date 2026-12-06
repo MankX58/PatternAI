@@ -32,6 +32,12 @@ export interface FichaResumen {
   updatedAt: string
   meta: FichaDoc['meta']
   tallas: FichaDoc['tallas']
+  /** Colores de la tela base (nombre y código; de una foto, el código es HEX). */
+  colores: { color: string; codigo: string }[]
+  /** Nombre del patrón del catálogo del que salió, si salió de uno. */
+  patron: string | null
+  /** Dibujo para la miniatura: el limpio (`plano.base`) o el compuesto. */
+  imagen: SlotGuardado | null
 }
 
 export interface Ficha {
