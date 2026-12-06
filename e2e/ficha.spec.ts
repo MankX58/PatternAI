@@ -126,6 +126,64 @@ test('crear la ficha desde un preset sin escribir nada más que los datos de la 
   expect(errors).toEqual([])
 })
 
+test('proyecto: ajustar el molde con medidas propias, duplicar, borrar y mis datos', async ({ page, context }, info) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  const r = await page.request.post('/api/test/session', { data: { email: `e2e-proyecto-${info.project.name}@example.com` } })
+  await context.addCookies((await r.json()).cookies)
+  await page.request.put('/api/brand', { data: { nombre: 'Taller P', responsable: 'Ana', coleccion: 'Verano', tallas: ['S', 'M', 'L'], colores: ['Negro'] } })
+
+  await page.goto('/#/catalogo/vestido-bano-enterizo/ficha')
+  await expect(page.getByRole('button', { name: 'Crear ficha con este diseño' })).toBeEnabled({ timeout: 20_000 })
+  await page.getByRole('button', { name: 'Crear ficha con este diseño' }).click()
+  await expect(page.getByRole('heading', { name: 'Proyecto: molde y ficha' })).toBeVisible({ timeout: 20_000 })
+  // Metros de la tela principal en la tabla de consumo.
+  const metros = () => page.locator('.ficha-molde details').filter({ hasText: 'Consumo de tela' }).locator('td.medida').nth(1)
+  const consumoAntes = await metros().textContent()
+
+  // Molde del proyecto: talla L y una medida propia, guardado en la ficha.
+  await page.getByRole('link', { name: 'Ajustar el molde' }).click()
+  await expect(page.getByRole('heading', { name: /Molde de la ficha/ })).toBeVisible()
+  await page.getByRole('radio', { name: 'L', exact: true }).check()
+  await page.getByText('Usar medidas de una clienta', { exact: true }).click()
+  await page.getByLabel(/Contorno de glúteo/).fill('130')
+  const guardar = page.getByRole('button', { name: 'Guardar en la ficha' })
+  await expect(guardar).toBeEnabled({ timeout: 20_000 }) // deshabilitado mientras se redibuja
+  await guardar.click()
+  await expect(page.getByText('Guardado en la ficha.')).toBeVisible()
+  await page.getByRole('link', { name: 'Volver a la ficha' }).click()
+  const panel = page.getByRole('region', { name: 'Proyecto: molde y ficha' })
+  await expect(panel).toContainText('molde en talla L')
+  await expect(panel).toContainText('Con 1 medida propia.')
+  const consumoDespues = await metros().textContent()
+  expect(consumoDespues).not.toBe(consumoAntes)
+
+  // Variante: se duplica, se abre la copia y se puede borrar.
+  const original = page.url()
+  await page.getByRole('button', { name: 'Duplicar para una variante' }).click()
+  await expect.poll(() => page.url()).not.toBe(original)
+  await expect(panel).toContainText('Con 1 medida propia.')
+  page.once('dialog', (d) => void d.accept())
+  await page.getByRole('button', { name: 'Borrar ficha' }).click()
+  await expect(page.getByRole('heading', { name: 'Mis fichas' })).toBeVisible()
+  await expect(page.locator('.lista-fichas li')).toHaveCount(1)
+
+  // Mis datos: descargar (con las medidas) y borrar todo.
+  await page.getByRole('link', { name: 'Mis datos' }).click()
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Descargar mis datos' }).click()])
+  const datos = JSON.parse(readFileSync(await download.path(), 'utf8'))
+  expect(datos.fichas).toHaveLength(1)
+  expect(datos.fichas[0].doc.origen.medidas.seat).toBe(1300)
+  const borrar = page.getByRole('button', { name: 'Borrar todos mis datos' })
+  await expect(borrar).toBeDisabled()
+  await page.getByLabel('Escribe BORRAR para confirmar').fill('BORRAR')
+  await borrar.click()
+  await expect(page.getByRole('searchbox', { name: 'Buscar patrón' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Mis datos' })).toHaveCount(0)
+  expect((await page.request.get('/api/sheets')).status()).toBe(401)
+  expect(errors).toEqual([])
+})
+
 /** Valores de Hoja1 leídos del XML (ExcelJS no carga bajo el runner de Playwright). */
 async function cellReader(zip: JSZip) {
   const sst = [...((await zip.file('xl/sharedStrings.xml')!.async('string')).matchAll(/<si>([\s\S]*?)<\/si>/g))].map((m) =>

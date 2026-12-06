@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import { useTranslation } from 'react-i18next'
 import { MEDIDAS } from '../../catalog/es.ts'
 import type { Preset } from '../catalog/buscar.ts'
-import { COLORES_TALLAS, legible, type OpcionMeta, type ValorOpcion } from '../molde/motor.ts'
+import { COLORES_TALLAS, legible, type OpcionMeta, type Resultado, type ValorOpcion } from '../molde/motor.ts'
 import { PAPELES, planificar, type Papel } from '../molde/impresion.ts'
 import { pdfMolde } from '../molde/pdfMolde.ts'
 import { TALLAS, rotulo, tallaPorDefecto } from '../molde/tallas.ts'
@@ -14,11 +14,31 @@ const MARGENES = [0, 0.6, 1, 1.5, 2] // cm
 const PX_MM = 96 / 25.4 // 100 % = tamaño real en pantalla (aproximado: depende del monitor)
 const GRUPOS = ['fit', 'style', 'length', 'collar', 'closure', 'sleevecap', 'armhole', 'cuffs', 'pockets', 'frontPockets', 'backPockets', 'darts', 'elastic', 'construction', 'advanced']
 
-export default function Molde({ preset }: { preset: Preset }) {
+/** Lo que se guarda en el proyecto (2i): talla, medidas propias (mm) y opciones, con el molde ya dibujado. */
+export interface MoldeGuardado {
+  tallaId: string
+  letra: string
+  linea: 'dama' | 'caballero'
+  propias: Record<string, number>
+  medidas: Record<string, number>
+  opciones: Record<string, ValorOpcion>
+  resultado: Resultado
+}
+
+interface Props {
+  preset: Preset
+  /** Ajustes con los que abre (el molde guardado en un proyecto). */
+  inicial?: { tallaId?: string; propias?: Record<string, number>; opciones?: Record<string, ValorOpcion> }
+  /** En un proyecto: guarda estos ajustes en la ficha. */
+  guardar?: (m: MoldeGuardado) => Promise<void>
+}
+
+export default function Molde({ preset, inicial, guardar }: Props) {
   const { t } = useTranslation()
-  const [tallaId, setTallaId] = useState(() => tallaPorDefecto(preset.publico))
-  const [propias, setPropias] = useState<Record<string, number>>({}) // mm; solo en esta pantalla, no se guardan
-  const [opciones, setOpciones] = useState<Record<string, ValorOpcion>>({})
+  const [tallaId, setTallaId] = useState(() => inicial?.tallaId ?? tallaPorDefecto(preset.publico))
+  const [propias, setPropias] = useState<Record<string, number>>(inicial?.propias ?? {}) // mm; solo se guardan en un proyecto (guardar)
+  const [opciones, setOpciones] = useState<Record<string, ValorOpcion>>(inicial?.opciones ?? {})
+  const [guardando, setGuardando] = useState<'' | 'si' | 'listo' | 'error'>('')
   const [margenCm, setMargenCm] = useState(1) // 0 = sin margen
   const [zoom, setZoom] = useState<number | 'ajustar'>('ajustar')
   const [papel, setPapel] = useState<Papel>('carta')
@@ -158,8 +178,29 @@ export default function Molde({ preset }: { preset: Preset }) {
     </li>
   )
 
+  const guardarEnFicha = async () => {
+    if (!guardar || !resultado || !talla) return
+    setGuardando('si')
+    try {
+      await guardar({ tallaId: talla.id, letra: talla.letra, linea: talla.grupo, propias, medidas, opciones, resultado })
+      setGuardando('listo')
+    } catch {
+      setGuardando('error')
+    }
+  }
+
   return (
     <div className="molde">
+      {guardar && (
+        <div className="molde-guardar" role="group" aria-label={t('proyecto.guardarGrupo')}>
+          <p className="nota">{t(superponer ? 'proyecto.sinSuperponer' : 'proyecto.guardarNota')}</p>
+          <button type="button" className="btn-etiqueta" disabled={cargando || !resultado || superponer || guardando === 'si'} onClick={() => void guardarEnFicha()}>
+            {guardando === 'si' ? t('proyecto.guardando') : t('proyecto.guardar')}
+          </button>
+          <p role="status" className="nota">{guardando === 'listo' ? t('proyecto.guardado') : ''}</p>
+          {guardando === 'error' && <p className="aviso" data-tipo="error" role="alert">{t('proyecto.errorGuardar')}</p>}
+        </div>
+      )}
       <ol className="pasos-molde" aria-label={t('molde.pasos')}>
         {paso(1, t('molde.paso1'), t('molde.paso1Nota'), (
           <>
@@ -189,7 +230,7 @@ export default function Molde({ preset }: { preset: Preset }) {
             <p className="nota">{t('molde.tallasNota')}</p>
             {!superponer && <details className="grupo-molde">
               <summary>{cambiadas ? t('molde.medidasPropias', { count: cambiadas }) : t('molde.medidas')}</summary>
-              <p className="nota">{t('molde.medidasNota')}</p>
+              <p className="nota">{t(guardar ? 'proyecto.medidasNota' : 'molde.medidasNota')}</p>
               <div className="rejilla-campos">
                 {[...preset.medidas, ...preset.medidasOpcionales].map((k) => (
                   <label key={k} className="campo">

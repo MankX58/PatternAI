@@ -32,7 +32,19 @@ export const fichaDoc = z
     // Desde la 2h: lo que trae una ficha creada desde un preset. Opcional (las fichas en blanco no lo tienen).
     /** Preset, talla y opciones de los que salió la ficha. */
     origen: z
-      .object({ preset: texto(60), nombre: texto(80), talla: texto(12), opciones: z.record(texto(40), z.union([z.string().max(40), z.number(), z.boolean()])) })
+      .object({
+        preset: texto(60),
+        nombre: texto(80),
+        talla: texto(12),
+        /** Tallas de dama o de caballero (src/molde/tallas.ts). */
+        linea: z.enum(['dama', 'caballero']).optional(),
+        opciones: z.record(texto(40), z.union([z.string().max(40), z.number(), z.boolean()])),
+        /** Medidas propias en mm (2i). Datos personales: solo en la BD de la usuaria, nunca a Gemini; se exportan y se borran con "Mis datos". */
+        medidas: z
+          .record(texto(40), z.number().min(1).max(3000))
+          .refine((m) => Object.keys(m).length <= 60)
+          .optional(),
+      })
       .strict()
       .optional(),
     /** De dónde salió cada parte (clave = campo: meta.descripcion, specs, corte…); lo que la usuaria cambia pasa a `usuaria`. */

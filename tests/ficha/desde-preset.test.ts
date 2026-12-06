@@ -8,7 +8,7 @@ import { fichaDoc } from '../../shared/schemas/ficha.ts'
 import { marca } from '../../shared/schemas/marca.ts'
 import { plantilla as esquemaPlantilla } from '../../shared/schemas/plantilla.ts'
 import type { Preset } from '../../src/catalog/buscar.ts'
-import { APROVECHAMIENTO, consumoDesdeMolde, fichaDesdePreset } from '../../src/ficha/desdePreset.ts'
+import { APROVECHAMIENTO, actualizarFicha, consumoDesdeMolde, fichaDesdePreset } from '../../src/ficha/desdePreset.ts'
 import { dibujar, type Diccionario, type Disenho } from '../../src/molde/motor.ts'
 import VB from '../../src/molde/propios/vestido-bano-enterizo.ts'
 import { planoVestidoBano } from '../../src/planos/vestido-bano.ts'
@@ -74,5 +74,24 @@ describe('ficha desde un preset', () => {
     expect(una[0]?.metros).toBeCloseTo((0.425 / APROVECHAMIENTO), 2)
     const doblez = consumoDesdeMolde([{ pieza: 'P', hilo: true, materiales: [{ material: 'tela', cantidad: 1, espejo: false, doblez: true, sesgo: false }] }], [pieza], base, t)
     expect(doblez[0]?.metros).toBeCloseTo(1, 2)
+  })
+
+  it('al ajustar el molde del proyecto se recalcula lo automático y se respeta lo editado (2i)', () => {
+    const vb = (o: Record<string, string>, medidas = M) => dibujar(VB as Disenho, 'vestido-bano-enterizo', { measurements: medidas, options: o, sa: 10 }, dic('vestido-bano-enterizo', false))
+    const base = { preset: preset('vestido-bano-enterizo'), plantilla: plantilla('vestido-de-bano'), t }
+    const antes = fichaDesdePreset({ ...base, marca: laMarca, talla: 'M', opciones: {}, molde: vb({}), detalles: ['Pierna: Clásica'], hoy: '2026-12-05' })
+    // La usuaria reescribió las especificaciones a mano.
+    const editada = { ...antes, specs: [{ label: 'Escote', text: 'A mi manera' }], procedencia: { ...antes.procedencia, specs: 'usuaria' as const } }
+    const medidas = { ...M, seat: (M.seat ?? 1000) + 80 }
+    const despues = actualizarFicha(editada, { ...base, talla: 'M', linea: 'dama', opciones: { pierna: 'short' }, medidas, molde: vb({ pierna: 'short' }, medidas), detalles: ['Pierna: Tipo short'] })
+
+    expect(despues.specs).toEqual([{ label: 'Escote', text: 'A mi manera' }])
+    expect(despues.procedencia?.specs).toBe('usuaria')
+    expect(despues.meta.descripcion).toMatch(/Pierna: Tipo short\.$/)
+    expect(despues.meta.marca).toBe('Taller Uno')
+    expect(despues.tallas).toEqual(antes.tallas)
+    expect(despues.consumo?.[0]?.metros).toBeGreaterThanOrEqual(antes.consumo?.[0]?.metros ?? 0)
+    expect(despues.origen).toMatchObject({ talla: 'M', linea: 'dama', opciones: { pierna: 'short' }, medidas: { seat: medidas.seat } })
+    expect(fichaDoc.safeParse(despues).success).toBe(true)
   })
 })

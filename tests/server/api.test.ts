@@ -10,7 +10,7 @@ import { testUtils, type TestHelpers } from 'better-auth/plugins'
 import { createApp, type Deps } from '../../server/app.ts'
 import { createAuth } from '../../server/auth.ts'
 import type { Db } from '../../server/db/client.ts'
-import { brand, schema, sheetVersion, user } from '../../server/db/schema.ts'
+import { brand, schema, sheet, sheetVersion, user } from '../../server/db/schema.ts'
 import ExcelJS from 'exceljs'
 import { testSketch } from '../helpers/png.ts'
 import { aiEnv, authEnv, type AiEnv } from '../../server/env.ts'
@@ -293,10 +293,64 @@ describe('/api/sheets', () => {
     expect(ws.getImages()).toHaveLength(1) // el plano; las paletas de ejemplo se quitan
     expect(wb.creator).toBe('Taller Uno')
   })
+
+  it('duplica con imágenes y borra, solo la dueña (2i)', async () => {
+    const u = await login('variantes@example.com')
+    const otra = await login('variantes-otra@example.com')
+    const { id, doc } = await (await post('/api/sheets', u.headers)).json()
+    doc.meta.ficha = 'VB-010'
+    await putJson(`/api/sheets/${id}`, { rev: 1, doc }, u.headers)
+    await call(`/api/sheets/${id}/images/plano`, { method: 'PUT', body: SKETCH, headers: { 'content-type': 'image/png' }, auth: u.headers })
+
+    expect((await post(`/api/sheets/${id}/duplicate`, otra.headers)).status).toBe(404)
+    const dup = await post(`/api/sheets/${id}/duplicate`, u.headers)
+    expect(dup.status).toBe(201)
+    const copia = await dup.json()
+    expect(copia.id).not.toBe(id)
+    expect(copia.doc.meta.ficha).toBe('VB-010 (copia)')
+    expect(new Uint8Array(await (await call(`/api/sheets/${copia.id}/images/plano`, { auth: u.headers })).arrayBuffer())).toEqual(SKETCH)
+
+    expect((await call(`/api/sheets/${id}`, { method: 'DELETE', auth: otra.headers })).status).toBe(404)
+    expect((await call(`/api/sheets/${id}`, { method: 'DELETE', auth: u.headers })).status).toBe(204)
+    expect((await call(`/api/sheets/${id}`, { auth: u.headers })).status).toBe(404)
+    expect(await db.select().from(sheetVersion).where(eq(sheetVersion.sheetId, id))).toHaveLength(0)
+    expect((await call(`/api/sheets/${copia.id}`, { auth: u.headers })).status).toBe(200) // la variante sigue
+  })
+})
+
+describe('mis datos: exportar y borrar todo (2i)', () => {
+  const post = (path: string, auth: Headers) => call(path, { method: 'POST', auth })
+  it('exporta solo lo propio, con las medidas, y borra todo con confirmación', async () => {
+    const u = await login('misdatos@example.com')
+    const otra = await login('misdatos-otra@example.com')
+    await putJson('/api/brand', { nombre: 'Taller M' }, u.headers)
+    await post('/api/sheets', otra.headers)
+    const { id, doc } = await (await post('/api/sheets', u.headers)).json()
+    doc.origen = { preset: 'aaron', nombre: 'Camiseta', talla: 'M', linea: 'dama', opciones: {}, medidas: { chest: 912 } }
+    expect((await putJson(`/api/sheets/${id}`, { rev: 1, doc }, u.headers)).status).toBe(200)
+    expect((await putJson(`/api/sheets/${id}`, { rev: 2, doc: { ...doc, origen: { ...doc.origen, medidas: { chest: 99999 } } } }, u.headers)).status).toBe(400)
+
+    const r = await call('/api/me/export', { auth: u.headers })
+    expect(r.headers.get('content-disposition')).toContain('confeccia-mis-datos.json')
+    const datos = await r.json()
+    expect(datos.cuenta.email).toBe('misdatos@example.com')
+    expect(datos.marca.nombre).toBe('Taller M')
+    expect(datos.fichas).toHaveLength(1)
+    expect(datos.fichas[0].doc.origen.medidas).toEqual({ chest: 912 })
+    expect(datos.versiones).toHaveLength(1)
+
+    const borrar = (body: unknown) => call('/api/me', { method: 'DELETE', body: JSON.stringify(body), headers: { 'content-type': 'application/json' }, auth: u.headers })
+    expect((await borrar({ confirmar: 'si' })).status).toBe(400)
+    expect((await borrar({ confirmar: 'BORRAR' })).status).toBe(204)
+    expect(await db.select().from(sheet).where(eq(sheet.ownerId, u.id))).toHaveLength(0)
+    expect(await db.select().from(user).where(eq(user.id, u.id))).toHaveLength(0)
+    expect((await call('/api/me/export', { auth: u.headers })).status).toBe(401)
+    expect((await (await call('/api/sheets', { auth: otra.headers })).json()).sheets).toHaveLength(1) // la otra no pierde nada
+  })
 })
 
 it('la sesión sembrada de E2E no llega a producción', () => {
-  for (const f of ['api/index.ts', 'server/app.ts', 'server/auth.ts', 'server/sheets.ts']) {
+  for (const f of ['api/index.ts', 'server/app.ts', 'server/auth.ts', 'server/sheets.ts', 'server/mis-datos.ts']) {
     const src = readFileSync(f, 'utf8')
     expect(src, f).not.toMatch(/dev-api|testUtils|\/api\/test\//)
   }

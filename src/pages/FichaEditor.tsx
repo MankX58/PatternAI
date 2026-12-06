@@ -23,6 +23,7 @@ export default function FichaEditor({ id }: { id: string }) {
   const [boceto, setBoceto] = useState<number>() // versión de la imagen para el src; undefined = sin boceto
   const [subiendo, setSubiendo] = useState(false)
   const [errorImagen, setErrorImagen] = useState<string>()
+  const [duplicando, setDuplicando] = useState(false)
   const rev = useRef(0)
   const ediciones = useRef(0)
 
@@ -74,6 +75,9 @@ export default function FichaEditor({ id }: { id: string }) {
     setEstado((e) => (e === 'guardando' || e === 'conflicto' ? e : 'pendiente'))
   }
 
+  /** El plano lo puso la usuaria: el molde del proyecto ya no lo regenera. */
+  const marcarPlanoPropio = () => cambiar(() => undefined, 'plano')
+
   const subir = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     e.target.value = ''
@@ -86,7 +90,8 @@ export default function FichaEditor({ id }: { id: string }) {
       })
       if (blob.size > IMAGE_MAX_BYTES) throw new Error('imagenPesada')
       await api.subirImagen(id, 'plano', blob)
-      setBoceto(Date.now())
+      marcarPlanoPropio()
+      setBoceto((v) => (v ?? 0) + 1) // las imágenes van con no-store: basta con cambiar la versión
     } catch (err) {
       setErrorImagen(err instanceof Error && (err.message === 'imagen' || err.message === 'imagenPesada') ? err.message : 'red')
     } finally {
@@ -95,7 +100,23 @@ export default function FichaEditor({ id }: { id: string }) {
   }
 
   const quitarBoceto = async () => {
-    await api.quitarImagen(id, 'plano').then(() => setBoceto(undefined), () => setErrorImagen('red'))
+    await api.quitarImagen(id, 'plano').then(() => { setBoceto(undefined); marcarPlanoPropio() }, () => setErrorImagen('red'))
+  }
+
+  // Variante: copia guardada (con imágenes) y se abre.
+  const duplicar = async () => {
+    setDuplicando(true)
+    try {
+      window.location.hash = `#/fichas/${(await api.duplicar(id)).id}`
+    } catch {
+      setDuplicando(false)
+      setEstado('error')
+    }
+  }
+
+  const borrar = async () => {
+    if (!window.confirm(t('proyecto.confirmarBorrar'))) return
+    await api.borrar(id).then(() => { window.location.hash = '#/fichas' }, () => setEstado('error'))
   }
 
   const tela = (v: number, rol: 'base' | 'comp', k: 'color' | 'codigo' | 'hilo', etiqueta: string) => (
@@ -124,10 +145,20 @@ export default function FichaEditor({ id }: { id: string }) {
       )}
 
       {doc.origen && (
-        <p className="nota ficha-origen">
-          {t('editor.creadaDesde')} <a href={`#/catalogo/${doc.origen.preset}/ficha`}>{doc.origen.nombre}</a>
-          {' · '}{t('editor.tallaOrigen', { talla: doc.origen.talla })}
-        </p>
+        <section className="proyecto-panel" aria-labelledby="h-proyecto">
+          <h2 id="h-proyecto">{t('proyecto.titulo')}</h2>
+          <p>
+            {t('editor.creadaDesde')} <a href={`#/catalogo/${doc.origen.preset}/ficha`}>{doc.origen.nombre}</a>
+            {' · '}{t('editor.tallaOrigen', { talla: doc.origen.talla })}
+          </p>
+          <p className="nota">
+            {doc.origen.medidas && `${t('proyecto.aMedida', { count: Object.keys(doc.origen.medidas).length })} `}
+            {t('proyecto.opciones', { count: Object.keys(doc.origen.opciones).length })}
+          </p>
+          <div className="proyecto-acciones">
+            <a className="btn-etiqueta" data-variante="kraft" href={`#/fichas/${id}/molde`}>{t('proyecto.ajustar')}</a>
+          </div>
+        </section>
       )}
 
       <section aria-labelledby="h-encabezado">
@@ -276,6 +307,13 @@ export default function FichaEditor({ id }: { id: string }) {
           <Tablas d={doc} talla={doc.origen?.talla ?? 'M'} />
         </section>
       )}
+
+      <div className="proyecto-acciones">
+        <button type="button" className="btn-texto" disabled={duplicando || estado !== 'guardado'} onClick={() => void duplicar()}>
+          {duplicando ? t('proyecto.duplicando') : t('proyecto.duplicar')}
+        </button>
+        <button type="button" className="btn-texto" onClick={() => void borrar()}>{t('proyecto.borrar')}</button>
+      </div>
 
       <footer className="exportar">
         {estado === 'guardado' ? (

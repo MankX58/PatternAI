@@ -136,3 +136,17 @@ export function planoVestidoBano(opciones: Partial<OpcionesVestidoBano> = {}): {
     `</svg>\n`
   return { svg, callouts }
 }
+
+/** Las opciones del plano que trae un juego de opciones del molde (el resto, por defecto). */
+export function opcionesPlano(o: Record<string, unknown>): OpcionesVestidoBano {
+  const r = { ...POR_DEFECTO }
+  for (const k of Object.keys(OPCIONES) as (keyof OpcionesVestidoBano)[]) {
+    const v = o[k]
+    if ((OPCIONES[k] as readonly unknown[]).includes(v)) (r as Record<string, unknown>)[k] = v
+  }
+  return r
+}
+
+/** "Escote: Corazón", … para la descripción de la ficha. `t` traduce con las claves plano.vestidoBano.*. */
+export const detallesPlano = (o: OpcionesVestidoBano, t: (k: string) => string) =>
+  (Object.keys(OPCIONES) as (keyof OpcionesVestidoBano)[]).map((k) => `${t(`plano.vestidoBano.${k}.titulo`)}: ${t(`plano.vestidoBano.${k}.${o[k]}`)}`)

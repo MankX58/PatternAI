@@ -52,4 +52,8 @@ export const api = {
   quitarImagen: (id: string, slot: ImageSlot) => call<null>(`/api/sheets/${id}/images/${slot}`, { method: 'DELETE' }),
   imagenUrl: (id: string, slot: ImageSlot, v: number) => `/api/sheets/${id}/images/${slot}?v=${v}`,
   exportUrl: (id: string) => `/api/sheets/${id}/export`,
+  duplicar: (id: string) => call<Ficha>(`/api/sheets/${id}/duplicate`, { method: 'POST' }),
+  borrar: (id: string) => call<null>(`/api/sheets/${id}`, { method: 'DELETE' }),
+  misDatosUrl: '/api/me/export',
+  borrarMisDatos: () => call<null>('/api/me', jsonInit('DELETE', { confirmar: 'BORRAR' })),
 }

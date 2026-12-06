@@ -3,6 +3,7 @@
   "nav": {
     "catalogo": "Catálogo",
     "fichas": "Mis fichas",
+    "misDatos": "Mis datos",
     "principal": "Navegación principal"
   },
   "sesion": {
@@ -92,6 +93,45 @@
     "subiendo": "Subiendo…",
     "exportar": "Descargar Excel",
     "exportarAyuda": "Se descarga en el formato de tu taller, listo para abrir en Excel."
+  },
+  "proyecto": {
+    "titulo": "Proyecto: molde y ficha",
+    "resumen": "Molde de {{nombre}}, talla {{talla}}.",
+    "aMedida_one": "Con {{count}} medida propia.",
+    "aMedida_other": "Con {{count}} medidas propias.",
+    "opciones_one": "{{count}} opción del diseño elegida.",
+    "opciones_other": "{{count}} opciones del diseño elegidas.",
+    "ajustar": "Ajustar el molde",
+    "duplicar": "Duplicar para una variante",
+    "duplicando": "Duplicando…",
+    "borrar": "Borrar ficha",
+    "confirmarBorrar": "¿Borrar esta ficha con su historial y sus imágenes? No se puede deshacer.",
+    "moldeTitulo": "Molde de la ficha: {{nombre}}",
+    "moldeAyuda": "Cambia la talla, tus medidas o las opciones y guárdalo en la ficha: se recalculan la descripción, las especificaciones, la lista de corte, el consumo y el plano. Lo que editaste a mano en la ficha no se toca.",
+    "volverFicha": "Volver a la ficha",
+    "sinMolde": "Esta ficha no salió de un patrón del catálogo: no tiene molde para ajustar.",
+    "guardarGrupo": "Guardar en la ficha",
+    "guardarNota": "Cuando el molde quede como lo quieres, guárdalo en la ficha.",
+    "sinSuperponer": "Para guardar en la ficha, apaga \"varias tallas\": la ficha lleva una sola talla.",
+    "guardar": "Guardar en la ficha",
+    "guardando": "Guardando…",
+    "guardado": "Guardado en la ficha.",
+    "errorGuardar": "No se pudo guardar. Si la ficha está abierta en otra pestaña, recarga e inténtalo de nuevo.",
+    "medidasNota": "Parten de la talla elegida. Al guardar, tus medidas quedan en esta ficha (son datos personales: no se envían a ningún servicio y las borras desde «Mis datos»)."
+  },
+  "misDatos": {
+    "titulo": "Mis datos",
+    "intro": "Esto es lo que ConfeccIA guarda de ti, solo en tu cuenta:",
+    "que": ["Tu cuenta de Google: nombre y correo.", "Los datos de tu marca: nombre, responsable, colección, tallas y colores.", "Tus fichas, con su historial de cambios y sus imágenes.", "Las medidas propias que guardaste en el molde de una ficha."],
+    "gemini": "Las medidas y las fotos no se envían a ningún servicio de inteligencia artificial.",
+    "descargarTitulo": "Descargar todo",
+    "descargarAyuda": "Un archivo JSON con todo lo de arriba, imágenes incluidas.",
+    "descargar": "Descargar mis datos",
+    "borrarTitulo": "Borrar todo",
+    "borrarAyuda": "Borra tu cuenta, tu marca y todas tus fichas con sus medidas e imágenes. No se puede deshacer: descarga tus datos antes si los quieres conservar.",
+    "escribe": "Escribe BORRAR para confirmar",
+    "borrar": "Borrar todos mis datos",
+    "borrando": "Borrando…"
   },
   "crear": {
     "titulo": "Ficha técnica de este diseño",

@@ -1,0 +1,69 @@
+// Molde del proyecto (2i): el molde de una ficha creada desde un preset, con su talla, medidas propias y opciones.
+// "Guardar en la ficha" recalcula lo automático (descripción, especificaciones, corte, consumo y el plano del vestido
+// de baño) y respeta lo que la usuaria editó a mano.
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import presetsJson from '../catalog/presets.json'
+import type { FichaDoc } from '../../shared/schemas/ficha.ts'
+import type { Preset } from '../catalog/buscar.ts'
+import { plantillaDe } from '../catalog/plantillas.ts'
+import type { MoldeGuardado } from '../components/Molde.tsx'
+import { actualizarFicha } from '../ficha/desdePreset.ts'
+import { ApiError, api } from '../lib/api.ts'
+import { svgAPng } from '../lib/imagen.ts'
+import { detallesPlano, opcionesPlano, planoVestidoBano } from '../planos/vestido-bano.ts'
+
+const Molde = lazy(() => import('../components/Molde.tsx'))
+const presets = presetsJson as Preset[]
+
+export default function ProyectoMolde({ id }: { id: string }) {
+  const { t } = useTranslation()
+  const [doc, setDoc] = useState<FichaDoc>()
+  const [falla, setFalla] = useState<'noEncontrada' | 'red'>()
+  const rev = useRef(0)
+
+  useEffect(() => {
+    api.leer(id).then(
+      (f) => {
+        rev.current = f.rev
+        setDoc(f.doc)
+      },
+      (e: unknown) => setFalla(e instanceof ApiError && e.status === 404 ? 'noEncontrada' : 'red'),
+    )
+  }, [id])
+
+  if (falla) return <p className="aviso" data-tipo="error" role="alert">{t(`error.${falla}`)}</p>
+  if (!doc) return <p role="status">{t('fichas.cargando')}</p>
+  const origen = doc.origen
+  const preset = presets.find((p) => p.slug === origen?.preset)
+  const volver = <a className="btn-texto volver" href={`#/fichas/${id}`}>{t('proyecto.volverFicha')}</a>
+  if (!origen || !preset?.molde) return <>{volver}<p className="aviso">{t('proyecto.sinMolde')}</p></>
+
+  const guardar = async (m: MoldeGuardado) => {
+    const planoOps = preset.parametrico ? opcionesPlano(m.opciones) : undefined
+    const plano = planoOps && planoVestidoBano(planoOps)
+    const nuevo = actualizarFicha(doc, {
+      preset, plantilla: plantillaDe(preset.tipo), talla: m.letra, linea: m.linea, medidas: m.propias,
+      opciones: { ...preset.ajustes, ...m.opciones }, callouts: plano?.callouts, detalles: planoOps && detallesPlano(planoOps, t),
+      molde: { corte: m.resultado.corte, piezas: m.resultado.piezas },
+      t: (k, o) => t(k, o ?? {}),
+    })
+    const r = await api.guardar(id, rev.current, nuevo) // 409 si otra pestaña cambió la ficha: lo avisa el Molde
+    rev.current = r.rev
+    setDoc(nuevo)
+    // El plano paramétrico cambia con las opciones, salvo que la usuaria haya subido el suyo.
+    if (plano && doc.procedencia?.plano !== 'usuaria') await api.subirImagen(id, 'plano', await svgAPng(plano.svg))
+  }
+
+  const linea = origen.linea ?? (preset.publico === 'hombre' ? 'caballero' : 'dama')
+  return (
+    <article className="proyecto-molde">
+      {volver}
+      <h1>{t('proyecto.moldeTitulo', { nombre: origen.nombre })}</h1>
+      <p className="nota">{t('proyecto.moldeAyuda')}</p>
+      <Suspense fallback={<p role="status">{t('molde.dibujando')}</p>}>
+        <Molde preset={preset} inicial={{ tallaId: `${linea}-${origen.talla}`, propias: origen.medidas, opciones: origen.opciones }} guardar={guardar} />
+      </Suspense>
+    </article>
+  )
+}

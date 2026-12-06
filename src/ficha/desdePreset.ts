@@ -16,6 +16,9 @@ export interface Entrada {
   marca: Marca
   /** Talla del molde (XS–3XL). */
   talla: string
+  linea?: 'dama' | 'caballero'
+  /** Medidas propias en mm, si la usuaria cambió las de la talla (datos personales). */
+  medidas?: Record<string, number>
   opciones: Record<string, ValorOpcion>
   /** Especificaciones numeradas del plano paramétrico (si el preset lo tiene). */
   callouts?: Callout[]
@@ -57,7 +60,7 @@ export function consumoDesdeMolde(corte: Corte[], piezas: Pieza[], base: Plantil
 
 export function fichaDesdePreset(e: Entrada): FichaDoc {
   const { preset, plantilla, marca, t } = e
-  const procedencia: Record<string, Procedencia> = {}
+  const procedencia: Record<string, Procedencia> = { plano: 'preset' }
   const de = <V>(campo: string, p: Procedencia, v: V) => ((procedencia[campo] = p), v)
 
   const publico = t(`crear.publicoLinea.${preset.publico}`)
@@ -91,6 +94,8 @@ export function fichaDesdePreset(e: Entrada): FichaDoc {
       preset: preset.slug,
       nombre: corta(preset.nombre, 80),
       talla: e.talla,
+      ...(e.linea && { linea: e.linea }),
+      ...(e.medidas && Object.keys(e.medidas).length > 0 && { medidas: e.medidas }),
       opciones: Object.fromEntries(Object.entries(e.opciones).filter(([k, v]) => k.length <= 40 && (typeof v !== 'string' || v.length <= 40))),
     },
     corte: e.molde
@@ -102,4 +107,28 @@ export function fichaDesdePreset(e: Entrada): FichaDoc {
     avios: de('avios', 'plantilla', plantilla.avios),
     procedencia,
   }
+}
+
+/** Lo que depende del molde y de sus opciones: se recalcula al ajustar el molde del proyecto. */
+const RECALCULABLES = ['meta.descripcion', 'specs', 'corte', 'consumo'] as const
+
+/**
+ * Proyecto (2i): el molde cambió (talla, medidas u opciones). Recalcula lo que salía del molde y de las opciones,
+ * salvo lo que la usuaria ya editó a mano (procedencia `usuaria`); el resto de la ficha queda igual.
+ */
+export function actualizarFicha(doc: FichaDoc, e: Omit<Entrada, 'marca' | 'hoy'>): FichaDoc {
+  const marca: Marca = { nombre: doc.meta.marca || '-', responsable: '', coleccion: '', tallas: [], colores: [] }
+  const nueva = fichaDesdePreset({ ...e, marca, hoy: doc.meta.fecha })
+  const procedencia = { ...doc.procedencia }
+  const out: FichaDoc = { ...doc, meta: { ...doc.meta }, origen: nueva.origen }
+  for (const campo of RECALCULABLES) {
+    if (procedencia[campo] === 'usuaria') continue
+    if (campo === 'meta.descripcion') out.meta.descripcion = nueva.meta.descripcion
+    else if (campo === 'specs') out.specs = nueva.specs
+    else if (campo === 'corte') out.corte = nueva.corte
+    else out.consumo = nueva.consumo
+    const p = nueva.procedencia?.[campo]
+    if (p) procedencia[campo] = p
+  }
+  return { ...out, procedencia }
 }

@@ -123,6 +123,29 @@ export async function deleteImage(db: Db, user: SessionUser, id: string, rawSlot
   return new Response(null, { status: 204 })
 }
 
+/** Variante (2i): copia la ficha con sus imágenes; el número de ficha lleva " (copia)" para no confundirlas. */
+export async function duplicateSheet(db: Db, user: SessionUser, id: string) {
+  const row = await own(db, user, id)
+  await consume(db, user.id, 'write')
+  const doc = fichaDoc.parse(row.doc)
+  if (doc.meta.ficha) doc.meta.ficha = `${doc.meta.ficha.slice(0, 22)} (copia)`
+  return db.transaction(async (tx) => {
+    const [nueva] = await tx.insert(sheet).values({ ownerId: user.id, doc }).returning({ id: sheet.id, rev: sheet.rev })
+    if (!nueva) throw new Error('insert sin fila')
+    const imgs = await tx.select().from(sheetImage).where(and(eq(sheetImage.sheetId, id), eq(sheetImage.ownerId, user.id)))
+    if (imgs.length) await tx.insert(sheetImage).values(imgs.map((i) => ({ sheetId: nueva.id, slot: i.slot, ownerId: user.id, mime: i.mime, data: i.data })))
+    return json({ ...nueva, doc, images: imgs.map((i) => i.slot) }, { status: 201 })
+  })
+}
+
+/** Borra la ficha con su historial y sus imágenes (cascada). */
+export async function deleteSheet(db: Db, user: SessionUser, id: string) {
+  await own(db, user, id)
+  await consume(db, user.id, 'write')
+  await db.delete(sheet).where(and(eq(sheet.id, id), eq(sheet.ownerId, user.id)))
+  return new Response(null, { status: 204 })
+}
+
 let template: Promise<Uint8Array> | undefined
 // En Vercel el archivo viaja con la función (vercel.json → functions.includeFiles).
 const loadTemplate = () => (template ??= readFile(join(process.cwd(), 'server/templates/formato-taller.xlsx')).then((b) => new Uint8Array(b)))

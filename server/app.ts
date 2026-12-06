@@ -10,7 +10,8 @@ import type { AiEnv } from './env.ts'
 import { checkAi, type GenAiLike } from './health-ai.ts'
 import { HttpError, errorResponse, json, parseJson, requireUser } from './http.ts'
 import { consume } from './rate-limit.ts'
-import { createSheet, deleteImage, exportSheet, getImage, getSheet, listSheets, putImage, putSheet } from './sheets.ts'
+import { createSheet, deleteImage, deleteSheet, duplicateSheet, exportSheet, getImage, getSheet, listSheets, putImage, putSheet } from './sheets.ts'
+import { borrarMisDatos, exportarMisDatos } from './mis-datos.ts'
 
 export interface Deps {
   db: () => Db
@@ -75,8 +76,16 @@ export function createApp(deps: Deps) {
         throw new HttpError(405, 'method_not_allowed', 'Método no permitido.')
       }
 
-      // /api/sheets, /api/sheets/:id, /api/sheets/:id/export, /api/sheets/:id/images/:slot
-      const m = /^\/api\/sheets(?:\/([^/]+)(?:\/(export)|\/images\/([^/]+))?)?$/.exec(path)
+      // Mis datos: todo lo de la usuaria en un JSON, o borrarlo todo (cuenta incluida).
+      if (path === '/api/me/export' || path === '/api/me') {
+        const user = await requireUser(deps.auth(), req)
+        if (path === '/api/me/export' && method === 'GET') return await exportarMisDatos(deps.db(), user)
+        if (path === '/api/me' && method === 'DELETE') return await borrarMisDatos(deps.db(), user, req)
+        throw new HttpError(405, 'method_not_allowed', 'Método no permitido.')
+      }
+
+      // /api/sheets, /api/sheets/:id, /api/sheets/:id/export|duplicate, /api/sheets/:id/images/:slot
+      const m = /^\/api\/sheets(?:\/([^/]+)(?:\/(export|duplicate)|\/images\/([^/]+))?)?$/.exec(path)
       if (m) {
         const [, id, exp, slot] = m
         const user = await requireUser(deps.auth(), req)
@@ -84,6 +93,8 @@ export function createApp(deps: Deps) {
         if (!id) {
           if (method === 'GET') return await listSheets(db, user)
           if (method === 'POST') return await createSheet(db, user, req)
+        } else if (exp === 'duplicate') {
+          if (method === 'POST') return await duplicateSheet(db, user, id)
         } else if (exp) {
           if (method === 'GET') return await exportSheet(db, user, id)
         } else if (slot) {
@@ -93,6 +104,7 @@ export function createApp(deps: Deps) {
         } else {
           if (method === 'GET') return await getSheet(db, user, id)
           if (method === 'PUT') return await putSheet(db, user, id, req)
+          if (method === 'DELETE') return await deleteSheet(db, user, id)
         }
         throw new HttpError(405, 'method_not_allowed', 'Método no permitido.')
       }

@@ -204,7 +204,7 @@ a.pieza:hover { filter: brightness(0.97); }
 }
 .cabecera nav a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; }
 .cabecera .cuenta { display: flex; align-items: center; gap: var(--sp-2); }
-.cabecera .cuenta .btn-texto { color: inherit; }
+.cabecera .cuenta .btn-texto { color: inherit; display: inline-flex; align-items: center; }
 
 .pagina {
   max-width: 1100px;
@@ -695,3 +695,15 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .ficha-origen a { font-weight: 600; }
 .ficha-molde { display: grid; gap: var(--sp-2); margin-top: var(--sp-4); }
 .marca-form .rejilla-campos { align-items: start; }
+
+/* Proyecto y mis datos (2i) */
+.btn-etiqueta[data-variante='peligro'] { --fondo-btn: var(--error); --texto-btn: var(--crudo); }
+.proyecto-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.proyecto-panel { display: grid; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
+.proyecto-panel p { margin: 0; }
+.molde-guardar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3); border: 1px solid var(--brand-primario); border-radius: var(--radio); background: var(--superficie); }
+.molde-guardar .nota { margin: 0; }
+.mis-datos { display: grid; gap: var(--sp-3); max-width: 72ch; }
+.mis-datos section { display: grid; gap: var(--sp-2); justify-items: start; }
+.zona-peligro { padding: var(--sp-3) var(--sp-4); border: 1px solid var(--error); border-radius: var(--radio); }
+.zona-peligro form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3); }

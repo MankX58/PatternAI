@@ -6,7 +6,7 @@ import type { Preset } from '../catalog/buscar.ts'
 import { MEDIDAS } from '../../catalog/es.ts'
 import PlanoParametrico from '../components/PlanoParametrico.tsx'
 import { leerBusqueda, marcarVisto } from '../catalog/memoria.ts'
-import { POR_DEFECTO, planoVestidoBano, type OpcionesVestidoBano } from '../planos/vestido-bano.ts'
+import { POR_DEFECTO, detallesPlano, planoVestidoBano, type OpcionesVestidoBano } from '../planos/vestido-bano.ts'
 
 const Molde = lazy(() => import('../components/Molde.tsx'))
 const PasoAPaso = lazy(() => import('../components/PasoAPaso.tsx'))
@@ -104,7 +104,7 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
           </div>
         </div>
         <Suspense fallback={null}>
-          {p.parametrico ? <CrearFicha preset={p} opciones={o} callouts={plano.callouts} planoSvg={plano.svg} detalles={(Object.keys(o) as (keyof OpcionesVestidoBano)[]).map((k) => `${t(`plano.vestidoBano.${k}.titulo`)}: ${t(`plano.vestidoBano.${k}.${o[k]}`)}`)} /> : <CrearFicha preset={p} />}
+          {p.parametrico ? <CrearFicha preset={p} opciones={o} callouts={plano.callouts} planoSvg={plano.svg} detalles={detallesPlano(o, t)} /> : <CrearFicha preset={p} />}
           <PlantillaTipo tipo={p.tipo} />
         </Suspense>
         </>
