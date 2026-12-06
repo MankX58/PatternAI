@@ -367,20 +367,108 @@ a.pieza:hover { filter: brightness(0.97); }
 .variantes caption { text-align: left; font-weight: 600; padding-bottom: var(--sp-1); }
 .variantes th[scope='row'] { white-space: nowrap; font-weight: 400; color: var(--texto); }
 .tabla input { min-width: 0; }
+/* ── Avance y hoja (3c): en pantallas anchas, columna fija a la derecha; en las demás, arriba y la hoja plegada. */
+@media (min-width: 1200px) {
+  .pagina:has(> .editor) { max-width: 1440px; }
+  .editor { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: var(--sp-5); align-items: start; }
+  .editor > * { grid-column: 1; }
+  .editor > .editor-lateral { grid-column: 2; grid-row: 1 / span 40; position: sticky; top: calc(var(--alto-cabecera) + var(--sp-3)); max-height: calc(100vh - var(--alto-cabecera) - 2 * var(--sp-3)); overflow: auto; scrollbar-width: thin; }
+}
+.editor-lateral { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+.editor .medidor-ficha { margin: 0; padding: var(--sp-3); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
+.avance-pct { margin: 0 0 var(--sp-2); font-size: var(--t-l); }
+/* La barra es una cinta métrica que se llena. */
+.avance-cinta { height: 14px; border-radius: 3px; overflow: hidden; background: repeating-linear-gradient(90deg, var(--pieza-costura) 0 1px, transparent 1px 10%) bottom / 100% 6px no-repeat, var(--pieza); }
+.avance-cinta > span { display: block; height: 100%; background: var(--brand-primario); transition: width 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.medidor-ficha .nota { margin: var(--sp-2) 0 var(--sp-1); }
+.avance-faltan { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.avance-faltan button { min-height: 36px; padding: 0 var(--sp-3); border: 1px dashed var(--brand-primario); border-radius: 999px; background: none; color: var(--texto); font: 600 var(--t-xs) / 1.2 var(--f-ui); cursor: pointer; }
+.avance-faltan button:hover { background: var(--fondo); }
+.avance-faltan button:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.hoja-plegable > summary { min-height: 44px; display: flex; align-items: center; gap: var(--sp-2); cursor: pointer; font-weight: 600; list-style: none; }
+.hoja-plegable > summary::-webkit-details-marker { display: none; }
+.hoja-plegable > summary::before { content: '+'; font: 400 var(--t-m) / 1 var(--f-medida); transition: transform 0.2s; }
+.hoja-plegable[open] > summary::before { transform: rotate(45deg); }
+/* La hoja A4 en pequeño: 12 columnas como A:L, texto diminuto, zonas vacías punteadas. */
+.hoja-a4 {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; align-content: start;
+  aspect-ratio: 210 / 297; max-width: 340px; padding: 10px; background: #fff; color: #1e1b18;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 12px 28px -12px rgb(0 0 0 / 0.45); font: 7px / 1.25 var(--f-ui); overflow: hidden;
+}
+.hoja-titulo { grid-column: 1 / -1; padding: 2px 4px; background: #d9e4ec; font-weight: 700; text-align: center; }
+.hoja-zona {
+  min-width: 0; min-height: 16px; padding: 2px 3px; border: 1px solid #c9c2b6; background: #fff; color: inherit; font: inherit; text-align: left;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer;
+}
+.hoja-zona b { font-weight: 700; }
+.hoja-zona:hover { background: #f4efe6; }
+.hoja-zona:focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; }
+.hoja-zona[data-vacia] { border-style: dashed; border-color: #b4452f; background: #fdf4f1; }
+.c2 { grid-column: span 2; } .c4 { grid-column: span 4; } .c6 { grid-column: span 6; } .c8 { grid-column: span 8; } .c12 { grid-column: 1 / -1; }
+.hoja-desc { white-space: normal; height: 34px; }
+.hoja-specs { display: flex; flex-direction: column; gap: 1px; height: 150px; white-space: normal; background: #eef4f8; font-size: 5.5px; }
+.hoja-plano { height: 150px; padding: 0; display: grid; place-items: center; }
+.hoja-plano img { max-width: 100%; max-height: 100%; }
+.hoja-tallas { display: flex; gap: 2px; }
+.hoja-tallas span { flex: 1; display: grid; text-align: center; border-right: 1px solid #e3ddd2; }
+.hoja-variante { height: 40px; }
+
+/* ── Plano (3c): el dibujo con números y lupas a la izquierda, las especificaciones numeradas a la derecha. */
+.plano-rejilla { display: grid; gap: var(--sp-4); }
+@media (min-width: 900px) { .plano-rejilla { grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr); align-items: start; } }
+.plano-lienzo { display: grid; gap: var(--sp-3); min-width: 0; }
+.plano-vacio { margin: 0; padding: var(--sp-5) var(--sp-4); border: 2px dashed var(--borde); border-radius: var(--radio); color: var(--texto-suave); text-align: center; }
+.plano-specs h3 { margin: 0 0 var(--sp-2); font-size: var(--t-l); }
+.specs-lista { list-style: none; margin: 0 0 var(--sp-2); padding: 0; }
 .spec {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
-  align-items: end;
-  gap: var(--sp-2);
-  margin-bottom: var(--sp-2);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'n nombre x' 'n texto x';
+  gap: var(--sp-1) var(--sp-2);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px dashed var(--borde);
 }
-.boceto {
-  display: block;
-  max-width: 100%;
-  max-height: 360px;
-  border: 1px solid var(--borde);
-  background: #fff;
+.spec > .spec-n { grid-area: n; align-self: start; margin-top: 22px; }
+.spec > .campo:nth-of-type(1) { grid-area: nombre; }
+.spec > .campo:nth-of-type(2) { grid-area: texto; }
+.spec > .btn-texto { grid-area: x; align-self: center; }
+/* Número de la especificación: punteado si no está en el plano, en tinta si ya está. */
+.spec-n {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  border: 1.5px dashed var(--brand-primario); background: none; color: var(--texto);
+  font: 600 var(--t-m) / 1 var(--f-display); cursor: pointer; transition: background 0.2s, color 0.2s;
 }
+.spec-n[aria-pressed='true'] { border-style: solid; background: var(--brand-primario); color: var(--brand-primario-texto); }
+.spec-n:disabled { opacity: 0.5; cursor: default; }
+.spec-n:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+/* El dibujo sobre papel blanco; números, puntos y lupas se arrastran encima. */
+.compositor { display: grid; gap: var(--sp-2); }
+.croquis { position: relative; background: #fff; border-radius: var(--radio); box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 10px 24px -12px rgb(0 0 0 / 0.4); touch-action: none; user-select: none; }
+.croquis > img { display: block; width: 100%; height: auto; border-radius: var(--radio); }
+.croquis-lineas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.croquis-lineas line { stroke: var(--tinta); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.croquis button { position: absolute; transform: translate(-50%, -50%); padding: 0; cursor: grab; touch-action: none; }
+.croquis button:active { cursor: grabbing; }
+.croquis button:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.croquis-numero {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  border: 2px solid var(--tinta); background: #fff; color: var(--tinta); font: 600 var(--t-m) / 1 var(--f-ui);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25); z-index: 2;
+}
+.croquis-numero:hover { background: var(--pieza); }
+/* El punto se ve chico pero se toca grande: el área táctil es el borde transparente. */
+.croquis-punto { width: 28px; height: 28px; border-radius: 50%; border: 9px solid transparent; background: var(--tinta); background-clip: padding-box; z-index: 2; }
+.croquis-lupa { aspect-ratio: 1; border-radius: 50%; border: 2px dashed var(--tinta); background: color-mix(in srgb, var(--brand-primario) 10%, transparent); z-index: 1; }
+.croquis-letra {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--tinta); color: #fff; font: 600 var(--t-s) / 1 var(--f-ui);
+}
+.croquis-lupa .croquis-letra { position: absolute; right: 2%; top: 2%; transform: translate(40%, -40%); }
+.croquis-tirador { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--tinta); background: #fff; z-index: 2; cursor: ew-resize !important; }
+.lupas-lista { display: grid; gap: var(--sp-2); }
+.lupa-fila { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: var(--sp-2); }
+.lupa-fila > .croquis-letra { margin-bottom: 8px; }
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
 .exportar {
   border-top: 2px dashed var(--borde);

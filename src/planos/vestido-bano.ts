@@ -2,6 +2,7 @@
 // FreeSewing no tiene este diseño y sus dibujos son fijos; aquí las opciones cambian la silueta
 // y las especificaciones salen numeradas sobre el plano (callouts, PLAN.md §1.3 y §7.2).
 // Se dibuja la mitad derecha de cada vista y se refleja con <use>: la prenda es simétrica.
+import type { Croquis } from '../../shared/schemas/ficha.ts'
 
 export const OPCIONES = {
   escote: ['redondo', 'corazon', 'v', 'recto'],
@@ -34,6 +35,13 @@ const TEXTOS = {
 
 const F = 100 // centro del frente
 const E = 300 // centro de la espalda
+const ANCHO = 400
+const ALTO = 285
+/** Dónde va el número: los puntos del centro a la izquierda, los del costado a la derecha. */
+const numeroX = (c: Callout) => {
+  const cx = c.vista === 'frente' ? F : E
+  return c.x === cx ? cx - 72 : cx + 72
+}
 const SISA = 96 // y de la axila
 const BASE_TIRANTE = 52 // y donde arranca el tirante en la espalda
 
@@ -113,8 +121,7 @@ export function planoVestidoBano(opciones: Partial<OpcionesVestidoBano> = {}, { 
 
   // Marcador: punto en la prenda y número afuera (los del centro a la izquierda, los del costado a la derecha).
   const marcador = (c: Callout) => {
-    const cx = c.vista === 'frente' ? F : E
-    const lx = c.x === cx ? cx - 72 : cx + 72
+    const lx = numeroX(c)
     return (
       `<circle cx="${c.x}" cy="${c.y}" r="1.8" fill="currentColor" stroke="none"/>` +
       `<line x1="${c.x}" y1="${c.y}" x2="${lx}" y2="${c.y}" stroke-width="0.6"/>` +
@@ -126,7 +133,7 @@ export function planoVestidoBano(opciones: Partial<OpcionesVestidoBano> = {}, { 
   const lazo = o.tirante === 'halter' ? `<path d="M ${E - 20},16 Q ${E - 8},8 ${E},12 Q ${E + 8},8 ${E + 20},16"/><circle cx="${E}" cy="12" r="2.5"/>` : ''
   const vista = (id: string, d: string, cx: number) => `<path id="${id}" d="${d}"/><use href="#${id}" transform="translate(${2 * cx} 0) scale(-1 1)"/>`
   const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 285" color="#1e1b18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ANCHO} ${ALTO}" color="#1e1b18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">` +
     vista('vb-frente', fr.d, F) +
     vista('vb-espalda', es.d, E) +
     forro(F, fr.entrepierna) +
@@ -151,3 +158,9 @@ export function opcionesPlano(o: Record<string, unknown>): OpcionesVestidoBano {
 /** "Escote: Corazón", … para la descripción de la ficha. `t` traduce con las claves plano.vestidoBano.*. */
 export const detallesPlano = (o: OpcionesVestidoBano, t: (k: string) => string) =>
   (Object.keys(OPCIONES) as (keyof OpcionesVestidoBano)[]).map((k) => `${t(`plano.vestidoBano.${k}.titulo`)}: ${t(`plano.vestidoBano.${k}.${o[k]}`)}`)
+
+/** Los números del plano en el croquis de la ficha (3c): de 0 a 1 sobre el dibujo, donde los pone `planoVestidoBano`. */
+export const croquisDe = (callouts: Callout[]): Croquis => ({
+  callouts: callouts.map((c) => ({ n: c.n, x: c.x / ANCHO, y: c.y / ALTO, lx: numeroX(c) / ANCHO, ly: c.y / ALTO })),
+  lupas: [],
+})

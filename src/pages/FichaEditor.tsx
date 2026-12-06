@@ -1,11 +1,17 @@
-// Editor de la ficha (Formato Taller): autoguardado con control de rev, boceto y descarga del xlsx.
-import { useEffect, useRef, useState, type ChangeEvent } from 'react'
+// Editor de la ficha (Formato Taller): autoguardado con control de rev, plano con números y lupas, y descarga del xlsx.
+import { Suspense, lazy, useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { FichaDoc, Procedencia } from '../../shared/schemas/ficha.ts'
+import type { Croquis, FichaDoc, Procedencia } from '../../shared/schemas/ficha.ts'
 import { IMAGE_MAX_BYTES } from '../../shared/limits.ts'
 import { ApiError, api } from '../lib/api.ts'
 import { reencodar } from '../lib/imagen.ts'
 import { Tablas } from '../components/PlantillaTipo.tsx'
+import HojaA4 from '../components/HojaA4.tsx'
+import { avance } from '../ficha/avance.ts'
+import { componerPlano } from '../ficha/componer.ts'
+
+const CompositorPlano = lazy(() => import('../components/CompositorPlano.tsx'))
+const VACIO: Croquis = { callouts: [], lupas: [] }
 
 type Estado = 'guardado' | 'pendiente' | 'guardando' | 'error' | 'conflicto'
 const META = ['ficha', 'fecha', 'responsable', 'marca', 'linea', 'coleccion', 'tipoPrenda'] as const
@@ -20,7 +26,11 @@ export default function FichaEditor({ id }: { id: string }) {
   const [doc, setDoc] = useState<FichaDoc>()
   const [falla, setFalla] = useState<'noEncontrada' | 'red'>()
   const [estado, setEstado] = useState<Estado>('guardado')
-  const [boceto, setBoceto] = useState<number>() // versión de la imagen para el src; undefined = sin boceto
+  const [boceto, setBoceto] = useState<number>() // versión del plano (compuesto) para el src; undefined = sin plano
+  // Dibujo base del compositor: 'plano.base' o, en fichas de antes de la 3c, el mismo plano subido.
+  const [base, setBase] = useState<{ slot: 'plano' | 'plano.base'; v: number }>()
+  const [componiendo, setComponiendo] = useState(false)
+  const compuesto = useRef<string>(undefined) // clave del croquis con el que se armó el plano guardado
   const [subiendo, setSubiendo] = useState(false)
   const [errorImagen, setErrorImagen] = useState<string>()
   const [duplicando, setDuplicando] = useState(false)
@@ -32,7 +42,10 @@ export default function FichaEditor({ id }: { id: string }) {
       (f) => {
         rev.current = f.rev
         setDoc(f.doc)
-        if (f.images.includes('plano')) setBoceto(Date.now())
+        const v = Date.now()
+        if (f.images.includes('plano')) setBoceto(v)
+        if (f.images.includes('plano.base')) setBase({ slot: 'plano.base', v })
+        else if (f.images.includes('plano')) setBase({ slot: 'plano', v })
       },
       (e: unknown) => setFalla(e instanceof ApiError && e.status === 404 ? 'noEncontrada' : 'red'),
     )
@@ -55,6 +68,31 @@ export default function FichaEditor({ id }: { id: string }) {
     return () => clearTimeout(timer)
   }, [doc, estado, id])
 
+  // Plano compuesto: cuando cambian los números, las lupas o cuántas especificaciones hay, se rearma el PNG
+  // (dibujo base + marcas) y se sube a la ranura 'plano', que es la que va al Excel.
+  const clave = doc && JSON.stringify([doc.croquis ?? VACIO, doc.specs.length])
+  useEffect(() => {
+    if (!doc || !clave || !base) return
+    if (compuesto.current === undefined) compuesto.current = clave // al abrir, el plano guardado ya está al día
+    if (compuesto.current === clave) return
+    const timer = setTimeout(() => {
+      compuesto.current = clave
+      setComponiendo(true)
+      void (async () => {
+        const dibujo = await fetch(api.imagenUrl(id, base.slot, base.v)).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('red'))))
+        if (base.slot === 'plano') {
+          await api.subirImagen(id, 'plano.base', dibujo) // se guarda el dibujo limpio antes de taparlo con marcas
+          setBase({ slot: 'plano.base', v: base.v })
+        }
+        await api.subirImagen(id, 'plano', await componerPlano(dibujo, doc.croquis ?? VACIO, doc.specs.length))
+        setBoceto((v) => (v ?? 0) + 1)
+      })()
+        .catch(() => setErrorImagen('red'))
+        .finally(() => setComponiendo(false))
+    }, 1200)
+    return () => clearTimeout(timer)
+  }, [clave, base, doc, id])
+
   useEffect(() => {
     if (estado === 'guardado') return
     const avisar = (e: BeforeUnloadEvent) => e.preventDefault()
@@ -75,8 +113,17 @@ export default function FichaEditor({ id }: { id: string }) {
     setEstado((e) => (e === 'guardando' || e === 'conflicto' ? e : 'pendiente'))
   }
 
-  /** El plano lo puso la usuaria: el molde del proyecto ya no lo regenera. */
-  const marcarPlanoPropio = () => cambiar(() => undefined, 'plano')
+  /** Dibujo nuevo (o ninguno): los números y lupas anteriores ya no corresponden, y el molde del proyecto ya no lo regenera. */
+  const marcarPlanoPropio = () =>
+    cambiar((d) => {
+      if (d.croquis) d.croquis = { ...VACIO }
+      if (d.procedencia?.croquis) d.procedencia.croquis = 'usuaria'
+    }, 'plano')
+  const cambiarCroquis = (c: Croquis) => cambiar((d) => void (d.croquis = c), 'croquis')
+  const croquis = doc.croquis ?? VACIO
+  const marcado = (n: number) => croquis.callouts.some((c) => c.n === n)
+  const marcar = (n: number) =>
+    cambiarCroquis({ ...croquis, callouts: marcado(n) ? croquis.callouts.filter((c) => c.n !== n) : [...croquis.callouts, { n, x: 0.5, y: 0.5, lx: 0.1, ly: 0.5 }] })
 
   const subir = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -89,9 +136,12 @@ export default function FichaEditor({ id }: { id: string }) {
         throw new Error('imagen')
       })
       if (blob.size > IMAGE_MAX_BYTES) throw new Error('imagenPesada')
+      await api.subirImagen(id, 'plano.base', blob)
       await api.subirImagen(id, 'plano', blob)
+      compuesto.current = JSON.stringify([VACIO, doc.specs.length]) // el plano subido ya es el dibujo sin marcas
       marcarPlanoPropio()
       setBoceto((v) => (v ?? 0) + 1) // las imágenes van con no-store: basta con cambiar la versión
+      setBase((b) => ({ slot: 'plano.base', v: (b?.v ?? 0) + 1 }))
     } catch (err) {
       setErrorImagen(err instanceof Error && (err.message === 'imagen' || err.message === 'imagenPesada') ? err.message : 'red')
     } finally {
@@ -100,7 +150,15 @@ export default function FichaEditor({ id }: { id: string }) {
   }
 
   const quitarBoceto = async () => {
-    await api.quitarImagen(id, 'plano').then(() => { setBoceto(undefined); marcarPlanoPropio() }, () => setErrorImagen('red'))
+    await Promise.all([api.quitarImagen(id, 'plano'), api.quitarImagen(id, 'plano.base')]).then(
+      () => {
+        setBoceto(undefined)
+        setBase(undefined)
+        compuesto.current = undefined
+        marcarPlanoPropio()
+      },
+      () => setErrorImagen('red'),
+    )
   }
 
   // Variante: copia guardada (con imágenes) y se abre.
@@ -119,8 +177,19 @@ export default function FichaEditor({ id }: { id: string }) {
     await api.borrar(id).then(() => { window.location.hash = '#/fichas' }, () => setEstado('error'))
   }
 
+  /** Lleva al campo (desde el medidor o la hoja) y lo deja listo para escribir. */
+  const ir = (campo: string) => {
+    const el = document.getElementById(campo)
+    if (!el) return
+    el.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    el.focus({ preventScroll: true })
+  }
+  const progreso = avance(doc, boceto !== undefined)
+  const faltan = progreso.items.filter((i) => !i.hecho)
+
   const tela = (v: number, rol: 'base' | 'comp', k: 'color' | 'codigo' | 'hilo', etiqueta: string) => (
     <input
+      id={`f-var-${v}-${rol}-${k}`}
       aria-label={`${t('editor.variante', { n: v + 1 })}, ${etiqueta}, ${t(`editor.${k}`)}`}
       value={doc.variantes[v]?.[rol][k] ?? ''}
       maxLength={k === 'codigo' ? 30 : 40}
@@ -144,6 +213,32 @@ export default function FichaEditor({ id }: { id: string }) {
         </p>
       )}
 
+      <aside className="editor-lateral" aria-label={t('avance.titulo')}>
+        <section className="medidor-ficha" aria-labelledby="h-avance">
+          <h2 id="h-avance" className="avance-pct">{t('avance.al', { pct: progreso.pct })}</h2>
+          <div className="avance-cinta" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progreso.pct} aria-labelledby="h-avance">
+            <span style={{ width: `${progreso.pct}%` }} />
+          </div>
+          {faltan.length ? (
+            <>
+              <p className="nota">{t('avance.falta')}</p>
+              <ul className="avance-faltan">
+                {faltan.map((i) => (
+                  <li key={i.clave}>
+                    <button type="button" onClick={() => ir(i.ir)}>{i.clave.startsWith('meta.') ? t(`editor.${i.clave}`) : t(`avance.item.${i.clave}`)}</button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="nota">{t('avance.lista')}</p>
+          )}
+        </section>
+        <details className="hoja-plegable" open={window.matchMedia('(min-width: 1200px)').matches}>
+          <summary>{t('hoja.ver')}</summary>
+          <HojaA4 doc={doc} planoUrl={boceto !== undefined ? api.imagenUrl(id, 'plano', boceto) : undefined} ir={ir} />
+        </details>
+      </aside>
       {doc.origen && (
         <section className="proyecto-panel" aria-labelledby="h-proyecto">
           <h2 id="h-proyecto">{t('proyecto.titulo')}</h2>
@@ -168,6 +263,7 @@ export default function FichaEditor({ id }: { id: string }) {
             <label className="campo" key={k}>
               <span>{t(`editor.meta.${k}`)} <Origen p={doc.procedencia?.[`meta.${k}`]} /></span>
               <input
+                id={`f-meta-${k}`}
                 type={k === 'fecha' ? 'date' : 'text'}
                 value={doc.meta[k]}
                 maxLength={k === 'fecha' ? 20 : k === 'ficha' ? 30 : 60}
@@ -177,7 +273,7 @@ export default function FichaEditor({ id }: { id: string }) {
           ))}
           <label className="campo ancho">
             <span>{t('editor.meta.descripcion')} <Origen p={doc.procedencia?.['meta.descripcion']} /></span>
-            <textarea value={doc.meta.descripcion} maxLength={700} onChange={(e) => cambiar((d) => void (d.meta.descripcion = e.target.value), 'meta.descripcion')} />
+            <textarea id="f-meta-descripcion" value={doc.meta.descripcion} maxLength={700} onChange={(e) => cambiar((d) => void (d.meta.descripcion = e.target.value), 'meta.descripcion')} />
           </label>
         </div>
       </section>
@@ -193,10 +289,11 @@ export default function FichaEditor({ id }: { id: string }) {
               {doc.tallas.map((talla, i) => (
                 <tr key={i}>
                   <td>
-                    <input aria-label={`${t('editor.talla')} ${i + 1}`} value={talla.nombre} maxLength={12} onChange={(e) => cambiar((d) => void (en(d.tallas, i).nombre = e.target.value), 'tallas')} />
+                    <input id={`f-talla-${i}`} aria-label={`${t('editor.talla')} ${i + 1}`} value={talla.nombre} maxLength={12} onChange={(e) => cambiar((d) => void (en(d.tallas, i).nombre = e.target.value), 'tallas')} />
                   </td>
                   <td>
                     <input
+                      id={`f-cant-${i}`}
                       aria-label={`${t('editor.cantidad')} ${talla.nombre || i + 1}`}
                       inputMode="numeric"
                       value={talla.cantidad ?? ''}
@@ -222,7 +319,7 @@ export default function FichaEditor({ id }: { id: string }) {
           <div className="rejilla">
             <label className="campo">
               <span>{t('editor.color')}</span>
-              <input value={doc.curvaColor.color} maxLength={40} onChange={(e) => cambiar((d) => void (d.curvaColor.color = e.target.value))} />
+              <input id="f-curva-color" value={doc.curvaColor.color} maxLength={40} onChange={(e) => cambiar((d) => void (d.curvaColor.color = e.target.value))} />
             </label>
             <label className="campo">
               <span>{t('editor.cantidad')}</span>
@@ -264,41 +361,60 @@ export default function FichaEditor({ id }: { id: string }) {
         </div>
       </section>
 
-      <div className="dos-columnas">
-        <section aria-labelledby="h-boceto">
-          <h2 id="h-boceto">{t('editor.boceto')}</h2>
-          {boceto !== undefined && <img className="boceto" src={api.imagenUrl(id, 'plano', boceto)} alt={t('editor.bocetoAlt')} />}
-          <p className="nota">{t('editor.bocetoAyuda')}</p>
-          <div className="acciones">
-            <label className="btn-etiqueta" data-variante="kraft">
-              {subiendo ? t('editor.subiendo') : t(boceto === undefined ? 'editor.subirBoceto' : 'editor.cambiarBoceto')}
-              <input className="visualmente-oculto" type="file" accept="image/*" disabled={subiendo} onChange={(e) => void subir(e)} />
-            </label>
-            {boceto !== undefined && <button className="btn-texto" onClick={() => void quitarBoceto()}>{t('editor.quitarBoceto')}</button>}
-          </div>
-          {errorImagen && <p className="aviso" data-tipo="error" role="alert">{t(`error.${errorImagen}`)}</p>}
-        </section>
-
-        <section aria-labelledby="h-specs">
-          <h2 id="h-specs">{t('editor.specs')} <Origen p={doc.procedencia?.specs} /></h2>
-          {doc.specs.map((s, i) => (
-            <div className="spec" key={i}>
-              <label className="campo">
-                <span>{t('editor.specLabel')}</span>
-                <input value={s.label} maxLength={40} onChange={(e) => cambiar((d) => void (en(d.specs, i).label = e.target.value), 'specs')} />
+      <section className="plano-editor" aria-labelledby="h-plano">
+        <h2 id="h-plano">{t('editor.boceto')} <Origen p={doc.procedencia?.plano} /></h2>
+        <div className="plano-rejilla">
+          <div className="plano-lienzo">
+            {base ? (
+              <Suspense fallback={<p role="status">{t('fichas.cargando')}</p>}>
+                <CompositorPlano src={api.imagenUrl(id, base.slot, base.v)} croquis={croquis} specs={doc.specs} cambiar={cambiarCroquis} />
+              </Suspense>
+            ) : (
+              <p className="plano-vacio">{t('editor.bocetoAyuda')}</p>
+            )}
+            <div className="acciones">
+              <label className="btn-etiqueta" data-variante="kraft">
+                {subiendo ? t('editor.subiendo') : t(boceto === undefined ? 'editor.subirBoceto' : 'editor.cambiarBoceto')}
+                <input id="f-plano" className="visualmente-oculto" type="file" accept="image/*" disabled={subiendo} onChange={(e) => void subir(e)} />
               </label>
-              <label className="campo">
-                <span>{t('editor.specText')}</span>
-                <input value={s.text} maxLength={300} onChange={(e) => cambiar((d) => void (en(d.specs, i).text = e.target.value), 'specs')} />
-              </label>
-              <button className="btn-texto" aria-label={t('editor.quitarSpec', { n: i + 1 })} onClick={() => cambiar((d) => void d.specs.splice(i, 1), 'specs')}>×</button>
+              {boceto !== undefined && <button className="btn-texto" onClick={() => void quitarBoceto()}>{t('editor.quitarBoceto')}</button>}
+              <span className="nota" role="status">{componiendo ? t('plano.actualizando') : ''}</span>
             </div>
-          ))}
-          {doc.specs.length < 12 && (
-            <button className="btn-texto" onClick={() => cambiar((d) => void d.specs.push({ label: '', text: '' }), 'specs')}>{t('editor.agregarSpec')}</button>
-          )}
-        </section>
-      </div>
+            {errorImagen && <p className="aviso" data-tipo="error" role="alert">{t(`error.${errorImagen}`)}</p>}
+          </div>
+
+          <div className="plano-specs" aria-labelledby="h-specs">
+            <h3 id="h-specs">{t('editor.specs')} <Origen p={doc.procedencia?.specs} /></h3>
+            {base && <p className="nota">{t('plano.ayudaNumeros')}</p>}
+            <ol className="specs-lista">
+              {doc.specs.map((s, i) => (
+                <li className="spec" key={i}>
+                  <button type="button" className="spec-n" aria-pressed={marcado(i + 1)} disabled={!base}
+                    aria-label={t(marcado(i + 1) ? 'plano.quitarNumero' : 'plano.ponerNumero', { n: i + 1 })} onClick={() => marcar(i + 1)}>
+                    {i + 1}
+                  </button>
+                  <label className="campo">
+                    <span>{t('editor.specLabel')}</span>
+                    <input id={`f-spec-${i}`} value={s.label} maxLength={40} onChange={(e) => cambiar((d) => void (en(d.specs, i).label = e.target.value), 'specs')} />
+                  </label>
+                  <label className="campo">
+                    <span>{t('editor.specText')}</span>
+                    <input value={s.text} maxLength={300} onChange={(e) => cambiar((d) => void (en(d.specs, i).text = e.target.value), 'specs')} />
+                  </label>
+                  <button className="btn-texto" aria-label={t('editor.quitarSpec', { n: i + 1 })} onClick={() => cambiar((d) => {
+                    d.specs.splice(i, 1)
+                    // Los números que siguen bajan uno, como la lista.
+                    if (d.croquis) d.croquis.callouts = d.croquis.callouts.filter((c) => c.n !== i + 1).map((c) => (c.n > i + 1 ? { ...c, n: c.n - 1 } : c))
+                  }, 'specs')}>×</button>
+                </li>
+              ))}
+            </ol>
+            {doc.specs.length < 12 && (
+              <button className="btn-texto" onClick={() => cambiar((d) => void d.specs.push({ label: '', text: '' }), 'specs')}>{t('editor.agregarSpec')}</button>
+            )}
+          </div>
+        </div>
+      </section>
 
       {(doc.corte ?? doc.consumo ?? doc.operaciones) && (
         <section className="ficha-molde" aria-labelledby="h-molde">

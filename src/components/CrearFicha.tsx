@@ -8,6 +8,7 @@ import { plantillaDe } from '../catalog/plantillas.ts'
 import { fichaDesdePreset } from '../ficha/desdePreset.ts'
 import { api } from '../lib/api.ts'
 import { authClient, entrar } from '../lib/auth-client.ts'
+import { componerPlano } from '../ficha/componer.ts'
 import { svgAPng } from '../lib/imagen.ts'
 import type { Resultado, ValorOpcion } from '../molde/motor.ts'
 import { TALLAS, tallaPorDefecto } from '../molde/tallas.ts'
@@ -20,7 +21,7 @@ interface Props {
   opciones?: Record<string, ValorOpcion>
   callouts?: Callout[]
   detalles?: string[]
-  /** Plano paramétrico ya dibujado; si no, se usa el plano fijo del catálogo. */
+  /** Plano paramétrico ya dibujado, sin números (los pone el compositor); si no, se usa el plano fijo del catálogo. */
   planoSvg?: string
 }
 
@@ -62,8 +63,14 @@ function Panel({ preset, opciones, callouts, detalles, planoSvg, tallaId, setTal
       })
       const f = await api.crear(doc)
       const svg = planoSvg ?? (preset.plano ? await fetch(`/catalog/planos/${preset.slug}.svg`).then((r) => r.text()) : undefined)
+      // El dibujo limpio queda como base del compositor y al Excel va con sus números (3c).
       // Sin plano la ficha sirve igual: la usuaria puede subir uno en el editor.
-      if (svg) await svgAPng(svg).then((png) => api.subirImagen(f.id, 'plano', png)).catch(() => undefined)
+      if (svg)
+        await (async () => {
+          const png = await svgAPng(svg)
+          await api.subirImagen(f.id, 'plano.base', png)
+          await api.subirImagen(f.id, 'plano', doc.croquis ? await componerPlano(png, doc.croquis, doc.specs.length) : png)
+        })().catch(() => undefined)
       window.location.hash = `#/fichas/${f.id}`
     } catch {
       setError('crear.error')

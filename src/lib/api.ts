@@ -1,5 +1,5 @@
 // Cliente de la API propia (/api). La cookie de sesión viaja sola (mismo dominio).
-import type { FichaDoc, ImageSlot } from '../../shared/schemas/ficha.ts'
+import type { FichaDoc, SlotGuardado } from '../../shared/schemas/ficha.ts'
 import type { Marca } from '../../shared/schemas/marca.ts'
 
 export class ApiError extends Error {
@@ -36,7 +36,7 @@ export interface Ficha {
   id: string
   rev: number
   doc: FichaDoc
-  images: ImageSlot[]
+  images: SlotGuardado[]
 }
 
 export const api = {
@@ -47,10 +47,10 @@ export const api = {
   guardarMarca: (m: Marca) => call<{ brand: Marca }>('/api/brand', jsonInit('PUT', m)),
   leer: (id: string) => call<Ficha>(`/api/sheets/${id}`),
   guardar: (id: string, rev: number, doc: FichaDoc) => call<{ rev: number }>(`/api/sheets/${id}`, jsonInit('PUT', { rev, doc })),
-  subirImagen: (id: string, slot: ImageSlot, blob: Blob) =>
-    call<{ slot: ImageSlot }>(`/api/sheets/${id}/images/${slot}`, { method: 'PUT', headers: { 'content-type': blob.type }, body: blob }),
-  quitarImagen: (id: string, slot: ImageSlot) => call<null>(`/api/sheets/${id}/images/${slot}`, { method: 'DELETE' }),
-  imagenUrl: (id: string, slot: ImageSlot, v: number) => `/api/sheets/${id}/images/${slot}?v=${v}`,
+  subirImagen: (id: string, slot: SlotGuardado, blob: Blob) =>
+    call<{ slot: SlotGuardado }>(`/api/sheets/${id}/images/${slot}`, { method: 'PUT', headers: { 'content-type': blob.type }, body: blob }),
+  quitarImagen: (id: string, slot: SlotGuardado) => call<null>(`/api/sheets/${id}/images/${slot}`, { method: 'DELETE' }),
+  imagenUrl: (id: string, slot: SlotGuardado, v: number) => `/api/sheets/${id}/images/${slot}?v=${v}`,
   exportUrl: (id: string) => `/api/sheets/${id}/export`,
   duplicar: (id: string) => call<Ficha>(`/api/sheets/${id}/duplicate`, { method: 'POST' }),
   borrar: (id: string) => call<null>(`/api/sheets/${id}`, { method: 'DELETE' }),

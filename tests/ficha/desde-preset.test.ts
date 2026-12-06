@@ -54,6 +54,10 @@ describe('ficha desde un preset', () => {
     expect(doc.consumo?.[0]?.metros).toBeGreaterThan(0.3)
     expect(doc.consumo?.[0]?.metros).toBeLessThan(1)
     expect(doc.origen).toEqual({ preset: 'vestido-bano-enterizo', nombre: 'Vestido de baño enterizo clásico', talla: 'M', opciones })
+    // Los números del plano quedan en el croquis, uno por cada especificación del plano y en su sitio (0–1).
+    expect(doc.croquis?.callouts.map((c) => c.n)).toEqual(callouts.map((c) => c.n))
+    expect(doc.croquis?.callouts.every((c) => [c.x, c.y, c.lx, c.ly].every((v) => v >= 0 && v <= 1))).toBe(true)
+    expect(doc.croquis?.lupas).toEqual([])
     expect(doc.procedencia).toMatchObject({ 'meta.marca': 'marca', 'meta.descripcion': 'regla', specs: 'preset', corte: 'molde', consumo: 'molde', operaciones: 'plantilla' })
   })
 

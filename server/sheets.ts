@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { and, desc, eq } from 'drizzle-orm'
 import { z } from 'zod'
-import { IMAGE_MAX_BYTES, fichaDoc, imageSlot, nuevaFicha, type FichaDoc, type ImageSlot } from '../shared/schemas/ficha.ts'
+import { IMAGE_MAX_BYTES, fichaDoc, imageSlot, nuevaFicha, slotGuardado, type FichaDoc, type ImageSlot, type SlotGuardado } from '../shared/schemas/ficha.ts'
 import { exportWorkbook, type CellValue, type Fill } from '../src/lib/xlsx-patch/index.ts'
 import { formatoTaller } from '../src/lib/xlsx-patch/formato-taller.ts'
 import { imageInfo } from '../src/lib/xlsx-patch/image.ts'
@@ -25,12 +25,12 @@ async function own(db: Db, user: SessionUser, id: string) {
   return row
 }
 
-async function slots(db: Db, user: SessionUser, id: string): Promise<ImageSlot[]> {
+async function slots(db: Db, user: SessionUser, id: string): Promise<SlotGuardado[]> {
   const rows = await db
     .select({ slot: sheetImage.slot })
     .from(sheetImage)
     .where(and(eq(sheetImage.sheetId, id), eq(sheetImage.ownerId, user.id)))
-  return rows.map((r) => r.slot as ImageSlot)
+  return rows.map((r) => r.slot as SlotGuardado)
 }
 
 export async function listSheets(db: Db, user: SessionUser) {
@@ -77,8 +77,8 @@ export async function putSheet(db: Db, user: SessionUser, id: string, req: Reque
   })
 }
 
-function parseSlot(raw: string): ImageSlot {
-  const r = imageSlot.safeParse(raw)
+function parseSlot(raw: string): SlotGuardado {
+  const r = slotGuardado.safeParse(raw)
   if (!r.success) throw new HttpError(404, 'not_found', 'Ranura de imagen desconocida.')
   return r.data
 }

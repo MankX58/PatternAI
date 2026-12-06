@@ -108,7 +108,7 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
           </div>
         </div>
         <Suspense fallback={null}>
-          {p.parametrico ? <CrearFicha preset={p} opciones={opcionesFicha} callouts={plano.callouts} planoSvg={plano.svg} detalles={detallesPlano(o, t)} /> : <CrearFicha preset={p} opciones={opcionesFicha} />}
+          {p.parametrico ? <CrearFicha preset={p} opciones={opcionesFicha} callouts={plano.callouts} planoSvg={planoVestidoBano(o, { marcas: false }).svg} detalles={detallesPlano(o, t)} /> : <CrearFicha preset={p} opciones={opcionesFicha} />}
           <PlantillaTipo tipo={p.tipo} />
         </Suspense>
         </>

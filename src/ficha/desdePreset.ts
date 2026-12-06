@@ -6,7 +6,7 @@ import type { Marca } from '../../shared/schemas/marca.ts'
 import type { Plantilla } from '../../shared/schemas/plantilla.ts'
 import type { Preset } from '../catalog/buscar.ts'
 import type { Corte, Pieza, ValorOpcion } from '../molde/motor.ts'
-import type { Callout } from '../planos/vestido-bano.ts'
+import { croquisDe, type Callout } from '../planos/vestido-bano.ts'
 
 type T = (clave: string, opciones?: Record<string, unknown>) => string
 
@@ -90,6 +90,8 @@ export function fichaDesdePreset(e: Entrada): FichaDoc {
     curvaColor: { color: '', cantidad: null },
     variantes: de('variantes', 'marca', [0, 1, 2].map((i) => ({ base: { color: marca.colores[i] ?? '', codigo: '', hilo: '' }, comp: { color: '', codigo: '', hilo: '' } }))),
     specs: de('specs', e.callouts?.length ? 'preset' : 'plantilla', specs),
+    // Los números del plano, donde los dibuja el plano paramétrico; luego se mueven en el editor (3c).
+    croquis: e.callouts?.length ? de('croquis', 'preset', croquisDe(e.callouts)) : undefined,
     origen: {
       preset: preset.slug,
       nombre: corta(preset.nombre, 80),
@@ -110,7 +112,7 @@ export function fichaDesdePreset(e: Entrada): FichaDoc {
 }
 
 /** Lo que depende del molde y de sus opciones: se recalcula al ajustar el molde del proyecto. */
-const RECALCULABLES = ['meta.descripcion', 'specs', 'corte', 'consumo'] as const
+const RECALCULABLES = ['meta.descripcion', 'specs', 'croquis', 'corte', 'consumo'] as const
 
 /**
  * Proyecto (2i): el molde cambió (talla, medidas u opciones). Recalcula lo que salía del molde y de las opciones,
@@ -125,6 +127,7 @@ export function actualizarFicha(doc: FichaDoc, e: Omit<Entrada, 'marca' | 'hoy'>
     if (procedencia[campo] === 'usuaria') continue
     if (campo === 'meta.descripcion') out.meta.descripcion = nueva.meta.descripcion
     else if (campo === 'specs') out.specs = nueva.specs
+    else if (campo === 'croquis') out.croquis = nueva.croquis && { ...nueva.croquis, lupas: doc.croquis?.lupas ?? [] }
     else if (campo === 'corte') out.corte = nueva.corte
     else out.consumo = nueva.consumo
     const p = nueva.procedencia?.[campo]

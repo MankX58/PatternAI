@@ -32,7 +32,7 @@ test('crear, guardar, reabrir y exportar una ficha en el formato del taller', as
   await page.getByLabel('Parte', { exact: true }).fill('Escote')
   await page.getByLabel('Detalle', { exact: true }).fill('Ribete de rubber band de 0,5 cm')
   await page.getByLabel('Subir boceto', { exact: true }).setInputFiles({ name: 'boceto.png', mimeType: 'image/png', buffer: Buffer.from(testSketch(600, 800)) })
-  await expect(page.getByRole('img', { name: 'Boceto de la ficha' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Dibujo base del plano' })).toBeVisible()
   await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
 
   // Reabrir: los datos vienen de la BD, no del estado de la página.
@@ -96,7 +96,7 @@ test('crear la ficha desde un preset sin escribir nada más que los datos de la 
   await expect(page.getByLabel(/^Marca/)).toHaveValue('Taller E2E')
   await expect(page.getByLabel(/^Descripción/)).toHaveValue(/Escote: En V/)
   await expect(page.getByLabel('Variante 2, Tela base, Color', { exact: true })).toHaveValue('Coral')
-  await expect(page.getByRole('img', { name: 'Boceto de la ficha' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Dibujo base del plano' })).toBeVisible()
   await expect(page.getByLabel('Parte', { exact: true }).first()).toHaveValue('Escote en V')
   const molde = page.getByRole('region', { name: 'Corte, consumo y confección' })
   await expect(molde.getByRole('row', { name: /Delantero/ }).first()).toBeVisible()

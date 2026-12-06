@@ -7,6 +7,9 @@ const texto = (max: number) => z.string().max(max)
 export const PROCEDENCIAS = ['preset', 'regla', 'marca', 'molde', 'plantilla', 'usuaria'] as const
 export type Procedencia = (typeof PROCEDENCIAS)[number]
 
+const unidad = z.number().min(0).max(1)
+export const LETRAS_LUPA = ['A', 'B', 'C'] as const
+
 const tela = z.object({ color: texto(40), codigo: texto(30), hilo: texto(40) }).strict()
 
 export const fichaDoc = z
@@ -58,6 +61,16 @@ export const fichaDoc = z
     puntosMedida: z.array(puntoMedida).max(40).optional(),
     operaciones: z.array(operacion).max(60).optional(),
     avios: z.array(avio).max(40).optional(),
+    /** Plano compuesto (3c): números sobre el dibujo y lupas. Coordenadas de 0 a 1 sobre el dibujo base. */
+    croquis: z
+      .object({
+        /** n = número de la especificación (specs[n - 1]); (x, y) el punto en la prenda; (lx, ly) dónde va el número. */
+        callouts: z.array(z.object({ n: z.number().int().min(1).max(12), x: unidad, y: unidad, lx: unidad, ly: unidad }).strict()).max(12),
+        /** Vista de detalle: zona circular del dibujo (r relativo al lado menor) que se amplía al costado. */
+        lupas: z.array(z.object({ letra: z.enum(LETRAS_LUPA), x: unidad, y: unidad, r: z.number().min(0.02).max(0.5), texto: texto(140) }).strict()).max(3),
+      })
+      .strict()
+      .optional(),
   })
   .strict()
 
@@ -78,5 +91,9 @@ export function nuevaFicha(): FichaDoc {
 /** Ranuras de imagen de la plantilla (formato-taller.ts → images). */
 export const imageSlot = z.enum(['plano', 'paleta.0', 'paleta.1', 'paleta.2'])
 export type ImageSlot = z.infer<typeof imageSlot>
+/** Lo que se guarda: las ranuras del Excel más el dibujo base del plano (sin números ni lupas), que no va al Excel. */
+export const slotGuardado = z.enum([...imageSlot.options, 'plano.base'])
+export type SlotGuardado = z.infer<typeof slotGuardado>
+export type Croquis = NonNullable<FichaDoc['croquis']>
 
 export { IMAGE_MAX_BYTES } from '../limits.ts'

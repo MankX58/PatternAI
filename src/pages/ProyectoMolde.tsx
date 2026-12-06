@@ -10,6 +10,7 @@ import { plantillaDe } from '../catalog/plantillas.ts'
 import type { MoldeGuardado } from '../components/Molde.tsx'
 import { actualizarFicha } from '../ficha/desdePreset.ts'
 import { ApiError, api } from '../lib/api.ts'
+import { componerPlano } from '../ficha/componer.ts'
 import { svgAPng } from '../lib/imagen.ts'
 import { detallesPlano, opcionesPlano, planoVestidoBano } from '../planos/vestido-bano.ts'
 
@@ -41,7 +42,7 @@ export default function ProyectoMolde({ id }: { id: string }) {
 
   const guardar = async (m: MoldeGuardado) => {
     const planoOps = preset.parametrico ? opcionesPlano(m.opciones) : undefined
-    const plano = planoOps && planoVestidoBano(planoOps)
+    const plano = planoOps && planoVestidoBano(planoOps, { marcas: false })
     const nuevo = actualizarFicha(doc, {
       preset, plantilla: plantillaDe(preset.tipo), talla: m.letra, linea: m.linea, medidas: m.propias,
       opciones: { ...preset.ajustes, ...m.opciones }, callouts: plano?.callouts, detalles: planoOps && detallesPlano(planoOps, t),
@@ -51,8 +52,12 @@ export default function ProyectoMolde({ id }: { id: string }) {
     const r = await api.guardar(id, rev.current, nuevo) // 409 si otra pestaña cambió la ficha: lo avisa el Molde
     rev.current = r.rev
     setDoc(nuevo)
-    // El plano paramétrico cambia con las opciones, salvo que la usuaria haya subido el suyo.
-    if (plano && doc.procedencia?.plano !== 'usuaria') await api.subirImagen(id, 'plano', await svgAPng(plano.svg))
+    // El plano paramétrico cambia con las opciones, salvo que la usuaria haya subido el suyo; se rearma con sus números y lupas.
+    if (plano && doc.procedencia?.plano !== 'usuaria') {
+      const png = await svgAPng(plano.svg)
+      await api.subirImagen(id, 'plano.base', png)
+      await api.subirImagen(id, 'plano', nuevo.croquis ? await componerPlano(png, nuevo.croquis, nuevo.specs.length) : png)
+    }
   }
 
   const linea = origen.linea ?? (preset.publico === 'hombre' ? 'caballero' : 'dama')

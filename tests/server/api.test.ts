@@ -279,6 +279,10 @@ describe('/api/sheets', () => {
     expect(ok.status).toBe(200)
     expect((await (await call(`/api/sheets/${id}`, { auth: u.headers })).json()).images).toEqual(['plano'])
     expect(new Uint8Array(await (await call(`/api/sheets/${id}/images/plano`, { auth: u.headers })).arrayBuffer())).toEqual(SKETCH)
+    // El dibujo base del compositor (3c) se guarda aparte y no va al Excel.
+    const base = await call(`/api/sheets/${id}/images/plano.base`, { method: 'PUT', body: SKETCH, headers: { 'content-type': 'image/png' }, auth: u.headers })
+    expect(base.status).toBe(200)
+    expect((await (await call(`/api/sheets/${id}`, { auth: u.headers })).json()).images.sort()).toEqual(['plano', 'plano.base'])
 
     const r = await call(`/api/sheets/${id}/export`, { auth: u.headers })
     expect(r.status).toBe(200)
