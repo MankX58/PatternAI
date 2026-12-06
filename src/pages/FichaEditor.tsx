@@ -119,6 +119,8 @@ export default function FichaEditor({ id }: { id: string }) {
       if (d.croquis) d.croquis = { ...VACIO }
       if (d.procedencia?.croquis) d.procedencia.croquis = 'usuaria'
     }, 'plano')
+  /** Etiqueta de procedencia; lo que propuso la IA se acepta con un clic (o se corrige editándolo). */
+  const origen = (campo: string) => <Origen p={doc.procedencia?.[campo]} aceptar={() => cambiar(() => undefined, campo)} />
   const cambiarCroquis = (c: Croquis) => cambiar((d) => void (d.croquis = c), 'croquis')
   const croquis = doc.croquis ?? VACIO
   const marcado = (n: number) => croquis.callouts.some((c) => c.n === n)
@@ -260,8 +262,9 @@ export default function FichaEditor({ id }: { id: string }) {
         <h2 id="h-encabezado">{t('editor.encabezado')}</h2>
         <div className="rejilla">
           {META.map((k) => (
-            <label className="campo" key={k}>
-              <span>{t(`editor.meta.${k}`)} <Origen p={doc.procedencia?.[`meta.${k}`]} /></span>
+            // div y no label: el botón "Aceptar" de la IA no puede ir dentro de la etiqueta del campo.
+            <div className="campo" key={k}>
+              <span><label htmlFor={`f-meta-${k}`}>{t(`editor.meta.${k}`)}</label> {origen(`meta.${k}`)}</span>
               <input
                 id={`f-meta-${k}`}
                 type={k === 'fecha' ? 'date' : 'text'}
@@ -269,18 +272,18 @@ export default function FichaEditor({ id }: { id: string }) {
                 maxLength={k === 'fecha' ? 20 : k === 'ficha' ? 30 : 60}
                 onChange={(e) => cambiar((d) => void (d.meta[k] = e.target.value), `meta.${k}`)}
               />
-            </label>
+            </div>
           ))}
-          <label className="campo ancho">
-            <span>{t('editor.meta.descripcion')} <Origen p={doc.procedencia?.['meta.descripcion']} /></span>
+          <div className="campo ancho">
+            <span><label htmlFor="f-meta-descripcion">{t('editor.meta.descripcion')}</label> {origen('meta.descripcion')}</span>
             <textarea id="f-meta-descripcion" value={doc.meta.descripcion} maxLength={700} onChange={(e) => cambiar((d) => void (d.meta.descripcion = e.target.value), 'meta.descripcion')} />
-          </label>
+          </div>
         </div>
       </section>
 
       <div className="dos-columnas">
         <section aria-labelledby="h-tallas">
-          <h2 id="h-tallas">{t('editor.tallas')} <Origen p={doc.procedencia?.tallas} /></h2>
+          <h2 id="h-tallas">{t('editor.tallas')} {origen('tallas')}</h2>
           <table className="tabla">
             <thead>
               <tr><th scope="col">{t('editor.talla')}</th><th scope="col">{t('editor.cantidad')}</th><th><span className="visualmente-oculto">—</span></th></tr>
@@ -330,7 +333,7 @@ export default function FichaEditor({ id }: { id: string }) {
       </div>
 
       <section aria-labelledby="h-variantes">
-        <h2 id="h-variantes">{t('editor.variantes')} <Origen p={doc.procedencia?.variantes} /></h2>
+        <h2 id="h-variantes">{t('editor.variantes')} {origen('variantes')}</h2>
         <div className="variantes">
           {doc.variantes.map((_, v) => (
             <table className="tabla" data-densidad="densa" key={v}>
@@ -362,7 +365,7 @@ export default function FichaEditor({ id }: { id: string }) {
       </section>
 
       <section className="plano-editor" aria-labelledby="h-plano">
-        <h2 id="h-plano">{t('editor.boceto')} <Origen p={doc.procedencia?.plano} /></h2>
+        <h2 id="h-plano">{t('editor.boceto')} {origen('plano')}</h2>
         <div className="plano-rejilla">
           <div className="plano-lienzo">
             {base ? (
@@ -384,7 +387,7 @@ export default function FichaEditor({ id }: { id: string }) {
           </div>
 
           <div className="plano-specs" aria-labelledby="h-specs">
-            <h3 id="h-specs">{t('editor.specs')} <Origen p={doc.procedencia?.specs} /></h3>
+            <h3 id="h-specs">{t('editor.specs')} {origen('specs')}</h3>
             {base && <p className="nota">{t('plano.ayudaNumeros')}</p>}
             <ol className="specs-lista">
               {doc.specs.map((s, i) => (
@@ -444,8 +447,14 @@ export default function FichaEditor({ id }: { id: string }) {
   )
 }
 
-/** De dónde salió un dato de la ficha creada desde un preset; nada si se escribió a mano. */
-function Origen({ p }: { p?: Procedencia }) {
+/** De dónde salió un dato de la ficha creada desde un preset o una foto; nada si se escribió a mano. */
+function Origen({ p, aceptar }: { p?: Procedencia; aceptar: () => void }) {
   const { t } = useTranslation()
-  return p ? <small className="procedencia" data-procedencia={p}>{t(`editor.procedencia.${p}`)}</small> : null
+  if (!p) return null
+  return (
+    <>
+      <small className="procedencia" data-procedencia={p}>{t(`editor.procedencia.${p}`)}</small>
+      {p === 'ia' && <button type="button" className="btn-aceptar-ia" onClick={aceptar}>{t('editor.aceptarIa')}</button>}
+    </>
+  )
 }

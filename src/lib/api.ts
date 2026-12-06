@@ -1,4 +1,5 @@
 // Cliente de la API propia (/api). La cookie de sesión viaja sola (mismo dominio).
+import type { AnalisisFoto } from '../../shared/schemas/analisis.ts'
 import type { FichaDoc, SlotGuardado } from '../../shared/schemas/ficha.ts'
 import type { Marca } from '../../shared/schemas/marca.ts'
 
@@ -54,6 +55,13 @@ export const api = {
   exportUrl: (id: string) => `/api/sheets/${id}/export`,
   duplicar: (id: string) => call<Ficha>(`/api/sheets/${id}/duplicate`, { method: 'POST' }),
   borrar: (id: string) => call<null>(`/api/sheets/${id}`, { method: 'DELETE' }),
+  /** Foto de la prenda a Gemini (3d). Solo después de que la usuaria confirma que no aparece ninguna clienta. */
+  analizarFoto: (foto: Blob, colores: string[]) =>
+    call<{ analisis: AnalisisFoto }>('/api/ai/foto', {
+      method: 'POST',
+      headers: { 'content-type': foto.type, 'x-confirmo-prenda': 'si', ...(colores.length && { 'x-colores': colores.join(',') }) },
+      body: foto,
+    }),
   misDatosUrl: '/api/me/export',
   borrarMisDatos: () => call<null>('/api/me', jsonInit('DELETE', { confirmar: 'BORRAR' })),
 }

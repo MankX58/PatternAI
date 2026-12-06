@@ -7,6 +7,8 @@ import type { Auth } from './auth.ts'
 import type { Db } from './db/client.ts'
 import { brand } from './db/schema.ts'
 import type { AiEnv } from './env.ts'
+import { GoogleGenAI } from '@google/genai'
+import { analizarFoto } from './ai-foto.ts'
 import { checkAi, type GenAiLike } from './health-ai.ts'
 import { HttpError, errorResponse, json, parseJson, requireUser } from './http.ts'
 import { consume } from './rate-limit.ts'
@@ -54,6 +56,12 @@ export function createApp(deps: Deps) {
         if (!bearerMatches(req, env.HEALTH_TOKEN)) throw new HttpError(401, 'unauthorized', 'Token inválido.')
         const health = await checkAi(env, deps.genai)
         return json(health, { status: health.ok ? 200 : 503 })
+      }
+
+      if (path === '/api/ai/foto') {
+        if (method !== 'POST') throw new HttpError(405, 'method_not_allowed', 'Método no permitido.')
+        const user = await requireUser(deps.auth(), req)
+        return await analizarFoto(deps.db(), user, req, deps.aiEnv, deps.genai ?? ((apiKey) => new GoogleGenAI({ apiKey })))
       }
 
       if (path === '/api/brand') {

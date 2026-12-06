@@ -2,13 +2,15 @@
 // Corre solo en GET /api/health/ai (protegido) y en CI, nunca en el arranque de una función.
 // countTokens no genera contenido: valida la key sin gastar cuota de generación.
 // La respuesta no incluye keys ni mensajes del proveedor (podrían repetir datos sensibles).
-import { GoogleGenAI } from '@google/genai'
+import { GoogleGenAI, type GenerateContentParameters } from '@google/genai'
 import type { AiEnv } from './env.ts'
 
 export interface GenAiLike {
   models: {
     get(p: { model: string }): Promise<unknown>
     countTokens(p: { model: string; contents: string }): Promise<unknown>
+    /** Solo lo que usa /api/ai/foto (3d). */
+    generateContent(p: GenerateContentParameters): Promise<{ text?: string }>
   }
 }
 
@@ -18,7 +20,7 @@ export interface AiHealth {
   keys: { index: number; ok: boolean; status?: number }[]
 }
 
-const statusOf = (e: unknown) => (typeof e === 'object' && e && 'status' in e && typeof e.status === 'number' ? e.status : 0)
+export const statusOf = (e: unknown) => (typeof e === 'object' && e && 'status' in e && typeof e.status === 'number' ? e.status : 0)
 
 export async function checkAi(env: AiEnv, client: (apiKey: string) => GenAiLike = (apiKey) => new GoogleGenAI({ apiKey })): Promise<AiHealth> {
   const clients = env.keys.map(client)

@@ -29,14 +29,20 @@ export default function Fichas() {
     <>
       <div className="encabezado-pagina">
         <h1>{t('fichas.titulo')}</h1>
-        <button className="btn-etiqueta" onClick={() => void nueva()} disabled={creando}>{t('fichas.nueva')}</button>
+        <div className="acciones-fichas">
+          <a className="btn-etiqueta" href="#/fichas/foto">{t('fichas.desdeFoto')}</a>
+          <button className="btn-texto" onClick={() => void nueva()} disabled={creando}>{t('fichas.nueva')}</button>
+        </div>
       </div>
       {error && <p className="aviso" data-tipo="error" role="alert">{t('error.red')}</p>}
       {!fichas && !error && <p role="status">{t('fichas.cargando')}</p>}
       {fichas?.length === 0 && (
         <div className="vacio">
           <p>{t('fichas.vacio')}</p>
-          <a className="btn-etiqueta" href="#/">{t('fichas.irCatalogo')}</a>
+          <div className="acciones-fichas">
+            <a className="btn-etiqueta" href="#/">{t('fichas.irCatalogo')}</a>
+            <a className="btn-texto" href="#/fichas/foto">{t('fichas.desdeFoto')}</a>
+          </div>
         </div>
       )}
       {fichas && fichas.length > 0 && (

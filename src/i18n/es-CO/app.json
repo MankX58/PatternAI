@@ -31,23 +31,38 @@
     "sinNumero": "Ficha sin número",
     "sinDescripcion": "Sin descripción",
     "editada": "Editada el {{fecha}}",
-    "cargando": "Cargando fichas…"
+    "cargando": "Cargando fichas…",
+    "desdeFoto": "Ficha desde una foto"
   },
   "avance": {
     "titulo": "Avance de la ficha",
     "al": "Tu ficha está al {{pct}} %",
     "falta": "Te falta:",
     "lista": "Lista para descargar.",
-    "item": { "tallas": "Tallas", "cantidades": "Cantidades por talla", "color": "Color de la variante 1", "plano": "Plano", "specs": "Especificaciones" }
+    "item": {
+      "tallas": "Tallas",
+      "cantidades": "Cantidades por talla",
+      "color": "Color de la variante 1",
+      "plano": "Plano",
+      "specs": "Especificaciones"
+    }
   },
   "hoja": {
     "titulo": "Vista previa de la hoja",
     "ver": "Así va la hoja",
     "vacio": "vacío",
     "encabezado": "FICHA TÉCNICA",
-    "fecha": "FECHA", "responsable": "RESPONSABLE", "ficha": "FICHA No.", "marca": "MARCA", "linea": "LÍNEA",
-    "coleccion": "COLECCIÓN", "tipo": "TIPO PRENDA", "descripcion": "DESCRIPCIÓN", "planos": "PLANOS TÉCNICOS",
-    "color": "COLOR", "variantes": "VARIANTES DE COLOR",
+    "fecha": "FECHA",
+    "responsable": "RESPONSABLE",
+    "ficha": "FICHA No.",
+    "marca": "MARCA",
+    "linea": "LÍNEA",
+    "coleccion": "COLECCIÓN",
+    "tipo": "TIPO PRENDA",
+    "descripcion": "DESCRIPCIÓN",
+    "planos": "PLANOS TÉCNICOS",
+    "color": "COLOR",
+    "variantes": "VARIANTES DE COLOR",
     "irSpecs_one": "Especificaciones: {{count}}",
     "irSpecs_other": "Especificaciones: {{count}}",
     "irPlano": "Plano",
@@ -64,7 +79,8 @@
       "marca": "de tu marca",
       "molde": "del molde",
       "plantilla": "de la plantilla",
-      "usuaria": "editado"
+      "usuaria": "editado",
+      "ia": "sugerido por la IA"
     },
     "volver": "Mis fichas",
     "titulo": "Ficha {{numero}}",
@@ -115,7 +131,8 @@
     "bocetoAlt": "Boceto de la ficha",
     "subiendo": "Subiendo…",
     "exportar": "Descargar Excel",
-    "exportarAyuda": "Se descarga en el formato de tu taller, listo para abrir en Excel."
+    "exportarAyuda": "Se descarga en el formato de tu taller, listo para abrir en Excel.",
+    "aceptarIa": "Aceptar"
   },
   "proyecto": {
     "titulo": "Proyecto: molde y ficha",
@@ -145,7 +162,12 @@
   "misDatos": {
     "titulo": "Mis datos",
     "intro": "Esto es lo que ConfeccIA guarda de ti, solo en tu cuenta:",
-    "que": ["Tu cuenta de Google: nombre y correo.", "Los datos de tu marca: nombre, responsable, colección, tallas y colores.", "Tus fichas, con su historial de cambios y sus imágenes.", "Las medidas propias que guardaste en el molde de una ficha."],
+    "que": [
+      "Tu cuenta de Google: nombre y correo.",
+      "Los datos de tu marca: nombre, responsable, colección, tallas y colores.",
+      "Tus fichas, con su historial de cambios y sus imágenes.",
+      "Las medidas propias que guardaste en el molde de una ficha."
+    ],
     "gemini": "Las medidas y las fotos no se envían a ningún servicio de inteligencia artificial.",
     "descargarTitulo": "Descargar todo",
     "descargarAyuda": "Un archivo JSON con todo lo de arriba, imágenes incluidas.",
@@ -177,7 +199,12 @@
     "error": "No se pudo crear la ficha. Inténtalo de nuevo.",
     "marcaInvalida": "Revisa los datos: la marca es obligatoria, hasta 7 tallas de 12 letras y hasta 3 colores.",
     "consumoNota": "Calculado con las piezas del molde, con {{pct}} % de aprovechamiento.",
-    "publicoLinea": { "mujer": "Femenino", "hombre": "Masculino", "unisex": "Unisex", "bebe": "Bebé" }
+    "publicoLinea": {
+      "mujer": "Femenino",
+      "hombre": "Masculino",
+      "unisex": "Unisex",
+      "bebe": "Bebé"
+    }
   },
   "plantilla": {
     "titulo": "Plantilla de ficha: {{nombre}}",
@@ -216,7 +243,11 @@
       "manual": "A mano",
       "plancha": "Plancha"
     },
-    "unidades": { "un": "un.", "m": "m", "cm": "cm" }
+    "unidades": {
+      "un": "un.",
+      "m": "m",
+      "cm": "cm"
+    }
   },
   "pasos": {
     "titulo": "Paso a paso",
@@ -301,8 +332,16 @@
     "superponerNota": "La talla elegida va en negro y las demás en color.",
     "leyenda": "Colores de las tallas",
     "papel": "Papel",
-    "papeles": { "carta": "Carta", "a4": "A4", "plotter": "Plotter" },
-    "papelesNota": { "carta": "En casa", "a4": "En casa", "plotter": "Copistería" },
+    "papeles": {
+      "carta": "Carta",
+      "a4": "A4",
+      "plotter": "Plotter"
+    },
+    "papelesNota": {
+      "carta": "En casa",
+      "a4": "En casa",
+      "plotter": "Copistería"
+    },
     "paginas_one": "{{count}} página",
     "paginas_other": "{{count}} páginas",
     "paginasPlotter": "1 hoja de {{ancho}} × {{alto}} cm",
@@ -383,10 +422,31 @@
     "agregarLupa": "Agregar lupa {{letra}}",
     "actualizando": "Actualizando el plano…",
     "vestidoBano": {
-      "escote": { "titulo": "Escote", "redondo": "Redondo", "corazon": "Corazón", "v": "En V", "recto": "Recto" },
-      "tirante": { "titulo": "Tirantes", "delgado": "Delgados", "ancho": "Anchos", "halter": "Halter (al cuello)" },
-      "espalda": { "titulo": "Espalda", "alta": "Alta", "u": "En U", "baja": "Baja" },
-      "pierna": { "titulo": "Pierna", "clasica": "Clásica", "alta": "Alta", "short": "Tipo short" }
+      "escote": {
+        "titulo": "Escote",
+        "redondo": "Redondo",
+        "corazon": "Corazón",
+        "v": "En V",
+        "recto": "Recto"
+      },
+      "tirante": {
+        "titulo": "Tirantes",
+        "delgado": "Delgados",
+        "ancho": "Anchos",
+        "halter": "Halter (al cuello)"
+      },
+      "espalda": {
+        "titulo": "Espalda",
+        "alta": "Alta",
+        "u": "En U",
+        "baja": "Baja"
+      },
+      "pierna": {
+        "titulo": "Pierna",
+        "clasica": "Clásica",
+        "alta": "Alta",
+        "short": "Tipo short"
+      }
     }
   },
   "catalogo": {
@@ -396,8 +456,14 @@
     "buscarAyuda": "Vestido de baño, licra, hoodie…",
     "todosTipos": "Todo",
     "masTipos": "+{{n}} más",
-    "nivel": { "2": "Fácil", "3": "Hasta intermedia" },
-    "insignia": { "molde": "Molde", "plano": "Plano" },
+    "nivel": {
+      "2": "Fácil",
+      "3": "Hasta intermedia"
+    },
+    "insignia": {
+      "molde": "Molde",
+      "plano": "Plano"
+    },
     "resultados_one": "{{count}} patrón",
     "resultados_other": "{{count}} patrones",
     "sinResultados": "Ningún patrón coincide. Prueba con otra palabra o quita un filtro.",
@@ -463,5 +529,44 @@
     },
     "resumen": "{{tipo}}, {{publico}}, tela {{tela}}. {{dificultad}}.",
     "tipoPublico": "{{tipo}}, {{publico}}"
+  },
+  "foto": {
+    "titulo": "Ficha desde una foto",
+    "ayuda": "Sube una foto o un boceto de la prenda: plana, en maniquí o dibujada. La app saca los colores y arma la ficha; si quieres, la IA propone la descripción, las especificaciones y los detalles a ampliar.",
+    "alt": "Foto de la prenda",
+    "elegir": "Elegir una foto o tomarla",
+    "elegirAyuda": "JPG o PNG. Que se vea la prenda completa, sobre un fondo liso si puedes.",
+    "otra": "Cambiar la foto",
+    "panel": "Datos de la foto",
+    "colores": "Colores de la prenda",
+    "coloresAyuda": "Salen de la foto, sin IA. Van a las variantes de color de la ficha.",
+    "sinColores": "No se distinguen colores en la foto: el fondo y la prenda se parecen mucho. Puedes escribirlos en la ficha.",
+    "sinNombre": "Sin nombre",
+    "iaTitulo": "Que la IA proponga el resto",
+    "iaAviso": "La foto se envía a Gemini de Google. En el plan gratuito, Google puede usarla para mejorar sus productos y revisarla. Envía solo la prenda: nada de medidas, nombres ni caras.",
+    "confirmo": "Confirmo que en la imagen no aparece ninguna clienta ni su cara.",
+    "analizar": "Analizar con IA",
+    "analizando": "Analizando la foto…",
+    "sugerencias": "Lo que propone la IA",
+    "sugerenciasAyuda": "Deja marcado lo que te sirve. En la ficha queda como \"sugerido por la IA\" hasta que lo aceptes o lo corrijas.",
+    "descripcion": "Descripción:",
+    "lupa": "Lupa:",
+    "nombresColores": "Nombres de los colores:",
+    "crearTitulo": "Crear la ficha",
+    "tipo": "Tipo de prenda",
+    "elegirTipo": "Elige el tipo de prenda",
+    "diseno": "Diseño parecido del catálogo",
+    "ninguno": "Ninguno",
+    "disenoAyuda": "Con un diseño, la ficha queda unida a su molde y trae el corte y el consumo.",
+    "crear": "Crear ficha con lo marcado",
+    "crearSinIa": "Crear ficha sin IA",
+    "creando": "Creando la ficha…",
+    "error": {
+      "ai": "La IA no pudo analizar la foto. Inténtalo de nuevo o crea la ficha sin IA.",
+      "ai_quota": "Se acabó la cuota gratuita de IA por ahora. Crea la ficha sin IA o inténtalo más tarde.",
+      "ai_not_configured": "La IA no está configurada todavía. Crea la ficha sin IA.",
+      "too_large": "La foto pesa más de 4 MB incluso reducida. Prueba con una más liviana.",
+      "crear": "No se pudo crear la ficha. Revisa tu conexión e inténtalo de nuevo."
+    }
   }
 }

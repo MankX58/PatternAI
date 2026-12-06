@@ -116,7 +116,7 @@ const RECALCULABLES = ['meta.descripcion', 'specs', 'croquis', 'corte', 'consumo
 
 /**
  * Proyecto (2i): el molde cambió (talla, medidas u opciones). Recalcula lo que salía del molde y de las opciones,
- * salvo lo que la usuaria ya editó a mano (procedencia `usuaria`); el resto de la ficha queda igual.
+ * salvo lo que la usuaria ya editó a mano (`usuaria`) o propuso la IA desde una foto (`ia`); el resto de la ficha queda igual.
  */
 export function actualizarFicha(doc: FichaDoc, e: Omit<Entrada, 'marca' | 'hoy'>): FichaDoc {
   const marca: Marca = { nombre: doc.meta.marca || '-', responsable: '', coleccion: '', tallas: [], colores: [] }
@@ -124,7 +124,7 @@ export function actualizarFicha(doc: FichaDoc, e: Omit<Entrada, 'marca' | 'hoy'>
   const procedencia = { ...doc.procedencia }
   const out: FichaDoc = { ...doc, meta: { ...doc.meta }, origen: nueva.origen }
   for (const campo of RECALCULABLES) {
-    if (procedencia[campo] === 'usuaria') continue
+    if (procedencia[campo] === 'usuaria' || procedencia[campo] === 'ia') continue
     if (campo === 'meta.descripcion') out.meta.descripcion = nueva.meta.descripcion
     else if (campo === 'specs') out.specs = nueva.specs
     else if (campo === 'croquis') out.croquis = nueva.croquis && { ...nueva.croquis, lupas: doc.croquis?.lupas ?? [] }

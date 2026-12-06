@@ -14,6 +14,7 @@ const EXCLUIDOS = new Set(['library']) // no es una prenda: partes reutilizables
 const OUT_JSON = 'src/catalog/presets.json'
 const OUT_REPORT = 'coverage-report.md'
 const OUT_DISENOS = 'src/molde/disenos.gen.ts'
+const OUT_IA = 'shared/catalogo-ia.gen.ts'
 const OUT_OPCIONES = 'catalog/i18n-es/_opciones.json'
 // Valores de listas que ningún diseño traduce (vienen de diseños base).
 const OPCIONES_EXTRA: Record<string, { t: string }> = {
@@ -204,6 +205,12 @@ function cargadores(presets: Preset[]): string {
   ].join('\n')
 }
 
+/** Lo que el servidor le da a Gemini para elegir el diseño más parecido a una foto (3d): solo slug, nombre y tipo. */
+function catalogoIa(presets: Preset[]): string {
+  const filas = [...presets].sort((a, b) => a.slug.localeCompare(b.slug)).map((p) => `  { slug: ${JSON.stringify(p.slug)}, nombre: ${JSON.stringify(p.nombre)}, tipo: ${JSON.stringify(p.tipo)} },`)
+  return ['// Generado por `npm run catalog`. No editar a mano.', 'export const CATALOGO_IA = [', ...filas, '] as const', ''].join('\n')
+}
+
 /** Todas las opciones traducidas en un solo diccionario: muchas se heredan de un diseño base (Aaron usa las de Brian). */
 function opcionesComunes(presets: Preset[]): string {
   const todas: Record<string, { t: string; d?: string }> = { ...OPCIONES_EXTRA }
@@ -222,6 +229,7 @@ function main() {
     [OUT_REPORT, coverageReport(presets)],
     [OUT_DISENOS, cargadores(presets)],
     [OUT_OPCIONES, opcionesComunes(presets)],
+    [OUT_IA, catalogoIa(presets)],
     ...[...thumbs].map(([slug, svg]) => [thumbPath(slug), svg] as [string, string]),
     ...[...planos].map(([slug, svg]) => [planoPath(slug), svg] as [string, string]),
   ])
