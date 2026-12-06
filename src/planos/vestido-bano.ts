@@ -164,3 +164,9 @@ export const croquisDe = (callouts: Callout[]): Croquis => ({
   callouts: callouts.map((c) => ({ n: c.n, x: c.x / ANCHO, y: c.y / ALTO, lx: numeroX(c) / ANCHO, ly: c.y / ALTO })),
   lupas: [],
 })
+
+/** Miniatura de una opción: el plano sin números con ese valor, recortado a la vista que cambia (la espalda o el frente). */
+export function miniaturaOpcion(base: OpcionesVestidoBano, k: keyof OpcionesVestidoBano, v: string): string {
+  const svg = planoVestidoBano({ ...base, [k]: v }, { marcas: false }).svg.replace(`viewBox="0 0 ${ANCHO} ${ALTO}"`, `viewBox="${k === 'espalda' ? 205 : 5} 10 190 270"`)
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
+}

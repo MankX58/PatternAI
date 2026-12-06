@@ -106,7 +106,7 @@ function Panel({ preset, opciones, callouts, detalles, planoSvg, tallaId, setTal
 
   return (
     <section className="crear-ficha" aria-labelledby="titulo-crear">
-      <h2 id="titulo-crear">{t('crear.titulo')}</h2>
+      <h3 id="titulo-crear">{t('crear.titulo')}</h3>
       <p>{t('crear.ayuda')}</p>
       {isPending ? null : !session ? (
         <>
@@ -137,12 +137,15 @@ function Panel({ preset, opciones, callouts, detalles, planoSvg, tallaId, setTal
       ) : (
         <div className="crear-acciones">
           {preset.molde && (
-            <label className="campo">
-              <span>{t('crear.talla')}</span>
-              <select value={tallaId} onChange={(e) => setTallaId(e.target.value)}>
-                {TALLAS.filter((x) => x.grupo === grupo).map((x) => <option key={x.id} value={x.id}>{x.letra}</option>)}
-              </select>
-            </label>
+            <fieldset className="tallas-letras">
+              <legend>{t('crear.talla')}</legend>
+              {TALLAS.filter((x) => x.grupo === grupo).map((x) => (
+                <label key={x.id}>
+                  <input type="radio" name="talla-ficha" value={x.id} checked={x.id === tallaId} onChange={() => setTallaId(x.id)} />
+                  <span>{x.letra}</span>
+                </label>
+              ))}
+            </fieldset>
           )}
           <button type="button" className="btn-etiqueta" disabled={fase === 'creando' || dibujando} onClick={() => void crear()}>
             {fase === 'creando' ? t('crear.creando') : t('crear.boton')}

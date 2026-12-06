@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import presetsJson from '../catalog/presets.json'
 import type { Preset } from '../catalog/buscar.ts'
 import { MEDIDAS } from '../../catalog/es.ts'
-import PlanoParametrico from '../components/PlanoParametrico.tsx'
+import PlanoParametrico, { OpcionesPlano } from '../components/PlanoParametrico.tsx'
 import { leerBusqueda, marcarVisto } from '../catalog/memoria.ts'
 import type { ValorOpcion } from '../molde/motor.ts'
 import { detallesPlano, opcionesPlano, planoVestidoBano, type OpcionesVestidoBano } from '../planos/vestido-bano.ts'
@@ -71,46 +71,61 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
         )
       ) : (
         <>
-        <div className="dos-columnas">
-          {p.parametrico ? (
-            <PlanoParametrico nombre={p.nombre} o={o} setO={setO} svg={plano.svg} callouts={plano.callouts} />
-          ) : (
-            <div>
-              {p.plano && (
-                <figure>
-                  <img className="lamina grande" src={`/catalog/planos/${p.slug}.svg`} alt={t('catalogo.planoAlt', { nombre: p.nombre })} />
-                  <figcaption className="nota">{t('catalogo.plano')}</figcaption>
-                </figure>
+          {/* Mesa de la ficha: el dibujo a la izquierda; lo que se elige y el botón, a la derecha y siempre a mano. */}
+          <div className="mesa-ficha">
+            <div className="mesa-ficha-dibujo">
+              {p.parametrico ? (
+                <PlanoParametrico nombre={p.nombre} svg={plano.svg} callouts={plano.callouts} />
+              ) : (
+                <div className="laminas-ficha">
+                  {p.plano && (
+                    <figure>
+                      <img className="lamina grande" src={`/catalog/planos/${p.slug}.svg`} alt={t('catalogo.planoAlt', { nombre: p.nombre })} />
+                      <figcaption className="nota">{t('catalogo.plano')}</figcaption>
+                    </figure>
+                  )}
+                  <figure>
+                    <img className="lamina grande" src={`/catalog/${p.slug}.svg`} alt={t('catalogo.piezasAlt', { nombre: p.nombre })} />
+                    <figcaption className="nota">{t('catalogo.piezas')}</figcaption>
+                  </figure>
+                </div>
               )}
-              <figure>
-                <img className="lamina grande" src={`/catalog/${p.slug}.svg`} alt={t('catalogo.piezasAlt', { nombre: p.nombre })} />
-                <figcaption className="nota">{t('catalogo.piezas')}</figcaption>
-              </figure>
             </div>
-          )}
-          <div>
-            <p>{p.descripcion}</p>
-            {!p.molde ? (
-              <p>{t('catalogo.sinPatron')}</p>
-            ) : (
-              <>
-                <p>{t('catalogo.opciones', { count: p.opciones })}</p>
-                <h2>{t('catalogo.medidas')}</h2>
-                {p.medidas.length ? lista(p.medidas) : <p>{t('catalogo.sinMedidas')}</p>}
-                {p.medidasOpcionales.length > 0 && (
+            <aside className="mesa-ficha-panel" aria-labelledby="h-configurar">
+              <h2 id="h-configurar">{t('catalogo.configurar')}</h2>
+              <p className="nota">{p.descripcion}</p>
+              {p.parametrico && <OpcionesPlano o={o} setO={setO} />}
+              <Suspense fallback={null}>
+                {p.parametrico ? <CrearFicha preset={p} opciones={opcionesFicha} callouts={plano.callouts} planoSvg={planoVestidoBano(o, { marcas: false }).svg} detalles={detallesPlano(o, t)} /> : <CrearFicha preset={p} opciones={opcionesFicha} />}
+              </Suspense>
+            </aside>
+          </div>
+
+          <section className="ficha-trae" aria-labelledby="h-trae">
+            <h2 id="h-trae">{t('catalogo.queTrae')}</h2>
+            <div className="ficha-trae-rejilla">
+              <div className="medidas-pide">
+                {!p.molde ? (
+                  <p>{t('catalogo.sinPatron')}</p>
+                ) : (
                   <>
-                    <h3>{t('catalogo.medidasOpcionales')}</h3>
-                    {lista(p.medidasOpcionales)}
+                    <h3>{t('catalogo.medidas')}</h3>
+                    {p.medidas.length ? lista(p.medidas) : <p>{t('catalogo.sinMedidas')}</p>}
+                    {p.medidasOpcionales.length > 0 && (
+                      <>
+                        <h3>{t('catalogo.medidasOpcionales')}</h3>
+                        {lista(p.medidasOpcionales)}
+                      </>
+                    )}
+                    <p className="nota">{t('catalogo.opciones', { count: p.opciones })}</p>
                   </>
                 )}
-              </>
-            )}
-          </div>
-        </div>
-        <Suspense fallback={null}>
-          {p.parametrico ? <CrearFicha preset={p} opciones={opcionesFicha} callouts={plano.callouts} planoSvg={planoVestidoBano(o, { marcas: false }).svg} detalles={detallesPlano(o, t)} /> : <CrearFicha preset={p} opciones={opcionesFicha} />}
-          <PlantillaTipo tipo={p.tipo} />
-        </Suspense>
+              </div>
+              <Suspense fallback={null}>
+                <PlantillaTipo tipo={p.tipo} />
+              </Suspense>
+            </div>
+          </section>
         </>
       )}
     </article>

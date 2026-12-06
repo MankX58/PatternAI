@@ -2,16 +2,16 @@
 // Los pasos están siempre a la vista con su control principal; lo secundario (medidas de clienta, escalado,
 // cada grupo de opciones, cómo armarlo) se abre con un botón, de a uno.
 // El dibujo lo hace un Web Worker (useMolde); aquí solo están los controles y el visor.
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MEDIDAS } from '../../catalog/es.ts'
 import type { Preset } from '../catalog/buscar.ts'
 import { COLORES_TALLAS, legible, type OpcionMeta, type Resultado, type ValorOpcion } from '../molde/motor.ts'
-import { PAPELES, planificar, type Papel } from '../molde/impresion.ts'
+import { PAPELES, planificar, type Pagina, type Papel } from '../molde/impresion.ts'
 import { pdfMolde } from '../molde/pdfMolde.ts'
 import { TALLAS, rotulo, tallaPorDefecto } from '../molde/tallas.ts'
 import { useMolde } from '../molde/useMolde.ts'
-import { OPCIONES, opcionesPlano, planoVestidoBano } from '../planos/vestido-bano.ts'
+import { OPCIONES, miniaturaOpcion, opcionesPlano, type OpcionesVestidoBano } from '../planos/vestido-bano.ts'
 
 const MARGENES = [0, 0.6, 1, 1.5, 2] // cm
 const PX_MM = 96 / 25.4 // 100 % = tamaño real en pantalla (aproximado: depende del monitor)
@@ -47,18 +47,24 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
   const [guardando, setGuardando] = useState<'' | 'si' | 'listo' | 'error'>('')
   const [herramienta, setHerramienta] = useState<'' | 'medidas' | 'escalado'>(() => (inicial?.propias && Object.keys(inicial.propias).length ? 'medidas' : ''))
   const [grupoVisto, setGrupoVisto] = useState<string>()
+  const [direccion, setDireccion] = useState(1) // por dónde entra el contenido al cambiar de pestaña (1 = desde la derecha)
   const [margenCm, setMargenCm] = useState(1) // 0 = sin margen
   const [zoom, setZoom] = useState<number | 'ajustar'>('ajustar')
   const [papel, setPapel] = useState<Papel>('carta')
   const [armando, setArmando] = useState<'' | 'si' | 'error'>('')
   const [extra, setExtra] = useState<string[]>([]) // otras tallas a superponer (ids)
   const visor = useRef<HTMLDivElement>(null)
-  const [anchoVisor, setAnchoVisor] = useState(800)
+  // Tamaño útil de la mesa. Se mide antes de pintar (layout effect) y el molde no se dibuja hasta tenerlo:
+  // así no salta de tamaño al cargar.
+  const [mesa, setMesa] = useState<{ w: number; h: number }>()
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = visor.current
     if (!el) return
-    const ro = new ResizeObserver(([e]) => e && setAnchoVisor(e.contentRect.width))
+    const medir = (w: number, h: number) => setMesa((m) => (m && Math.abs(m.w - w) < 1 && Math.abs(m.h - h) < 1 ? m : { w, h }))
+    const cs = getComputedStyle(el)
+    medir(el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom))
+    const ro = new ResizeObserver(([e]) => e && medir(e.contentRect.width, e.contentRect.height))
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
@@ -86,7 +92,8 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
   const svgUrl = useMemo(() => (resultado ? URL.createObjectURL(new Blob([resultado.svg], { type: 'image/svg+xml' })) : undefined), [resultado])
   useEffect(() => () => { if (svgUrl) URL.revokeObjectURL(svgUrl) }, [svgUrl])
 
-  const escala = zoom === 'ajustar' ? (resultado ? Math.min(1, (anchoVisor - 16) / (resultado.ancho * PX_MM)) : 1) : zoom
+  // Ajustar = el molde entero a la vista (ancho y alto), así no aparece la barra de desplazamiento.
+  const escala = zoom === 'ajustar' ? (resultado && mesa ? Math.min(1, mesa.w / (resultado.ancho * PX_MM), Math.max(120, mesa.h) / (resultado.alto * PX_MM)) : 1) : zoom
   const grupos = useMemo(() => {
     const g = new Map<string, OpcionMeta[]>()
     for (const o of resultado?.opciones ?? []) g.set(o.grupo, [...(g.get(o.grupo) ?? []), o])
@@ -133,11 +140,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
     const m = new Map<string, string>()
     if (!planoBase) return m
     for (const [k, vs] of Object.entries(OPCIONES))
-      for (const x of vs) {
-        // Solo la vista que cambia: el frente (x 0–200) o, para la espalda, la mitad derecha.
-        const svg = planoVestidoBano({ ...planoBase, [k]: x }, { marcas: false }).svg.replace('viewBox="0 0 400 285"', `viewBox="${k === 'espalda' ? 205 : 5} 10 190 270"`)
-        m.set(`${k}:${x}`, `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`)
-      }
+      for (const x of vs) m.set(`${k}:${x}`, miniaturaOpcion(planoBase, k as keyof OpcionesVestidoBano, x))
     return m
   }, [planoBase])
   const miniatura = (k: string, x: string) => miniaturas.get(`${k}:${x}`)
@@ -240,6 +243,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
   const totalCambios = grupos.reduce((n, [, ops]) => n + cambiosGrupo(ops), 0)
   // Pestaña de opciones a la vista: la elegida, o Estilo, o la primera.
   const grupoActivo = grupos.find(([g]) => g === grupoVisto)?.[0] ?? grupos.find(([g]) => g === 'style')?.[0] ?? grupos[0]?.[0]
+  const indiceGrupo = grupos.findIndex(([g]) => g === grupoActivo)
 
   const guardarEnFicha = async () => {
     if (!guardar || !resultado || !talla) return
@@ -331,7 +335,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
                 {grupos.map(([g, ops]) => {
                   const n = cambiosGrupo(ops)
                   return (
-                    <button key={g} type="button" role="tab" id={`tab-${g}`} aria-selected={g === grupoActivo} aria-controls="grupo-opciones" onClick={() => setGrupoVisto(g)}>
+                    <button key={g} type="button" role="tab" id={`tab-${g}`} aria-selected={g === grupoActivo} aria-controls="grupo-opciones" onClick={() => { setDireccion(grupos.findIndex(([x]) => x === g) >= indiceGrupo ? 1 : -1); setGrupoVisto(g) }}>
                       {t(`molde.grupo.${g}`, { defaultValue: legible(g) })}
                       {n > 0 && <span className="punto-cambio" title={t('molde.cambios', { count: n })}><span className="visualmente-oculto">{t('molde.cambios', { count: n })}</span></span>}
                     </button>
@@ -339,8 +343,10 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
                 })}
               </div>
             )}
-            <div className="lista-campos grupo-opciones" id="grupo-opciones" role={grupos.length > 1 ? 'tabpanel' : undefined} aria-labelledby={grupos.length > 1 ? `tab-${grupoActivo}` : undefined}>
-              {grupos.find(([g]) => g === grupoActivo)?.[1].map(control)}
+            <div className="grupo-opciones" id="grupo-opciones" role={grupos.length > 1 ? 'tabpanel' : undefined} aria-labelledby={grupos.length > 1 ? `tab-${grupoActivo}` : undefined}>
+              <div className="grupo-opciones-hoja" key={grupoActivo} style={{ '--dir': direccion } as CSSProperties}>
+                {grupos.find(([g]) => g === grupoActivo)?.[1].map(control)}
+              </div>
             </div>
             {Object.keys(opciones).length > 0 && <button type="button" className="btn-texto" onClick={() => setOpciones({})}>{t('molde.restablecer')}</button>}
           </>
@@ -376,6 +382,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
                 </label>
               ))}
             </fieldset>
+            <VistaHojas paginas={planificar(resultado.piezas, resultado.ancho, resultado.alto, papel)} papel={papel} src={svgUrl} molde={resultado} />
             <div className="acciones">
               <button type="button" className="btn-etiqueta" onClick={() => void descargarPdf()} disabled={armando === 'si'}>
                 {armando === 'si' ? t('molde.armandoPdf') : t('molde.descargarPdf')}
@@ -416,7 +423,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
         {error && <p className="aviso" data-tipo="error" role="alert">{t('molde.error')}</p>}
         {resultado && resultado.errores.length > 0 && <p className="aviso" role="alert">{t('molde.avisoMedidas')}</p>}
         <div className="tapete molde-mesa" ref={visor} aria-label={t('molde.mesa')} role="region">
-          {svgUrl && resultado && (
+          {svgUrl && resultado && mesa && (
             <img key={svgUrl} className="molde-papel" src={svgUrl} alt={t('molde.alt', { nombre: preset.nombre })} width={Math.round(resultado.ancho * PX_MM * escala)} height={Math.round(resultado.alto * PX_MM * escala)} />
           )}
         </div>
@@ -459,5 +466,36 @@ function Ilustracion({ n }: { n: number }) {
       <rect x="29" y="6" width="24" height="32" strokeDasharray="3 2" />
       <path d="M27 16l-5 6 5 6zM29 16l5 6-5 6z" fill="var(--acento)" stroke="none" />
     </svg>
+  )
+}
+
+/**
+ * Vista previa de la impresión: cada hoja en miniatura con su trozo del molde (la portada, con el cuadro de prueba).
+ * Un dibujo por hoja con el SVG recortado por CSS: no se rasteriza nada.
+ */
+function VistaHojas({ paginas, papel, src, molde }: { paginas: Pagina[]; papel: Papel; src: string; molde: Resultado }) {
+  const { t } = useTranslation()
+  const ALTO = 74 // px de alto de cada miniatura
+  const hojas = papel === 'plotter' ? paginas : [{ ...PAPELES[papel], colocadas: [], portada: true }, ...paginas]
+  return (
+    <figure className="vista-hojas">
+      <ol className="vista-hojas-fila" aria-label={t('molde.vistaHojas', { count: hojas.length })} key={papel}>
+        {hojas.map((h, i) => {
+          const k = ALTO / Math.max(h.alto, papel === 'plotter' ? h.ancho * 0.75 : 0)
+          return (
+            <li key={i} className="vista-hoja" data-portada={'portada' in h || undefined} style={{ width: h.ancho * k, height: h.alto * k, '--i': Math.min(i, 12) } as CSSProperties}>
+              {'portada' in h && <span className="vista-cuadro" style={{ width: 50 * k, height: 50 * k }} />}
+              {h.colocadas.map((c, j) => (
+                <span key={j} className="vista-trozo" style={{ left: c.x * k, top: c.y * k, width: c.recorte.ancho * k, height: c.recorte.alto * k }}>
+                  <img src={src} alt="" style={{ width: molde.ancho * k, height: molde.alto * k, left: -c.recorte.x * k, top: -c.recorte.y * k }} />
+                </span>
+              ))}
+              {(h as Pagina).tramo && <small className="vista-tramo">{(h as Pagina).tramo?.etiqueta}</small>}
+            </li>
+          )
+        })}
+      </ol>
+      <figcaption className="nota">{t(papel === 'plotter' ? 'molde.vistaPlotter' : 'molde.vistaNota')}</figcaption>
+    </figure>
   )
 }

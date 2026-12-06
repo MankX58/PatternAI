@@ -63,7 +63,7 @@ test('cierre de la Fase 2: buscar, talla, escote, molde en carta, paso a paso y 
 
   // 5. Crear la ficha (con el escote elegido en el molde) y descargar el xlsx.
   await page.getByRole('link', { name: 'Ficha y plano' }).click()
-  await expect(page.getByLabel('Escote')).toHaveValue('v')
+  await expect(page.getByRole('group', { name: 'Escote' }).getByRole('radio', { name: 'En V' })).toBeChecked()
   const crear = page.getByRole('button', { name: 'Crear ficha con este diseño' })
   await expect(crear).toBeEnabled({ timeout: 20_000 })
   await crear.click()

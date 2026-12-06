@@ -48,8 +48,8 @@ test('el plano del vestido de baño cambia con las opciones y numera las especif
   await expect(specs).toHaveCount(7)
   await expect(specs.first()).toContainText('Escote redondo')
 
-  await page.getByLabel('Escote').selectOption({ label: 'Corazón' })
-  await page.getByLabel('Tirantes').selectOption({ label: 'Halter (al cuello)' })
+  await page.getByRole('group', { name: 'Escote' }).getByRole('radio', { name: 'Corazón' }).check()
+  await page.getByRole('group', { name: 'Tirantes' }).getByRole('radio', { name: 'Halter (al cuello)' }).check()
   await expect(specs.first()).toContainText('Escote corazón')
   await expect(specs).toHaveCount(8)
   await expect(specs.last()).toContainText('Amarre en la nuca')

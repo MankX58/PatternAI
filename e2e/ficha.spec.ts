@@ -78,7 +78,7 @@ test('crear la ficha desde un preset sin escribir nada más que los datos de la 
   await page.getByRole('searchbox', { name: 'Buscar patrón' }).fill('vestido de baño')
   await page.locator('.preset').first().click()
   await page.getByRole('link', { name: 'Ficha y plano' }).click()
-  await page.getByLabel('Escote').selectOption({ label: 'En V' })
+  await page.getByRole('group', { name: 'Escote' }).getByRole('radio', { name: 'En V' }).check()
   const crear = page.getByRole('button', { name: 'Crear ficha con este diseño' })
   await expect(crear).toBeEnabled({ timeout: 20_000 }) // espera el molde para calcular el consumo
   await crear.click()

@@ -622,9 +622,48 @@ a.pieza:hover { filter: brightness(0.97); }
   }
 }
 /* Plano paramétrico: opciones en rejilla bajo el dibujo, especificaciones numeradas como en el plano. */
-.opciones-plano { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin-bottom: var(--sp-4); }
-.especificaciones { padding-left: 1.5em; }
-.especificaciones li { margin-bottom: var(--sp-1); }
+/* ── Ficha y plano: mesa con el dibujo a la izquierda y el panel para configurar a la derecha (fijo al desplazar). */
+.mesa-ficha { display: grid; gap: var(--sp-5); }
+@media (min-width: 960px) {
+  .pagina:has(.mesa-ficha) { max-width: 1440px; }
+  .mesa-ficha { grid-template-columns: minmax(0, 1fr) clamp(360px, 32vw, 460px); align-items: start; }
+  .mesa-ficha-panel { position: sticky; top: calc(var(--alto-cabecera) + var(--sp-3)); max-height: calc(100vh - var(--alto-cabecera) - 2 * var(--sp-3)); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+}
+.mesa-ficha-panel { display: grid; gap: var(--sp-3); align-content: start; padding: var(--sp-4); border: 1px solid var(--borde); border-radius: 12px; background: var(--superficie); animation: subir 0.4s 0.1s both; }
+.mesa-ficha-panel h2 { margin: 0; }
+.mesa-ficha-panel > .nota { margin: 0; }
+.opciones-plano { display: grid; gap: var(--sp-3); }
+.mesa-ficha-panel .crear-ficha { margin: 0; padding: var(--sp-3) 0 0; max-width: none; border: 0; border-top: 1px dashed var(--borde); border-radius: 0; background: none; }
+/* En escritorio el botón de crear queda pegado abajo del panel mientras se eligen las opciones. */
+@media (min-width: 960px) {
+  .mesa-ficha-panel .crear-ficha { position: sticky; bottom: calc(-1 * var(--sp-4)); margin: 0 calc(-1 * var(--sp-4)) calc(-1 * var(--sp-4)); padding: var(--sp-3) var(--sp-4) var(--sp-4); background: var(--superficie); box-shadow: 0 -12px 16px -14px rgb(0 0 0 / 0.5); }
+}
+.crear-ficha h3 { margin: 0 0 var(--sp-1); font-size: var(--t-l); }
+.crear-ficha .tallas-letras { flex-basis: 100%; }
+.crear-ficha .tallas-letras legend { padding: 0 0 var(--sp-1); font-size: var(--t-s); font-weight: 600; color: var(--texto-suave); }
+.plano-lamina { margin: 0; }
+.plano-lamina img { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; border-radius: 12px; background: #fbf8f2; box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 14px 30px -16px rgb(0 0 0 / 0.5); animation: posar 0.35s ease-out; }
+.leyenda-plano > summary { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; margin: var(--sp-3) 0 var(--sp-2); cursor: pointer; list-style: none; }
+.leyenda-plano > summary::-webkit-details-marker { display: none; }
+.leyenda-plano > summary::before { content: '+'; font: 400 var(--t-l) / 1 var(--f-medida); transition: transform 0.2s; }
+.leyenda-plano[open] > summary::before { transform: rotate(45deg); }
+.leyenda-plano h3 { margin: 0; }
+/* Leyenda: números redondos como en el plano, en dos columnas si hay ancho. */
+.especificaciones { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2) var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.especificaciones li { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2); align-items: start; animation: subir 0.3s calc(var(--i) * 40ms) both; }
+.especificacion-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid currentColor; font: 600 var(--t-s) / 1 var(--f-ui); }
+.laminas-ficha { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.laminas-ficha figure { margin: 0; }
+/* Abajo: lo que pide el molde y lo que trae la plantilla del tipo de prenda. */
+.ficha-trae { margin-top: var(--sp-6, 4rem); padding-top: var(--sp-4); border-top: 2px dashed var(--borde); }
+.ficha-trae > h2 { margin-top: 0; }
+.ficha-trae-rejilla { display: grid; gap: var(--sp-5); }
+@media (min-width: 960px) { .ficha-trae-rejilla { grid-template-columns: minmax(240px, 1fr) minmax(0, 2.2fr); align-items: start; } }
+.medidas-pide { padding: var(--sp-3) var(--sp-4); border-radius: 12px; background: var(--pieza); color: var(--pieza-texto); }
+.medidas-pide h3 { margin: 0 0 var(--sp-2); font-size: var(--t-l); }
+.medidas-pide .lista-medidas { list-style: none; columns: auto; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.medidas-pide .lista-medidas li { padding: 2px var(--sp-2); border: 1px dashed currentColor; border-radius: 999px; font-size: var(--t-s); }
+.ficha-trae .plantilla-tipo { margin-top: 0; max-width: none; }
 /* Pestañas del preset: Molde | Ficha y plano. */
 .pestanas { display: flex; gap: var(--sp-2); border-bottom: 1px solid var(--borde); margin: var(--sp-4) 0; }
 .pestanas a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sp-3); color: var(--texto-suave); text-decoration: none; border-bottom: 3px solid transparent; font-weight: 600; }
@@ -634,7 +673,9 @@ a.pieza:hover { filter: brightness(0.97); }
 .molde { display: grid; gap: var(--sp-4); }
 @media (min-width: 960px) {
   /* Panel de ajustes con su propio desplazamiento y el molde grande al lado: los dos siempre a la vista. */
-  .molde { grid-template-columns: minmax(330px, 380px) minmax(0, 1fr); align-items: start; }
+  /* Página ancha y panel generoso: los controles respiran y el molde sigue grande. */
+  .pagina:has(.molde) { max-width: 1440px; }
+  .molde { grid-template-columns: clamp(380px, 34vw, 500px) minmax(0, 1fr); align-items: start; }
   .molde-visor, .pasos-molde { position: sticky; top: calc(var(--alto-cabecera) + var(--sp-3)); }
   .pasos-molde { max-height: calc(100vh - var(--alto-cabecera) - 2 * var(--sp-3)); overflow: auto; overscroll-behavior: contain; padding-right: var(--sp-2); scrollbar-width: thin; }
   .molde-mesa { height: calc(100vh - var(--alto-cabecera) - 190px); min-height: 420px; max-height: none; }
@@ -716,10 +757,14 @@ a.pieza:hover { filter: brightness(0.97); }
   border: 1px solid var(--borde); border-bottom-color: transparent; border-radius: var(--radio) var(--radio) 0 0;
   background: var(--fondo); color: var(--texto-suave); font: 600 var(--t-s) / 1.2 var(--f-ui); cursor: pointer;
 }
+.separadores button { transition: background 0.2s, color 0.2s, border-color 0.2s; }
 .separadores button:hover { color: var(--texto); }
+/* Al cambiar de pestaña, el contenido entra desde el lado de la pestaña elegida. */
+.grupo-opciones-hoja { display: grid; gap: var(--sp-3); animation: hoja-entra 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes hoja-entra { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 18px)); } }
 .separadores button[aria-selected='true'] { background: var(--superficie); color: var(--texto); border-color: var(--brand-primario); border-bottom-color: var(--superficie); }
 .punto-cambio { width: 8px; height: 8px; border-radius: 50%; background: var(--acento); }
-.grupo-opciones { padding: var(--sp-3); border: 1px solid var(--borde); border-radius: 0 var(--radio) var(--radio) var(--radio); background: var(--superficie); }
+.grupo-opciones { overflow: hidden; padding: var(--sp-3); border: 1px solid var(--borde); border-radius: 0 var(--radio) var(--radio) var(--radio); background: var(--superficie); }
 .separadores:has(button[aria-selected='true']) + .grupo-opciones { border-color: var(--brand-primario); }
 
 /* Radios con forma de botón: el input queda encima, invisible, y el span se pinta. */
@@ -823,6 +868,16 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .papel-hoja[data-papel='a4'] { height: 37px; }
 .papel-hoja[data-papel='plotter'] { width: 40px; height: 34px; border-radius: 0 0 0 0; box-shadow: inset 0 -6px 0 -3px var(--borde); }
 .papeles label:has(input:checked) .papel-hoja { transform: rotate(-6deg); }
+/* Vista previa de la impresión: hojas en miniatura que caen en fila. */
+.vista-hojas { margin: 0; display: grid; gap: var(--sp-1); min-width: 0; }
+.vista-hojas-fila { list-style: none; margin: 0; padding: 8px 2px 10px; display: flex; align-items: flex-end; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
+.vista-hoja { position: relative; flex: none; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 10px -6px rgb(0 0 0 / 0.45); animation: hoja-cae 0.35s calc(var(--i) * 40ms) both; }
+.vista-hoja[data-portada]::before { content: ''; position: absolute; left: 12%; right: 30%; top: 8%; height: 3px; background: var(--tinta); opacity: 0.55; }
+.vista-cuadro { position: absolute; left: 12%; top: 20%; border: 1px solid var(--tinta); }
+.vista-trozo { position: absolute; overflow: hidden; }
+.vista-trozo img { position: absolute; max-width: none; }
+.vista-tramo { position: absolute; right: 2px; bottom: 1px; font: 600 9px / 1 var(--f-ui); color: #b4452f; }
+@keyframes hoja-cae { from { opacity: 0; transform: translateY(-8px) rotate(-3deg); } }
 .armar { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); counter-reset: armar; }
 .armar li { display: grid; grid-template-columns: 56px 1fr; gap: var(--sp-3); align-items: center; font-size: var(--t-s); color: var(--texto-suave); }
 .armar svg { color: var(--texto); }
@@ -834,7 +889,7 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .molde-barra .btn-texto:hover { background: var(--pieza); }
 .molde-barra .btn-texto[aria-pressed='true'] { background: var(--pieza); color: var(--pieza-texto); }
 .molde-barra > .medida { min-width: 4ch; text-align: center; }
-.molde-mesa { overflow: auto; max-height: 78vh; padding: var(--sp-4); border-radius: var(--radio); }
+.molde-mesa { overflow: auto; max-height: 78vh; padding: var(--sp-4); border-radius: var(--radio); scrollbar-gutter: stable both-edges; }
 .molde-papel { display: block; max-width: none; margin: 0 auto; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 10px 24px -8px rgb(0 0 0 / 0.45); animation: posar 0.35s ease-out; }
 @keyframes posar { from { opacity: 0.35; transform: translateY(4px) scale(0.995); } }
 @media (max-width: 959px) {

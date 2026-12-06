@@ -77,7 +77,7 @@ test('vestido de baño propio: talla, escote, PDF en carta y paso a paso', async
   // El plano y la ficha toman las opciones del molde, y al revés.
   await page.getByRole('link', { name: 'Ficha y plano' }).click()
   await expect(page.locator('.especificaciones li').first()).toContainText('Escote en V')
-  await page.getByLabel('Tirantes').selectOption('halter')
+  await page.getByRole('group', { name: 'Tirantes' }).getByRole('radio', { name: 'Halter (al cuello)' }).check()
   await page.getByRole('link', { name: 'Molde', exact: true }).click()
   await page.getByRole('tab', { name: 'Estilo' }).click()
   await expect(page.getByRole('group', { name: 'Escote' }).getByRole('radio', { name: 'En V' })).toBeChecked()
