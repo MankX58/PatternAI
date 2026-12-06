@@ -1218,7 +1218,7 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 }
 .procedencia::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--punto); }
 .procedencia:is([data-procedencia='marca'], [data-procedencia='anterior']) { --punto: var(--brand-primario); }
-.procedencia:is([data-procedencia='plantilla'], [data-procedencia='preset'], [data-procedencia='molde']) { --punto: var(--enlace); }
+.procedencia:is([data-procedencia='plantilla'], [data-procedencia='preset'], [data-procedencia='molde'], [data-procedencia='tizada']) { --punto: var(--enlace); }
 .procedencia[data-procedencia='usuaria']::before { background: none; border: 1px solid var(--texto-suave); }
 .campo > span:has(> .origen) { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sp-2); }
 .campo > span > .origen { margin-left: 0; }
@@ -1385,4 +1385,49 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
   }
   /* Aire entre los controles y la barra (va aquí: la regla base de .pasos-molde, más abajo que el bloque del molde, fija el padding). */
   .pasos-molde { padding-right: var(--sp-4); }
+}
+
+/* ── Tizada (4a): las piezas de papel sobre la tela ─────────────────── */
+.separadores.vistas-mesa { margin-bottom: var(--sp-2); }
+.vistas-mesa button[aria-selected='true'] { border-bottom-color: var(--brand-primario); }
+.tizada { display: grid; gap: var(--sp-2); min-width: 0; }
+.tizada > .nota { margin: 0; }
+.tizada-controles { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-2) var(--sp-3); }
+.tizada-controles .campo { margin: 0; }
+.tizada-controles .campo-corto input { width: 5.5rem; }
+.tizada-cifras { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin: 0; }
+.tizada-cifras div { display: grid; }
+.tizada-cifras dt { font-size: var(--t-xs); color: var(--texto-suave); }
+.tizada-cifras dd { margin: 0; font: 600 var(--t-l) / 1.2 var(--f-medida); }
+.tizada-tela {
+  --tela: color-mix(in oklab, var(--enlace) 24%, var(--superficie));
+  --tela-hilo: color-mix(in oklab, var(--enlace) 34%, var(--superficie));
+  position: relative; margin: 0; padding: 1.4rem 0; border-radius: var(--radio);
+}
+/* La tela: un sarga fina para que se lea como tejido y no como fondo. */
+.tizada-tela svg { display: block; width: 100%; height: auto; min-width: 180px; touch-action: none; background: repeating-linear-gradient(-45deg, var(--tela) 0 3px, var(--tela-hilo) 3px 4px); border-block: 2px solid var(--tela-hilo); }
+.tizada-tela[data-doblada] svg { border-bottom: 3px double var(--texto-suave); }
+.tizada-fondo { fill: transparent; }
+.tizada-fin { stroke: var(--acento); stroke-width: 3; stroke-dasharray: 12 8; vector-effect: non-scaling-stroke; }
+.tizada-pieza { cursor: grab; outline: none; }
+.tizada-pieza:active { cursor: grabbing; }
+.tizada-ocupa { fill: var(--pieza); opacity: 0.94; }
+.tizada-trazo { fill: none; stroke: var(--pieza-costura); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.tizada-pieza text { fill: var(--pieza-texto); text-anchor: middle; dominant-baseline: middle; font-family: var(--f-ui); pointer-events: none; }
+.tizada-pieza[data-elegida] .tizada-trazo { stroke: var(--brand-primario); stroke-width: 3; }
+.tizada-pieza:focus-visible .tizada-trazo { stroke: var(--foco); stroke-width: 3; }
+.tizada-pieza[data-choca] .tizada-ocupa { fill: var(--error); opacity: 0.45; }
+.tizada-orillos span { position: absolute; left: var(--sp-1); font-size: var(--t-xs); color: var(--texto-suave); }
+.tizada-orillos span:first-child { top: 0; }
+.tizada-orillos span:last-child { bottom: 0; }
+.tizada-lista ul { display: grid; gap: 2px; margin: 0 0 var(--sp-2); padding: 0; list-style: none; }
+.tizada-lista li { display: flex; justify-content: space-between; max-width: 28rem; border-bottom: 1px dotted var(--borde); }
+.tizada-lista h4 { margin: var(--sp-2) 0 var(--sp-1); }
+.molde-tizada { min-width: 0; }
+@media (min-width: 960px) {
+  .molde-tizada { max-height: calc(100vh - var(--alto-cabecera) - 110px); overflow: auto; padding-right: var(--sp-2); scrollbar-width: thin; }
+}
+@media (max-width: 959px) {
+  /* En el celular la tizada necesita la pantalla: el visor deja de quedarse fijo arriba. */
+  .molde[data-vista='tizada'] .molde-visor { position: static; box-shadow: none; }
 }

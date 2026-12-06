@@ -435,7 +435,7 @@ El tiempo no depende del prompt: un "hola" al mismo modelo tardó 104 s y 156 s,
 | 3k | **PDF de la ficha.** Botón "Descargar PDF" en el editor: la hoja del taller (encabezado, descripción, especificaciones, plano compuesto, curva de tallas y color, variantes) y las hojas adicionales como tablas, en A4 o carta, dibujado en canvas con el PDF propio de la 2d (`src/molde/pdf.ts`, sin dependencias). Mismos datos y números que el Excel. |
 | 3l | **Revisión con la modista.** Página `#/revision` (y su PDF, con el mismo dibujante de tablas): por cada tipo de prenda, puntos de medida, operaciones en orden con máquina, puntada y minutos, avíos y consumo base, con una columna "Corrección" en blanco y una guía corta de qué mirar. La usuaria consigue a la modista; sus correcciones entran a las plantillas y se marcan `revisado: true`. |
 
-### 7.7 Fase 4 propuesta: "El taller completo" (por aprobar)
+### 7.7 Fase 4: "El taller completo" (aprobada completa el 2026-12-06)
 
 Pedido de la usuaria (2026-12-06): funcionalidades nuevas que hagan que la app se destaque y que de verdad le ahorren trabajo a una modista o a un taller. Por ejemplo: ampliar el catálogo, o un editor o creador de moldes. Todo debe integrarse con lo que ya existe: el molde, la ficha, los costos y el diseño "El taller".
 

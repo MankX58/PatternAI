@@ -86,7 +86,8 @@
       "plantilla": "de la plantilla",
       "usuaria": "editado",
       "ia": "sugerido por la IA",
-      "anterior": "de tu última ficha"
+      "anterior": "de tu última ficha",
+      "tizada": "de la tizada"
     },
     "volver": "Mis fichas",
     "titulo": "Ficha {{numero}}",
@@ -414,7 +415,11 @@
       "advanced": "Avanzado",
       "conditional": "Según otras opciones",
       "test": "Pruebas"
-    }
+    },
+    "vistaMolde": "Molde",
+    "vistaTizada": "Tizada",
+    "vistas": "Qué ver en la mesa",
+    "verTizada": "Ver cuánta tela gasta (tizada)"
   },
   "plano": {
     "titulo": "Plano",
@@ -786,5 +791,47 @@
     "descargar_other": "Descargar PDF para revisar ({{count}} prendas)",
     "pie": "ConfeccIA · Revisión de plantillas",
     "error": "No se pudo armar el PDF. Vuelve a intentarlo."
+  },
+  "tizada": {
+    "titulo": "Tizada: las piezas sobre la tela",
+    "ancho": "Ancho de la tela",
+    "anchoCm": "{{cm}} cm",
+    "tendido": "Cómo va la tela",
+    "abierta": "Abierta",
+    "doblada": "Doblada a lo largo",
+    "prendas": "Prendas",
+    "material": "Tela",
+    "unSentido": "Tela con pelo o estampado con sentido (sin girar piezas)",
+    "notaAbierta": "Tela abierta, en una capa: las piezas al doblez van enteras y las que se cortan en pareja van una al derecho y otra al revés.",
+    "notaDoblada": "Tela doblada orillo con orillo: las piezas al doblez van contra el doblez y cada pieza sale doble.",
+    "calculando": "Acomodando las piezas…",
+    "error": "No se pudo armar la tizada. Prueba con otro ancho de tela.",
+    "sinLugar": "Estas piezas son más anchas que la tela: {{piezas}}. Prueba con una tela más ancha o abierta.",
+    "largo": "Largo de la tizada",
+    "porPrenda": "Tela por prenda",
+    "aprovechamiento": "Aprovechamiento",
+    "lote_one": "Tela para {{count}} prenda",
+    "lote_other": "Tela para el lote ({{count}} prendas)",
+    "tela": "Tela de {{ancho}} cm de ancho y {{largo}} m de largo con las piezas acomodadas",
+    "piezaAria": "{{pieza}}: arrástrala o muévela con las flechas; la R la gira",
+    "noCabe": "{{pieza}} no cabe ahí: se queda donde estaba.",
+    "noCabeGirada": "{{pieza}} no cabe girada en ese sitio.",
+    "orillo": "Orillo",
+    "doblez": "Doblez",
+    "ayudaMover": "Mueve una pieza arrastrándola, o elígela y usa las flechas (con Mayús, de a 5 cm). El hilo de cada pieza va a lo largo de la tela.",
+    "usar": "Usar este consumo en la ficha",
+    "girar": "Girar la pieza elegida",
+    "reacomodar": "Volver a acomodar solas",
+    "descargar": "Descargar tizada (SVG a escala 1:1)",
+    "listaCortador": "Lista para el cortador",
+    "talla": "Talla {{talla}}",
+    "tituloSvg": "Tizada de {{nombre}}",
+    "nota": "Tizada: {{pct}} % de aprovechamiento en tela {{tendido}} de {{ancho}} cm ({{tallas}}).",
+    "tendidoAbierta": "abierta",
+    "tendidoDoblada": "doblada",
+    "calcular": "Medir el consumo con la tizada",
+    "calcularNota": "Acomoda las piezas del molde sobre la tela por su contorno real, una prenda de cada talla de la curva, y mide cuánta tela gasta cada una.",
+    "sinMolde": "Sin molde para {{tallas}}: la tizada no las incluye.",
+    "usado": "Listo: el consumo de la tizada quedó en la ficha."
   }
 }

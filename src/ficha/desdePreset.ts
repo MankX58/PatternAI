@@ -40,7 +40,7 @@ const mayuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 /**
  * Metros de cada tela: área de las cajas de las piezas × cantidad (× 2 si van al doblez, porque la tela va doblada)
  * ÷ ancho de la tela ÷ aprovechamiento, redondeado hacia arriba a 5 cm. El ancho sale de la plantilla.
- * ponytail: cajas rectangulares y aprovechamiento fijo; con el trazo (marcada) real cuando exista en la Fase 3.
+ * Es la primera estimación; la tizada (4a, pestaña Materiales) la cambia por el largo medido con el contorno real.
  */
 export function consumoDesdeMolde(corte: Corte[], piezas: Pieza[], base: Plantilla['consumo'], t: T): NonNullable<FichaDoc['consumo']> {
   const area = new Map<string, number>()
@@ -116,7 +116,8 @@ const RECALCULABLES = ['meta.descripcion', 'specs', 'croquis', 'corte', 'consumo
 
 /**
  * Proyecto (2i): el molde cambió (talla, medidas u opciones). Recalcula lo que salía del molde y de las opciones,
- * salvo lo que la usuaria ya editó a mano (`usuaria`) o propuso la IA desde una foto (`ia`); el resto de la ficha queda igual.
+ * salvo lo que la usuaria ya editó a mano (`usuaria`), propuso la IA desde una foto (`ia`) o se midió con la tizada
+ * (`tizada`, que se vuelve a calcular desde la pestaña Materiales); el resto de la ficha queda igual.
  */
 export function actualizarFicha(doc: FichaDoc, e: Omit<Entrada, 'marca' | 'hoy'>): FichaDoc {
   const marca: Marca = { nombre: doc.meta.marca || '-', responsable: '', coleccion: '', tallas: [], colores: [] }
@@ -124,7 +125,7 @@ export function actualizarFicha(doc: FichaDoc, e: Omit<Entrada, 'marca' | 'hoy'>
   const procedencia = { ...doc.procedencia }
   const out: FichaDoc = { ...doc, meta: { ...doc.meta }, origen: nueva.origen }
   for (const campo of RECALCULABLES) {
-    if (procedencia[campo] === 'usuaria' || procedencia[campo] === 'ia') continue
+    if (procedencia[campo] === 'usuaria' || procedencia[campo] === 'ia' || procedencia[campo] === 'tizada') continue
     if (campo === 'meta.descripcion') out.meta.descripcion = nueva.meta.descripcion
     else if (campo === 'specs') out.specs = nueva.specs
     else if (campo === 'croquis') out.croquis = nueva.croquis && { ...nueva.croquis, lupas: doc.croquis?.lupas ?? [] }

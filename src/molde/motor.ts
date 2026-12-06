@@ -47,10 +47,14 @@ export interface Resultado {
 }
 
 export interface Corte {
+  /** id del grupo de la pieza en el SVG (el de `Pieza`). */
+  id?: string
   pieza: string
   materiales: { material: string; cantidad: number; espejo: boolean; doblez: boolean; sesgo: boolean }[]
   /** Lleva línea de hilo marcada en el molde. */
   hilo: boolean
+  /** Ángulo del hilo en el molde (90 o 270 = vertical); sin él, la pieza se puede girar. */
+  grano?: number
 }
 
 type CutlistFS = Record<string, {
@@ -257,6 +261,7 @@ function corteDe(piezas: Pieza[], cutlist: CutlistFS, dic: Diccionario): Corte[]
     const c = cutlist[p.id.replace(/^.*?stack-/, '')]
     if (!c?.materials) return []
     return [{
+      id: p.id,
       pieza: p.nombre,
       materiales: Object.entries(c.materials).flatMap(([k, lista]) =>
         lista.map((m) => ({
@@ -268,6 +273,7 @@ function corteDe(piezas: Pieza[], cutlist: CutlistFS, dic: Diccionario): Corte[]
         })),
       ),
       hilo: c.grain !== undefined,
+      ...(c.grain !== undefined && { grano: c.grain }),
     }]
   })
 }

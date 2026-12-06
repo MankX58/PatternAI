@@ -1,6 +1,6 @@
 // Las tres hojas de la ficha en el editor (3h): Materiales, Procesos y Costos. Todo se puede editar; los totales
 // salen del escandallo determinista (src/costos/escandallo.ts) con la foto de precios de la ficha.
-import { useEffect, useState, type ReactNode } from 'react'
+import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PUNTADAS_MAQUINA, MAQUINAS } from '../../shared/schemas/plantilla.ts'
 import type { MisCostos } from '../../shared/schemas/costos.ts'
@@ -10,6 +10,12 @@ import { TABLA } from '../costos/tabla.ts'
 import Origen from './Origen.tsx'
 import { armarCosteo, claveAvio, claveProceso, claveTela, completarCosteo, escandallo, ponerTela, type Linea } from '../costos/escandallo.ts'
 import { plantillaPorNombre } from '../catalog/plantillas.ts'
+import presetsJson from '../catalog/presets.json'
+import type { Preset } from '../catalog/buscar.ts'
+import { consumoConTizada, tallasDeFicha } from '../ficha/tizadaFicha.ts'
+
+const Tizada = lazy(() => import('./Tizada.tsx'))
+const presets = presetsJson as Preset[]
 
 type Cambiar = (fn: (d: FichaDoc) => void, campo?: string) => void
 type Pestana = 'materiales' | 'procesos' | 'costos'
@@ -50,6 +56,11 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
   const [pestana, setPestana] = useState<Pestana>('materiales')
   const [dir, setDir] = useState(1)
   const [mc, setMc] = useState<Partial<MisCostos> | undefined | null>(null) // null = cargando la marca
+  const [verTizada, setVerTizada] = useState(false)
+  const [tizadaUsada, setTizadaUsada] = useState(false)
+  // Tizada (4a): solo si la ficha viene de un diseño con molde.
+  const preset = presets.find((p) => p.slug === doc.origen?.preset && p.molde)
+  const curva = preset && tallasDeFicha(doc, preset.publico, t('molde.aMedida'))
 
   useEffect(() => {
     api.marca().then(({ brand }) => setMc(brand?.costos), () => setMc(undefined))
@@ -133,6 +144,28 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
         </table>
       </div>
       <p className="nota">{t('hojas.merma', { pct: numero(c.parametros.merma * 100) })}</p>
+      {preset && curva && (
+        <div className="tizada-ficha">
+          <button type="button" className="btn-herramienta" aria-expanded={verTizada} aria-controls="tizada-ficha" onClick={() => setVerTizada(!verTizada)}>{t('tizada.calcular')}</button>
+          <p className="nota">{t('tizada.calcularNota')}</p>
+          {curva.sinMolde.length > 0 && <p className="nota">{t('tizada.sinMolde', { tallas: curva.sinMolde.join(', ') })}</p>}
+          <p role="status" className="nota">{tizadaUsada ? t('tizada.usado') : ''}</p>
+          {verTizada && (
+            <div id="tizada-ficha">
+              <Suspense fallback={<p role="status">{t('tizada.calculando')}</p>}>
+                <Tizada slug={preset.slug} nombre={preset.nombre} tallas={curva.tallas} lote={curva.lote} anchoCm={doc.consumo?.[0]?.anchoCm}
+                  usar={({ tizada, metros, anchoCm }) => {
+                    cambiar((d) => {
+                      d.consumo = consumoConTizada(d.consumo ?? [], tizada, metros, anchoCm, (k, o) => t(k, o ?? {}))
+                      d.procedencia = { ...d.procedencia, consumo: 'tizada' }
+                    })
+                    setTizadaUsada(true)
+                  }} />
+              </Suspense>
+            </div>
+          )}
+        </div>
+      )}
 
       <h3>{t('hojas.avios')} <Origen p={doc.procedencia?.avios} aceptar={() => cambiar(() => undefined, 'avios')} /></h3>
       <div className="tabla-desliza">

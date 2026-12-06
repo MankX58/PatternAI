@@ -8,8 +8,9 @@ const texto = (max: number) => z.string().max(max)
 /**
  * `ia`: propuesto por Gemini desde una foto (3d), hasta que la usuaria lo acepta o lo corrige (→ `usuaria`).
  * `anterior`: sugerido desde la última ficha de la usuaria (3e).
+ * `tizada`: consumo medido con la tizada de las piezas (4a).
  */
-export const PROCEDENCIAS = ['preset', 'regla', 'marca', 'molde', 'plantilla', 'usuaria', 'ia', 'anterior'] as const
+export const PROCEDENCIAS = ['preset', 'regla', 'marca', 'molde', 'plantilla', 'usuaria', 'ia', 'anterior', 'tizada'] as const
 export type Procedencia = (typeof PROCEDENCIAS)[number]
 
 const unidad = z.number().min(0).max(1)

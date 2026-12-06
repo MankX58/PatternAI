@@ -2,7 +2,7 @@
 // Los pasos están siempre a la vista con su control principal; lo secundario (medidas de clienta, escalado,
 // cada grupo de opciones, cómo armarlo) se abre con un botón, de a uno.
 // El dibujo lo hace un Web Worker (useMolde); aquí solo están los controles y el visor.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MEDIDAS } from '../../catalog/es.ts'
 import type { Preset } from '../catalog/buscar.ts'
@@ -12,6 +12,8 @@ import { pdfMolde } from '../molde/pdfMolde.ts'
 import { TALLAS, rotulo, tallaPorDefecto } from '../molde/tallas.ts'
 import { useMolde } from '../molde/useMolde.ts'
 import { OPCIONES, miniaturaOpcion, opcionesPlano, type OpcionesVestidoBano } from '../planos/vestido-bano.ts'
+
+const Tizada = lazy(() => import('./Tizada.tsx'))
 
 const MARGENES = [0, 0.6, 1, 1.5, 2] // cm
 const PX_MM = 96 / 25.4 // 100 % = tamaño real en pantalla (aproximado: depende del monitor)
@@ -53,7 +55,9 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
   const [papel, setPapel] = useState<Papel>('carta')
   const [armando, setArmando] = useState<'' | 'si' | 'error'>('')
   const [extra, setExtra] = useState<string[]>([]) // otras tallas a superponer (ids)
+  const [vista, setVista] = useState<'molde' | 'tizada'>('molde')
   const visor = useRef<HTMLDivElement>(null)
+  const visorRef = useRef<HTMLDivElement>(null)
   // Tamaño útil de la mesa. Se mide antes de pintar (layout effect) y el molde no se dibuja hasta tenerlo:
   // así no salta de tamaño al cargar.
   const [mesa, setMesa] = useState<{ w: number; h: number }>()
@@ -101,6 +105,11 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
     return [...g].sort(([a], [b]) => orden(a) - orden(b))
   }, [resultado])
   const cambiadas = Object.keys(propias).length
+  // Tizada: el molde de la talla elegida (sin las superpuestas).
+  const tallasTizada = useMemo(
+    () => [{ nombre: cambiadas ? t('molde.aMedida') : talla?.letra ?? '', ajustes: { measurements: medidas, options: opciones, sa: Math.round(margenCm * 10) }, cantidad: 1 }],
+    [cambiadas, t, talla, medidas, opciones, margenCm],
+  )
   const nombreTallas = (superpuestas.length > 1 ? superpuestas.map((x) => x.letra).join('-') : cambiadas ? t('molde.aMedida') : talla?.letra ?? '').replace(/\s+/g, '-')
 
   const descargarPdf = async () => {
@@ -257,7 +266,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
   }
 
   return (
-    <div className="molde">
+    <div className="molde" data-vista={vista}>
       {guardar && (
         <div className="molde-guardar" role="group" aria-label={t('proyecto.guardarGrupo')}>
           <p className="nota">{t(superponer ? 'proyecto.sinSuperponer' : 'proyecto.guardarNota')}</p>
@@ -390,6 +399,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
               <a className="btn-texto" href={svgUrl} download={`${preset.slug}-${nombreTallas}.svg`}>{t('molde.descargarSvg')}</a>
             </div>
             {armando === 'error' && <p className="aviso" data-tipo="error" role="alert">{t('molde.errorPdf')}</p>}
+            <button type="button" className="btn-herramienta" aria-pressed={vista === 'tizada'} onClick={() => { setVista('tizada'); visorRef.current?.scrollIntoView({ block: 'nearest' }) }}>{t('molde.verTizada')}</button>
             <details className="como-armar">
               <summary>{t('molde.comoArmar')}</summary>
               <ol className="armar">
@@ -402,7 +412,22 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
         ))}
       </ol>
 
-      <div className="molde-visor">
+      <div className="molde-visor" ref={visorRef}>
+        <div className="separadores vistas-mesa" role="tablist" aria-label={t('molde.vistas')}>
+          {(['molde', 'tizada'] as const).map((v) => (
+            <button key={v} type="button" role="tab" id={`vista-${v}`} aria-selected={vista === v} aria-controls={`panel-${v}`} onClick={() => setVista(v)}>
+              {t(v === 'molde' ? 'molde.vistaMolde' : 'molde.vistaTizada')}
+            </button>
+          ))}
+        </div>
+        {vista === 'tizada' && (
+          <div id="panel-tizada" role="tabpanel" aria-labelledby="vista-tizada" className="molde-tizada">
+            <Suspense fallback={<p role="status">{t('tizada.calculando')}</p>}>
+              <Tizada slug={preset.slug} nombre={preset.nombre} tallas={tallasTizada} prendasEditable />
+            </Suspense>
+          </div>
+        )}
+        <div id="panel-molde" role="tabpanel" aria-labelledby="vista-molde" hidden={vista !== 'molde'}>
         <div className="molde-barra" role="toolbar" aria-label={t('molde.zoom')}>
           <button type="button" className="btn-texto" aria-label={t('molde.alejar')} onClick={() => setZoom(Math.max(0.1, escala / 1.5))}>−</button>
           <span className="medida">{Math.round(escala * 100)} %</span>
@@ -435,6 +460,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
             </ol>
           </>
         )}
+        </div>
       </div>
     </div>
   )
