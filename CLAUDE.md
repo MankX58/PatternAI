@@ -75,10 +75,14 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
     - Bundle inicial ≈ 104 KB gzip. E2E `e2e/ficha.spec.ts`: crear → guardar → reabrir → descargar xlsx y verificar celdas, en móvil y escritorio.
     - Pendiente conocido: los avisos de texto que no cabe aún no llegan a la UI; el PDF no existe todavía (el aviso de Google Sheets no lo menciona).
 - **Fase 3 reordenada "Ficha casi sola" (PLAN.md §7.4): aprobada el 2026-12-06.** Rama `fase-3` (desde `fase-2`), subfases 3a–3e con punto de control: interfaz general, molde, ficha y plano vivos (lupas), ficha desde una foto con Gemini, menos datos que escribir.
-  - **3a (interfaz general): hecha, pendiente de aprobación.**
+  - **3a (interfaz general): aprobada por la usuaria (2026-12-06).**
     - Cabecera fija y delgada (`--alto-cabecera`, que usan los demás elementos pegajosos). Menú de cuenta con `popover` nativo (`Cuenta` en `src/Shell.tsx`: inicial, nombre, Mis datos, Salir); sin sesión, botón "Entrar". En móvil (< 720 px) la misma `nav` baja a una barra fija con iconos y el cuerpo deja espacio abajo.
     - Catálogo: buscador redondo con lupa (la etiqueta queda oculta y la ayuda pasa al placeholder), tipos de prenda como chips (8 y "+N más"; en móvil, una fila que se desliza), Para/Tela/Dificultad (Fácil, Hasta intermedia) plegables con contador. Tarjetas en 2 columnas en móvil, etiquetas "Molde" y "Plano" prendidas en la lámina y dificultad como puntadas.
     - "Mis fichas" vacía invita a elegir un diseño del catálogo.
+  - **3b (molde rediseñado): hecha, pendiente de aprobación.**
+    - `Molde.tsx`: los 4 pasos (Talla, Diseño, Margen de costura, Imprimir) son pliegues (`details` controlado por `abierto`, uno a la vez) con el valor elegido en el título. Escritorio: panel de pasos fijo con su propio scroll y visor fijo de alto completo. Móvil: el visor queda fijo arriba (32vh) y la lista de piezas se oculta.
+    - Opciones: las del vestido de baño (`OPCIONES` del plano) son tarjetas con la miniatura del plano con esa opción (frente o espalda, `planoVestidoBano`); listas de ≤ 4 valores, botones; deslizadores uno por fila con el valor a la derecha.
+    - E2E: `e2e/pasos-molde.ts` (`abrirPaso`) abre el paso antes de usar sus controles. La primera espera del molde es de 20 s (el diseño se carga en el Worker; con varias pruebas en paralelo pasa de 5 s).
 - **Falta configuración de la usuaria para probar el login real en el preview**: además de lo de 1c, `BETTER_AUTH_URL` = URL del preview o del dominio, y esa URL + `/api/auth/callback/google` en el cliente OAuth de Google.
 - El prototipo v1 (`src/*.jsx`) sigue en pie y se reemplaza por partes.
 

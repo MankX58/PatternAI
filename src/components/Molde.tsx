@@ -1,4 +1,5 @@
-// Molde en pantalla, guiado en 4 pasos (talla → estilo → margen → imprimir) junto a la mesa de corte.
+// Molde en pantalla, guiado en 4 pasos plegables (talla → diseño → margen → imprimir) junto a la mesa de corte.
+// Solo un paso abierto a la vez; cada uno dice en su título lo que está elegido.
 // El dibujo lo hace un Web Worker (useMolde); aquí solo están los controles y el visor.
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -9,6 +10,7 @@ import { PAPELES, planificar, type Papel } from '../molde/impresion.ts'
 import { pdfMolde } from '../molde/pdfMolde.ts'
 import { TALLAS, rotulo, tallaPorDefecto } from '../molde/tallas.ts'
 import { useMolde } from '../molde/useMolde.ts'
+import { OPCIONES, opcionesPlano, planoVestidoBano } from '../planos/vestido-bano.ts'
 
 const MARGENES = [0, 0.6, 1, 1.5, 2] // cm
 const PX_MM = 96 / 25.4 // 100 % = tamaño real en pantalla (aproximado: depende del monitor)
@@ -42,6 +44,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
   const [opciones, setOpciones] = useState<Record<string, ValorOpcion>>(inicial?.opciones ?? {})
   useEffect(() => alCambiar?.(opciones), [opciones, alCambiar])
   const [guardando, setGuardando] = useState<'' | 'si' | 'listo' | 'error'>('')
+  const [abierto, setAbierto] = useState(1) // paso abierto (0 = ninguno)
   const [margenCm, setMargenCm] = useState(1) // 0 = sin margen
   const [zoom, setZoom] = useState<number | 'ajustar'>('ajustar')
   const [papel, setPapel] = useState<Papel>('carta')
@@ -122,6 +125,16 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
     }
   }
   const paginas = (p: Papel) => (resultado ? planificar(resultado.piezas, resultado.ancho, resultado.alto, p).length + (p === 'plotter' ? 0 : 1) : 0)
+  // Miniaturas del plano para cada valor de las opciones del vestido de baño (se recalculan al cambiar las demás).
+  const planoBase = useMemo(() => (preset.parametrico ? opcionesPlano(opciones) : undefined), [preset.parametrico, opciones])
+  const miniaturas = useMemo(() => {
+    const m = new Map<string, string>()
+    if (!planoBase) return m
+    for (const [k, vs] of Object.entries(OPCIONES))
+      for (const x of vs) m.set(`${k}:${x}`, `data:image/svg+xml;charset=utf-8,${encodeURIComponent(planoVestidoBano({ ...planoBase, [k]: x }).svg)}`)
+    return m
+  }, [planoBase])
+  const miniatura = (k: string, x: string) => miniaturas.get(`${k}:${x}`)
   const cambiosGrupo = (ops: OpcionMeta[]) => ops.filter((o) => o.nombre in opciones && opciones[o.nombre] !== o.dflt).length
   const ocupado = cargando || armando === 'si'
 
@@ -141,6 +154,33 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
         <label key={o.nombre} htmlFor={id} className="campo campo-check" title={ayuda}>
           <input id={id} type="checkbox" checked={Boolean(v)} onChange={(e) => poner(e.target.checked)} /> {etiqueta()}
         </label>
+      )
+    // Opciones del vestido de baño: tarjetas con el plano dibujado con esa opción.
+    if (o.tipo === 'list' && preset.parametrico && o.nombre in OPCIONES)
+      return (
+        <fieldset key={o.nombre} className="opcion-dibujos" title={ayuda}>
+          <legend>{o.titulo}</legend>
+          {(o.lista ?? []).map((x) => (
+            <label key={x}>
+              <input type="radio" name={id} value={x} checked={String(v) === x} onChange={() => poner(x)} />
+              <img src={miniatura(o.nombre, x)} alt="" data-vista={o.nombre === 'espalda' ? 'espalda' : 'frente'} />
+              <span>{o.etiquetas?.[x] ?? x}</span>
+            </label>
+          ))}
+        </fieldset>
+      )
+    // Listas cortas: botones en vez de un menú.
+    if (o.tipo === 'list' && (o.lista?.length ?? 0) <= 4)
+      return (
+        <fieldset key={o.nombre} className="opcion-chips" title={ayuda}>
+          <legend>{o.titulo}</legend>
+          {(o.lista ?? []).map((x) => (
+            <label key={x}>
+              <input type="radio" name={id} value={x} checked={String(v) === x} onChange={() => poner(x)} />
+              <span>{o.etiquetas?.[x] ?? x}</span>
+            </label>
+          ))}
+        </fieldset>
       )
     if (o.tipo === 'list')
       return (
@@ -173,13 +213,25 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
     )
   }
 
-  const paso = (n: number, titulo: string, nota: string, cuerpo: ReactNode) => (
+  const paso = (n: number, titulo: string, valor: string, nota: string, cuerpo: ReactNode) => (
     <li className="paso" style={{ '--i': n } as CSSProperties}>
-      <h2 className="paso-titulo"><span className="paso-n" aria-hidden="true">{n}</span>{titulo}</h2>
-      <p className="nota">{nota}</p>
-      {cuerpo}
+      <details open={abierto === n} onToggle={(e) => { if (e.currentTarget.open) setAbierto(n); else if (abierto === n) setAbierto(0) }}>
+        <summary className="paso-titulo">
+          <span className="paso-n" aria-hidden="true">{n}</span>
+          <h2 className="paso-nombre">{titulo}</h2>
+          <span className="paso-valor">{valor}</span>
+        </summary>
+        <div className="paso-molde-cuerpo">
+          <p className="nota">{nota}</p>
+          {cuerpo}
+        </div>
+      </details>
     </li>
   )
+  const totalCambios = grupos.reduce((n, [, ops]) => n + cambiosGrupo(ops), 0)
+  const valorTalla = superpuestas.length > 1 ? superpuestas.map((x) => x.letra).join(', ') : cambiadas ? t('molde.aMedida') : `${t(`molde.${talla?.grupo ?? 'dama'}`)} ${talla?.letra ?? ''}`
+  const valorMargen = margenCm ? `${String(margenCm).replace('.', ',')} cm` : t('molde.sinMargenOpcion')
+  const valorPapel = resultado ? `${t(`molde.papeles.${papel}`)}${papel === 'plotter' ? '' : `, ${t('molde.paginas', { count: paginas(papel) })}`}` : ''
 
   const guardarEnFicha = async () => {
     if (!guardar || !resultado || !talla) return
@@ -205,7 +257,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
         </div>
       )}
       <ol className="pasos-molde" aria-label={t('molde.pasos')}>
-        {paso(1, t('molde.paso1'), t('molde.paso1Nota'), (
+        {paso(1, t('molde.paso1'), valorTalla, t('molde.paso1Nota'), (
           <>
             <fieldset className="segmentado">
               <legend className="visualmente-oculto">{t('molde.linea')}</legend>
@@ -263,7 +315,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
           </>
         ))}
 
-        {paso(2, t('molde.paso2'), t('molde.paso2Nota'), (
+        {paso(2, t('molde.paso2'), totalCambios ? t('molde.cambios', { count: totalCambios }) : t('molde.comoViene'), t('molde.paso2Nota'), (
           <>
             {grupos.map(([g, ops]) => {
               const n = cambiosGrupo(ops)
@@ -274,7 +326,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
                     <span className="medida contador">{ops.length}</span>
                     {n > 0 && <span className="cambios">{t('molde.cambios', { count: n })}</span>}
                   </summary>
-                  <div className="rejilla-campos">{ops.map(control)}</div>
+                  <div className="lista-campos">{ops.map(control)}</div>
                 </details>
               )
             })}
@@ -282,7 +334,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
           </>
         ))}
 
-        {paso(3, t('molde.paso3'), t('molde.paso3Nota'), (
+        {paso(3, t('molde.paso3'), valorMargen, t('molde.paso3Nota'), (
           <fieldset className="tallas-letras margenes">
             <legend className="visualmente-oculto">{t('molde.margen')}</legend>
             {MARGENES.map((cm) => (
@@ -294,7 +346,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
           </fieldset>
         ))}
 
-        {paso(4, t('molde.paso4'), t('molde.paso4Nota'), resultado && svgUrl && (
+        {paso(4, t('molde.paso4'), valorPapel, t('molde.paso4Nota'), resultado && svgUrl && (
           <>
             <fieldset className="papeles">
               <legend className="visualmente-oculto">{t('molde.papel')}</legend>

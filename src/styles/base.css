@@ -436,7 +436,7 @@ a.pieza:hover { filter: brightness(0.97); }
 }
 .filtros-plegables summary::before { content: '▸'; }
 .filtros-plegables[open] summary::before { content: '▾'; }
-.contador { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--acento); color: var(--fondo); font-size: var(--t-xs); }
+.filtros-plegables .contador { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--acento); color: var(--fondo); font-size: var(--t-xs); }
 .filtros {
   display: flex;
   flex-wrap: wrap;
@@ -545,8 +545,11 @@ a.pieza:hover { filter: brightness(0.97); }
    Pasos a la izquierda sobre una cinta métrica (1 cm = 8 px, como el tapete); la mesa con el papel a la derecha. */
 .molde { display: grid; gap: var(--sp-4); }
 @media (min-width: 960px) {
-  .molde { grid-template-columns: minmax(320px, 410px) minmax(0, 1fr); align-items: start; }
-  .molde-visor { position: sticky; top: calc(var(--alto-cabecera) + var(--sp-3)); }
+  /* Panel de ajustes con su propio desplazamiento y el molde grande al lado: los dos siempre a la vista. */
+  .molde { grid-template-columns: minmax(330px, 380px) minmax(0, 1fr); align-items: start; }
+  .molde-visor, .pasos-molde { position: sticky; top: calc(var(--alto-cabecera) + var(--sp-3)); }
+  .pasos-molde { max-height: calc(100vh - var(--alto-cabecera) - 2 * var(--sp-3)); overflow: auto; overscroll-behavior: contain; padding-right: var(--sp-2); scrollbar-width: thin; }
+  .molde-mesa { height: calc(100vh - var(--alto-cabecera) - 190px); min-height: 420px; max-height: none; }
 }
 .pasos-molde {
   --cinta: 18px;
@@ -555,7 +558,8 @@ a.pieza:hover { filter: brightness(0.97); }
   padding: 0 0 0 calc(var(--cinta) + 30px);
   position: relative;
   display: grid;
-  gap: var(--sp-4);
+  gap: var(--sp-2);
+  align-content: start;
 }
 /* La cinta: kraft con una raya cada centímetro y una más larga cada cinco. */
 .pasos-molde::before {
@@ -572,9 +576,22 @@ a.pieza:hover { filter: brightness(0.97); }
   animation: desenrollar 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 @keyframes desenrollar { from { transform: scaleY(0); } }
-.paso { position: relative; display: grid; gap: var(--sp-2); animation: subir 0.45s calc(var(--i) * 90ms + 150ms) both; }
-.paso > .nota { margin: 0; }
-.paso-titulo { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--t-l); margin: 0; }
+.paso { position: relative; animation: subir 0.45s calc(var(--i) * 90ms + 150ms) both; }
+/* Cada paso es un pliegue: el título dice qué está elegido; abierto, muestra su nota y sus controles. */
+.paso > details { border-bottom: 1px dashed var(--borde); }
+.paso-titulo { list-style: none; display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; cursor: pointer; }
+.paso-titulo::-webkit-details-marker { display: none; }
+.paso-nombre { margin: 0; font-size: var(--t-l); }
+.paso-valor {
+  margin-left: auto; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 2px var(--sp-2); border-radius: 4px; background: var(--pieza); color: var(--pieza-texto);
+  font: 600 var(--t-s) / 1.5 var(--f-ui);
+}
+.paso-titulo:hover .paso-nombre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+details[open] > .paso-titulo .paso-valor { background: none; color: var(--texto-suave); }
+.paso-molde-cuerpo { display: grid; gap: var(--sp-3); padding: 0 0 var(--sp-4); }
+.paso-molde-cuerpo > .nota { margin: 0; }
+.paso:not(:has(details[open])) .paso-n { background: var(--superficie); color: var(--texto); box-shadow: 0 0 0 3px var(--fondo), inset 0 0 0 1.5px var(--brand-primario); }
 .paso-n {
   position: absolute;
   left: calc(-1 * (var(--cinta) + 30px) + 2px);
@@ -642,6 +659,27 @@ a.pieza:hover { filter: brightness(0.97); }
 .cambios { font-size: var(--t-xs); padding: 2px var(--sp-2); border-radius: 999px; background: var(--pieza); color: var(--pieza-texto); }
 details[open] > :not(summary) { animation: subir 0.25s both; }
 .rejilla-campos { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); padding-bottom: var(--sp-3); }
+/* Opciones del diseño: una por fila, el valor a la derecha del nombre. */
+.lista-campos { display: grid; gap: var(--sp-3); padding-bottom: var(--sp-3); }
+.campo-rango > span { display: flex; justify-content: space-between; gap: var(--sp-2); }
+.campo-rango output { white-space: nowrap; color: var(--texto); }
+.opcion-chips, .opcion-dibujos { border: 0; margin: 0; padding: 0; min-width: 0; }
+.opcion-chips legend, .opcion-dibujos legend { padding: 0 0 var(--sp-1); font-size: var(--t-s); font-weight: 600; color: var(--texto-suave); }
+.opcion-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.opcion-chips label, .opcion-dibujos label { position: relative; cursor: pointer; }
+.opcion-chips input, .opcion-dibujos input { position: absolute; inset: 0; z-index: 1; opacity: 0; margin: 0; cursor: pointer; }
+.opcion-chips span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--sp-3); border: 1px solid var(--borde); border-radius: 999px; background: var(--superficie); font-weight: 600; font-size: var(--t-s); transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.opcion-chips input:checked + span { background: var(--brand-primario); border-color: var(--brand-primario); color: var(--brand-primario-texto); }
+/* Tarjetas con el dibujo de cada opción (frente o espalda del plano). */
+.opcion-dibujos { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: var(--sp-2); }
+.opcion-dibujos legend { grid-column: 1 / -1; }
+.opcion-dibujos label { display: grid; gap: 4px; padding: 4px 4px var(--sp-1); border: 1px solid var(--borde); border-radius: var(--radio); background: #fbf8f2; text-align: center; transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s; }
+.opcion-dibujos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 18% 40%; }
+.opcion-dibujos img[data-vista='espalda'] { object-position: 82% 40%; }
+.opcion-dibujos span { font-size: var(--t-xs); font-weight: 600; color: var(--tinta); }
+.opcion-dibujos label:hover { transform: translateY(-2px); border-color: var(--brand-primario); }
+.opcion-dibujos label:has(input:checked) { border-color: var(--brand-primario); box-shadow: inset 0 0 0 2px var(--brand-primario); }
+.opcion-dibujos input:focus-visible + img, .opcion-chips input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 2px; }
 .campo-check { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; }
 .campo-check input { width: 22px; height: 22px; accent-color: var(--brand-primario); }
 .campo-rango input { width: 100%; min-height: 44px; accent-color: var(--brand-primario); }
@@ -672,11 +710,23 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 
 /* Visor: el papel blanco sobre la mesa de corte. */
 .molde-visor { min-width: 0; }
-.molde-barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.molde-barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); margin-bottom: var(--sp-2); }
+.molde-barra .btn-texto { text-decoration: none; border-radius: 999px; font-weight: 600; }
+.molde-barra .btn-texto:hover { background: var(--pieza); }
+.molde-barra .btn-texto[aria-pressed='true'] { background: var(--pieza); color: var(--pieza-texto); }
+.molde-barra > .medida { min-width: 4ch; text-align: center; }
 .molde-mesa { overflow: auto; max-height: 78vh; padding: var(--sp-4); border-radius: var(--radio); }
 .molde-papel { display: block; max-width: none; margin: 0 auto; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 10px 24px -8px rgb(0 0 0 / 0.45); animation: posar 0.35s ease-out; }
 @keyframes posar { from { opacity: 0.35; transform: translateY(4px) scale(0.995); } }
-@media (max-width: 959px) { .molde-visor { order: -1; } .molde-mesa { max-height: 60vh; padding: var(--sp-3); } }
+@media (max-width: 959px) {
+  /* Móvil: el molde queda arriba, a la vista, mientras se ajusta en los pasos de abajo. */
+  .molde-visor { order: -1; position: sticky; top: var(--alto-cabecera); z-index: 4; margin: 0 calc(-1 * var(--sp-3)); padding: var(--sp-2) var(--sp-3) var(--sp-2); background: var(--fondo); box-shadow: 0 10px 14px -14px rgb(0 0 0 / 0.5); }
+  .molde-mesa { height: 32vh; max-height: none; padding: var(--sp-2); }
+  .molde-barra { margin-bottom: var(--sp-1); font-size: var(--t-s); }
+  .molde-visor .piezas-titulo, .molde-visor .piezas-lista { display: none; }
+  .molde-barra { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .molde-barra > * { flex: none; }
+}
 .piezas-titulo { font-size: var(--t-m); margin: var(--sp-3) 0 var(--sp-2); }
 .piezas-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); counter-reset: pieza; }
 .piezas-lista li { counter-increment: pieza; display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-1); border-radius: 999px; background: var(--pieza); color: var(--pieza-texto); font-size: var(--t-s); }
