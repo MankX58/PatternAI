@@ -14,7 +14,7 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
   - CI completo en verde, incluida la comparación con LibreOffice 24.2 (referencias en `tests/visual/`, 0 % de diferencia). Si cambia la plantilla: bajar el artefacto con `gh run download <id> --name capturas-libreoffice`, revisarlo y reemplazar las referencias.
 - Decisiones:
   - Vercel ya tiene proyecto.
-  - **Gemini en tier gratuito**: no se envían medidas, fotos ni nombres de clientas, y el importador envía solo estructura.
+  - **Gemini en tier gratuito**: no se envían medidas, fotos ni nombres de clientas, y el importador envía solo estructura. Excepción aprobada (PLAN.md §10, fila 12): fotos o bocetos **de la prenda**, con aviso y confirmación de que no sale ninguna clienta.
   - Las cuotas de Gemini son por proyecto, así que rotar keys del mismo proyecto no suma cuota.
   - Las skills de terceros no se versionan.
 - Pendientes de la usuaria: H9 (XXXL: ¿error o 4XL?) y si hay otras usuarias en Auth0. Mientras tanto aplica PLAN.md §10.
@@ -55,7 +55,7 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
     - `FichaDoc` ganó campos opcionales: `origen` (preset, nombre, talla, opciones), `procedencia` (campo → `preset|regla|marca|molde|plantilla|usuaria`; editar en el editor lo pasa a `usuaria`), `corte`, `consumo`, `puntosMedida`, `operaciones`, `avios`. El editor los muestra (etiquetas de procedencia y "Corte, consumo y confección") pero **aún no van al Excel** (hojas adicionales, Fase 3).
     - Marca: `brand.datos` (jsonb, migración `0002`; esquema `shared/schemas/marca.ts`: responsable, colección, tallas ≤ 7, colores ≤ 3). Se piden una vez, en la primera ficha desde un preset. **Aplicar la migración en Neon:** `npm run db:migrate`.
     - E2E en `e2e/ficha.spec.ts`: buscar → cambiar escote → crear → datos de la marca → ficha llena → editar marca "editado" → xlsx con plano y especificaciones; la segunda ficha ya no pide la marca.
-  - **2i (proyecto: molde + ficha, variantes y mis datos): hecha, pendiente de aprobación.**
+  - **2i (proyecto: molde + ficha, variantes y mis datos): aprobada por la usuaria (2026-12-06).**
     - Proyecto = ficha con `origen` (sin tabla nueva; la tabla `project` con estados queda para la Fase 6). `origen` ganó `linea` y `medidas` (mm, máx. 60): las medidas propias se guardan en la ficha, aisladas por `owner_id`, y nunca van a Gemini.
     - `#/fichas/:id/molde` (`src/pages/ProyectoMolde.tsx`): el `Molde` abre con la talla, medidas y opciones del proyecto (`inicial`) y "Guardar en la ficha" (`guardar`) corre `actualizarFicha()` (`src/ficha/desdePreset.ts`): recalcula descripción, especificaciones, corte y consumo salvo los campos con procedencia `usuaria`, y vuelve a subir el plano paramétrico salvo que la usuaria haya subido el suyo.
     - Editor: panel "Proyecto: molde y ficha", "Duplicar para una variante" (`POST /api/sheets/:id/duplicate`, copia imágenes, número + " (copia)") y "Borrar ficha" (`DELETE /api/sheets/:id`, historial e imágenes en cascada).
@@ -74,6 +74,7 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
     - API local: plugin de Vite `server/dev-api.ts` (dev y preview). Sin `DATABASE_URL` usa PGlite en `.pglite/`. Con `NODE_ENV=test` (solo `scripts/e2e-server.ts`): PGlite en memoria y `POST /api/test/session`. Hay test que impide importarlo desde producción.
     - Bundle inicial ≈ 104 KB gzip. E2E `e2e/ficha.spec.ts`: crear → guardar → reabrir → descargar xlsx y verificar celdas, en móvil y escritorio.
     - Pendiente conocido: los avisos de texto que no cabe aún no llegan a la UI; el PDF no existe todavía (el aviso de Google Sheets no lo menciona).
+- **Fase 3 reordenada "Ficha casi sola" (PLAN.md §7.4): aprobada el 2026-12-06.** Rama `fase-3` (desde `fase-2`), subfases 3a–3e con punto de control: interfaz general, molde, ficha y plano vivos (lupas), ficha desde una foto con Gemini, menos datos que escribir.
 - **Falta configuración de la usuaria para probar el login real en el preview**: además de lo de 1c, `BETTER_AUTH_URL` = URL del preview o del dominio, y esa URL + `/api/auth/callback/google` en el cliente OAuth de Google.
 - El prototipo v1 (`src/*.jsx`) sigue en pie y se reemplaza por partes.
 

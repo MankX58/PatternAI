@@ -380,6 +380,22 @@ Esto adelanta a la Fase 2 la vista paramétrica en Worker (Fase 2 original), el 
 - PDF de plóter en un solo pliego: si el SVG 1:1 no basta en la copistería;
 - clientas guardadas con su historial: Fase 6.
 
+### 7.4 Fase 3 reordenada: "Ficha casi sola" (aprobada el 2026-12-06)
+
+Pedido de la usuaria al cerrar la 2i: mejor interfaz en todo el sitio, molde mejor organizado, ficha y plano más vivos y cómodos, y que la ficha se llene **lo más posible sola**, con la IA aportando desde una imagen (incluidas las lupas), pidiendo el mínimo de datos. Una subfase por sesión con punto de control. Rama `fase-3`.
+
+| Sub | Qué |
+|---|---|
+| 3a | **Interfaz general.** Cabecera clara; en móvil, barra de navegación con iconos (Catálogo, Mis fichas, Cuenta); nombre y "Mis datos" dentro de un menú de cuenta. Catálogo con buscador protagonista, filtros como chips y tarjetas que dicen qué trae cada diseño (molde, plano, paso a paso, dificultad). Ritmo común de páginas (márgenes, títulos, espaciado). |
+| 3b | **Molde rediseñado.** Escritorio: molde grande y ajustes en un panel fijo (talla → medidas → estilo → margen → imprimir). Móvil: ajustes en una hoja inferior. Opciones con dibujos donde existan (escote, tirantes…). Resumen de piezas, tamaño y papel. Menos texto suelto. |
+| 3c | **Ficha y plano vivos.** Vista previa A4 igual al formato del taller y edición encima. Medidor "tu ficha está al N %" que lleva a lo que falta. Compositor de plano: callouts arrastrables y **lupas A/B/C** marcando una zona; las lupas van al PNG del plano (y al Excel). |
+| 3d | **Ficha desde una foto (IA).** Foto o boceto de la prenda → Gemini propone tipo, preset más parecido y sus opciones, descripción, especificaciones por zona, callouts con coordenadas y **lupas** (zona `box_2d` → recorte ampliado + texto). Colores HEX sacados de la imagen sin IA; la IA solo los nombra. Todo con `provenance: ai_suggested` y aceptar/corregir con un clic. Sin IA (cuota agotada o sin confirmar la foto) la ficha se arma igual desde el catálogo. |
+| 3e | **Menos datos que escribir.** Número de ficha automático por tipo (VB-001…), fecha/marca/línea/colección prellenadas, tallas y cantidades sugeridas desde la última ficha. |
+
+Lo que la modista siempre llena: cantidades por talla y color, códigos de tela y proveedor, y revisar lo sugerido por la IA. Lo que queda de la Fase 3 original (costeo, hojas adicionales en el Excel, PDF de ficha, revisión con la modista real) sigue después de la 3e.
+
+**Modelos (verificados en la doc oficial el 2026-12-06, tier gratuito, estables y sin fecha de retiro):** `GEMINI_MODEL_PRO=gemini-3.8-flash` (visión, zonas y especificaciones) y `GEMINI_MODEL_FAST=gemini-3.5-flash-lite` (textos cortos); `gemini-3.6-flash` como alternativa. Los IDs van solo por env y los valida `/api/health/ai`. Los límites gratuitos por día solo se ven en AI Studio y pueden cambiar sin aviso.
+
 ## 8. Riesgos
 
 | Riesgo | Mitigación |
@@ -450,6 +466,7 @@ Esto adelanta a la Fase 2 la vista paramétrica en Worker (Fase 2 original), el 
 | 9 | Plantilla de la app (1b) | Se crea desde una ficha real anonimizada (datos, no estructura): A4 vertical ajustada a 1 página, 18 combinadas, altos reales, cuadro de texto a 8,5 pt. Arreglo: ajustar texto en las variantes 2 y 3. El aviso de "FICHA No." era una falsa alarma y se descarta. |
 | 10 | Google Sheets | Al exportar, si la ficha lleva especificaciones en el cuadro de texto, se avisa de que Sheets no lo muestra y se ofrece descargar el PDF. |
 | 11 | Skills | `.claude/skills/` no se versiona (instalación en el README). Solo se versionará la nuestra, `ficha-tecnica-modista` (Fase 7). |
+| 12 | Fotos a Gemini (2026-12-06) | Cambia la regla de la fila 7 solo para **fotos o bocetos de la prenda** (plana, en maniquí o dibujo), en la 3d: antes de enviarla, la app avisa que en el tier gratuito Google puede usarla y revisarla, y pide confirmar que no aparece ninguna clienta ni su cara. Sin confirmación no se envía. Medidas y nombres de clientas siguen sin ir nunca a Gemini. |
 | 8 | Costeo | COP y cm; tarifas editables con un **asistente de primer uso**. Las fórmulas del prototipo son solo marcadores de posición. |
 
 Cambios pedidos e incorporados: **a)** imágenes y anclajes en el export (§4.1) · **b)** prueba de concepto con punto de control (§7.1, 1b) · **c)** flujo de punta a punta al final de la Fase 1 (§7.1, 1e) · **d)** salud de los modelos fuera del cold start (§2, fila IA) · **e)** `.xls` rechazado y sin SheetJS (§2, §5) · **f)** dirección A + kraft en tarjetas (§9) · **g)** hito con una modista real en la Fase 3 (§7).
