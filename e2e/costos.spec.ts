@@ -53,10 +53,10 @@ test('Mis costos: nómina, gastos y un precio propio que usa la ficha nueva', as
   expect(guardado.costeo.corteMinutos).toBe(10)
   expect(guardado.procesos).toEqual([{ nombre: 'Estampado DTF', cantidad: 1, precio: 'dtf' }])
 
-  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Descargar Excel' }).click()])
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
   const zip = await JSZip.loadAsync(readFileSync(await download.path()))
   const libro = await zip.file('xl/workbook.xml')!.async('string')
-  expect([...libro.matchAll(/<sheet [^>]*name="([^"]+)"/g)].map((m) => m[1])).toEqual(['Hoja1', 'Materiales', 'Procesos', 'Costos'])
+  expect([...libro.matchAll(/<sheet [^>]*name="([^"]+)"/g)].map((m) => m[1])).toEqual(['Hoja1', 'Corte y medidas', 'Materiales', 'Procesos', 'Costos'])
   const hojasXml = await Promise.all(zip.file(/xl\/worksheets\/sheet\d+\.xml$/).map((f) => f.async('string')))
   expect(hojasXml.join('')).toContain('Estampado DTF')
   expect(hojasXml.join('')).toMatch(/<f>Materiales!E\d+<\/f>/)

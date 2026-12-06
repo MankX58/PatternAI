@@ -70,7 +70,7 @@ test('cierre de la Fase 2: buscar, talla, escote, molde en carta, paso a paso y 
   await expect(page.getByRole('heading', { name: 'Ficha VB-001' })).toBeVisible({ timeout: 20_000 })
   await expect(page.getByLabel(/^Marca/)).toHaveValue('Taller Cierre')
   await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
-  const [x] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Descargar Excel' }).click()])
+  const [x] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
   const zip = await JSZip.loadAsync(readFileSync(await x.path()))
   expect(zip.file(/xl\/media\//)).toHaveLength(1)
   const dibujo = (await Promise.all(zip.file(/xl\/drawings\/drawing\d+\.xml$/).map((f) => f.async('string')))).join('')

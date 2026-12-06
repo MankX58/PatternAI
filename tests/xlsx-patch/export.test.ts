@@ -45,7 +45,7 @@ function cells(z: Zip, sheet = 'xl/worksheets/sheet1.xml') {
 }
 
 let original: Zip
-let full: { bytes: Uint8Array; warnings: string[] }
+let full: { bytes: Uint8Array; warnings: string[]; overflow: string[] }
 let exported: Zip
 
 beforeAll(async () => {
@@ -239,6 +239,14 @@ describe('export fiel al Formato Taller', () => {
   it('avisa si un texto probablemente no cabe en su celda', async () => {
     const res = await exportWorkbook(FIXTURE, formatoTaller, { cells: { 'meta.marca': 'X'.repeat(200) } })
     expect(res.warnings.some((w) => w.includes('A3'))).toBe(true)
+    expect(res.overflow).toEqual(['meta.marca'])
+  })
+
+  it('el número automático de ficha (VB-001) cabe en K2; uno mucho más largo no', async () => {
+    const corto = await exportWorkbook(FIXTURE, formatoTaller, { cells: { 'meta.ficha': 'VB-001' } })
+    expect(corto.overflow).toEqual([])
+    const largo = await exportWorkbook(FIXTURE, formatoTaller, { cells: { 'meta.ficha': 'VESTIDO-BAÑO-2026-001' } })
+    expect(largo.overflow).toEqual(['meta.ficha'])
   })
 })
 

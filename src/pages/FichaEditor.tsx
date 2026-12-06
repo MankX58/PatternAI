@@ -36,6 +36,9 @@ export default function FichaEditor({ id }: { id: string }) {
   const [subiendo, setSubiendo] = useState(false)
   const [errorImagen, setErrorImagen] = useState<string>()
   const [duplicando, setDuplicando] = useState(false)
+  const [descargando, setDescargando] = useState(false)
+  /** Campos cuyo texto puede no caber en su celda del Excel (cabecera x-avisos del export, 3j). */
+  const [noCaben, setNoCaben] = useState<string[]>([])
   const rev = useRef(0)
   const ediciones = useRef(0)
 
@@ -187,6 +190,32 @@ export default function FichaEditor({ id }: { id: string }) {
     if (!el) return
     el.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     el.focus({ preventScroll: true })
+  }
+  // El Excel se baja con fetch para leer los avisos; el archivo se entrega con un enlace temporal.
+  const descargar = async () => {
+    setDescargando(true)
+    try {
+      const r = await fetch(api.exportUrl(id))
+      if (!r.ok) throw new Error(String(r.status))
+      setNoCaben((r.headers.get('x-avisos') ?? '').split(',').filter(Boolean))
+      const url = URL.createObjectURL(await r.blob())
+      const a = Object.assign(document.createElement('a'), { href: url, download: /filename="([^"]+)"/.exec(r.headers.get('content-disposition') ?? '')?.[1] ?? 'ficha.xlsx' })
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(url), 10_000)
+    } catch {
+      setEstado('error')
+    } finally {
+      setDescargando(false)
+    }
+  }
+  /** Campo del mapping del Excel → id y nombre del campo en el editor. */
+  const campo = (f: string): { id: string; nombre: string } => {
+    const v = /^variantes\.(\d)\.(base|comp)\.(color|codigo|hilo)$/.exec(f)
+    if (v) return { id: `f-var-${v[1]}-${v[2]}-${v[3]}`, nombre: t('editor.campoVariante', { n: Number(v[1]) + 1, rol: t(v[2] === 'base' ? 'editor.telaBase' : 'editor.telaComp'), campo: t(`editor.${v[3]}`) }) }
+    if (f === 'curvaColor.color') return { id: 'f-curva-color', nombre: t('editor.curvaColor') }
+    const tl = /^tallas\.(\d)\.nombre$/.exec(f)
+    if (tl) return { id: `f-talla-${tl[1]}`, nombre: `${t('editor.talla')} ${Number(tl[1]) + 1}` }
+    return { id: `f-${f.replace('.', '-')}`, nombre: t(`editor.${f}`) }
   }
   const progreso = avance(doc, boceto !== undefined)
   const faltan = progreso.items.filter((i) => !i.hecho)
@@ -441,12 +470,20 @@ export default function FichaEditor({ id }: { id: string }) {
       </div>
 
       <footer className="exportar">
-        {estado === 'guardado' ? (
-          <a className="btn-etiqueta" href={api.exportUrl(id)} download>{t('editor.exportar')}</a>
-        ) : (
-          <button className="btn-etiqueta" disabled>{t('editor.exportar')}</button>
-        )}
+        <button type="button" className="btn-etiqueta" disabled={estado !== 'guardado' || descargando} onClick={() => void descargar()}>
+          {descargando ? t('editor.exportando') : t('editor.exportar')}
+        </button>
         <p className="nota">{t('editor.exportarAyuda')}</p>
+        {noCaben.length > 0 && (
+          <div className="aviso" role="status">
+            <p>{t('editor.noCabe')}</p>
+            <ul>
+              {noCaben.map((f) => (
+                <li key={f}><button type="button" className="btn-texto" onClick={() => ir(campo(f).id)}>{campo(f).nombre}</button></li>
+              ))}
+            </ul>
+          </div>
+        )}
         {doc.specs.some((s) => s.label.trim() || s.text.trim()) && <p className="aviso">{t('export:notice.sheetsTextboxSinPdf')}</p>}
       </footer>
     </article>

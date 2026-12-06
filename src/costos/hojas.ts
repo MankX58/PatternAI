@@ -1,5 +1,6 @@
-// Las tres hojas de la ficha (3h): Materiales, Procesos y Costos, con fórmulas vivas (cantidad × precio, sumas,
-// costo y precio de venta enlazados entre hojas). Puro: lo usa el export del servidor y los tests.
+// Las hojas adicionales de la ficha: Corte y medidas (3j) y Materiales, Procesos y Costos (3h), estas con fórmulas
+// vivas (cantidad × precio, sumas, costo y precio de venta enlazados entre hojas). Puro: lo usan el export del
+// servidor, el PDF y los tests.
 import type { Costeo } from '../../shared/schemas/costos.ts'
 import type { FichaDoc } from '../../shared/schemas/ficha.ts'
 import { filas, type Block, type Cell, type ExtraSheet } from '../lib/xlsx-patch/extra-sheets.ts'
@@ -23,6 +24,37 @@ const r2 = (n: number) => Math.round(n * 100) / 100
 const r4 = (n: number) => Math.round(n * 10000) / 10000
 const fecha = (s: string) => s.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3/$2/$1')
 const nota = (l: Linea) => l.proveedor ?? (l.precio === null ? LO_PONE : '')
+
+/**
+ * Corte y medidas (3j): la lista de corte del molde y los puntos de medida con una columna vacía por talla, para
+ * anotar la medida de la prenda terminada (no se inventan valores). Sin ninguna de las dos, no hay hoja.
+ */
+export function hojaCorte(doc: FichaDoc): ExtraSheet | null {
+  const corte = doc.corte ?? []
+  const puntos = doc.puntosMedida ?? []
+  if (!corte.length && !puntos.length) return null
+  const tallas = doc.tallas.map((t) => t.nombre.trim()).filter(Boolean)
+  const blocks: Block[] = []
+  if (corte.length)
+    blocks.push({
+      title: `Lista de corte${doc.origen?.talla ? ` (molde en talla ${doc.origen.talla})` : ''}`,
+      columns: [{ header: 'Pieza' }, { header: 'Cantidad', kind: 'number' }, { header: 'Tela' }, { header: 'Cómo se corta' }],
+      rows: corte.map((c) => [c.pieza, c.cantidad, c.material, c.como]),
+    })
+  if (puntos.length)
+    blocks.push({
+      title: 'Medidas de la prenda terminada (cm): anota la medida de cada talla',
+      columns: [{ header: 'Código' }, { header: 'Punto de medida' }, { header: 'Cómo medir' }, { header: 'Tol. ± cm', kind: 'number' }, ...tallas.map((t) => ({ header: t, kind: 'number' as const }))],
+      rows: puntos.map((p) => [p.codigo, p.nombre, p.comoMedir, p.tolerancia, ...tallas.map(() => null)]),
+    })
+  return {
+    name: 'Corte y medidas',
+    title: 'CORTE Y MEDIDAS',
+    meta: [['Ficha', [doc.meta.ficha, doc.meta.tipoPrenda].filter(Boolean).join(' · ')]],
+    widths: [22, 26, 40, 9, ...tallas.map(() => 8)],
+    blocks,
+  }
+}
 
 export function hojasCosto(doc: FichaDoc, e: Escandallo, c: Costeo): ExtraSheet[] {
   const p = c.parametros

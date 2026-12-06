@@ -9,7 +9,7 @@ import { exportWorkbook, type CellValue, type Fill } from '../src/lib/xlsx-patch
 import { formatoTaller } from '../src/lib/xlsx-patch/formato-taller.ts'
 import { imageInfo } from '../src/lib/xlsx-patch/image.ts'
 import { armarCosteo, completarCosteo, escandallo } from '../src/costos/escandallo.ts'
-import { hojasCosto } from '../src/costos/hojas.ts'
+import { hojaCorte, hojasCosto } from '../src/costos/hojas.ts'
 import { misCostos } from '../shared/schemas/costos.ts'
 import { cargarTabla } from './costos.ts'
 import type { Db } from './db/client.ts'
@@ -196,14 +196,16 @@ export async function exportSheet(db: Db, user: SessionUser, id: string) {
   const tabla = await cargarTabla()
   const mc = misCostos.safeParse((b?.datos as { costos?: unknown } | null)?.costos ?? {}).data
   const costeo = doc.costeo ? completarCosteo(doc, tabla, mc, doc.costeo) : armarCosteo(doc, tabla, mc, new Date().toISOString().slice(0, 10))
-  const fill = { ...fichaToFill(doc, images, b?.nombre), extraSheets: hojasCosto(doc, escandallo(doc, costeo), costeo) }
-  const { bytes } = await exportWorkbook(await loadTemplate(), formatoTaller, fill)
-  // ponytail: los avisos de texto que no cabe (warnings) aún no llegan a la UI
+  const corte = hojaCorte(doc)
+  const fill = { ...fichaToFill(doc, images, b?.nombre), extraSheets: [...(corte ? [corte] : []), ...hojasCosto(doc, escandallo(doc, costeo), costeo)] }
+  const { bytes, overflow } = await exportWorkbook(await loadTemplate(), formatoTaller, fill)
+  // Los campos cuyo texto puede no caber van en una cabecera: el editor avisa y lleva a ellos (3j).
   return new Response(bytes as Uint8Array<ArrayBuffer>, {
     headers: {
       'content-type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       'content-disposition': `attachment; filename="${fileName(doc)}"`,
       'cache-control': 'private, no-store',
+      'x-avisos': overflow.join(','),
     },
   })
 }

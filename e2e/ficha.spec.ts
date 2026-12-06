@@ -45,7 +45,7 @@ test('crear, guardar, reabrir y exportar una ficha en el formato del taller', as
   await page.getByRole('link', { name: /VB-777/ }).click()
 
   await expect(page.getByText(/Google Sheets/)).toBeVisible() // hay especificaciones: aviso del cuadro de texto
-  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Descargar Excel' }).click()])
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
   expect(download.suggestedFilename()).toBe('ficha-VB-777.xlsx')
   const bytes = readFileSync(await download.path())
 
@@ -65,6 +65,17 @@ test('crear, guardar, reabrir y exportar una ficha en el formato del taller', as
   const drawings = await Promise.all(zip.file(/xl\/drawings\/drawing\d+\.xml$/).map((f) => f.async('string')))
   expect(drawings.join('')).toContain('Ribete de rubber band de 0,5 cm')
   expect(await zip.file('xl/worksheets/sheet1.xml')!.async('string')).toMatch(/<pageSetup[^>]*paperSize="9"/)
+  await expect(page.getByText(/puede no caber en su celda/)).toHaveCount(0)
+
+  // Texto que no cabe en su celda (3j): el Excel sale igual y el editor dice qué campo revisar y lleva a él.
+  const marca = page.locator('#f-meta-marca')
+  await marca.fill('Confecciones La Modista de Medellín y Compañía S.A.S. Ltda')
+  await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
+  await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
+  const aviso = page.getByRole('status').filter({ hasText: 'puede no caber en su celda' })
+  await expect(aviso).toBeVisible()
+  await aviso.getByRole('button', { name: 'Marca' }).click()
+  await expect(marca).toBeFocused()
   expect(errors).toEqual([])
 })
 
@@ -109,7 +120,7 @@ test('crear la ficha desde un preset sin escribir nada más que los datos de la 
   await expect(page.getByText('editado')).toBeVisible()
   await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
 
-  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Descargar Excel' }).click()])
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
   const zip = await JSZip.loadAsync(readFileSync(await download.path()))
   const cell = await cellReader(zip)
   expect(cell('G4')).toBe('TIPO PRENDA  Vestido de baño')

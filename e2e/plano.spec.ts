@@ -61,7 +61,7 @@ test('plano con números que se mueven y una lupa, compuesto en el Excel', async
   await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
   await page.screenshot({ path: `test-results/plano-${info.project.name}.png`, fullPage: true })
 
-  const [x] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Descargar Excel' }).click()])
+  const [x] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
   const zip = await JSZip.loadAsync(readFileSync(await x.path()))
   const media = zip.file(/xl\/media\//)
   expect(media).toHaveLength(1) // el plano compuesto; el dibujo base no va al Excel

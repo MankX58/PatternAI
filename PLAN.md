@@ -427,6 +427,14 @@ El tiempo no depende del prompt: un "hola" al mismo modelo tardó 104 s y 156 s,
 - clase de ARL de la confección (I, II o III según la fuente);
 - salario mínimo 2027 (se decreta en diciembre: la tabla tiene vigencia y se actualiza en un commit).
 
+### 7.6 Fase 3, cierre: lo que quedaba de la Fase 3 original (pedido de la usuaria: "continúa con lo que falta", 2026-12-06)
+
+| Sub | Qué |
+|---|---|
+| 3j | **Corte y medidas en el Excel, y avisos.** Cuarta hoja adicional "Corte y medidas": lista de corte del molde y tabla de puntos de medida (código, punto, cómo medir, tolerancia ±cm) con una columna vacía por talla de la ficha, para que la modista anote la medida de la prenda terminada (no se inventan valores: el molde aún no mide la prenda por punto). Los avisos de texto que no cabe llegan a la UI: el Excel se descarga con `fetch` y el editor dice qué campo revisar y lleva a él. |
+| 3k | **PDF de la ficha.** Botón "Descargar PDF" en el editor: la hoja del taller (encabezado, descripción, especificaciones, plano compuesto, curva de tallas y color, variantes) y las hojas adicionales como tablas, en A4 o carta, dibujado en canvas con el PDF propio de la 2d (`src/molde/pdf.ts`, sin dependencias). Mismos datos y números que el Excel. |
+| 3l | **Revisión con la modista.** Página `#/revision` (y su PDF, con el mismo dibujante de tablas): por cada tipo de prenda, puntos de medida, operaciones en orden con máquina, puntada y minutos, avíos y consumo base, con una columna "Corrección" en blanco y una guía corta de qué mirar. La usuaria consigue a la modista; sus correcciones entran a las plantillas y se marcan `revisado: true`. |
+
 ## 8. Riesgos
 
 | Riesgo | Mitigación |

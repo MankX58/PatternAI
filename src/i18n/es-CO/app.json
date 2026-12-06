@@ -134,7 +134,10 @@
     "subiendo": "Subiendo…",
     "exportar": "Descargar Excel",
     "exportarAyuda": "Se descarga en el formato de tu taller, listo para abrir en Excel.",
-    "aceptarIa": "Aceptar"
+    "aceptarIa": "Aceptar",
+    "exportando": "Preparando el Excel…",
+    "noCabe": "El Excel se descargó, pero este texto puede no caber en su celda. Acórtalo o revisa el alto de la fila en Excel:",
+    "campoVariante": "Variante {{n}}, {{rol}}: {{campo}}"
   },
   "proyecto": {
     "titulo": "Proyecto: molde y ficha",

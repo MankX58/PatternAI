@@ -190,17 +190,23 @@ export async function fitsInCell(pkg: Pkg, doc: XDoc, sst: SharedStrings, geo: S
   return textFits(geo, range, fontPt, text, wrap)
 }
 
+/** Ancho aproximado de un texto en em (Calibri): angostas 0,27; anchas 0,8; mayúsculas 0,57; el resto 0,5 (promedios medidos en calibrib.ttf). */
+export function anchoEm(text: string): number {
+  let em = 0
+  for (const ch of text) em += /[ijlI.,:;'|!()/ -]/.test(ch) ? 0.27 : /[MWmw@%]/.test(ch) ? 0.8 : /\p{Lu}/u.test(ch) ? 0.57 : 0.5
+  return em
+}
+
 /**
  * Estimación conservadora de si un texto cabe en su celda o rango combinado.
- * Calibri: ancho medio ≈ 0,5 em; interlineado ≈ 1,2 em. Solo sirve para avisar, nunca cambia la hoja.
+ * Calibri: ancho por letra según `anchoEm`; interlineado ≈ 1,2 em. Solo sirve para avisar, nunca cambia la hoja.
  */
 export function textFits(geo: SheetGeometry, range: Range, fontPt: number, text: string, wrap: boolean): boolean {
   let widthPx = 0
   for (let c = range.from.col; c <= range.to.col; c++) widthPx += geo.colPxOf(c)
   let heightPt = 0
   for (let r = range.from.row; r <= range.to.row; r++) heightPt += geo.rowPtOf(r)
-  const charPx = fontPt * (96 / 72) * 0.5
-  const perLine = Math.max(1, Math.floor((widthPx - 6) / charPx))
+  const emPx = fontPt * (96 / 72)
   const lines = wrap ? Math.max(1, Math.floor(heightPt / (fontPt * 1.2))) : 1
-  return text.length <= perLine * lines
+  return anchoEm(text) * emPx <= Math.max(emPx, widthPx - 2) * lines
 }

@@ -50,11 +50,14 @@ export interface Fill {
 export interface ExportResult {
   bytes: Uint8Array
   warnings: string[]
+  /** Campos (`field` del mapping) cuyo texto puede no caber en su celda: el editor lleva a ellos. */
+  overflow: string[]
 }
 
 export async function exportWorkbook(template: Uint8Array, mapping: Mapping, fill: Fill): Promise<ExportResult> {
   const pkg = await Pkg.open(template)
   const warnings: string[] = []
+  const overflow: string[] = []
   const sst = await SharedStrings.open(pkg)
   const sheets = new Map<string, { path: string; doc: XDoc; geo: SheetGeometry }>()
   const sheet = async (name: string) => {
@@ -79,6 +82,7 @@ export async function exportWorkbook(template: Uint8Array, mapping: Mapping, fil
     pkg.touch(s.path)
     if (typeof out === 'string' && out && !(await fitsInCell(pkg, s.doc, sst, s.geo, t.ref, out))) {
       warnings.push(`El texto de ${t.ref} (${t.field}) puede no caber en su celda; revisa el alto de fila.`)
+      overflow.push(t.field)
     }
   }
 
@@ -120,5 +124,5 @@ export async function exportWorkbook(template: Uint8Array, mapping: Mapping, fil
   await sanitizeMetadata(pkg, fill.author?.trim() || 'ConfeccIA')
   await syncAppSheets(pkg)
 
-  return { bytes: await pkg.save(), warnings }
+  return { bytes: await pkg.save(), warnings, overflow }
 }
