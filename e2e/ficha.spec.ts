@@ -14,7 +14,7 @@ test('crear, guardar, reabrir y exportar una ficha en el formato del taller', as
 
   await page.goto('/#/fichas')
   await page.getByRole('button', { name: 'Nueva ficha' }).click()
-  await expect(page.getByRole('heading', { name: 'Ficha nueva' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Ficha FT-001' })).toBeVisible() // 3e: número automático
 
   await page.getByLabel('Ficha No.', { exact: true }).fill('VB-777')
   await page.getByLabel('Fecha', { exact: true }).fill('2026-12-05')
@@ -90,7 +90,7 @@ test('crear la ficha desde un preset sin escribir nada más que los datos de la 
   await page.getByLabel('Colores frecuentes').fill('Negro, Coral')
   await page.getByRole('button', { name: 'Guardar y crear la ficha' }).click()
 
-  await expect(page.getByRole('heading', { name: 'Ficha nueva' })).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByRole('heading', { name: 'Ficha VB-001' })).toBeVisible({ timeout: 20_000 }) // 3e: número por tipo
   await expect(page.getByLabel(/^Tipo de prenda/)).toHaveValue('Vestido de baño')
   await expect(page.getByLabel(/^Línea/)).toHaveValue('Beachwear - Femenino')
   await expect(page.getByLabel(/^Marca/)).toHaveValue('Taller E2E')
@@ -104,6 +104,7 @@ test('crear la ficha desde un preset sin escribir nada más que los datos de la 
 
   // Editar un dato lo marca como editado.
   await page.getByLabel(/^Colección/).fill('Invierno')
+  await page.getByLabel('Cantidad S', { exact: true }).fill('7')
   await expect(page.getByText('editado')).toBeVisible()
   await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
 
@@ -121,7 +122,10 @@ test('crear la ficha desde un preset sin escribir nada más que los datos de la 
   await page.goto('/#/catalogo/vestido-bano-enterizo/ficha')
   await expect(page.getByRole('button', { name: 'Crear ficha con este diseño' })).toBeEnabled({ timeout: 20_000 })
   await page.getByRole('button', { name: 'Crear ficha con este diseño' }).click()
-  await expect(page.getByRole('heading', { name: 'Ficha nueva' })).toBeVisible({ timeout: 20_000 })
+  // 3e: el número sigue y las cantidades salen de la ficha anterior.
+  await expect(page.getByRole('heading', { name: 'Ficha VB-002' })).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByLabel('Cantidad S', { exact: true })).toHaveValue('7')
+  await expect(page.getByText('de tu última ficha').first()).toBeVisible()
   await expect(page.getByLabel(/^Responsable/)).toHaveValue('Ana')
   expect(errors).toEqual([])
 })

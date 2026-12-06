@@ -1,6 +1,7 @@
 {
   "id": "ropa-interior",
   "nombre": "Ropa interior",
+  "prefijo": "RI",
   "tipos": ["ropa-interior"],
   "linea": "Intimatewear",
   "version": 1,

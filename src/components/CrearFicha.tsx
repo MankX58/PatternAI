@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { marca as esquemaMarca, type Marca } from '../../shared/schemas/marca.ts'
 import type { Preset } from '../catalog/buscar.ts'
 import { plantillaDe } from '../catalog/plantillas.ts'
+import { crearFicha } from '../ficha/crear.ts'
 import { fichaDesdePreset } from '../ficha/desdePreset.ts'
 import { api } from '../lib/api.ts'
 import { authClient, entrar } from '../lib/auth-client.ts'
@@ -61,7 +62,7 @@ function Panel({ preset, opciones, callouts, detalles, planoSvg, tallaId, setTal
         hoy: new Date().toLocaleDateString('sv'), // AAAA-MM-DD en hora local
         t: (k, o) => t(k, o ?? {}),
       })
-      const f = await api.crear(doc)
+      const f = await crearFicha(doc, plantillaDe(preset.tipo).prefijo)
       const svg = planoSvg ?? (preset.plano ? await fetch(`/catalog/planos/${preset.slug}.svg`).then((r) => r.text()) : undefined)
       // El dibujo limpio queda como base del compositor y al Excel va con sus números (3c).
       // Sin plano la ficha sirve igual: la usuaria puede subir uno en el editor.

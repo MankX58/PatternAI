@@ -15,7 +15,7 @@ test('plano con números que se mueven y una lupa, compuesto en el Excel', async
   const crear = page.getByRole('button', { name: 'Crear ficha con este diseño' })
   await expect(crear).toBeEnabled({ timeout: 20_000 })
   await crear.click()
-  await expect(page.getByRole('heading', { name: 'Ficha nueva' })).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByRole('heading', { name: 'Ficha VB-001' })).toBeVisible({ timeout: 20_000 })
 
   const id = /#\/fichas\/([^/]+)/.exec(page.url())![1]
   const plano = async () => Buffer.from(await (await page.request.get(`/api/sheets/${id}/images/plano`)).body()).toString('base64')
@@ -23,10 +23,12 @@ test('plano con números que se mueven y una lupa, compuesto en el Excel', async
 
   // El medidor dice cuánto falta y lleva al campo; la hoja A4 también.
   await expect(page.getByRole('heading', { name: /^Tu ficha está al \d+ %$/ })).toBeVisible()
-  await page.locator('.medidor-ficha').getByRole('button', { name: 'Ficha No.' }).click()
-  await expect(page.getByLabel(/^Ficha No\./)).toBeFocused()
-  await page.getByLabel(/^Ficha No\./).fill('VB-001')
-  await expect(page.locator('.medidor-ficha').getByRole('button', { name: 'Ficha No.' })).toBeHidden()
+  await expect(page.locator('.medidor-ficha').getByRole('button', { name: 'Ficha No.' })).toBeHidden() // 3e: ya viene
+  await page.locator('.medidor-ficha').getByRole('button', { name: 'Cantidades por talla' }).click()
+  await expect(page.getByLabel('Cantidad S', { exact: true })).toBeFocused()
+  await page.getByLabel('Cantidad S', { exact: true }).fill('10')
+  await page.getByLabel('Cantidad M', { exact: true }).fill('14')
+  await expect(page.locator('.medidor-ficha').getByRole('button', { name: 'Cantidades por talla' })).toBeHidden()
   if (!(await page.locator('.hoja-plegable').evaluate((d: HTMLDetailsElement) => d.open))) await page.getByText('Así va la hoja').click()
   await expect(page.getByRole('group', { name: 'Vista previa de la hoja' }).getByRole('button', { name: 'FICHA No.: VB-001' })).toBeVisible()
 

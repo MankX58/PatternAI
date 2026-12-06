@@ -1,7 +1,7 @@
 // Ficha desde una foto o boceto de la prenda (3d). Los colores salen de la foto sin IA. Con la confirmación de que no
 // aparece ninguna clienta (PLAN §10, fila 12), Gemini propone tipo, diseño, descripción, especificaciones con su punto
 // y lupas; cada sugerencia se ve sobre la foto y se deja o se quita con un clic. Sin IA la ficha sale igual.
-import { useEffect, useMemo, useState, type CSSProperties, type ChangeEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AnalisisFoto } from '../../shared/schemas/analisis.ts'
 import type { Marca } from '../../shared/schemas/marca.ts'
@@ -9,6 +9,7 @@ import presetsJson from '../catalog/presets.json'
 import type { Preset } from '../catalog/buscar.ts'
 import { plantillaDe } from '../catalog/plantillas.ts'
 import { coloresDeImagen } from '../ficha/colores.ts'
+import { crearFicha } from '../ficha/crear.ts'
 import { componerPlano } from '../ficha/componer.ts'
 import { croquisDeIa, fichaDesdeFoto } from '../ficha/desdeFoto.ts'
 import { ApiError, api } from '../lib/api.ts'
@@ -16,6 +17,8 @@ import { reencodar } from '../lib/imagen.ts'
 
 const PRESETS = presetsJson as Preset[]
 const TIPOS = [...new Set(PRESETS.map((p) => p.tipo))]
+/** El dibujo técnico si lo hay; si no, la miniatura del molde (como en el catálogo). */
+const lamina = (p: Preset) => (p.plano ? `/catalog/planos/${p.slug}.svg` : `/catalog/${p.slug}.svg`)
 
 interface Foto {
   blob: Blob
@@ -45,6 +48,7 @@ type Usar = { descripcion: boolean; colores: boolean; specs: boolean[]; lupas: b
 export default function FichaDesdeFoto() {
   const { t } = useTranslation()
   const [foto, setFoto] = useState<Foto>()
+  const dialogo = useRef<HTMLDialogElement>(null)
   const [error, setError] = useState<string>()
   const [confirmo, setConfirmo] = useState(false)
   const [estado, setEstado] = useState<'listo' | 'analizando' | 'creando'>('listo')
@@ -100,7 +104,9 @@ export default function FichaDesdeFoto() {
     [ia, usar],
   )
   const croquis = useMemo(() => (elegido && foto ? croquisDeIa(elegido, foto.aspecto) : undefined), [elegido, foto])
-  const parecidos = PRESETS.filter((p) => p.tipo === tipo)
+  // Lo que sugirió la IA va primero.
+  const parecidos = PRESETS.filter((p) => p.tipo === tipo).sort((a, b) => Number(b.slug === ia?.preset) - Number(a.slug === ia?.preset))
+  const elegidoPreset = PRESETS.find((p) => p.slug === slug)
 
   const crear = async () => {
     if (!foto || !tipo) return
@@ -115,7 +121,7 @@ export default function FichaDesdeFoto() {
         ia: elegido, plantilla: plantillaDe(tipo), preset, marca, colores, aspecto: foto.aspecto,
         hoy: new Date().toLocaleDateString('sv'), t: (k, o) => t(k, o ?? {}),
       })
-      const f = await api.crear(doc)
+      const f = await crearFicha(doc, plantillaDe(tipo).prefijo)
       // La foto es el dibujo base; al Excel va con los números y las lupas.
       await api.subirImagen(f.id, 'plano.base', foto.blob)
       await api.subirImagen(f.id, 'plano', doc.croquis?.callouts.length || doc.croquis?.lupas.length ? await componerPlano(foto.blob, doc.croquis, doc.specs.length) : foto.blob)
@@ -239,14 +245,18 @@ export default function FichaDesdeFoto() {
                 </select>
               </label>
               {parecidos.length > 0 && (
-                <label className="campo">
-                  <span>{t('foto.diseno')}</span>
-                  <select value={slug} onChange={(e) => setSlug(e.target.value)}>
-                    <option value="">{t('foto.ninguno')}</option>
-                    {parecidos.map((p) => <option key={p.slug} value={p.slug}>{p.nombre}</option>)}
-                  </select>
-                  <small className="nota">{t('foto.disenoAyuda')}</small>
-                </label>
+                <div className="campo">
+                  <span id="titulo-diseno">{t('foto.diseno')}</span>
+                  <button type="button" className="diseno-elegido" aria-labelledby="titulo-diseno nombre-diseno ver-disenos" aria-describedby="ayuda-diseno" onClick={() => dialogo.current?.showModal()}>
+                    {elegidoPreset ? <img src={lamina(elegidoPreset)} alt="" /> : <span className="diseno-ninguno" aria-hidden="true" />}
+                    <span>
+                      <b id="nombre-diseno">{elegidoPreset?.nombre ?? t('foto.ninguno')}</b>
+                      {elegidoPreset && elegidoPreset.slug === ia?.preset && <small className="procedencia" data-procedencia="ia">{t('editor.procedencia.ia')}</small>}
+                      <small id="ver-disenos" className="diseno-cambiar">{t('foto.verDisenos', { count: parecidos.length })}</small>
+                    </span>
+                  </button>
+                  <small className="nota" id="ayuda-diseno">{t('foto.disenoAyuda')}</small>
+                </div>
               )}
               <button type="button" className="btn-etiqueta" disabled={!tipo || estado !== 'listo'} onClick={() => void crear()}>
                 {estado === 'creando' ? t('foto.creando') : ia ? t('foto.crear') : t('foto.crearSinIa')}
@@ -255,6 +265,34 @@ export default function FichaDesdeFoto() {
           )}
         </aside>
       </div>
+
+      {/* Elegir el diseño mirando: la foto al lado de cada diseño del mismo tipo, con su dibujo. Un clic elige y cierra. */}
+      <dialog ref={dialogo} className="dialogo-disenos" aria-labelledby="titulo-dialogo-disenos">
+        <header>
+          <h2 id="titulo-dialogo-disenos">{t('foto.elegirDiseno')}</h2>
+          <button type="button" className="btn-cerrar" aria-label={t('foto.cerrar')} onClick={() => dialogo.current?.close()}>×</button>
+        </header>
+        <div className="dialogo-cuerpo">
+          {foto && (
+            <figure className="dialogo-foto">
+              <img src={foto.url} alt={t('foto.alt')} />
+              <figcaption>{t('foto.tuFoto')}</figcaption>
+            </figure>
+          )}
+          <fieldset className="disenos-rejilla">
+            <legend className="visualmente-oculto">{t('foto.diseno')}</legend>
+            {[...parecidos, undefined].map((p) => (
+              <label key={p?.slug ?? ''} className="diseno-opcion">
+                <input type="radio" name="diseno-parecido" value={p?.slug ?? ''} checked={slug === (p?.slug ?? '')}
+                  onChange={() => setSlug(p?.slug ?? '')} onClick={() => dialogo.current?.close()} />
+                {p ? <img src={lamina(p)} alt="" loading="lazy" /> : <span className="diseno-ninguno" aria-hidden="true" />}
+                <span className="diseno-nombre">{p?.nombre ?? t('foto.ninguno')}</span>
+                {p && p.slug === ia?.preset && <small className="procedencia" data-procedencia="ia">{t('editor.procedencia.ia')}</small>}
+              </label>
+            ))}
+          </fieldset>
+        </div>
+      </dialog>
     </article>
   )
 }

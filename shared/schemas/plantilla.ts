@@ -15,6 +15,8 @@ export const plantilla = z
   .object({
     id: texto(40),
     nombre: texto(60),
+    /** Prefijo del número de ficha (3e): VB-001, VB-002… Único por plantilla (hay test). */
+    prefijo: z.string().regex(/^[A-Z]{2,3}$/),
     /** Tipos del catálogo (catalog/es.ts → TIPOS) que usan esta plantilla. */
     tipos: z.array(texto(40)).min(1),
     /** Línea de la ficha ("Beachwear"); se completa con el público: "Beachwear - Femenino". */

@@ -1,6 +1,7 @@
 {
   "id": "falda",
   "nombre": "Falda",
+  "prefijo": "FA",
   "tipos": ["falda"],
   "linea": "Casualwear",
   "version": 1,

@@ -31,6 +31,7 @@ export interface FichaResumen {
   rev: number
   updatedAt: string
   meta: FichaDoc['meta']
+  tallas: FichaDoc['tallas']
 }
 
 export interface Ficha {

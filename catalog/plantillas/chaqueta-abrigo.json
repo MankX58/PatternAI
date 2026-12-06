@@ -1,6 +1,7 @@
 {
   "id": "chaqueta-abrigo",
   "nombre": "Chaqueta o abrigo",
+  "prefijo": "CH",
   "tipos": ["chaqueta-abrigo"],
   "linea": "Outerwear",
   "version": 1,

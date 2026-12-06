@@ -1,6 +1,7 @@
 {
   "id": "pantalon",
   "nombre": "Pantalón o short",
+  "prefijo": "PA",
   "tipos": ["pantalon", "short"],
   "linea": "Casualwear",
   "version": 1,

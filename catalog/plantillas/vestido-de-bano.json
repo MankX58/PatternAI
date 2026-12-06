@@ -1,6 +1,7 @@
 {
   "id": "vestido-de-bano",
   "nombre": "Vestido de baño",
+  "prefijo": "VB",
   "tipos": ["vestido-de-bano"],
   "linea": "Beachwear",
   "version": 1,

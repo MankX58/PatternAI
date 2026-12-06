@@ -255,13 +255,14 @@ describe('/api/ai/foto (3d)', () => {
     expect(JSON.stringify(p)).not.toContain('foto3@test.co')
   })
 
-  it('rota de key ante 429 y, si todas fallan, avisa la cuota', async () => {
+  it('rota de key ante 429, después pasa al modelo rápido y, si todo falla, avisa la cuota', async () => {
     genai(['k1'])
     const { headers } = await login('foto4@test.co')
     expect((await enviar(headers)).status).toBe(200)
     expect(pedidos.map((x) => x.key)).toEqual(['k1', 'k2'])
     genai(['k1', 'k2'])
     const r = await enviar(headers)
+    expect(pedidos.map((x) => `${x.key}:${x.p.model}`)).toEqual(['k1:modelo-pro', 'k2:modelo-pro', 'k1:modelo-rapido', 'k2:modelo-rapido'])
     expect(r.status).toBe(429)
     expect((await r.json()).error).toBe('ai_quota')
   })

@@ -40,7 +40,8 @@ export async function listSheets(db: Db, user: SessionUser) {
     .where(eq(sheet.ownerId, user.id))
     .orderBy(desc(sheet.updatedAt))
     .limit(200) // ponytail: sin paginar; paginar cuando una usuaria pase de 200 fichas
-  return json({ sheets: rows.map((r) => ({ id: r.id, rev: r.rev, updatedAt: r.updatedAt, meta: (r.doc as FichaDoc).meta })) })
+  // Las tallas van en el resumen para sugerirlas en la próxima ficha (3e).
+  return json({ sheets: rows.map((r) => ({ id: r.id, rev: r.rev, updatedAt: r.updatedAt, meta: (r.doc as FichaDoc).meta, tallas: (r.doc as FichaDoc).tallas })) })
 }
 
 /** Sin cuerpo: ficha en blanco. Con `{ doc }`: ficha ya armada en el navegador desde un preset (2h). */

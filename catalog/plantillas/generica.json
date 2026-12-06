@@ -1,6 +1,7 @@
 {
   "id": "generica",
   "nombre": "Genérica",
+  "prefijo": "FT",
   "tipos": ["bloque-base", "bebe", "accesorio", "historico-disfraz", "juguete"],
   "version": 1,
   "revisado": false,

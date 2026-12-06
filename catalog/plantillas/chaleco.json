@@ -1,6 +1,7 @@
 {
   "id": "chaleco",
   "nombre": "Chaleco",
+  "prefijo": "CL",
   "tipos": ["chaleco"],
   "linea": "Outerwear",
   "version": 1,

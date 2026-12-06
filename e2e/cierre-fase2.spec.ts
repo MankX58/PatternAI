@@ -67,7 +67,7 @@ test('cierre de la Fase 2: buscar, talla, escote, molde en carta, paso a paso y 
   const crear = page.getByRole('button', { name: 'Crear ficha con este diseño' })
   await expect(crear).toBeEnabled({ timeout: 20_000 })
   await crear.click()
-  await expect(page.getByRole('heading', { name: 'Ficha nueva' })).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByRole('heading', { name: 'Ficha VB-001' })).toBeVisible({ timeout: 20_000 })
   await expect(page.getByLabel(/^Marca/)).toHaveValue('Taller Cierre')
   await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
   const [x] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Descargar Excel' }).click()])

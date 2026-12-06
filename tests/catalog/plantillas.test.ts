@@ -19,6 +19,11 @@ describe('plantillas por tipo de prenda', () => {
     for (const { p } of todas) for (const t of p.tipos) expect(conocidos.has(t), `${p.id}: ${t}`).toBe(true)
   })
 
+  it('cada plantilla tiene su propio prefijo de número de ficha (3e)', () => {
+    const prefijos = todas.map(({ p }) => p.prefijo)
+    expect(new Set(prefijos).size).toBe(prefijos.length)
+  })
+
   it('códigos de medida, especificaciones y avíos sin repetir', () => {
     for (const { p } of todas) {
       for (const lista of [p.puntosMedida.map((m) => m.codigo), p.specs.map((s) => s.label), p.avios.map((a) => a.nombre), p.consumo.map((c) => c.material)])

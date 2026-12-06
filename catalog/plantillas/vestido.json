@@ -1,6 +1,7 @@
 {
   "id": "vestido",
   "nombre": "Vestido",
+  "prefijo": "VE",
   "tipos": ["vestido"],
   "linea": "Casualwear",
   "version": 1,

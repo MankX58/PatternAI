@@ -1,6 +1,7 @@
 {
   "id": "camisa",
   "nombre": "Camisa o blusa",
+  "prefijo": "CA",
   "tipos": ["camisa"],
   "linea": "Casualwear",
   "version": 1,

@@ -1,6 +1,7 @@
 {
   "id": "leggings",
   "nombre": "Leggings",
+  "prefijo": "LG",
   "tipos": ["leggings"],
   "linea": "Activewear",
   "version": 1,

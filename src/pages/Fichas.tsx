@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { crearFichaEnBlanco } from '../ficha/crear.ts'
 import { api, type FichaResumen } from '../lib/api.ts'
 
 export default function Fichas() {
@@ -15,7 +16,7 @@ export default function Fichas() {
   const nueva = async () => {
     setCreando(true)
     try {
-      const f = await api.crear()
+      const f = await crearFichaEnBlanco()
       window.location.hash = `#/fichas/${f.id}`
     } catch {
       setError(true)

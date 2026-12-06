@@ -70,14 +70,17 @@ export async function analizarFoto(db: Db, user: SessionUser, req: Request, env:
   const config = { systemInstruction: SISTEMA, responseMimeType: 'application/json', responseJsonSchema: ANALISIS_JSON_SCHEMA }
   let texto: string | undefined
   // Rotación ante 429: las cuotas son por proyecto, así que solo ayuda si las keys son de proyectos distintos.
-  for (const key of ai.keys) {
-    try {
-      texto = (await genai(key).models.generateContent({ model: ai.GEMINI_MODEL_PRO, contents, config })).text
-      break
-    } catch (e) {
-      if (statusOf(e) === 429) continue
-      console.error('Gemini falló', statusOf(e))
-      throw new HttpError(502, 'ai_error', 'La IA no respondió. Inténtalo de nuevo o sigue sin IA.')
+  // Agotado el modelo PRO en todas las keys, se intenta con el FAST (en el tier gratuito tiene muchas más peticiones al día).
+  intento: for (const model of [...new Set([ai.GEMINI_MODEL_PRO, ai.GEMINI_MODEL_FAST])]) {
+    for (const key of ai.keys) {
+      try {
+        texto = (await genai(key).models.generateContent({ model, contents, config })).text
+        break intento
+      } catch (e) {
+        if (statusOf(e) === 429) continue
+        console.error('Gemini falló', statusOf(e))
+        throw new HttpError(502, 'ai_error', 'La IA no respondió. Inténtalo de nuevo o sigue sin IA.')
+      }
     }
   }
   if (texto === undefined) throw new HttpError(429, 'ai_quota', 'Se acabó la cuota gratuita de IA por ahora. Sigue sin IA o inténtalo más tarde.')

@@ -1,6 +1,7 @@
 {
   "id": "camiseta-top",
   "nombre": "Camiseta o top",
+  "prefijo": "CT",
   "tipos": ["camiseta-top"],
   "linea": "Casualwear",
   "version": 1,

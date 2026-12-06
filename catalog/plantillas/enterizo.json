@@ -1,6 +1,7 @@
 {
   "id": "enterizo",
   "nombre": "Enterizo u overol",
+  "prefijo": "EN",
   "tipos": ["enterizo"],
   "linea": "Casualwear",
   "version": 1,

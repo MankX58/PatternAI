@@ -80,7 +80,8 @@
       "molde": "del molde",
       "plantilla": "de la plantilla",
       "usuaria": "editado",
-      "ia": "sugerido por la IA"
+      "ia": "sugerido por la IA",
+      "anterior": "de tu última ficha"
     },
     "volver": "Mis fichas",
     "titulo": "Ficha {{numero}}",
@@ -567,6 +568,11 @@
       "ai_not_configured": "La IA no está configurada todavía. Crea la ficha sin IA.",
       "too_large": "La foto pesa más de 4 MB incluso reducida. Prueba con una más liviana.",
       "crear": "No se pudo crear la ficha. Revisa tu conexión e inténtalo de nuevo."
-    }
+    },
+    "verDisenos_one": "Ver el diseño de este tipo",
+    "verDisenos_other": "Ver los {{count}} diseños de este tipo",
+    "elegirDiseno": "Elige el diseño más parecido a tu foto",
+    "cerrar": "Cerrar",
+    "tuFoto": "Tu foto"
   }
 }

@@ -1,6 +1,7 @@
 {
   "id": "buzo",
   "nombre": "Buzo o saco",
+  "prefijo": "BZ",
   "tipos": ["buzo"],
   "linea": "Casualwear",
   "version": 1,
