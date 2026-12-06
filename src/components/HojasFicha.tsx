@@ -7,7 +7,8 @@ import type { MisCostos } from '../../shared/schemas/costos.ts'
 import type { FichaDoc } from '../../shared/schemas/ficha.ts'
 import { api } from '../lib/api.ts'
 import { TABLA } from '../costos/tabla.ts'
-import { armarCosteo, claveAvio, claveProceso, claveTela, completarCosteo, escandallo, type Linea } from '../costos/escandallo.ts'
+import Origen from './Origen.tsx'
+import { armarCosteo, claveAvio, claveProceso, claveTela, completarCosteo, escandallo, ponerTela, type Linea } from '../costos/escandallo.ts'
 import { plantillaPorNombre } from '../catalog/plantillas.ts'
 
 type Cambiar = (fn: (d: FichaDoc) => void, campo?: string) => void
@@ -85,7 +86,7 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
 
   const materiales = (
     <>
-      <h3>{t('hojas.telas')}</h3>
+      <h3>{t('hojas.telas')} <Origen p={doc.procedencia?.consumo} aceptar={() => cambiar(() => undefined, 'consumo')} /></h3>
       <div className="tabla-desliza">
         <table className="tabla" data-densidad="densa">
           <thead>
@@ -114,14 +115,7 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
                       onChange={(ev) =>
                         cambiar((d) => {
                           const x = d.consumo?.[i]
-                          const tela = telas.find((tt) => tt.id === ev.target.value)
-                          if (!x) return
-                          x.precio = tela ? tela.id : null
-                          // Otra tela, otro ancho: los metros se ajustan para cubrir la misma área.
-                          if (tela?.anchoCm && tela.anchoCm !== x.anchoCm) {
-                            x.metros = Math.max(0.05, Math.round(((x.metros * x.anchoCm) / tela.anchoCm) * 100) / 100)
-                            x.anchoCm = tela.anchoCm
-                          }
+                          if (x) ponerTela(x, telas.find((tt) => tt.id === ev.target.value))
                         }, 'consumo')
                       }
                     >
@@ -140,7 +134,7 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
       </div>
       <p className="nota">{t('hojas.merma', { pct: numero(c.parametros.merma * 100) })}</p>
 
-      <h3>{t('hojas.avios')}</h3>
+      <h3>{t('hojas.avios')} <Origen p={doc.procedencia?.avios} aceptar={() => cambiar(() => undefined, 'avios')} /></h3>
       <div className="tabla-desliza">
         <table className="tabla" data-densidad="densa">
           <thead>
@@ -278,7 +272,7 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
       <button type="button" className="btn-texto" onClick={() => cambiar((d) => void (d.operaciones ??= []).push({ operacion: '', maquina: 'plana', puntada: '301' }), 'operaciones')}>{t('hojas.agregarOperacion')}</button>
       <p className="subtotal-hoja">{t('hojas.minutosTotal', { min: numero(e.confeccion.minutos), efectivos: numero(e.confeccion.efectivos, 1), pct: numero(c.parametros.eficiencia * 100) })}</p>
 
-      <h3>{t('hojas.externos')}</h3>
+      <h3>{t('hojas.externos')} <Origen p={doc.procedencia?.procesos} aceptar={() => cambiar(() => undefined, 'procesos')} /></h3>
       {(doc.procesos ?? []).length > 0 && (
         <table className="tabla" data-densidad="densa">
           <thead>

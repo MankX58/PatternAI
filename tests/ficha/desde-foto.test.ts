@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest'
 import i18n from 'i18next'
 import app from '../../src/i18n/es-CO/app.json'
 import type { AnalisisFoto } from '../../shared/schemas/analisis.ts'
+import { AVIOS_IA, PROCESOS_IA, TELAS_IA } from '../../shared/schemas/analisis.ts'
+import { tablaCostos } from '../../shared/schemas/costos.ts'
 import { fichaDoc } from '../../shared/schemas/ficha.ts'
 import { marca } from '../../shared/schemas/marca.ts'
 import { plantilla as esquemaPlantilla } from '../../shared/schemas/plantilla.ts'
@@ -17,6 +19,7 @@ await i18n.init({ lng: 'es-CO', resources: { 'es-CO': { translation: app } }, in
 const t = i18n.t.bind(i18n) as unknown as (k: string, o?: Record<string, unknown>) => string
 const presets = leer<Preset[]>('src/catalog/presets.json')
 const plantilla = (id: string) => esquemaPlantilla.parse(leer(`catalog/plantillas/${id}.json`))
+const tabla = tablaCostos.parse(leer('catalog/costos/medellin.json'))
 const laMarca = marca.parse({ nombre: 'Taller Uno', tallas: ['S', 'M', 'L'], colores: ['Negro'] })
 
 /** Imagen sintética: fondo, y la "prenda" en el centro con dos colores (70 % / 30 %) y una sombra del primero. */
@@ -61,6 +64,9 @@ const IA: AnalisisFoto = {
     { label: 'Pierna', text: 'Elástico con recubridora.', punto: [700, 800] },
   ],
   lupas: [{ box_2d: [100, 300, 300, 500], texto: 'Remate del tirante' }],
+  tela: 'licra-bano',
+  avios: [{ id: 'argollas', cantidad: 2 }],
+  procesos: [],
   colores: [{ hex: '#1f5f6b', nombre: 'Azul petróleo' }],
 }
 
@@ -77,9 +83,10 @@ describe('ficha desde la foto', () => {
 
   it('con diseño: proyecto con molde; lo de la IA queda como sugerido y el molde no lo pisa', () => {
     const preset = presets.find((p) => p.slug === 'vestido-bano-enterizo')!
-    const doc = fichaDesdeFoto({ ia: IA, plantilla: plantilla('vestido-de-bano'), preset, marca: laMarca, colores: IA.colores, aspecto: 1.5, hoy: '2026-12-06', t })
+    const doc = fichaDesdeFoto({ ia: IA, plantilla: plantilla('vestido-de-bano'), preset, marca: laMarca, colores: IA.colores, aspecto: 1.5, hoy: '2026-12-06', t, tabla })
     expect(fichaDoc.safeParse(doc).success).toBe(true)
     expect(doc.origen?.opciones.escote).toBe('v')
+    expect(doc.avios?.at(-1)).toEqual({ nombre: 'Argollas y reguladores', cantidad: 2, unidad: 'un', precio: null })
     expect(doc.meta.descripcion).toBe(IA.descripcion)
     expect(doc.specs.map((s) => s.label)).toEqual(['Escote', 'Costados', 'Pierna'])
     expect(doc.variantes[0]?.base).toEqual({ color: 'Azul petróleo', codigo: '#1F5F6B', hilo: '' })
@@ -90,7 +97,7 @@ describe('ficha desde la foto', () => {
   })
 
   it('sin IA: sale de la plantilla del tipo, con la foto y sus colores HEX', () => {
-    const doc = fichaDesdeFoto({ ia: null, plantilla: plantilla('falda'), marca: laMarca, colores: [{ hex: '#aa3344', nombre: '' }], aspecto: 1, hoy: '2026-12-06', t })
+    const doc = fichaDesdeFoto({ ia: null, plantilla: plantilla('falda'), marca: laMarca, colores: [{ hex: '#aa3344', nombre: '' }], aspecto: 1, hoy: '2026-12-06', t, tabla })
     expect(fichaDoc.safeParse(doc).success).toBe(true)
     expect(doc.origen).toBeUndefined()
     expect(doc.meta.tipoPrenda).toBe(plantilla('falda').nombre)
@@ -98,5 +105,34 @@ describe('ficha desde la foto', () => {
     expect(doc.variantes[0]?.base).toEqual({ color: 'Negro', codigo: '#AA3344', hilo: '' })
     expect(doc.croquis).toEqual({ callouts: [], lupas: [] })
     expect(Object.values(doc.procedencia ?? {})).not.toContain('ia')
+  })
+
+  it('tela, avíos y procesos que la IA vio: de las listas cerradas, con el precio y la unidad de la tabla, sin duplicar', () => {
+    const vio: AnalisisFoto = {
+      ...IA, tipo: 'pantalon', preset: null, opciones: {}, specs: [], lupas: [],
+      tela: 'indigo',
+      avios: [{ id: 'boton-camisa', cantidad: 4 }, { id: 'cordon', cantidad: 1 }, { id: 'cremallera-20cm' }],
+      procesos: ['bordado'],
+    }
+    const base = plantilla('pantalon')
+    const doc = fichaDesdeFoto({ ia: vio, plantilla: base, marca: laMarca, colores: [], aspecto: 1, hoy: '2026-12-06', t, tabla })
+    expect(fichaDoc.safeParse(doc).success).toBe(true)
+    // Índigo de 174 cm en vez del dril de 160: los metros cubren la misma área.
+    expect(doc.consumo?.[0]).toMatchObject({ material: 'Índigo 10,7 oz', precio: 'indigo', anchoCm: 174, metros: 1.04 })
+    expect(base.consumo[0]).toMatchObject({ precio: 'dril-vulcano', metros: 1.13 }) // la plantilla no se toca
+    const nuevos = doc.avios?.slice(base.avios.length)
+    expect(nuevos).toEqual([
+      { nombre: 'Botón camisero', cantidad: 4, unidad: 'un', precio: 'boton-camisa' },
+      { nombre: 'Cordón de 3 a 5 mm', cantidad: null, unidad: 'm', precio: 'cordon' }, // por metro: no se adivina el largo
+    ]) // la cremallera ya venía en la plantilla
+    expect(doc.procesos).toEqual([{ nombre: 'Bordado de logo pequeño', cantidad: 1, precio: 'bordado' }])
+    expect(doc.procedencia).toMatchObject({ consumo: 'ia', avios: 'ia', procesos: 'ia' })
+  })
+
+  it('las listas cerradas existen en la tabla con su categoría', () => {
+    const cat = (id: string) => tabla.items.find((i) => i.id === id)?.categoria
+    expect(TELAS_IA.every((id) => cat(id) === 'tela')).toBe(true)
+    expect(AVIOS_IA.filter((id) => id !== 'argollas').every((id) => cat(id) === 'avio')).toBe(true)
+    expect(PROCESOS_IA.every((id) => cat(id) === 'proceso')).toBe(true)
   })
 })

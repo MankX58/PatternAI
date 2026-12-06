@@ -1,12 +1,13 @@
 // Editor de la ficha (Formato Taller): autoguardado con control de rev, plano con números y lupas, y descarga del xlsx.
 import { Suspense, lazy, useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { Croquis, FichaDoc, Procedencia } from '../../shared/schemas/ficha.ts'
+import type { Croquis, FichaDoc } from '../../shared/schemas/ficha.ts'
 import { IMAGE_MAX_BYTES } from '../../shared/limits.ts'
 import { ApiError, api } from '../lib/api.ts'
 import { reencodar } from '../lib/imagen.ts'
 import { Tablas } from '../components/PlantillaTipo.tsx'
 import HojaA4 from '../components/HojaA4.tsx'
+import Origen from '../components/Origen.tsx'
 import { avance } from '../ficha/avance.ts'
 import { componerPlano } from '../ficha/componer.ts'
 
@@ -449,17 +450,5 @@ export default function FichaEditor({ id }: { id: string }) {
         {doc.specs.some((s) => s.label.trim() || s.text.trim()) && <p className="aviso">{t('export:notice.sheetsTextboxSinPdf')}</p>}
       </footer>
     </article>
-  )
-}
-
-/** De dónde salió un dato de la ficha creada desde un preset o una foto; nada si se escribió a mano. */
-function Origen({ p, aceptar }: { p?: Procedencia; aceptar: () => void }) {
-  const { t } = useTranslation()
-  if (!p) return null
-  return (
-    <>
-      <small className="procedencia" data-procedencia={p}>{t(`editor.procedencia.${p}`)}</small>
-      {p === 'ia' && <button type="button" className="btn-aceptar-ia" onClick={aceptar}>{t('editor.aceptarIa')}</button>}
-    </>
   )
 }

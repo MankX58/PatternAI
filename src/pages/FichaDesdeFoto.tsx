@@ -3,11 +3,12 @@
 // y lupas; cada sugerencia se ve sobre la foto y se deja o se quita con un clic. Sin IA la ficha sale igual.
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { AnalisisFoto } from '../../shared/schemas/analisis.ts'
+import { AVIOS_SIN_PRECIO, type AnalisisFoto } from '../../shared/schemas/analisis.ts'
 import type { Marca } from '../../shared/schemas/marca.ts'
 import presetsJson from '../catalog/presets.json'
 import type { Preset } from '../catalog/buscar.ts'
 import { plantillaDe } from '../catalog/plantillas.ts'
+import { TABLA } from '../costos/tabla.ts'
 import { coloresDeImagen } from '../ficha/colores.ts'
 import { crearFicha } from '../ficha/crear.ts'
 import { componerPlano } from '../ficha/componer.ts'
@@ -18,6 +19,9 @@ import { reencodar } from '../lib/imagen.ts'
 const PRESETS = presetsJson as Preset[]
 const TIPOS = [...new Set(PRESETS.map((p) => p.tipo))]
 /** El dibujo técnico si lo hay; si no, la miniatura del molde (como en el catálogo). */
+/** Lado mayor de la imagen que va a la IA (3i): basta para ver costuras y herrajes y pesa ~4 veces menos que la de la ficha. */
+const LADO_IA = 1024
+const nombreDe = (id: string) => TABLA.items.find((i) => i.id === id)?.nombre ?? AVIOS_SIN_PRECIO[id] ?? id
 const lamina = (p: Preset) => (p.plano ? `/catalog/planos/${p.slug}.svg` : `/catalog/${p.slug}.svg`)
 
 interface Foto {
@@ -43,7 +47,8 @@ async function leerFoto(blob: Blob): Promise<Foto> {
   return { blob, url: URL.createObjectURL(blob), aspecto, hex: coloresDeImagen(ctx.getImageData(0, 0, ancho, alto).data, ancho, alto) }
 }
 
-type Usar = { descripcion: boolean; colores: boolean; specs: boolean[]; lupas: boolean[] }
+type Usar = { descripcion: boolean; colores: boolean; tela: boolean; specs: boolean[]; lupas: boolean[]; avios: boolean[]; procesos: boolean[] }
+type Lista = 'specs' | 'lupas' | 'avios' | 'procesos'
 
 export default function FichaDesdeFoto() {
   const { t } = useTranslation()
@@ -53,7 +58,7 @@ export default function FichaDesdeFoto() {
   const [confirmo, setConfirmo] = useState(false)
   const [estado, setEstado] = useState<'listo' | 'analizando' | 'creando'>('listo')
   const [ia, setIa] = useState<AnalisisFoto>()
-  const [usar, setUsar] = useState<Usar>({ descripcion: true, colores: true, specs: [], lupas: [] })
+  const [usar, setUsar] = useState<Usar>({ descripcion: true, colores: true, tela: true, specs: [], lupas: [], avios: [], procesos: [] })
   const [tipo, setTipo] = useState('')
   const [slug, setSlug] = useState('')
 
@@ -78,9 +83,10 @@ export default function FichaDesdeFoto() {
     setEstado('analizando')
     setError(undefined)
     try {
-      const { analisis } = await api.analizarFoto(foto.blob, foto.hex)
+      const { analisis } = await api.analizarFoto(await reencodar(foto.blob, LADO_IA), foto.hex)
       setIa(analisis)
-      setUsar({ descripcion: true, colores: true, specs: analisis.specs.map(() => true), lupas: analisis.lupas.map(() => true) })
+      const todas = (l: unknown[]) => l.map(() => true)
+      setUsar({ descripcion: true, colores: true, tela: true, specs: todas(analisis.specs), lupas: todas(analisis.lupas), avios: todas(analisis.avios), procesos: todas(analisis.procesos) })
       setTipo(analisis.tipo)
       setSlug(analisis.preset ?? '')
     } catch (e) {
@@ -99,6 +105,9 @@ export default function FichaDesdeFoto() {
             descripcion: usar.descripcion ? ia.descripcion : '',
             specs: ia.specs.filter((_, i) => usar.specs[i]),
             lupas: ia.lupas.filter((_, i) => usar.lupas[i]),
+            tela: usar.tela ? ia.tela : null,
+            avios: ia.avios.filter((_, i) => usar.avios[i]),
+            procesos: ia.procesos.filter((_, i) => usar.procesos[i]),
           }
         : null,
     [ia, usar],
@@ -119,7 +128,7 @@ export default function FichaDesdeFoto() {
       const preset = PRESETS.find((p) => p.slug === slug)
       const doc = fichaDesdeFoto({
         ia: elegido, plantilla: plantillaDe(tipo), preset, marca, colores, aspecto: foto.aspecto,
-        hoy: new Date().toLocaleDateString('sv'), t: (k, o) => t(k, o ?? {}),
+        hoy: new Date().toLocaleDateString('sv'), t: (k, o) => t(k, o ?? {}), tabla: TABLA,
       })
       const f = await crearFicha(doc, plantillaDe(tipo).prefijo)
       // La foto es el dibujo base; al Excel va con los números y las lupas.
@@ -132,7 +141,7 @@ export default function FichaDesdeFoto() {
     }
   }
 
-  const marcar = (k: 'specs' | 'lupas', i: number) => setUsar((u) => ({ ...u, [k]: u[k].map((v, j) => (j === i ? !v : v)) }))
+  const marcar = (k: Lista, i: number) => setUsar((u) => ({ ...u, [k]: u[k].map((v, j) => (j === i ? !v : v)) }))
   const pct = (v: number) => `${v * 100}%`
 
   return (
@@ -202,6 +211,7 @@ export default function FichaDesdeFoto() {
               <button type="button" className="btn-etiqueta" disabled={!confirmo || estado !== 'listo'} onClick={() => void analizar()}>
                 {estado === 'analizando' ? t('foto.analizando') : t('foto.analizar')}
               </button>
+              {estado === 'analizando' && <p className="nota" role="status">{t('foto.espera')}</p>}
             </section>
           )}
 
@@ -223,6 +233,24 @@ export default function FichaDesdeFoto() {
                 <label className="casilla" key={`l${i}`}>
                   <input type="checkbox" checked={usar.lupas[i] ?? false} onChange={() => marcar('lupas', i)} />
                   <span><b>{t('foto.lupa')}</b> {l.texto}</span>
+                </label>
+              ))}
+              {ia.tela && (
+                <label className="casilla">
+                  <input type="checkbox" checked={usar.tela} onChange={() => setUsar((u) => ({ ...u, tela: !u.tela }))} />
+                  <span><b>{t('foto.tela')}</b> {nombreDe(ia.tela)}</span>
+                </label>
+              )}
+              {ia.avios.map((a, i) => (
+                <label className="casilla" key={`a${i}`}>
+                  <input type="checkbox" checked={usar.avios[i] ?? false} onChange={() => marcar('avios', i)} />
+                  <span><b>{t('foto.avio')}</b> {nombreDe(a.id)}{a.cantidad ? ` × ${a.cantidad}` : ''}</span>
+                </label>
+              ))}
+              {ia.procesos.map((id, i) => (
+                <label className="casilla" key={`p${i}`}>
+                  <input type="checkbox" checked={usar.procesos[i] ?? false} onChange={() => marcar('procesos', i)} />
+                  <span><b>{t('foto.proceso')}</b> {nombreDe(id)}</span>
                 </label>
               ))}
               {ia.colores.some((c) => c.nombre) && (

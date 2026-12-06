@@ -13,6 +13,15 @@ export const claveTela = (c: NonNullable<FichaDoc['consumo']>[number]) => c.prec
 export const claveAvio = (a: NonNullable<FichaDoc['avios']>[number]) => a.precio ?? `avio:${a.nombre}`
 export const claveProceso = (p: NonNullable<FichaDoc['procesos']>[number]) => p.precio ?? `proceso:${p.nombre}`
 
+/** Pone una tela de la tabla en un consumo: con otro ancho, los metros se ajustan para cubrir la misma área. */
+export function ponerTela(x: NonNullable<FichaDoc['consumo']>[number], tela: { id: string; anchoCm?: number } | undefined) {
+  x.precio = tela ? tela.id : null
+  if (tela?.anchoCm && tela.anchoCm !== x.anchoCm) {
+    x.metros = Math.max(0.05, Math.round(((x.metros * x.anchoCm) / tela.anchoCm) * 100) / 100)
+    x.anchoCm = tela.anchoCm
+  }
+}
+
 /** Costo de un minuto pagado: salario con la carga del empleador (y su clase de ARL) ÷ minutos del mes. */
 export function costoMinuto(tabla: TablaCostos, mc?: Partial<MisCostos>): number {
   const n = tabla.nomina

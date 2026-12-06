@@ -574,7 +574,11 @@
     "verDisenos_other": "Ver los {{count}} diseños de este tipo",
     "elegirDiseno": "Elige el diseño más parecido a tu foto",
     "cerrar": "Cerrar",
-    "tuFoto": "Tu foto"
+    "tuFoto": "Tu foto",
+    "tela": "Tela:",
+    "avio": "Avío:",
+    "proceso": "Proceso externo:",
+    "espera": "Con el plan gratuito de Gemini la respuesta puede tardar de 1 a 3 minutos cuando hay mucha demanda. No cierres esta página."
   },
   "costos": {
     "loPoneLaMarca": "Lo pone la marca",

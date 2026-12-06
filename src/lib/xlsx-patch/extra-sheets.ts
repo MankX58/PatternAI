@@ -4,12 +4,12 @@ import { NS, Pkg, REL, addRel, child, children, descendants, ensureContentType, 
 import { indexToCol } from './geometry.ts'
 
 /** Valor, o fórmula con su valor ya calculado (caché: LibreOffice no recalcula al abrir un xlsx). */
-export type Cell = string | number | null | { f: string; v: number }
+export type Cell = string | number | null | { f: string; v: number; money?: true }
 
 export interface Block {
   title: string
   /** formula: fórmula por fila con {r} = número de fila, p. ej. "B{r}*C{r}". El valor de la fila queda como caché. */
-  columns: { header: string; kind?: 'text' | 'number' | 'money'; formula?: string }[]
+  columns: { header: string; kind?: 'text' | 'number' | 'money' | 'money2'; formula?: string }[]
   rows: Cell[][]
   /** Fila de total opcional: etiqueta + SUMA de la última columna (fórmula; el valor calculado queda como caché). */
   total?: { label: string; kind?: 'number' | 'money' }
@@ -30,6 +30,8 @@ interface StyleIds {
   text: number
   number: number
   money: number
+  /** Moneda con 2 decimales (precio por metro de hilo). */
+  money2: number
   section: number
   total: number
   totalNumber: number
@@ -68,6 +70,7 @@ async function appendStyles(pkg: Pkg): Promise<StyleIds> {
   const usedIds = children(numFmts).map((n) => Number(n.getAttribute('numFmtId')))
   const moneyId = Math.max(163, ...usedIds) + 1
   add(numFmts, `<numFmt numFmtId="${moneyId}" formatCode="&quot;$&quot;\\ #,##0"/>`)
+  add(numFmts, `<numFmt numFmtId="${moneyId + 1}" formatCode="&quot;$&quot;\\ #,##0.00"/>`)
 
   const fonts = list('fonts', [])
   const fTitle = add(fonts, '<font><b/><sz val="16"/><color theme="1"/><name val="Calibri"/><family val="2"/><scheme val="minor"/></font>')
@@ -97,6 +100,7 @@ async function appendStyles(pkg: Pkg): Promise<StyleIds> {
     text: xf(fBody, 0, thin, 0, wrap),
     number: xf(fBody, 0, thin, 0, '<alignment horizontal="right" vertical="center"/>'),
     money: xf(fBody, 0, thin, moneyId, '<alignment horizontal="right" vertical="center"/>'),
+    money2: xf(fBody, 0, thin, moneyId + 1, '<alignment horizontal="right" vertical="center"/>'),
     section: xf(fBold, fillSection, thin, 0, '<alignment horizontal="left" vertical="center"/>'),
     total: xf(fBold, 0, thin, moneyId, '<alignment horizontal="right" vertical="center"/>'),
     totalNumber: xf(fBold, 0, thin, 0, '<alignment horizontal="right" vertical="center"/>'),
@@ -153,7 +157,7 @@ function sheetXml(sheet: ExtraSheet, st: StyleIds): string {
       fillRow(
         b.columns.map((c, i) => {
           const v = row[i] ?? null
-          const s = c.kind === 'money' ? st.money : c.kind === 'number' || typeof v === 'number' ? st.number : st.text
+          const s = c.kind === 'money2' ? st.money2 : c.kind === 'money' || (typeof v === 'object' && v?.money) ? st.money : c.kind === 'number' || typeof v === 'number' ? st.number : st.text
           return cell(`${indexToCol(i)}${r}`, v, s, c.formula?.replaceAll('{r}', String(r)))
         }),
       )

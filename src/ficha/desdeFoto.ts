@@ -1,11 +1,13 @@
 // Ficha desde una foto o boceto de la prenda (3d). Puro (se prueba en Node).
 // La foto es el dibujo base del plano. Lo que propuso la IA (y la usuaria dejó marcado) entra con procedencia `ia`
 // hasta que lo acepta o lo corrige; sin IA, la ficha sale igual del diseño o de la plantilla del tipo de prenda.
-import type { AnalisisFoto } from '../../shared/schemas/analisis.ts'
+import { AVIOS_SIN_PRECIO, type AnalisisFoto } from '../../shared/schemas/analisis.ts'
+import type { TablaCostos } from '../../shared/schemas/costos.ts'
 import { LETRAS_LUPA, type Croquis, type FichaDoc, type Procedencia } from '../../shared/schemas/ficha.ts'
 import type { Marca } from '../../shared/schemas/marca.ts'
 import type { Plantilla } from '../../shared/schemas/plantilla.ts'
 import type { Preset } from '../catalog/buscar.ts'
+import { ponerTela } from '../costos/escandallo.ts'
 import { fichaDesdePreset } from './desdePreset.ts'
 
 type T = (clave: string, opciones?: Record<string, unknown>) => string
@@ -23,6 +25,8 @@ export interface EntradaFoto {
   aspecto: number
   hoy: string
   t: T
+  /** Tabla de precios: nombre, unidad y ancho de lo que la IA eligió de las listas cerradas. */
+  tabla: Pick<TablaCostos, 'items'>
 }
 
 const fijar = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, Math.round(v * 1000) / 1000))
@@ -96,6 +100,36 @@ export function fichaDesdeFoto(e: EntradaFoto): FichaDoc {
   // La foto es de la usuaria: el molde del proyecto no la reemplaza, ni pone encima los números del plano paramétrico.
   doc.croquis = ia ? croquisDeIa({ specs: ia.specs.slice(0, 12), lupas: ia.lupas }, e.aspecto) : { callouts: [], lupas: [] }
   procedencia.croquis = ia && (doc.croquis.callouts.length || doc.croquis.lupas.length) ? 'ia' : 'usuaria'
+
+  // Tela, avíos y procesos que la IA vio (listas cerradas, 3i). Precios y minutos no: salen de la tabla y la plantilla.
+  const item = (id: string) => e.tabla.items.find((i) => i.id === id)
+  const tela = ia?.tela ? item(ia.tela) : undefined
+  const principal = doc.consumo?.[0]
+  if (tela && principal) {
+    doc.consumo = doc.consumo?.map((c) => ({ ...c }))
+    const x = doc.consumo?.[0]
+    if (x) {
+      ponerTela(x, tela)
+      x.material = tela.nombre.slice(0, 60)
+      procedencia.consumo = 'ia'
+    }
+  }
+  const avios = (ia?.avios ?? []).flatMap(({ id, cantidad }) => {
+    const i = item(id)
+    const nombre = (i?.nombre ?? AVIOS_SIN_PRECIO[id] ?? id).slice(0, 60)
+    if (doc.avios?.some((a) => a.precio === id || a.nombre === nombre)) return []
+    // Lo que se compra por metro no se adivina: queda "según el molde" hasta que la marca lo mida.
+    const metro = i?.unidad === 'm'
+    return [{ nombre, cantidad: metro ? null : (cantidad ?? 1), unidad: metro ? ('m' as const) : ('un' as const), precio: i ? id : null, ...(i?.unidad === 'par' && { nota: 'par' }) }]
+  })
+  if (avios.length) {
+    doc.avios = [...(doc.avios ?? []), ...avios]
+    procedencia.avios = 'ia'
+  }
+  if (ia?.procesos.length) {
+    doc.procesos = ia.procesos.map((id) => ({ nombre: (item(id)?.nombre ?? id).slice(0, 60), cantidad: 1, precio: id }))
+    procedencia.procesos = 'ia'
+  }
 
   e.colores.slice(0, 3).forEach((c, i) => {
     const v = doc.variantes[i]

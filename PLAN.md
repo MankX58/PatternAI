@@ -409,6 +409,17 @@ Pedido de la usuaria: la ficha trae tres hojas más, como el panel del prototipo
 | 3h | **Las tres hojas en el editor y en el Excel.** Editor: pestañas **Materiales** (textiles y proveedores, insumos), **Procesos** (operaciones en orden con máquina y minutos, acabados) y **Costos** (escandallo, punto de equilibrio y precio sugerido), cada dato con su procedencia y editable. Excel: 3 hojas nuevas con fórmulas vivas (cantidad × precio, sumas, precio = costo × factor) usando el generador de hojas adicionales que ya existe (`extra-sheets.ts`); la hoja del formato del taller no se toca. Se actualizan las referencias de LibreOffice. |
 | 3i | **IA más rápida y con aporte a las hojas.** Medición antes y después con 3 fotos (unas 6 llamadas): `thinkingLevel` bajo (hoy usa el alto por defecto), imagen de 1024 px solo para la IA (la ficha guarda la de 2000 px) y catálogo compacto en el prompt. Si las lupas o las especificaciones empeoran, nivel medio. La IA solo **elige de listas cerradas** lo que ve: tela (de la tabla de precios), avíos visibles (cremallera, botones, copas, argollas, cordón…) y procesos externos (estampado, bordado); nunca precios ni minutos. Lo elegido entra con procedencia `ia`. Las fichas del catálogo llenan las tres hojas sin IA (plantilla + molde). |
 
+**Medición de la 3i (2026-12-06, `scripts/medir-ia.ts`, 3 bocetos de planos de FreeSewing: vestido de baño, pantalón chino y buzo con capota; modelo PRO = `gemini-3.8-flash`, tier gratuito):**
+
+| | Antes (2000 px, razonamiento por defecto, catálogo largo) | Después (1024 px, razonamiento bajo, catálogo compacto) |
+|---|---|---|
+| Tokens de entrada / razonamiento / salida | 2.434–2.452 / 427–1.157 / 680–785 | 2.246–2.267 / 0 / 444–603 |
+| Imagen enviada | 112–196 KB | 45–74 KB |
+| Tiempo | 81 s y 107 s (el buzo: 503) | 82 s y 103 s (buzo: 503); otra corrida: 87 s, 22 s y 17 s |
+| Calidad | 7 especificaciones y 2–3 lupas | 6–7 especificaciones y 2–3 lupas, mismos puntos; además avíos vistos (botones y cremallera en el pantalón, cordón y ojaletes en el buzo) y tela "ninguna" en los bocetos (no adivina) |
+
+El tiempo no depende del prompt: un "hola" al mismo modelo tardó 104 s y 156 s, y `gemini-3.5-flash`, `3.6-flash` y `3.5-flash-lite` daban 503 a la misma hora. El FAST (`gemini-3.5-flash-lite`) respondió en 3,8 s pero con menos detalle y un carácter basura en la descripción, así que sigue de respaldo. Ahora el 503 también pasa a la siguiente key y luego al FAST. Para bajar de verdad el tiempo: probar a otra hora, otro modelo PRO en `GEMINI_MODEL_PRO`, o el tier de pago.
+
 **Lo que no tiene fuente hoy** (queda "falta precio" o "lo pone la marca"):
 - tarifas de maquila o satélite por prenda en Medellín, y precio de corte;
 - minutos de falda, vestido, leggings y ropa interior completos (se derivan por operación);

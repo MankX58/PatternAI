@@ -23,6 +23,9 @@ const ANALISIS = {
     { label: 'Costados', text: 'Fileteado y pespunte de refuerzo.', punto: [450, 300] },
   ],
   lupas: [{ box_2d: [140, 420, 260, 580], texto: 'Acabado del escote' }],
+  tela: 'licra-bano',
+  avios: [{ id: 'argollas', cantidad: 2 }],
+  procesos: ['dtf'],
   colores: [{ hex: '#1f5f6b', nombre: 'Azul petróleo' }, { hex: '#ff7f50', nombre: 'Coral' }],
 }
 
@@ -63,6 +66,10 @@ test('ficha desde una foto con sugerencias de la IA', async ({ page }, info) => 
   await expect(page.locator('.foto-alfiler')).toHaveCount(3)
   await expect(page.locator('.foto-lupa')).toHaveCount(1)
   await page.getByRole('checkbox', { name: /^Costados:/ }).uncheck()
+  // Tela, avíos y procesos: elegidos de listas cerradas, con el nombre de la tabla de precios.
+  await expect(page.getByRole('checkbox', { name: 'Tela: Licra de baño (nylon y elastano)' })).toBeChecked()
+  await expect(page.getByRole('checkbox', { name: 'Avío: Argollas y reguladores × 2' })).toBeChecked()
+  await page.getByRole('checkbox', { name: 'Proceso externo: Estampado DTF' }).uncheck()
   await expect(page.locator('.foto-alfiler')).toHaveCount(2)
   await expect(page.getByLabel('Tipo de prenda')).toHaveValue('vestido-de-bano')
   // El diseño parecido se elige mirando: la foto al lado de cada diseño del tipo, con su dibujo.
@@ -92,6 +99,8 @@ test('ficha desde una foto con sugerencias de la IA', async ({ page }, info) => 
 
   // Aceptar con un clic: deja de ser sugerencia.
   const aceptar = page.getByRole('button', { name: 'Aceptar' })
+  // Tela y avíos de la IA en la pestaña Materiales (se carga aparte): se espera antes de contar.
+  await expect(page.getByRole('region', { name: 'Materiales, procesos y costos' }).getByRole('button', { name: 'Aceptar' })).toHaveCount(2)
   const antes = await aceptar.count()
   expect(antes).toBeGreaterThanOrEqual(3) // descripción, especificaciones y colores
   await aceptar.first().click()
@@ -108,6 +117,10 @@ test('ficha desde una foto con sugerencias de la IA', async ({ page }, info) => 
   expect(doc.origen.preset).toBe('vestido-bano-enterizo')
   expect(doc.procedencia['meta.descripcion']).toBe('usuaria')
   expect(doc.procedencia.specs).toBe('ia')
+  expect(doc.avios.at(-1)).toEqual({ nombre: 'Argollas y reguladores', cantidad: 2, unidad: 'un', precio: null })
+  expect(doc.procedencia).toMatchObject({ consumo: 'ia', avios: 'ia' })
+  expect(doc.procesos).toBeUndefined()
+  expect(doc.costeo.precios['avio:Argollas y reguladores']).toMatchObject({ valor: null })
   expect(errors).toEqual([])
 })
 

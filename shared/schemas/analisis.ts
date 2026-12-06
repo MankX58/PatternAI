@@ -20,6 +20,16 @@ const lista = <T extends z.ZodType>(item: T, max: number, describe: string) =>
     .transform((a) => a.slice(0, max))
 const milesima = z.number().min(0).max(1000)
 
+/**
+ * Listas cerradas (3i): ids de la tabla de precios de Medellín (hay test de que existen y de su categoría).
+ * La IA solo elige lo que ve; los precios, las cantidades medidas y los minutos salen de la tabla y de la plantilla.
+ */
+export const TELAS_IA = ['licra-bano', 'powernet', 'suplex', 'jersey-algodon', 'algodon-licrado', 'rib', 'perchado', 'pique', 'dril-vulcano', 'dril-orion', 'indigo', 'lino', 'popelina', 'chalis', 'dacron', 'tul'] as const
+export const AVIOS_IA = ['boton-camisa', 'cremallera-20cm', 'cremallera-jean', 'copas-brasier', 'cordon', 'ojalete', 'elastico-plano', 'argollas'] as const
+export const PROCESOS_IA = ['serigrafia', 'dtf', 'bordado'] as const
+/** Avíos de la lista que la tabla aún no tiene (sin precio con fuente: lo pone la marca). */
+export const AVIOS_SIN_PRECIO: Record<string, string> = { argollas: 'Argollas y reguladores' }
+
 export const analisisIa = z.object({
   tipo: z.enum(TIPOS).describe('Tipo de prenda'),
   preset: z.enum(SLUGS).describe('Diseño del catálogo más parecido, o "ninguno"'),
@@ -49,13 +59,23 @@ export const analisisIa = z.object({
     3,
     'Detalles que vale la pena ampliar',
   ),
+  tela: z.enum(['ninguna', ...TELAS_IA]).describe('Tela principal que se ve, de la lista, o "ninguna" si no se distingue'),
+  avios: lista(
+    z.object({
+      id: z.enum(AVIOS_IA),
+      cantidad: z.number().int().min(1).max(50).optional().describe('Cuántos se ven, solo si se pueden contar'),
+    }),
+    8,
+    'Avíos que se ven en la prenda, de la lista',
+  ),
+  procesos: lista(z.enum(PROCESOS_IA), 3, 'Procesos externos que se ven (estampado o bordado), de la lista'),
   nombresColores: lista(texto(40, 'Nombre comercial del color'), 3, 'Un nombre por cada color HEX dado, en el mismo orden'),
 })
 
 export type AnalisisIa = z.output<typeof analisisIa>
 
 /** Lo que recibe la app: el análisis con el preset en null si no hay, y los colores con su HEX (sacado sin IA) y su nombre. */
-export type AnalisisFoto = Omit<AnalisisIa, 'preset' | 'nombresColores'> & { preset: string | null; colores: { hex: string; nombre: string }[] }
+export type AnalisisFoto = Omit<AnalisisIa, 'preset' | 'nombresColores' | 'tela'> & { preset: string | null; tela: string | null; colores: { hex: string; nombre: string }[] }
 
 export const HEX = /^#[0-9a-f]{6}$/
 
