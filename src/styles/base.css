@@ -1224,3 +1224,15 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .precio-venta { display: grid; gap: 2px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--fondo); }
 .precio-venta strong { font: 700 var(--t-xl) / 1.2 var(--f-medida); }
 .hojas-pie { margin: 0; }
+
+/* ── Revisión de plantillas (3l) ─────────────────────────────────── */
+.revision { display: grid; gap: var(--sp-3); max-width: 960px; }
+.revision > p { max-width: 72ch; }
+.revision-guia { display: grid; gap: var(--sp-2); margin: 0; max-width: 72ch; }
+.revision-guia div { display: grid; grid-template-columns: 8.5rem 1fr; gap: var(--sp-3); }
+.revision-guia dt { font-weight: 700; }
+.revision-guia dd { margin: 0; }
+.revision-prendas { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); column-gap: var(--sp-4); }
+.revision-prendas legend { font-weight: 700; margin-bottom: var(--sp-2); }
+.revision-prendas .casilla { grid-template-columns: auto 1fr auto; align-items: center; }
+@media (max-width: 519px) { .revision-guia div { grid-template-columns: 1fr; gap: 0; } }

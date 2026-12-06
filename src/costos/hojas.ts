@@ -7,7 +7,7 @@ import { filas, type Block, type Cell, type ExtraSheet } from '../lib/xlsx-patch
 import type { Escandallo, Linea } from './escandallo.ts'
 
 /** Nombres de máquina como en la UI (i18n plantilla.maquinas): el servidor no carga i18next. */
-const MAQUINAS: Record<string, string> = {
+export const MAQUINAS: Record<string, string> = {
   plana: 'Plana',
   fileteadora: 'Fileteadora',
   recubridora: 'Recubridora',

@@ -12,6 +12,7 @@ const FichaEditor = lazy(() => import('./pages/FichaEditor.tsx'))
 const ProyectoMolde = lazy(() => import('./pages/ProyectoMolde.tsx'))
 const MisDatos = lazy(() => import('./pages/MisDatos.tsx'))
 const MisCostos = lazy(() => import('./pages/MisCostos.tsx'))
+const Revision = lazy(() => import('./pages/Revision.tsx'))
 const FichaDesdeFoto = lazy(() => import('./pages/FichaDesdeFoto.tsx'))
 
 function useHash() {
@@ -67,7 +68,7 @@ export function Shell() {
       </header>
       <main className="pagina">
         {!enFichas ? (
-          <Suspense fallback={null}>{presetSlug ? <PresetDetalle key={presetSlug} slug={presetSlug} pestana={pestana as 'molde' | 'ficha' | 'pasos' | undefined} /> : <Catalogo />}</Suspense>
+          <Suspense fallback={null}>{route === '/revision' ? <Revision /> : presetSlug ? <PresetDetalle key={presetSlug} slug={presetSlug} pestana={pestana as 'molde' | 'ficha' | 'pasos' | undefined} /> : <Catalogo />}</Suspense>
         ) : isPending ? (
           <p role="status">{t('sesion.cargando')}</p>
         ) : !session ? (

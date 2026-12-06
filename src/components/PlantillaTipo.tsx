@@ -10,7 +10,9 @@ export default function PlantillaTipo({ tipo }: { tipo: string }) {
   return (
     <section className="plantilla-tipo" aria-labelledby="titulo-plantilla">
       <h2 id="titulo-plantilla">{t('plantilla.titulo', { nombre: p.nombre })}</h2>
-      <p className="nota">{t(p.revisado ? 'plantilla.revisada' : 'plantilla.porRevisar')}</p>
+      <p className="nota">
+        {t(p.revisado ? 'plantilla.revisada' : 'plantilla.porRevisar')} {!p.revisado && <a href="#/revision">{t('plantilla.irRevision')}</a>}
+      </p>
 
       <details className="grupo-molde" open>
         <summary>{t('plantilla.specs')}</summary>

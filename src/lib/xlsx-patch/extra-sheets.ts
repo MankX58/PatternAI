@@ -13,6 +13,9 @@ export interface Block {
   rows: Cell[][]
   /** Fila de total opcional: etiqueta + SUMA de la última columna (fórmula; el valor calculado queda como caché). */
   total?: { label: string; kind?: 'number' | 'money' }
+  /** Solo el PDF (3l): anchos propios del bloque y alto mínimo de fila en mm (espacio para escribir a mano). */
+  widths?: number[]
+  altoMin?: number
 }
 
 export interface ExtraSheet {

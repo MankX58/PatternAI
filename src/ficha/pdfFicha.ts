@@ -38,9 +38,12 @@ export function mostrar(c: Cell | undefined, kind?: Kind): string {
 }
 
 export interface EntradaPdfFicha {
-  doc: FichaDoc
+  /** Sin ficha, solo las hojas (la revisión de plantillas, 3l). */
+  doc?: FichaDoc
   plano?: Blob
   paletas: (Blob | undefined)[]
+  /** Pie de página y título del PDF cuando no hay ficha. */
+  pie?: string
   hojas: ExtraSheet[]
   papel: PapelFicha
   /** Rótulos del formato del taller (FECHA, MARCA…), por clave de i18n `pdfFicha.*`. */
@@ -60,7 +63,7 @@ async function bitmap(b?: Blob) {
 
 type Dibujo = (ctx: CanvasRenderingContext2D) => void
 
-export async function pdfFicha({ doc, plano, paletas, hojas, papel, t }: EntradaPdfFicha): Promise<Blob> {
+export async function pdfFicha({ doc, plano, paletas, hojas, papel, t, pie }: EntradaPdfFicha): Promise<Blob> {
   const { ancho, alto } = PAPEL[papel]
   const W = ancho - 2 * M
   await document.fonts.load(`12px ${FUENTE}`).catch(() => undefined)
@@ -120,9 +123,10 @@ export async function pdfFicha({ doc, plano, paletas, hojas, papel, t }: Entrada
   }
 
   // ---- Página 1: la hoja del taller (A1:L18) ----
-  const m = doc.meta
+  const m = doc?.meta
   const col = W / 12
   const hojaTaller: Dibujo = () => {
+    if (!doc || !m) return
     let y = M
     caja(M, y, W, 9)
     texto(t('pdfFicha.titulo'), M + W / 2, y + 4.5, 5, { peso: 700, alinear: 'center' })
@@ -226,10 +230,10 @@ export async function pdfFicha({ doc, plano, paletas, hojas, papel, t }: Entrada
   }
 
   // ---- Hojas adicionales: tablas repartidas en páginas, con el encabezado del bloque repetido ----
-  const paginas: Dibujo[][] = [[hojaTaller]]
+  const paginas: Dibujo[][] = doc ? [[hojaTaller]] : []
   const FS = 2.7 // letra de las tablas (mm)
   const LH = FS * 1.35
-  const pie = alto - M - 4
+  const fondo = alto - M - 4
   for (const hoja of hojas) {
     let pagina: Dibujo[] = []
     paginas.push(pagina)
@@ -258,7 +262,7 @@ export async function pdfFicha({ doc, plano, paletas, hojas, papel, t }: Entrada
       y += h
     }
     for (const b of hoja.blocks) {
-      const anchos = b.columns.map((_, i) => hoja.widths?.[i] ?? 18)
+      const anchos = b.columns.map((_, i) => (b.widths ?? hoja.widths)?.[i] ?? 18)
       const total = anchos.reduce((a, n) => a + n, 0)
       const fr = anchos.map((n) => (n / total) * W)
       const x = (i: number) => M + fr.slice(0, i).reduce((a, n) => a + n, 0)
@@ -266,12 +270,12 @@ export async function pdfFicha({ doc, plano, paletas, hojas, papel, t }: Entrada
       const derecha = (k: Kind) => k === 'number' || k === 'money' || k === 'money2'
       type Col = { x: number; w: number }
       const todas: Col[] = b.columns.map((_, i) => ({ x: x(i), w: w(i) }))
-      const altoFila = (celdas: string[], peso = 400, cols = todas) => Math.max(...celdas.map((s, i) => lineas(s, (cols[i]?.w ?? 0) - 2, FS, peso).length)) * LH + 2
+      const altoFila = (celdas: string[], peso = 400, cols = todas) => Math.max(peso === 400 ? (b.altoMin ?? 0) : 0, Math.max(...celdas.map((s, i) => lineas(s, (cols[i]?.w ?? 0) - 2, FS, peso).length)) * LH + 2)
       /** Una fila de la tabla; `cols` une celdas (la fila de total, como la combinación del Excel). */
       const fila = (celdas: string[], o: { relleno?: string; peso?: number; kinds?: Kind[]; centrar?: boolean; cols?: Col[] }) => {
         const cols = o.cols ?? todas
         const h = altoFila(celdas, o.peso, cols)
-        if (y + h > pie) nueva(t('pdfFicha.continua'))
+        if (y + h > fondo) nueva(t('pdfFicha.continua'))
         const yy = y
         pagina.push(() =>
           celdas.forEach((s, i) => {
@@ -288,7 +292,7 @@ export async function pdfFicha({ doc, plano, paletas, hojas, papel, t }: Entrada
       y += 3
       const encabezado = b.columns.map((c) => c.header)
       // La sección no se queda sola al final de una página: con ella van el encabezado y una fila.
-      if (y + 7 + altoFila(encabezado, 700) + LH + 2 > pie) nueva(t('pdfFicha.continua'))
+      if (y + 7 + altoFila(encabezado, 700) + LH + 2 > fondo) nueva(t('pdfFicha.continua'))
       if (b.title) {
         const yy = y
         pagina.push(() => {
@@ -300,7 +304,7 @@ export async function pdfFicha({ doc, plano, paletas, hojas, papel, t }: Entrada
       fila(encabezado, { relleno: VERDE, peso: 700, centrar: true })
       for (const r of b.rows) {
         const celdas = b.columns.map((c, i) => mostrar(r[i], c.kind))
-        if (y + altoFila(celdas) > pie) {
+        if (y + altoFila(celdas) > fondo) {
           nueva(t('pdfFicha.continua'))
           fila(encabezado, { relleno: VERDE, peso: 700, centrar: true })
         }
@@ -327,10 +331,10 @@ export async function pdfFicha({ doc, plano, paletas, hojas, papel, t }: Entrada
     ctx.fillStyle = '#fff'
     ctx.fillRect(0, 0, canvas.width, canvas.height)
     for (const d of dibujos) d(ctx)
-    if (n > 0) texto(`${[m.ficha, m.tipoPrenda].filter(Boolean).join(' · ')}   ·   ${t('pdfFicha.pagina').replace('{{n}}', String(n + 1)).replace('{{total}}', String(N))}`, M + W, alto - M / 2, 2.4, { alinear: 'right', color: LINEA })
+    if (n > 0 || !doc) texto(`${pie ?? [m?.ficha, m?.tipoPrenda].filter(Boolean).join(' · ')}   ·   ${t('pdfFicha.pagina').replace('{{n}}', String(n + 1)).replace('{{total}}', String(N))}`, M + W, alto - M / 2, 2.4, { alinear: 'right', color: LINEA })
     const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/jpeg', 0.9))
     if (!blob) throw new Error('jpeg')
     salida.push({ ancho, alto, jpeg: new Uint8Array(await blob.arrayBuffer()), px: canvas.width, py: canvas.height })
   }
-  return new Blob([pdf(salida, `Ficha ${m.ficha}`) as Uint8Array<ArrayBuffer>], { type: 'application/pdf' })
+  return new Blob([pdf(salida, m ? `Ficha ${m.ficha}` : (pie ?? '')) as Uint8Array<ArrayBuffer>], { type: 'application/pdf' })
 }

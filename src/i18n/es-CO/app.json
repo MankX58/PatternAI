@@ -259,7 +259,8 @@
       "un": "un.",
       "m": "m",
       "cm": "cm"
-    }
+    },
+    "irRevision": "Imprimir para revisar con una modista"
   },
   "pasos": {
     "titulo": "Paso a paso",
@@ -771,5 +772,16 @@
     "telaComp": "TELA COMP",
     "continua": "continúa",
     "pagina": "página {{n}} de {{total}}"
+  },
+  "revision": {
+    "titulo": "Revisión de plantillas con una modista",
+    "intro": "Hay {{n}} plantillas de ficha, una por tipo de prenda; {{pendientes}} están por revisar. Imprímelas, llévaselas a una modista o patronista y pasa sus correcciones a la app.",
+    "prendas": "Prendas para imprimir",
+    "revisada": "revisada",
+    "porRevisar": "por revisar",
+    "descargar_one": "Descargar PDF para revisar ({{count}} prenda)",
+    "descargar_other": "Descargar PDF para revisar ({{count}} prendas)",
+    "pie": "ConfeccIA · Revisión de plantillas",
+    "error": "No se pudo armar el PDF. Vuelve a intentarlo."
   }
 }

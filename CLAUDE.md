@@ -138,6 +138,10 @@ Plan, arquitectura y fases: [PLAN.md](PLAN.md). **No se escribe código de produ
     - `src/ficha/pdfFicha.ts` (lazy, en el navegador): página 1 = la hoja del taller (encabezado, descripción, especificaciones en azul claro, plano compuesto, curvas de tallas y color, paletas y telas) y luego las hojas adicionales con las **mismas `ExtraSheet` del Excel** (`hojasDeFicha()`: Corte y medidas + Materiales, Procesos y Costos), así que los números cuadran. Tablas repartidas en páginas con el encabezado repetido, la fila de total unida como en el Excel y "página n de N" (primero se diseña, luego se dibuja). Canvas a 200 ppp → JPEG → `src/molde/pdf.ts`.
     - Editor: "Descargar PDF" con A4 o Carta (`.segmentado`), en su fila debajo de "Descargar Excel". `mostrar()` (puro, probado) formatea como el Excel.
     - E2E: el PDF de la ficha del catálogo trae ≥ 5 páginas de tamaño exacto (A4 595,276 × 841,89 pt; carta 612 × 792). En la prueba el radio se marca con `check()` (el span que lo cubre no es clicable para Playwright).
+  - **3l (revisión con la modista): hecha.**
+    - `#/revision` (`src/pages/Revision.tsx`, sin sesión; enlace "Imprimir para revisar con una modista" en la plantilla por revisar): guía (qué mirar, cómo anotar), prendas a imprimir (casillas, con su estado) y PDF A4/carta.
+    - `src/ficha/revision.ts` (puro, probado): guía + por plantilla especificaciones, puntos de medida, operaciones (máquina, puntada, minutos), avíos y consumo en talla M con una columna "Corrección" vacía, más "Lo que falta". Lo dibuja `pdfFicha` sin ficha (`doc` opcional, `pie`); `Block` ganó `widths` y `altoMin` (solo el PDF: anchos por bloque y 8 mm para escribir a mano).
+    - Las correcciones de la modista pasan a `catalog/plantillas/*.json` con `revisado: true` (falta que la usuaria consiga a la modista).
 - **Falta configuración de la usuaria para probar el login real en el preview**: además de lo de 1c, `BETTER_AUTH_URL` = URL del preview o del dominio, y esa URL + `/api/auth/callback/google` en el cliente OAuth de Google.
 - El prototipo v1 (`src/*.jsx`) sigue en pie y se reemplaza por partes.
 
