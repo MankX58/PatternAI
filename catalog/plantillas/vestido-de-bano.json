@@ -2,6 +2,7 @@
   "id": "vestido-de-bano",
   "nombre": "Vestido de baño",
   "tipos": ["vestido-de-bano"],
+  "linea": "Beachwear",
   "version": 1,
   "revisado": false,
   "puntosMedida": [

@@ -92,6 +92,8 @@ export const brand = pgTable(
     id: uuid('id').primaryKey().defaultRandom(),
     ownerId: owner(),
     nombre: text('nombre').notNull(),
+    /** Responsable, colección, tallas y colores usuales (shared/schemas/marca.ts); null = aún no los dio. */
+    datos: jsonb('datos'),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },

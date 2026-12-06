@@ -2,6 +2,7 @@
   "id": "leggings",
   "nombre": "Leggings",
   "tipos": ["leggings"],
+  "linea": "Activewear",
   "version": 1,
   "revisado": false,
   "puntosMedida": [

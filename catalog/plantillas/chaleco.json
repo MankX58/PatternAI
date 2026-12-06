@@ -2,6 +2,7 @@
   "id": "chaleco",
   "nombre": "Chaleco",
   "tipos": ["chaleco"],
+  "linea": "Outerwear",
   "version": 1,
   "revisado": false,
   "puntosMedida": [

@@ -2,6 +2,7 @@
   "id": "chaqueta-abrigo",
   "nombre": "Chaqueta o abrigo",
   "tipos": ["chaqueta-abrigo"],
+  "linea": "Outerwear",
   "version": 1,
   "revisado": false,
   "puntosMedida": [

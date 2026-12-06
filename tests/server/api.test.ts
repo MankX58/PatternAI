@@ -81,13 +81,22 @@ describe('sesión y aislamiento por usuaria (requireUser + owner_id)', () => {
     const a = await login('a@example.com')
     const b = await login('b@example.com')
     expect((await putJson('/api/brand', { nombre: 'Taller A' }, a.headers)).status).toBe(200)
-    expect(await (await call('/api/brand', { auth: a.headers })).json()).toEqual({ brand: { nombre: 'Taller A' } })
+    expect(await (await call('/api/brand', { auth: a.headers })).json()).toMatchObject({ brand: { nombre: 'Taller A' } })
     expect(await (await call('/api/brand', { auth: b.headers })).json()).toEqual({ brand: null })
     await putJson('/api/brand', { nombre: 'Taller B' }, b.headers)
     await putJson('/api/brand', { nombre: 'Taller A2' }, a.headers) // upsert: sigue siendo una sola fila
-    expect(await (await call('/api/brand', { auth: a.headers })).json()).toEqual({ brand: { nombre: 'Taller A2' } })
-    expect(await (await call('/api/brand', { auth: b.headers })).json()).toEqual({ brand: { nombre: 'Taller B' } })
+    expect(await (await call('/api/brand', { auth: a.headers })).json()).toMatchObject({ brand: { nombre: 'Taller A2' } })
+    expect(await (await call('/api/brand', { auth: b.headers })).json()).toMatchObject({ brand: { nombre: 'Taller B' } })
     expect(await db.select().from(brand).where(eq(brand.ownerId, a.id))).toHaveLength(1)
+  })
+
+  it('guarda los datos fijos de la marca (2h)', async () => {
+    const d = await login('marca@example.com')
+    const datos = { nombre: 'Taller D', responsable: 'Ana', coleccion: 'Verano', tallas: ['S', 'M', 'L', 'XL'], colores: ['Negro', 'Coral'] }
+    expect((await putJson('/api/brand', datos, d.headers)).status).toBe(200)
+    expect(await (await call('/api/brand', { auth: d.headers })).json()).toEqual({ brand: datos })
+    expect((await putJson('/api/brand', { ...datos, tallas: Array(8).fill('S') }, d.headers)).status).toBe(400)
+    expect((await putJson('/api/brand', { ...datos, colores: ['a', 'b', 'c', 'd'] }, d.headers)).status).toBe(400)
   })
 
   it('borrar la usuaria borra sus datos en cascada', async () => {
@@ -104,7 +113,7 @@ describe('validación de entradas (zod)', () => {
     const u = await login('zod@example.com')
     expect((await putJson('/api/brand', { nombre: '' }, u.headers)).status).toBe(400)
     expect((await putJson('/api/brand', { nombre: 'X', admin: true }, u.headers)).status).toBe(400)
-    expect((await putJson('/api/brand', { nombre: 'x'.repeat(81) }, u.headers)).status).toBe(400)
+    expect((await putJson('/api/brand', { nombre: 'x'.repeat(61) }, u.headers)).status).toBe(400)
     const broken = await call('/api/brand', { method: 'PUT', body: '{', headers: { 'content-type': 'application/json' }, auth: u.headers })
     expect(broken.status).toBe(400)
     const text = await call('/api/brand', { method: 'PUT', body: 'nombre=X', headers: { 'content-type': 'text/plain' }, auth: u.headers })
@@ -231,6 +240,26 @@ describe('/api/sheets', () => {
     expect((await putJson(`/api/sheets/${id}`, { rev: 1, doc: { ...doc, extra: 1 } }, u.headers)).status).toBe(400)
     expect((await putJson(`/api/sheets/${id}`, { rev: 1, doc: { ...doc, tallas: Array(8).fill({ nombre: 'X', cantidad: 1 }) } }, u.headers)).status).toBe(400)
     expect((await putJson(`/api/sheets/${id}`, { rev: 1, doc: { ...doc, variantes: [] } }, u.headers)).status).toBe(400)
+  })
+
+  it('crea una ficha ya armada desde un preset (2h) y la valida', async () => {
+    const u = await login('fichas-preset@example.com')
+    const { doc } = await (await post('/api/sheets', u.headers)).json()
+    const armada = {
+      ...doc,
+      meta: { ...doc.meta, tipoPrenda: 'Vestido de baño' },
+      origen: { preset: 'vestido-bano-enterizo', nombre: 'Vestido de baño enterizo', talla: 'M', opciones: { escote: 'v' } },
+      procedencia: { 'meta.tipoPrenda': 'plantilla', corte: 'molde' },
+      corte: [{ pieza: 'Delantero', cantidad: 1, material: 'tela principal', como: 'al doblez' }],
+      consumo: [{ material: 'Licra de baño', anchoCm: 150, metros: 0.55 }],
+    }
+    const postJson = (body: unknown) => call('/api/sheets', { method: 'POST', body: JSON.stringify(body), headers: { 'content-type': 'application/json' }, auth: u.headers })
+    const r = await postJson({ doc: armada })
+    expect(r.status).toBe(201)
+    const { id } = await r.json()
+    expect((await (await call(`/api/sheets/${id}`, { auth: u.headers })).json()).doc).toEqual(armada)
+    expect((await postJson({ doc: { ...armada, procedencia: { corte: 'gemini' } } })).status).toBe(400)
+    expect((await postJson({ doc: armada, owner: 'otra' })).status).toBe(400)
   })
 
   it('imágenes: solo PNG/JPEG por contenido, y el export las usa', async () => {

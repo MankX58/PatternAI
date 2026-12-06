@@ -1,21 +1,26 @@
 // Detalle de un preset con dos pestañas: el molde para coser y la ficha (plano, especificaciones, medidas).
-import { Suspense, lazy, useEffect } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import presetsJson from '../catalog/presets.json'
 import type { Preset } from '../catalog/buscar.ts'
 import { MEDIDAS } from '../../catalog/es.ts'
 import PlanoParametrico from '../components/PlanoParametrico.tsx'
 import { leerBusqueda, marcarVisto } from '../catalog/memoria.ts'
+import { POR_DEFECTO, planoVestidoBano, type OpcionesVestidoBano } from '../planos/vestido-bano.ts'
 
 const Molde = lazy(() => import('../components/Molde.tsx'))
 const PasoAPaso = lazy(() => import('../components/PasoAPaso.tsx'))
 const PlantillaTipo = lazy(() => import('../components/PlantillaTipo.tsx'))
+const CrearFicha = lazy(() => import('../components/CrearFicha.tsx'))
 const presets = presetsJson as Preset[]
 
 export default function PresetDetalle({ slug, pestana }: { slug: string; pestana?: 'molde' | 'ficha' | 'pasos' }) {
   const { t } = useTranslation()
   const p = presets.find((x) => x.slug === slug)
   useEffect(() => marcarVisto(slug), [slug])
+  // Opciones del plano paramétrico: las comparten el plano y la ficha que se crea.
+  const [o, setO] = useState<OpcionesVestidoBano>(POR_DEFECTO)
+  const plano = useMemo(() => planoVestidoBano(o), [o])
   if (!p) return <p className="aviso" data-tipo="error" role="alert">{t('catalogo.noEncontrado')}</p>
   const tieneMolde = p.molde
   const activa = pestana ?? (tieneMolde ? 'molde' : 'ficha')
@@ -64,7 +69,7 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
         <>
         <div className="dos-columnas">
           {p.parametrico ? (
-            <PlanoParametrico nombre={p.nombre} />
+            <PlanoParametrico nombre={p.nombre} o={o} setO={setO} svg={plano.svg} callouts={plano.callouts} />
           ) : (
             <div>
               {p.plano && (
@@ -99,6 +104,7 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
           </div>
         </div>
         <Suspense fallback={null}>
+          {p.parametrico ? <CrearFicha preset={p} opciones={o} callouts={plano.callouts} planoSvg={plano.svg} detalles={(Object.keys(o) as (keyof OpcionesVestidoBano)[]).map((k) => `${t(`plano.vestidoBano.${k}.titulo`)}: ${t(`plano.vestidoBano.${k}.${o[k]}`)}`)} /> : <CrearFicha preset={p} />}
           <PlantillaTipo tipo={p.tipo} />
         </Suspense>
         </>

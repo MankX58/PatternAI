@@ -2,6 +2,7 @@
   "id": "buzo",
   "nombre": "Buzo o saco",
   "tipos": ["buzo"],
+  "linea": "Casualwear",
   "version": 1,
   "revisado": false,
   "puntosMedida": [

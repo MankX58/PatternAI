@@ -2,6 +2,7 @@
   "id": "pantalon",
   "nombre": "Pantalón o short",
   "tipos": ["pantalon", "short"],
+  "linea": "Casualwear",
   "version": 1,
   "revisado": false,
   "puntosMedida": [

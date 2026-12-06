@@ -1,10 +1,11 @@
 // Editor de la ficha (Formato Taller): autoguardado con control de rev, boceto y descarga del xlsx.
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { FichaDoc } from '../../shared/schemas/ficha.ts'
+import type { FichaDoc, Procedencia } from '../../shared/schemas/ficha.ts'
 import { IMAGE_MAX_BYTES } from '../../shared/limits.ts'
 import { ApiError, api } from '../lib/api.ts'
 import { reencodar } from '../lib/imagen.ts'
+import { Tablas } from '../components/PlantillaTipo.tsx'
 
 type Estado = 'guardado' | 'pendiente' | 'guardando' | 'error' | 'conflicto'
 const META = ['ficha', 'fecha', 'responsable', 'marca', 'linea', 'coleccion', 'tipoPrenda'] as const
@@ -63,9 +64,11 @@ export default function FichaEditor({ id }: { id: string }) {
   if (falla) return <p className="aviso" data-tipo="error" role="alert">{t(`error.${falla}`)}</p>
   if (!doc) return <p role="status">{t('fichas.cargando')}</p>
 
-  const cambiar = (fn: (d: FichaDoc) => void) => {
+  /** `campo`: lo editado deja de ser automático (procedencia → usuaria). */
+  const cambiar = (fn: (d: FichaDoc) => void, campo?: string) => {
     const d = structuredClone(doc)
     fn(d)
+    if (campo && d.procedencia?.[campo]) d.procedencia[campo] = 'usuaria'
     ediciones.current++
     setDoc(d)
     setEstado((e) => (e === 'guardando' || e === 'conflicto' ? e : 'pendiente'))
@@ -100,7 +103,7 @@ export default function FichaEditor({ id }: { id: string }) {
       aria-label={`${t('editor.variante', { n: v + 1 })}, ${etiqueta}, ${t(`editor.${k}`)}`}
       value={doc.variantes[v]?.[rol][k] ?? ''}
       maxLength={k === 'codigo' ? 30 : 40}
-      onChange={(e) => cambiar((d) => void (en(d.variantes, v)[rol][k] = e.target.value))}
+      onChange={(e) => cambiar((d) => void (en(d.variantes, v)[rol][k] = e.target.value), 'variantes')}
     />
   )
 
@@ -120,30 +123,37 @@ export default function FichaEditor({ id }: { id: string }) {
         </p>
       )}
 
+      {doc.origen && (
+        <p className="nota ficha-origen">
+          {t('editor.creadaDesde')} <a href={`#/catalogo/${doc.origen.preset}/ficha`}>{doc.origen.nombre}</a>
+          {' · '}{t('editor.tallaOrigen', { talla: doc.origen.talla })}
+        </p>
+      )}
+
       <section aria-labelledby="h-encabezado">
         <h2 id="h-encabezado">{t('editor.encabezado')}</h2>
         <div className="rejilla">
           {META.map((k) => (
             <label className="campo" key={k}>
-              <span>{t(`editor.meta.${k}`)}</span>
+              <span>{t(`editor.meta.${k}`)} <Origen p={doc.procedencia?.[`meta.${k}`]} /></span>
               <input
                 type={k === 'fecha' ? 'date' : 'text'}
                 value={doc.meta[k]}
                 maxLength={k === 'fecha' ? 20 : k === 'ficha' ? 30 : 60}
-                onChange={(e) => cambiar((d) => void (d.meta[k] = e.target.value))}
+                onChange={(e) => cambiar((d) => void (d.meta[k] = e.target.value), `meta.${k}`)}
               />
             </label>
           ))}
           <label className="campo ancho">
-            <span>{t('editor.meta.descripcion')}</span>
-            <textarea value={doc.meta.descripcion} maxLength={700} onChange={(e) => cambiar((d) => void (d.meta.descripcion = e.target.value))} />
+            <span>{t('editor.meta.descripcion')} <Origen p={doc.procedencia?.['meta.descripcion']} /></span>
+            <textarea value={doc.meta.descripcion} maxLength={700} onChange={(e) => cambiar((d) => void (d.meta.descripcion = e.target.value), 'meta.descripcion')} />
           </label>
         </div>
       </section>
 
       <div className="dos-columnas">
         <section aria-labelledby="h-tallas">
-          <h2 id="h-tallas">{t('editor.tallas')}</h2>
+          <h2 id="h-tallas">{t('editor.tallas')} <Origen p={doc.procedencia?.tallas} /></h2>
           <table className="tabla">
             <thead>
               <tr><th scope="col">{t('editor.talla')}</th><th scope="col">{t('editor.cantidad')}</th><th><span className="visualmente-oculto">—</span></th></tr>
@@ -152,7 +162,7 @@ export default function FichaEditor({ id }: { id: string }) {
               {doc.tallas.map((talla, i) => (
                 <tr key={i}>
                   <td>
-                    <input aria-label={`${t('editor.talla')} ${i + 1}`} value={talla.nombre} maxLength={12} onChange={(e) => cambiar((d) => void (en(d.tallas, i).nombre = e.target.value))} />
+                    <input aria-label={`${t('editor.talla')} ${i + 1}`} value={talla.nombre} maxLength={12} onChange={(e) => cambiar((d) => void (en(d.tallas, i).nombre = e.target.value), 'tallas')} />
                   </td>
                   <td>
                     <input
@@ -163,14 +173,14 @@ export default function FichaEditor({ id }: { id: string }) {
                     />
                   </td>
                   <td>
-                    <button className="btn-texto" aria-label={t('editor.quitarTalla', { n: talla.nombre || i + 1 })} onClick={() => cambiar((d) => void d.tallas.splice(i, 1))}>×</button>
+                    <button className="btn-texto" aria-label={t('editor.quitarTalla', { n: talla.nombre || i + 1 })} onClick={() => cambiar((d) => void d.tallas.splice(i, 1), 'tallas')}>×</button>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
           {doc.tallas.length < 7 ? (
-            <button className="btn-texto" onClick={() => cambiar((d) => void d.tallas.push({ nombre: '', cantidad: null }))}>{t('editor.agregarTalla')}</button>
+            <button className="btn-texto" onClick={() => cambiar((d) => void d.tallas.push({ nombre: '', cantidad: null }), 'tallas')}>{t('editor.agregarTalla')}</button>
           ) : (
             <p className="nota">{t('editor.maxTallas')}</p>
           )}
@@ -192,7 +202,7 @@ export default function FichaEditor({ id }: { id: string }) {
       </div>
 
       <section aria-labelledby="h-variantes">
-        <h2 id="h-variantes">{t('editor.variantes')}</h2>
+        <h2 id="h-variantes">{t('editor.variantes')} <Origen p={doc.procedencia?.variantes} /></h2>
         <div className="variantes">
           {doc.variantes.map((_, v) => (
             <table className="tabla" data-densidad="densa" key={v}>
@@ -239,25 +249,33 @@ export default function FichaEditor({ id }: { id: string }) {
         </section>
 
         <section aria-labelledby="h-specs">
-          <h2 id="h-specs">{t('editor.specs')}</h2>
+          <h2 id="h-specs">{t('editor.specs')} <Origen p={doc.procedencia?.specs} /></h2>
           {doc.specs.map((s, i) => (
             <div className="spec" key={i}>
               <label className="campo">
                 <span>{t('editor.specLabel')}</span>
-                <input value={s.label} maxLength={40} onChange={(e) => cambiar((d) => void (en(d.specs, i).label = e.target.value))} />
+                <input value={s.label} maxLength={40} onChange={(e) => cambiar((d) => void (en(d.specs, i).label = e.target.value), 'specs')} />
               </label>
               <label className="campo">
                 <span>{t('editor.specText')}</span>
-                <input value={s.text} maxLength={300} onChange={(e) => cambiar((d) => void (en(d.specs, i).text = e.target.value))} />
+                <input value={s.text} maxLength={300} onChange={(e) => cambiar((d) => void (en(d.specs, i).text = e.target.value), 'specs')} />
               </label>
-              <button className="btn-texto" aria-label={t('editor.quitarSpec', { n: i + 1 })} onClick={() => cambiar((d) => void d.specs.splice(i, 1))}>×</button>
+              <button className="btn-texto" aria-label={t('editor.quitarSpec', { n: i + 1 })} onClick={() => cambiar((d) => void d.specs.splice(i, 1), 'specs')}>×</button>
             </div>
           ))}
           {doc.specs.length < 12 && (
-            <button className="btn-texto" onClick={() => cambiar((d) => void d.specs.push({ label: '', text: '' }))}>{t('editor.agregarSpec')}</button>
+            <button className="btn-texto" onClick={() => cambiar((d) => void d.specs.push({ label: '', text: '' }), 'specs')}>{t('editor.agregarSpec')}</button>
           )}
         </section>
       </div>
+
+      {(doc.corte ?? doc.consumo ?? doc.operaciones) && (
+        <section className="ficha-molde" aria-labelledby="h-molde">
+          <h2 id="h-molde">{t('editor.desdeMolde')}</h2>
+          <p className="nota">{t('editor.desdeMoldeNota')}</p>
+          <Tablas d={doc} talla={doc.origen?.talla ?? 'M'} />
+        </section>
+      )}
 
       <footer className="exportar">
         {estado === 'guardado' ? (
@@ -270,4 +288,10 @@ export default function FichaEditor({ id }: { id: string }) {
       </footer>
     </article>
   )
+}
+
+/** De dónde salió un dato de la ficha creada desde un preset; nada si se escribió a mano. */
+function Origen({ p }: { p?: Procedencia }) {
+  const { t } = useTranslation()
+  return p ? <small className="procedencia" data-procedencia={p}>{t(`editor.procedencia.${p}`)}</small> : null
 }

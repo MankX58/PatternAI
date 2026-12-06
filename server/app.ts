@@ -2,7 +2,7 @@
 // Las dependencias se inyectan y se crean bajo demanda: los tests usan PGlite y una auth de prueba.
 import { timingSafeEqual } from 'node:crypto'
 import { eq } from 'drizzle-orm'
-import { z } from 'zod'
+import { marca } from '../shared/schemas/marca.ts'
 import type { Auth } from './auth.ts'
 import type { Db } from './db/client.ts'
 import { brand } from './db/schema.ts'
@@ -18,8 +18,6 @@ export interface Deps {
   aiEnv: () => AiEnv
   genai?: (apiKey: string) => GenAiLike
 }
-
-const brandBody = z.object({ nombre: z.string().trim().min(1).max(80) }).strict()
 
 function bearerMatches(req: Request, token: string): boolean {
   const got = Buffer.from((req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, ''))
@@ -61,17 +59,18 @@ export function createApp(deps: Deps) {
         const user = await requireUser(deps.auth(), req)
         const db = deps.db()
         if (method === 'GET') {
-          const [row] = await db.select({ nombre: brand.nombre }).from(brand).where(eq(brand.ownerId, user.id)).limit(1)
-          return json({ brand: row ?? null })
+          const [row] = await db.select({ nombre: brand.nombre, datos: brand.datos }).from(brand).where(eq(brand.ownerId, user.id)).limit(1)
+          // Sin `datos` la marca solo tiene nombre: la app pide el resto antes de la primera ficha desde un preset.
+          return json({ brand: row ? { ...(row.datos as object | null), nombre: row.nombre } : null })
         }
         if (method === 'PUT') {
           await consume(db, user.id, 'write')
-          const body = await parseJson(req, brandBody)
+          const { nombre, ...datos } = await parseJson(req, marca)
           await db
             .insert(brand)
-            .values({ ownerId: user.id, nombre: body.nombre })
-            .onConflictDoUpdate({ target: brand.ownerId, set: { nombre: body.nombre } })
-          return json({ brand: { nombre: body.nombre } })
+            .values({ ownerId: user.id, nombre, datos })
+            .onConflictDoUpdate({ target: brand.ownerId, set: { nombre, datos } })
+          return json({ brand: { ...datos, nombre } })
         }
         throw new HttpError(405, 'method_not_allowed', 'Método no permitido.')
       }
@@ -84,7 +83,7 @@ export function createApp(deps: Deps) {
         const db = deps.db()
         if (!id) {
           if (method === 'GET') return await listSheets(db, user)
-          if (method === 'POST') return await createSheet(db, user)
+          if (method === 'POST') return await createSheet(db, user, req)
         } else if (exp) {
           if (method === 'GET') return await exportSheet(db, user, id)
         } else if (slot) {

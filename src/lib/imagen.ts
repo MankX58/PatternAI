@@ -18,3 +18,27 @@ export async function reencodar(file: File): Promise<Blob> {
   if (!blob) throw new Error('no se pudo codificar')
   return blob
 }
+
+/** Plano en SVG → PNG para la ficha (el Excel no acepta SVG). El lado mayor queda en `lado` px, fondo blanco. */
+export async function svgAPng(svg: string, lado = 1600): Promise<Blob> {
+  const [, , w = 1, h = 1] = (/viewBox="([^"]+)"/.exec(svg)?.[1] ?? '0 0 1 1').split(/[\s,]+/).map(Number)
+  const escala = lado / Math.max(w, h)
+  const ancho = Math.round(w * escala)
+  const alto = Math.round(h * escala)
+  // Sin width/height el navegador lo pinta a 300×150: se fijan al tamaño final para que el trazo salga nítido.
+  const conTamano = svg.replace(/^<svg\b/, `<svg width="${ancho}" height="${alto}"`)
+  const img = new Image()
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(conTamano)}`
+  await img.decode()
+  const canvas = document.createElement('canvas')
+  canvas.width = ancho
+  canvas.height = alto
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error('sin canvas')
+  ctx.fillStyle = '#fff'
+  ctx.fillRect(0, 0, ancho, alto)
+  ctx.drawImage(img, 0, 0, ancho, alto)
+  const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, 'image/png'))
+  if (!blob) throw new Error('no se pudo codificar')
+  return blob
+}

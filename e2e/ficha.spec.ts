@@ -68,6 +68,64 @@ test('crear, guardar, reabrir y exportar una ficha en el formato del taller', as
   expect(errors).toEqual([])
 })
 
+test('crear la ficha desde un preset sin escribir nada más que los datos de la marca (una vez)', async ({ page, context }, info) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  const r = await page.request.post('/api/test/session', { data: { email: `e2e-preset-${info.project.name}@example.com` } })
+  await context.addCookies((await r.json()).cookies)
+
+  await page.goto('/')
+  await page.getByRole('searchbox', { name: 'Buscar patrón' }).fill('vestido de baño')
+  await page.locator('.preset').first().click()
+  await page.getByRole('link', { name: 'Ficha y plano' }).click()
+  await page.getByLabel('Escote').selectOption({ label: 'En V' })
+  const crear = page.getByRole('button', { name: 'Crear ficha con este diseño' })
+  await expect(crear).toBeEnabled({ timeout: 20_000 }) // espera el molde para calcular el consumo
+  await crear.click()
+
+  // Primera vez: los datos fijos de la marca.
+  await page.getByLabel('Marca', { exact: true }).fill('Taller E2E')
+  await page.getByLabel('Responsable', { exact: true }).fill('Ana')
+  await page.getByLabel('Colección', { exact: true }).fill('Verano 2027')
+  await page.getByLabel('Colores frecuentes').fill('Negro, Coral')
+  await page.getByRole('button', { name: 'Guardar y crear la ficha' }).click()
+
+  await expect(page.getByRole('heading', { name: 'Ficha nueva' })).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByLabel(/^Tipo de prenda/)).toHaveValue('Vestido de baño')
+  await expect(page.getByLabel(/^Línea/)).toHaveValue('Beachwear - Femenino')
+  await expect(page.getByLabel(/^Marca/)).toHaveValue('Taller E2E')
+  await expect(page.getByLabel(/^Descripción/)).toHaveValue(/Escote: En V/)
+  await expect(page.getByLabel('Variante 2, Tela base, Color', { exact: true })).toHaveValue('Coral')
+  await expect(page.getByRole('img', { name: 'Boceto de la ficha' })).toBeVisible()
+  await expect(page.getByLabel('Parte', { exact: true }).first()).toHaveValue('Escote en V')
+  const molde = page.getByRole('region', { name: 'Corte, consumo y confección' })
+  await expect(molde.getByRole('row', { name: /Delantero/ }).first()).toBeVisible()
+  await expect(molde.getByText('Calculado con las piezas del molde', { exact: false }).first()).toBeAttached()
+
+  // Editar un dato lo marca como editado.
+  await page.getByLabel(/^Colección/).fill('Invierno')
+  await expect(page.getByText('editado')).toBeVisible()
+  await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
+
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Descargar Excel' }).click()])
+  const zip = await JSZip.loadAsync(readFileSync(await download.path()))
+  const cell = await cellReader(zip)
+  expect(cell('G4')).toBe('TIPO PRENDA  Vestido de baño')
+  expect(['B9', 'C9', 'D9', 'E9'].map(cell)).toEqual(['S', 'M', 'L', 'XL'])
+  expect(cell('B17')).toBe('Negro')
+  expect(zip.file(/xl\/media\//)).toHaveLength(1) // el plano
+  const drawings = await Promise.all(zip.file(/xl\/drawings\/drawing\d+\.xml$/).map((f) => f.async('string')))
+  expect(drawings.join('')).toContain('Escote en V')
+
+  // Segunda vez: la marca ya está, la ficha sale directo.
+  await page.goto('/#/catalogo/vestido-bano-enterizo/ficha')
+  await expect(page.getByRole('button', { name: 'Crear ficha con este diseño' })).toBeEnabled({ timeout: 20_000 })
+  await page.getByRole('button', { name: 'Crear ficha con este diseño' }).click()
+  await expect(page.getByRole('heading', { name: 'Ficha nueva' })).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByLabel(/^Responsable/)).toHaveValue('Ana')
+  expect(errors).toEqual([])
+})
+
 /** Valores de Hoja1 leídos del XML (ExcelJS no carga bajo el runner de Playwright). */
 async function cellReader(zip: JSZip) {
   const sst = [...((await zip.file('xl/sharedStrings.xml')!.async('string')).matchAll(/<si>([\s\S]*?)<\/si>/g))].map((m) =>

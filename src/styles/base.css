@@ -681,3 +681,17 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
 .plantilla-como { display: block; font-weight: 400; }
 .plantilla-tipo tbody th { color: var(--texto); }
 .plantilla-tipo td.medida { white-space: nowrap; }
+
+/* Crear ficha desde el preset (2h) */
+.crear-ficha { margin-top: var(--sp-5); padding: var(--sp-3) var(--sp-4); max-width: 72ch; border: 1px solid var(--brand-primario); border-radius: var(--radio); background: var(--superficie); }
+.crear-ficha h2 { margin-top: 0; }
+.crear-acciones { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3); }
+.crear-acciones .nota { flex-basis: 100%; margin: 0; }
+.marca-form { display: grid; gap: var(--sp-3); }
+.marca-form h3 { margin: 0; }
+/* Marca de tiza: de dónde salió un dato de la ficha. Lo editado a mano queda en gris. */
+.procedencia { display: inline-block; margin-left: var(--sp-1); padding: 0 6px; border: 1px dashed currentColor; border-radius: 999px; font: 400 var(--t-xs) / 1.5 var(--f-ui); color: var(--enlace); vertical-align: middle; }
+.procedencia[data-procedencia='usuaria'] { color: var(--texto-suave); }
+.ficha-origen a { font-weight: 600; }
+.ficha-molde { display: grid; gap: var(--sp-2); margin-top: var(--sp-4); }
+.marca-form .rejilla-campos { align-items: start; }

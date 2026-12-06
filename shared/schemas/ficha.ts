@@ -1,7 +1,11 @@
 // Documento de una ficha (Formato Taller, página 1). Fuente de los tipos del cliente y de la validación del servidor.
 import { z } from 'zod'
+import { avio, consumo, operacion, puntoMedida } from './plantilla.ts'
 
 const texto = (max: number) => z.string().max(max)
+
+export const PROCEDENCIAS = ['preset', 'regla', 'marca', 'molde', 'plantilla', 'usuaria'] as const
+export type Procedencia = (typeof PROCEDENCIAS)[number]
 
 const tela = z.object({ color: texto(40), codigo: texto(30), hilo: texto(40) }).strict()
 
@@ -25,6 +29,23 @@ export const fichaDoc = z
     curvaColor: z.object({ color: texto(40), cantidad: z.number().int().min(0).max(1_000_000).nullable() }).strict(),
     variantes: z.array(z.object({ base: tela, comp: tela }).strict()).length(3),
     specs: z.array(z.object({ label: texto(40), text: texto(300) }).strict()).max(12),
+    // Desde la 2h: lo que trae una ficha creada desde un preset. Opcional (las fichas en blanco no lo tienen).
+    /** Preset, talla y opciones de los que salió la ficha. */
+    origen: z
+      .object({ preset: texto(60), nombre: texto(80), talla: texto(12), opciones: z.record(texto(40), z.union([z.string().max(40), z.number(), z.boolean()])) })
+      .strict()
+      .optional(),
+    /** De dónde salió cada parte (clave = campo: meta.descripcion, specs, corte…); lo que la usuaria cambia pasa a `usuaria`. */
+    procedencia: z.record(texto(40), z.enum(PROCEDENCIAS)).optional(),
+    /** Lista de corte sacada del molde. */
+    corte: z
+      .array(z.object({ pieza: texto(60), cantidad: z.number().int().min(1).max(100), material: texto(40), como: texto(120) }).strict())
+      .max(40)
+      .optional(),
+    consumo: z.array(consumo).max(10).optional(),
+    puntosMedida: z.array(puntoMedida).max(40).optional(),
+    operaciones: z.array(operacion).max(60).optional(),
+    avios: z.array(avio).max(40).optional(),
   })
   .strict()
 

@@ -2,6 +2,7 @@
   "id": "ropa-interior",
   "nombre": "Ropa interior",
   "tipos": ["ropa-interior"],
+  "linea": "Intimatewear",
   "version": 1,
   "revisado": false,
   "puntosMedida": [

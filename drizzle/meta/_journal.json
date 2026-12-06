@@ -15,6 +15,13 @@
       "when": 1796489084751,
       "tag": "0001_sharp_leper_queen",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796532326388,
+      "tag": "0002_flat_post",
+      "breakpoints": true
     }
   ]
 }

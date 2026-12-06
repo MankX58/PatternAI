@@ -30,6 +30,18 @@
     "cargando": "Cargando fichas…"
   },
   "editor": {
+    "creadaDesde": "Creada desde el patrón",
+    "tallaOrigen": "molde en talla {{talla}}",
+    "desdeMolde": "Corte, consumo y confección",
+    "desdeMoldeNota": "Salen del molde y de la plantilla del tipo de prenda. Por ahora se ven aquí y no van al Excel: llegan con las hojas adicionales.",
+    "procedencia": {
+      "preset": "del patrón",
+      "regla": "automático",
+      "marca": "de tu marca",
+      "molde": "del molde",
+      "plantilla": "de la plantilla",
+      "usuaria": "editado"
+    },
     "volver": "Mis fichas",
     "titulo": "Ficha {{numero}}",
     "tituloNueva": "Ficha nueva",
@@ -81,6 +93,29 @@
     "exportar": "Descargar Excel",
     "exportarAyuda": "Se descarga en el formato de tu taller, listo para abrir en Excel."
   },
+  "crear": {
+    "titulo": "Ficha técnica de este diseño",
+    "ayuda": "Se llena sola: encabezado, plano, especificaciones, lista de corte y consumo de tela. Después la ajustas.",
+    "talla": "Talla del molde para la ficha",
+    "boton": "Crear ficha con este diseño",
+    "creando": "Armando la ficha…",
+    "esperaMolde": "Dibujando el molde para calcular el consumo…",
+    "sesion": "Entra con tu cuenta de Google para guardar la ficha.",
+    "marcaTitulo": "Datos de tu marca",
+    "marcaAyuda": "Se piden una sola vez: con ellos se llena cada ficha nueva. Los cambias cuando quieras.",
+    "nombre": "Marca",
+    "responsable": "Responsable",
+    "coleccion": "Colección",
+    "tallas": "Tallas que produces",
+    "tallasAyuda": "Separadas por comas, hasta 7: S, M, L, XL",
+    "colores": "Colores frecuentes",
+    "coloresAyuda": "Separados por comas, hasta 3: uno por variante",
+    "guardarYCrear": "Guardar y crear la ficha",
+    "error": "No se pudo crear la ficha. Inténtalo de nuevo.",
+    "marcaInvalida": "Revisa los datos: la marca es obligatoria, hasta 7 tallas de 12 letras y hasta 3 colores.",
+    "consumoNota": "Calculado con las piezas del molde, con {{pct}} % de aprovechamiento.",
+    "publicoLinea": { "mujer": "Femenino", "hombre": "Masculino", "unisex": "Unisex", "bebe": "Bebé" }
+  },
   "plantilla": {
     "titulo": "Plantilla de ficha: {{nombre}}",
     "porRevisar": "Base para todas las fichas de este tipo de prenda. Por revisar con una modista: ajústala a tu taller.",
@@ -100,10 +135,11 @@
     "avio": "Avío",
     "cantidad": "Por prenda",
     "segunMolde": "Según el molde",
-    "consumo": "Consumo base de tela",
+    "consumo": "Consumo de tela",
+    "corte": "Lista de corte",
     "material": "Material",
     "ancho": "Ancho",
-    "metros": "Talla M",
+    "metros": "Talla {{talla}}",
     "consumoNota": "Valor de referencia. Al crear la ficha se calcula con las piezas del molde.",
     "maquinas": {
       "plana": "Plana",

@@ -1,5 +1,6 @@
 // Cliente de la API propia (/api). La cookie de sesión viaja sola (mismo dominio).
 import type { FichaDoc, ImageSlot } from '../../shared/schemas/ficha.ts'
+import type { Marca } from '../../shared/schemas/marca.ts'
 
 export class ApiError extends Error {
   readonly status: number
@@ -40,7 +41,10 @@ export interface Ficha {
 
 export const api = {
   listar: () => call<{ sheets: FichaResumen[] }>('/api/sheets'),
-  crear: () => call<Ficha>('/api/sheets', { method: 'POST' }),
+  crear: (doc?: FichaDoc) => call<Ficha>('/api/sheets', doc ? jsonInit('POST', { doc }) : { method: 'POST' }),
+  /** Marca de la usuaria; sin `tallas` solo tiene nombre (falta pedirle el resto). */
+  marca: () => call<{ brand: (Partial<Marca> & { nombre: string }) | null }>('/api/brand'),
+  guardarMarca: (m: Marca) => call<{ brand: Marca }>('/api/brand', jsonInit('PUT', m)),
   leer: (id: string) => call<Ficha>(`/api/sheets/${id}`),
   guardar: (id: string, rev: number, doc: FichaDoc) => call<{ rev: number }>(`/api/sheets/${id}`, jsonInit('PUT', { rev, doc })),
   subirImagen: (id: string, slot: ImageSlot, blob: Blob) =>

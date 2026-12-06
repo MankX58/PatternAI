@@ -13,6 +13,7 @@ import { brand, sheet, sheetImage, sheetVersion } from './db/schema.ts'
 import { HttpError, json, parseJson, type SessionUser } from './http.ts'
 import { consume } from './rate-limit.ts'
 
+const postBody = z.object({ doc: fichaDoc }).strict()
 const putBody = z.object({ rev: z.number().int().min(1), doc: fichaDoc }).strict()
 
 const notFound = () => new HttpError(404, 'not_found', 'No encontramos esa ficha.')
@@ -42,9 +43,10 @@ export async function listSheets(db: Db, user: SessionUser) {
   return json({ sheets: rows.map((r) => ({ id: r.id, rev: r.rev, updatedAt: r.updatedAt, meta: (r.doc as FichaDoc).meta })) })
 }
 
-export async function createSheet(db: Db, user: SessionUser) {
+/** Sin cuerpo: ficha en blanco. Con `{ doc }`: ficha ya armada en el navegador desde un preset (2h). */
+export async function createSheet(db: Db, user: SessionUser, req: Request) {
   await consume(db, user.id, 'write')
-  const doc = nuevaFicha()
+  const doc = req.headers.get('content-type')?.includes('json') ? (await parseJson(req, postBody)).doc : nuevaFicha()
   const rows = await db.insert(sheet).values({ ownerId: user.id, doc }).returning({ id: sheet.id, rev: sheet.rev })
   return json({ ...rows[0], doc, images: [] }, { status: 201 })
 }

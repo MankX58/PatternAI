@@ -1,12 +1,18 @@
 // Plano que cambia con las opciones del preset, con sus especificaciones numeradas debajo.
-import { useMemo, useState } from 'react'
+// Las opciones viven en la página: la ficha que se crea desde aquí usa las mismas.
 import { useTranslation } from 'react-i18next'
-import { OPCIONES, POR_DEFECTO, planoVestidoBano, type OpcionesVestidoBano } from '../planos/vestido-bano.ts'
+import { OPCIONES, type Callout, type OpcionesVestidoBano } from '../planos/vestido-bano.ts'
 
-export default function PlanoParametrico({ nombre }: { nombre: string }) {
+interface Props {
+  nombre: string
+  o: OpcionesVestidoBano
+  setO: (o: OpcionesVestidoBano) => void
+  svg: string
+  callouts: Callout[]
+}
+
+export default function PlanoParametrico({ nombre, o, setO, svg, callouts }: Props) {
   const { t } = useTranslation()
-  const [o, setO] = useState<OpcionesVestidoBano>(POR_DEFECTO)
-  const { svg, callouts } = useMemo(() => planoVestidoBano(o), [o])
   const claves = Object.keys(OPCIONES) as (keyof OpcionesVestidoBano)[]
 
   return (
