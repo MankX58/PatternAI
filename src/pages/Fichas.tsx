@@ -33,7 +33,12 @@ export default function Fichas() {
       </div>
       {error && <p className="aviso" data-tipo="error" role="alert">{t('error.red')}</p>}
       {!fichas && !error && <p role="status">{t('fichas.cargando')}</p>}
-      {fichas?.length === 0 && <p>{t('fichas.vacio')}</p>}
+      {fichas?.length === 0 && (
+        <div className="vacio">
+          <p>{t('fichas.vacio')}</p>
+          <a className="btn-etiqueta" href="#/">{t('fichas.irCatalogo')}</a>
+        </div>
+      )}
       {fichas && fichas.length > 0 && (
         <ul className="lista-fichas">
           {fichas.map((f) => (

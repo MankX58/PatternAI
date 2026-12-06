@@ -1,6 +1,6 @@
 // Shell liviano: rutas por hash, sesión de Better Auth y páginas cargadas bajo demanda
 // (el catálogo del prototipo y FreeSewing pesan; no van en el bundle inicial).
-import { Suspense, lazy, useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { authClient, entrar, salir } from './lib/auth-client.ts'
 
@@ -44,16 +44,21 @@ export function Shell() {
     <>
       <header className="tapete cabecera">
         <a className="marca" href="#/">{t('marca')}</a>
-        <nav aria-label={t('nav.principal')}>
-          <a href="#/" aria-current={enFichas ? undefined : 'page'}>{t('nav.catalogo')}</a>
-          <a href="#/fichas" aria-current={enFichas && !misDatos ? 'page' : undefined}>{t('nav.fichas')}</a>
+        {/* En móvil esta misma navegación baja a una barra fija con iconos (base.css). */}
+        <nav className="nav-principal" aria-label={t('nav.principal')}>
+          <a href="#/" aria-current={enFichas ? undefined : 'page'}>
+            <Icono d="M12 4a2 2 0 0 1 2 2c0 1-1 1.5-2 2.2V9l9 6.5c.8.6.4 1.5-.5 1.5h-17c-.9 0-1.3-.9-.5-1.5L12 9" />
+            <span>{t('nav.catalogo')}</span>
+          </a>
+          <a href="#/fichas" aria-current={enFichas && !misDatos ? 'page' : undefined}>
+            <Icono d="M8 3h8l3 3v15H5V3h3m0 6h8m-8 4h8m-8 4h5" />
+            <span>{t('nav.fichas')}</span>
+          </a>
         </nav>
-        {session && (
-          <div className="cuenta">
-            <span>{session.user.name}</span>
-            <a className="btn-texto" href="#/mis-datos" aria-current={misDatos ? 'page' : undefined}>{t('nav.misDatos')}</a>
-            <button className="btn-texto" onClick={() => void salir()}>{t('sesion.salir')}</button>
-          </div>
+        {session ? (
+          <Cuenta nombre={session.user.name} correo={session.user.email} activa={misDatos} />
+        ) : (
+          !isPending && <button className="btn-cabecera" onClick={() => void entrar()}>{t('sesion.entrarCorto')}</button>
         )}
       </header>
       <main className="pagina">
@@ -74,5 +79,35 @@ export function Shell() {
         )}
       </main>
     </>
+  )
+}
+
+const Icono = ({ d }: { d: string }) => (
+  <svg className="icono" viewBox="0 0 24 24" aria-hidden="true">
+    <path d={d} />
+  </svg>
+)
+
+/** Botón con la inicial que abre el menú de cuenta (popover nativo: se cierra con Esc o al tocar fuera). */
+function Cuenta({ nombre, correo, activa }: { nombre: string; correo: string; activa: boolean }) {
+  const { t } = useTranslation()
+  const menu = useRef<HTMLDivElement>(null)
+  const cerrar = () => menu.current?.hidePopover()
+  return (
+    <div className="cuenta">
+      <button className="cuenta-boton" popoverTarget="menu-cuenta" aria-current={activa ? 'page' : undefined}>
+        <span className="cuenta-inicial" aria-hidden="true">{nombre.trim().charAt(0).toUpperCase() || '?'}</span>
+        <span className="cuenta-nombre">{nombre}</span>
+        <span className="visualmente-oculto">{t('nav.cuenta')}</span>
+      </button>
+      <div id="menu-cuenta" className="menu-cuenta" popover="auto" ref={menu}>
+        <p className="menu-cuenta-quien">
+          <strong>{nombre}</strong>
+          <small>{correo}</small>
+        </p>
+        <a href="#/mis-datos" onClick={cerrar}>{t('nav.misDatos')}</a>
+        <button onClick={() => { cerrar(); void salir() }}>{t('sesion.salir')}</button>
+      </div>
+    </div>
   )
 }

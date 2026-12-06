@@ -33,55 +33,66 @@ export default function Catalogo() {
     </button>
   )
 
+  // Tipos con patrones para la búsqueda actual, los más poblados primero (y el elegido aunque quede en 0).
+  const tiposVisibles = tipos.filter((k) => facetas.tipo[k] || f.tipo === k).sort((a, b) => (facetas.tipo[b] ?? 0) - (facetas.tipo[a] ?? 0))
+  const extras = [f.publico, f.tela, f.dificultadMax].filter(Boolean).length
+  const [verTipos, setVerTipos] = useState(false)
+  const MAX_TIPOS = 8
+  const recortar = !verTipos && tiposVisibles.length > MAX_TIPOS + 1
+  const tiposChips = recortar ? tiposVisibles.filter((k, i) => i < MAX_TIPOS || k === f.tipo) : tiposVisibles
+
   return (
     <>
-      <div className="encabezado-pagina">
-        <div>
-          <h1>{t('catalogo.titulo')}</h1>
-          <p className="nota">{t('catalogo.intro')}</p>
-        </div>
+      <div className="catalogo-cabeza">
+        <h1>{t('catalogo.titulo')}</h1>
+        <p>{t('catalogo.intro')}</p>
       </div>
 
       <section className="buscador" role="search">
-        <label className="campo">
-          <span>{t('catalogo.buscar')}</span>
-          <input type="search" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} aria-describedby="ayuda-buscar" />
+        <label className="buscar">
+          <span className="visualmente-oculto">{t('catalogo.buscar')}</span>
+          <svg className="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.3-2.2L21 21" /></svg>
+          <input type="search" value={f.q} placeholder={t('catalogo.buscarAyuda')} onChange={(e) => setF({ ...f, q: e.target.value })} />
         </label>
-        <p className="nota" id="ayuda-buscar">{t('catalogo.buscarAyuda')}</p>
 
-        {/* En móvil los filtros empiezan plegados para que los resultados se vean sin bajar. */}
-        <details className="filtros-plegables" open={abiertos} onToggle={(e) => setAbiertos(e.currentTarget.open)}>
-          <summary>{t('catalogo.filtros')}</summary>
-        <div className="filtros" role="group" aria-label={t('catalogo.filtros')}>
-          <label className="campo">
-            <span>{t('catalogo.tipoPrenda')}</span>
-            <select value={f.tipo ?? ''} onChange={(e) => setF({ ...f, tipo: e.target.value || undefined })}>
-              <option value="">{t('catalogo.todos')}</option>
-              {tipos.map((k) => (
-                <option key={k} value={k} disabled={!facetas.tipo[k] && f.tipo !== k}>
-                  {tipoNombre(k)} ({facetas.tipo[k] ?? 0})
-                </option>
-              ))}
-            </select>
-          </label>
-          <fieldset>
-            <legend>{t('catalogo.publicoTitulo')}</legend>
-            {PUBLICOS.map((v) => chip('publico', v))}
-          </fieldset>
-          <fieldset>
-            <legend>{t('catalogo.telaTitulo')}</legend>
-            {TELAS.map((v) => chip('tela', v))}
-          </fieldset>
-          <label className="campo">
-            <span>{t('catalogo.dificultadTitulo')}</span>
-            <select value={f.dificultadMax ?? ''} onChange={(e) => setF({ ...f, dificultadMax: Number(e.target.value) || undefined })}>
-              <option value="">{t('catalogo.todos')}</option>
-              {[1, 2, 3, 4].map((n) => (
-                <option key={n} value={n}>{t('catalogo.dificultadHasta', { n })}</option>
-              ))}
-            </select>
-          </label>
+        <div className="fila-tipos" role="group" aria-label={t('catalogo.tipoPrenda')}>
+          <button type="button" className="chip" aria-pressed={!f.tipo} onClick={() => setF({ ...f, tipo: undefined })}>{t('catalogo.todosTipos')}</button>
+          {tiposChips.map((k) => (
+            <button key={k} type="button" className="chip" aria-pressed={f.tipo === k} onClick={() => setF({ ...f, tipo: f.tipo === k ? undefined : k })}>
+              {tipoNombre(k)} <span className="medida">{facetas.tipo[k] ?? 0}</span>
+            </button>
+          ))}
+          {recortar && (
+            <button type="button" className="chip chip-mas" onClick={() => setVerTipos(true)}>
+              {t('catalogo.masTipos', { n: tiposVisibles.length - tiposChips.length })}
+            </button>
+          )}
         </div>
+
+        {/* En móvil los demás filtros empiezan plegados para que los resultados se vean sin bajar. */}
+        <details className="filtros-plegables" open={abiertos} onToggle={(e) => setAbiertos(e.currentTarget.open)}>
+          <summary>
+            {t('catalogo.filtros')}
+            {extras > 0 && <span className="contador">{extras}</span>}
+          </summary>
+          <div className="filtros" role="group" aria-label={t('catalogo.filtros')}>
+            <fieldset>
+              <legend>{t('catalogo.publicoTitulo')}</legend>
+              {PUBLICOS.map((v) => chip('publico', v))}
+            </fieldset>
+            <fieldset>
+              <legend>{t('catalogo.telaTitulo')}</legend>
+              {TELAS.map((v) => chip('tela', v))}
+            </fieldset>
+            <fieldset>
+              <legend>{t('catalogo.dificultadTitulo')}</legend>
+              {[2, 3].map((n) => (
+                <button key={n} type="button" className="chip" aria-pressed={f.dificultadMax === n} onClick={() => setF({ ...f, dificultadMax: f.dificultadMax === n ? undefined : n })}>
+                  {t(`catalogo.nivel.${n}`)}
+                </button>
+              ))}
+            </fieldset>
+          </div>
         </details>
       </section>
 
@@ -91,16 +102,27 @@ export default function Catalogo() {
       </div>
 
       {resultados.length === 0 ? (
-        <p>{t('catalogo.sinResultados')}</p>
+        <p className="aviso">{t('catalogo.sinResultados')}</p>
       ) : (
         <ul className="lista-presets">
           {resultados.map((p, i) => (
             <li key={p.slug} style={{ '--i': i } as CSSProperties}>
               <a className="preset" id={`preset-${p.slug}`} href={`#/catalogo/${p.slug}`} data-visto={p.slug === visto || undefined}>
-                <img className="lamina" src={p.plano ? `/catalog/planos/${p.slug}.svg` : `/catalog/${p.slug}.svg`} alt="" loading="lazy" width="320" height="200" />
+                <span className="preset-lamina">
+                  <img className="lamina" src={p.plano ? `/catalog/planos/${p.slug}.svg` : `/catalog/${p.slug}.svg`} alt="" loading="lazy" width="320" height="200" />
+                  <span className="insignias">
+                    {p.molde && <span className="insignia">{t('catalogo.insignia.molde')}</span>}
+                    {(p.plano || p.parametrico) && <span className="insignia">{t('catalogo.insignia.plano')}</span>}
+                  </span>
+                </span>
                 <strong className="preset-nombre">{p.nombre}</strong>
-                <span>{p.publico === 'bebe' ? tipoNombre(p.tipo) : t('catalogo.tipoPublico', { tipo: tipoNombre(p.tipo), publico: t(`catalogo.publico.${p.publico}`).toLowerCase() })}</span>
-                <span className="nota">{t('catalogo.dificultad', { n: p.dificultad })}</span>
+                <span className="preset-meta">{p.publico === 'bebe' ? tipoNombre(p.tipo) : t('catalogo.tipoPublico', { tipo: tipoNombre(p.tipo), publico: t(`catalogo.publico.${p.publico}`).toLowerCase() })}</span>
+                <span className="preset-pie">
+                  <span className="puntadas" title={t('catalogo.dificultad', { n: p.dificultad })}>
+                    {[1, 2, 3, 4, 5].map((n) => <i key={n} data-llena={n <= p.dificultad || undefined} />)}
+                    <span className="visualmente-oculto">{t('catalogo.dificultad', { n: p.dificultad })}</span>
+                  </span>
+                </span>
                 <small className="atribucion">{p.attribution}</small>
               </a>
             </li>

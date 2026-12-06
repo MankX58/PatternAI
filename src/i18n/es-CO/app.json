@@ -4,10 +4,12 @@
     "catalogo": "Catálogo",
     "fichas": "Mis fichas",
     "misDatos": "Mis datos",
+    "cuenta": "Tu cuenta",
     "principal": "Navegación principal"
   },
   "sesion": {
     "entrar": "Entrar con Google",
+    "entrarCorto": "Entrar",
     "salir": "Salir",
     "cargando": "Cargando sesión…",
     "pide": "Entra con tu cuenta de Google para crear y guardar tus fichas.",
@@ -24,7 +26,8 @@
   "fichas": {
     "titulo": "Mis fichas",
     "nueva": "Nueva ficha",
-    "vacio": "Aún no tienes fichas. Crea la primera con el formato de tu taller.",
+    "vacio": "Aún no tienes fichas. La forma más rápida: elige un diseño del catálogo y crea la ficha desde él, ya llena.",
+    "irCatalogo": "Elegir un diseño",
     "sinNumero": "Ficha sin número",
     "sinDescripcion": "Sin descripción",
     "editada": "Editada el {{fecha}}",
@@ -347,9 +350,13 @@
   },
   "catalogo": {
     "titulo": "Catálogo de patrones",
-    "intro": "Patrones listos para ajustar a tus medidas. Elige uno para ver qué medidas pide.",
+    "intro": "Elige un diseño y saca el molde a tu talla, el paso a paso y la ficha técnica.",
     "buscar": "Buscar patrón",
-    "buscarAyuda": "Por prenda, nombre o como le dices tú: vestido de baño, licra, hoodie…",
+    "buscarAyuda": "Vestido de baño, licra, hoodie…",
+    "todosTipos": "Todo",
+    "masTipos": "+{{n}} más",
+    "nivel": { "2": "Fácil", "3": "Hasta intermedia" },
+    "insignia": { "molde": "Molde", "plano": "Plano" },
     "resultados_one": "{{count}} patrón",
     "resultados_other": "{{count}} patrones",
     "sinResultados": "Ningún patrón coincide. Prueba con otra palabra o quita un filtro.",

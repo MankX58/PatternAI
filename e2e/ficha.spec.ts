@@ -168,8 +168,10 @@ test('proyecto: ajustar el molde con medidas propias, duplicar, borrar y mis dat
   await expect(page.getByRole('heading', { name: 'Mis fichas' })).toBeVisible()
   await expect(page.locator('.lista-fichas li')).toHaveCount(1)
 
-  // Mis datos: descargar (con las medidas) y borrar todo.
+  // Mis datos (en el menú de cuenta): descargar (con las medidas) y borrar todo.
+  await page.getByRole('button', { name: /Tu cuenta/ }).click()
   await page.getByRole('link', { name: 'Mis datos' }).click()
+  await expect(page.locator('#menu-cuenta')).toBeHidden()
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Descargar mis datos' }).click()])
   const datos = JSON.parse(readFileSync(await download.path(), 'utf8'))
   expect(datos.fichas).toHaveLength(1)
@@ -179,7 +181,8 @@ test('proyecto: ajustar el molde con medidas propias, duplicar, borrar y mis dat
   await page.getByLabel('Escribe BORRAR para confirmar').fill('BORRAR')
   await borrar.click()
   await expect(page.getByRole('searchbox', { name: 'Buscar patrón' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Mis datos' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Tu cuenta/ })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Entrar' })).toBeVisible()
   expect((await page.request.get('/api/sheets')).status()).toBe(401)
   expect(errors).toEqual([])
 })
