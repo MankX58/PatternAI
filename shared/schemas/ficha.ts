@@ -1,6 +1,7 @@
 // Documento de una ficha (Formato Taller, página 1). Fuente de los tipos del cliente y de la validación del servidor.
 import { z } from 'zod'
-import { avio, consumo, operacion, puntoMedida } from './plantilla.ts'
+import { costeo } from './costos.ts'
+import { avio, consumo, operacion, procesoExterno, puntoMedida } from './plantilla.ts'
 
 const texto = (max: number) => z.string().max(max)
 
@@ -65,6 +66,10 @@ export const fichaDoc = z
     puntosMedida: z.array(puntoMedida).max(40).optional(),
     operaciones: z.array(operacion).max(60).optional(),
     avios: z.array(avio).max(40).optional(),
+    /** Procesos externos (3g): estampado, bordado… */
+    procesos: z.array(procesoExterno).max(10).optional(),
+    /** Foto de precios y parámetros del día en que se costeó (3g). */
+    costeo: costeo.optional(),
     /** Plano compuesto (3c): números sobre el dibujo y lupas. Coordenadas de 0 a 1 sobre el dibujo base. */
     croquis: z
       .object({

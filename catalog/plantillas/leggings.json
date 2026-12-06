@@ -35,7 +35,7 @@
   ],
   "tiempos": { "minimo": 8, "maximo": 14, "confianza": "baja", "nota": "Sin fuente para esta prenda: rango derivado del jogger de Scanerp (9–13), sin bolsillos.", "fuentes": [{ "url": "https://scanerp.pro/blog/sam-values-basic-garments-reference-table.html", "sitio": "Scanerp", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Resorte de pretina 30 mm", "cantidad": null, "unidad": "m", "nota": "Cerca del 85 % del contorno de cintura de la prenda.", "precio": "elastico-plano" },
+    { "nombre": "Resorte de pretina 30 mm", "cantidad": null, "unidad": "m", "nota": "Cerca del 85 % del contorno de cintura de la prenda.", "precio": "elastico-plano", "largoDe": "Pegar pretina", "tension": 0.85 },
     { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un", "precio": "marquilla-marca" },
     { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },
     { "nombre": "Bolsa de empaque", "cantidad": 1, "unidad": "un", "precio": "bolsa-empaque" }

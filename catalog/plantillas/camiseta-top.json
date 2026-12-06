@@ -36,7 +36,7 @@
   ],
   "tiempos": { "minimo": 6, "maximo": 12, "confianza": "alta", "nota": "Camiseta básica: Scanerp 8,5; INTI 6–9; GAT 8–12. Minutos por operación de Scanerp.", "fuentes": [{ "url": "https://scanerp.pro/blog/sam-values-basic-garments-reference-table.html", "sitio": "Scanerp", "fecha": "2026-12-06" }, { "url": "https://app.inti.gob.ar/textil/tiempoCostura.pdf", "sitio": "INTI", "fecha": "2026-12-06" }, { "url": "https://www.gat.com.co/es/recursos/playbooks/que-es-la-maquila", "sitio": "GAT", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Cinta de refuerzo de hombro", "cantidad": null, "unidad": "m", "precio": null },
+    { "nombre": "Cinta de refuerzo de hombro", "cantidad": null, "unidad": "m", "precio": null, "largoDe": "Unir hombros con refuerzo", "tension": 1 },
     { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un", "precio": "marquilla-marca" },
     { "nombre": "Etiqueta de talla", "cantidad": 1, "unidad": "un", "precio": "marquilla-talla" },
     { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },

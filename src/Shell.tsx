@@ -11,6 +11,7 @@ const Fichas = lazy(() => import('./pages/Fichas.tsx'))
 const FichaEditor = lazy(() => import('./pages/FichaEditor.tsx'))
 const ProyectoMolde = lazy(() => import('./pages/ProyectoMolde.tsx'))
 const MisDatos = lazy(() => import('./pages/MisDatos.tsx'))
+const MisCostos = lazy(() => import('./pages/MisCostos.tsx'))
 const FichaDesdeFoto = lazy(() => import('./pages/FichaDesdeFoto.tsx'))
 
 function useHash() {
@@ -30,8 +31,9 @@ export function Shell() {
   const desdeFoto = route === '/fichas/foto'
   const [, fichaId, enMolde] = (!desdeFoto && /^\/fichas\/([\w-]+)(\/molde)?$/.exec(route)) || []
   const misDatos = route === '/mis-datos'
+  const misCostos = route === '/mis-costos'
   const [, presetSlug, pestana] = /^\/catalogo\/([\w-]+)(?:\/(molde|ficha|pasos))?$/.exec(route) ?? []
-  const enFichas = route === '/fichas' || Boolean(fichaId) || misDatos || desdeFoto
+  const enFichas = route === '/fichas' || Boolean(fichaId) || misDatos || misCostos || desdeFoto
 
   if (route === '/prototipo') {
     const user = session ? { sub: session.user.id, name: session.user.name, email: session.user.email, picture: session.user.image } : undefined
@@ -52,13 +54,13 @@ export function Shell() {
             <Icono d="M12 4a2 2 0 0 1 2 2c0 1-1 1.5-2 2.2V9l9 6.5c.8.6.4 1.5-.5 1.5h-17c-.9 0-1.3-.9-.5-1.5L12 9" />
             <span>{t('nav.catalogo')}</span>
           </a>
-          <a href="#/fichas" aria-current={enFichas && !misDatos ? 'page' : undefined}>
+          <a href="#/fichas" aria-current={enFichas && !misDatos && !misCostos ? 'page' : undefined}>
             <Icono d="M8 3h8l3 3v15H5V3h3m0 6h8m-8 4h8m-8 4h5" />
             <span>{t('nav.fichas')}</span>
           </a>
         </nav>
         {session ? (
-          <Cuenta nombre={session.user.name} correo={session.user.email} activa={misDatos} />
+          <Cuenta nombre={session.user.name} correo={session.user.email} activa={misDatos || misCostos} />
         ) : (
           !isPending && <button className="btn-cabecera" onClick={() => void entrar()}>{t('sesion.entrarCorto')}</button>
         )}
@@ -76,7 +78,7 @@ export function Shell() {
           </section>
         ) : (
           <Suspense fallback={<p role="status">{t('fichas.cargando')}</p>}>
-            {misDatos ? <MisDatos /> : desdeFoto ? <FichaDesdeFoto /> : fichaId && enMolde ? <ProyectoMolde key={fichaId} id={fichaId} /> : fichaId ? <FichaEditor key={fichaId} id={fichaId} /> : <Fichas />}
+            {misDatos ? <MisDatos /> : misCostos ? <MisCostos /> : desdeFoto ? <FichaDesdeFoto /> : fichaId && enMolde ? <ProyectoMolde key={fichaId} id={fichaId} /> : fichaId ? <FichaEditor key={fichaId} id={fichaId} /> : <Fichas />}
           </Suspense>
         )}
       </main>
@@ -107,6 +109,7 @@ function Cuenta({ nombre, correo, activa }: { nombre: string; correo: string; ac
           <strong>{nombre}</strong>
           <small>{correo}</small>
         </p>
+        <a href="#/mis-costos" onClick={cerrar}>{t('nav.misCostos')}</a>
         <a href="#/mis-datos" onClick={cerrar}>{t('nav.misDatos')}</a>
         <button onClick={() => { cerrar(); void salir() }}>{t('sesion.salir')}</button>
       </div>

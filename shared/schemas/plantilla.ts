@@ -30,7 +30,20 @@ export const operacion = z
     largoCm: z.number().int().min(1).max(3000).optional(),
   })
   .strict()
-export const avio = z.object({ nombre: texto(60), cantidad: z.number().positive().nullable(), unidad: z.enum(['un', 'm', 'cm']), nota: z.string().max(160).optional(), precio }).strict()
+export const avio = z
+  .object({
+    nombre: texto(60),
+    cantidad: z.number().positive().nullable(),
+    unidad: z.enum(['un', 'm', 'cm']),
+    nota: z.string().max(160).optional(),
+    precio,
+    /** Elásticos y cintas (3g): sin cantidad fija, se miden por el largo de esta operación × la tensión. */
+    largoDe: texto(120).optional(),
+    tension: z.number().min(0.5).max(1).optional(),
+  })
+  .strict()
+/** Estampado, bordado y otros procesos que se mandan afuera (3g). */
+export const procesoExterno = z.object({ nombre: texto(60), cantidad: z.number().positive().max(20), precio }).strict()
 export const consumo = z.object({ material: texto(60), anchoCm: z.number().int().min(50).max(300), metros: z.number().positive().max(10), nota: z.string().max(160).optional(), precio }).strict()
 
 export const plantilla = z

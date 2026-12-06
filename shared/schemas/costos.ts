@@ -63,6 +63,8 @@ export const tablaCostos = z
         /** Carga del empleador sobre el salario (prestaciones, seguridad social, parafiscales). */
         cargaExonerado: valorConFuente(z.number().min(0).max(2)),
         cargaNoExonerado: valorConFuente(z.number().min(0).max(2)),
+        /** Cotización ARL por clase de riesgo I–V (valor inicial). Las cargas de arriba ya traen la clase I. */
+        arl: valorConFuente(z.array(z.number().min(0).max(0.1)).length(5)),
       })
       .strict(),
     energiaKwh: valorConFuente(pesos),
@@ -75,6 +77,8 @@ export const tablaCostos = z
       })
       .strict(),
     mermaTela: valorConFuente(z.number().min(0).max(0.5)),
+    /** Gastos generales sobre la confección, mientras la marca no ponga sus gastos del mes. */
+    gastosGenerales: valorConFuente(z.number().min(0).max(1)),
     precioVenta: z.object({ mayorista: valorConFuente(z.number().min(1).max(10)), detal: valorConFuente(z.number().min(1).max(10)), iva: valorConFuente(z.number().min(0).max(1)) }).strict(),
     items: z.array(itemPrecio).min(1),
   })
@@ -82,3 +86,81 @@ export const tablaCostos = z
 
 export type TablaCostos = z.infer<typeof tablaCostos>
 export type ItemPrecio = z.infer<typeof itemPrecio>
+
+// Mis costos (3g): lo que pone la marca una vez (brand.datos.costos). Lo que falte se toma de la tabla de la ciudad.
+const pesosONull = pesos.nullable()
+export const misCostos = z
+  .object({
+    /** Exonerado de salud, SENA e ICBF (art. 114-1 ET) o no. */
+    empleador: z.enum(['exonerado', 'no-exonerado']).default('no-exonerado'),
+    arl: z.number().int().min(1).max(5).default(1),
+    /** Nómina propia (minutos × costo del minuto) o taller satélite (precio por prenda en cada ficha). */
+    confeccion: z.enum(['nomina', 'satelite']).default('nomina'),
+    /** Salario mensual de una operaria; null = salario mínimo de la tabla. */
+    salario: pesosONull.default(null),
+    operarias: z.number().int().min(1).max(500).default(1),
+    eficiencia: z.number().min(0.3).max(1).default(0.8),
+    /** Gastos fijos del mes; los tres en null = gastos generales en % sobre la confección. */
+    arriendo: pesosONull.default(null),
+    servicios: pesosONull.default(null),
+    otros: pesosONull.default(null),
+    mayorista: z.number().min(1).max(10).default(2),
+    detal: z.number().min(1).max(10).default(3),
+    /** Precios propios por insumo (id de la tabla), con su proveedor. */
+    precios: z
+      .record(z.string().regex(/^[a-z0-9-]{2,40}$/), z.object({ valor: pesos, proveedor: z.string().trim().max(80).default('') }).strict())
+      .refine((r) => Object.keys(r).length <= 100)
+      .default({}),
+  })
+  .strict()
+export type MisCostos = z.infer<typeof misCostos>
+
+/**
+ * Foto de los precios y parámetros del día en que se costeó la ficha (3g): el Excel cuadra con lo que vio la
+ * usuaria aunque el mercado cambie. Clave de un precio: el id de la tabla, o `avio:<nombre>` / `tela:<material>`
+ * / `proceso:<nombre>` para lo que no tiene precio con fuente.
+ */
+export const ORIGENES_PRECIO = ['tabla', 'marca', 'usuaria'] as const
+export const costeo = z
+  .object({
+    fecha: fecha,
+    tabla: texto(40),
+    precios: z
+      .record(texto(120), z
+          .object({
+            valor: pesosONull,
+            origen: z.enum(ORIGENES_PRECIO),
+            proveedor: z.string().max(80).optional(),
+            /** Hilos: metros por unidad (cono o 100 g). */
+            metros: z.number().positive().max(100_000).optional(),
+            /** Máquinas: años de vida útil. */
+            vida: z.number().int().min(1).max(30).optional(),
+          })
+          .strict())
+      .refine((r) => Object.keys(r).length <= 120),
+    parametros: z
+      .object({
+        confeccion: z.enum(['nomina', 'satelite']),
+        /** Costo de un minuto pagado de operaria (salario con carga ÷ minutos del mes). */
+        minuto: z.number().min(0).max(100_000),
+        eficiencia: z.number().min(0.3).max(1),
+        minutosMes: z.number().int().min(1).max(1_000_000),
+        operarias: z.number().int().min(1).max(500),
+        /** Gastos fijos del mes sin nómina; null = gastos generales en %. */
+        fijosMes: pesosONull,
+        gastosGenerales: z.number().min(0).max(1),
+        merma: z.number().min(0).max(0.5),
+        desperdicioHilo: z.number().min(0).max(1),
+        factoresHilo: z.record(z.enum(PUNTADAS), z.number().positive().max(60)),
+        mayorista: z.number().min(1).max(10),
+        detal: z.number().min(1).max(10),
+        iva: z.number().min(0).max(1),
+      })
+      .strict(),
+    /** Precio de confección por prenda en un taller satélite (lo pone la marca). */
+    satelite: pesosONull.default(null),
+    /** Minutos de corte por prenda (lo pone la marca: no hay tarifa publicada). */
+    corteMinutos: z.number().min(0).max(240).nullable().default(null),
+  })
+  .strict()
+export type Costeo = z.infer<typeof costeo>

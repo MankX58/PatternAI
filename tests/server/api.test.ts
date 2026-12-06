@@ -100,6 +100,16 @@ describe('sesión y aislamiento por usuaria (requireUser + owner_id)', () => {
     expect((await putJson('/api/brand', { ...datos, colores: ['a', 'b', 'c', 'd'] }, d.headers)).status).toBe(400)
   })
 
+  it('guarda Mis costos con sus valores por defecto y rechaza lo que se sale de rango (3g)', async () => {
+    const d = await login('costos@example.com')
+    const datos = { nombre: 'Taller E', responsable: '', coleccion: '', tallas: ['M'], colores: [], costos: { arriendo: 1_200_000, precios: { 'licra-bano': { valor: 30000, proveedor: 'Prov' } } } }
+    expect((await putJson('/api/brand', datos, d.headers)).status).toBe(200)
+    const { brand: b } = (await (await call('/api/brand', { auth: d.headers })).json()) as { brand: { costos: Record<string, unknown> } }
+    expect(b.costos).toMatchObject({ arriendo: 1_200_000, confeccion: 'nomina', eficiencia: 0.8, mayorista: 2, precios: { 'licra-bano': { valor: 30000, proveedor: 'Prov' } } })
+    expect((await putJson('/api/brand', { ...datos, costos: { eficiencia: 2 } }, d.headers)).status).toBe(400)
+    expect((await putJson('/api/brand', { ...datos, costos: { precios: { 'NO VALE': { valor: 1 } } } }, d.headers)).status).toBe(400)
+  })
+
   it('borrar la usuaria borra sus datos en cascada', async () => {
     const c = await login('c@example.com')
     await putJson('/api/brand', { nombre: 'Taller C' }, c.headers)

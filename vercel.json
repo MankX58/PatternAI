@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/index.ts": { "includeFiles": "server/templates/**" }
+    "api/index.ts": { "includeFiles": "{server/templates/**,catalog/costos/medellin.json}" }
   },
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api" },

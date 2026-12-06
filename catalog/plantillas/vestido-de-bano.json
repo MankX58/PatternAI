@@ -37,8 +37,8 @@
   ],
   "tiempos": { "minimo": 30, "maximo": 45, "confianza": "media", "nota": "Taller pequeño en Bogotá (tesis, tablas 45–49): 19,66 min de fileteadora y elástico + 19,34 de plana; sin el corte (10,76) ni la decoración artesanal.", "fuentes": [{ "url": "https://repository.uamerica.edu.co/bitstream/20.500.11839/7704/1/3122755-2019-2-II.pdf", "sitio": "Universidad de América (tesis, 2019)", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Resorte de baño 8 mm", "cantidad": null, "unidad": "m", "nota": "Escote, sisas y espalda: cerca del 85 a 90 % de la abertura.", "precio": "elastico-bano" },
-    { "nombre": "Resorte de baño 10 mm", "cantidad": null, "unidad": "m", "nota": "Piernas: cerca del 80 % de la abertura.", "precio": "elastico-bano" },
+    { "nombre": "Resorte de baño 8 mm", "cantidad": null, "unidad": "m", "nota": "Escote, sisas y espalda: cerca del 85 a 90 % de la abertura.", "precio": "elastico-bano", "largoDe": "Pegar resorte de escote, sisas y espalda", "tension": 0.875 },
+    { "nombre": "Resorte de baño 10 mm", "cantidad": null, "unidad": "m", "nota": "Piernas: cerca del 80 % de la abertura.", "precio": "elastico-bano", "largoDe": "Pegar resorte de piernas", "tension": 0.8 },
     { "nombre": "Etiqueta de marca", "cantidad": 1, "unidad": "un", "precio": "marquilla-marca" },
     { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },
     { "nombre": "Protector higiénico", "cantidad": 1, "unidad": "un", "precio": null },

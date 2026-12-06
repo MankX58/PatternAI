@@ -1185,3 +1185,21 @@ details[open] > :not(summary) { animation: subir 0.25s both; }
   .dialogo-foto { position: sticky; top: 0; }
   .dialogo-foto img { max-height: 60vh; }
 }
+
+/* Mis costos (3g) */
+.mis-costos { display: grid; gap: var(--sp-3); max-width: 960px; }
+.mis-costos form { display: grid; gap: var(--sp-4); }
+.mis-costos section { display: grid; gap: var(--sp-2); }
+.mis-costos h2 { margin: 0; }
+.mis-costos .tabla input { width: 100%; min-width: 7ch; }
+.etiqueta-segmentado { margin: var(--sp-1) 0 0; font-weight: 600; }
+.resultado-costo { margin: 0; padding: var(--sp-2) var(--sp-3); border-left: 4px solid var(--brand-primario); background: var(--superficie); font-weight: 600; }
+.resultado-costo small { display: block; font-weight: 400; }
+.falta-precio { display: inline-block; padding: 0 6px; border: 1px dashed var(--acento); border-radius: 999px; color: var(--acento); font-size: var(--t-xs); white-space: nowrap; }
+.mis-costos .rejilla { align-items: end; }
+@media (max-width: 719px) {
+  .mis-costos .tabla thead { display: none; }
+  .mis-costos .tabla tr { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-1) var(--sp-2); padding: var(--sp-2) 0; border-bottom: 1px solid var(--borde); }
+  .mis-costos .tabla :is(th, td) { display: block; padding: 0; border: 0; }
+  .mis-costos .tabla :is(th[scope='row'], td:nth-child(2)) { grid-column: 1 / -1; }
+}

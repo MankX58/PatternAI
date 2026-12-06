@@ -5,7 +5,8 @@
     "fichas": "Mis fichas",
     "misDatos": "Mis datos",
     "cuenta": "Tu cuenta",
-    "principal": "Navegación principal"
+    "principal": "Navegación principal",
+    "misCostos": "Mis costos"
   },
   "sesion": {
     "entrar": "Entrar con Google",
@@ -574,5 +575,72 @@
     "elegirDiseno": "Elige el diseño más parecido a tu foto",
     "cerrar": "Cerrar",
     "tuFoto": "Tu foto"
+  },
+  "costos": {
+    "loPoneLaMarca": "Lo pone la marca",
+    "ancho": "Ancho {{cm}} cm",
+    "rango": "de $ {{min}} a $ {{max}}",
+    "categoria": {
+      "tela": "Telas",
+      "hilo": "Hilos",
+      "avio": "Avíos e insumos",
+      "empaque": "Empaque",
+      "proceso": "Procesos externos",
+      "maquina": "Máquinas (para la depreciación)"
+    },
+    "unidad": {
+      "m": "m",
+      "u": "unidad",
+      "par": "par",
+      "cono": "cono",
+      "100g": "100 g"
+    },
+    "mis": {
+      "titulo": "Mis costos",
+      "intro": "Con estos datos se calcula el costo de cada ficha. Lo que no pongas se toma de la tabla de {{ciudad}} (consultada el {{fecha}}), con su fuente.",
+      "nombreMarca": "Nombre de la marca",
+      "quien": "Quién cose",
+      "confeccion": {
+        "nomina": "Taller propio con nómina",
+        "satelite": "Taller satélite"
+      },
+      "sateliteAyuda": "En cada ficha pones lo que te cobra el taller por prenda (no hay tarifa publicada en Medellín: se cotiza con la muestra).",
+      "operarias": "Operarias",
+      "salario": "Salario mensual de una operaria",
+      "minimo": "Mínimo: {{valor}}",
+      "eficiencia": "Eficiencia del taller (%)",
+      "arl": "Clase de riesgo ARL",
+      "clase": "Clase {{n}} ({{pct}} %)",
+      "empleador": "Tipo de empleador",
+      "empleadores": {
+        "no-exonerado": "Paga salud, SENA e ICBF",
+        "exonerado": "Exonerado (art. 114-1 ET)"
+      },
+      "minuto": "Un minuto de operaria te cuesta $ {{valor}}.",
+      "minutoComo": "Salario con prestaciones y seguridad social ÷ {{horas}} horas al mes.",
+      "gastos": "Gastos fijos del mes",
+      "gastosAyuda": "Si no los pones, la ficha suma un {{pct}} % de gastos generales sobre la confección. Con ellos también ves el punto de equilibrio.",
+      "arriendo": "Arriendo",
+      "arriendoRef": "Bodega: $ {{valor}}/m²",
+      "servicios": "Servicios (energía, agua, internet)",
+      "serviciosRef": "EPM: $ {{valor}}/kWh",
+      "otros": "Otros gastos (contador, transporte…)",
+      "venta": "Precio de venta",
+      "mayorista": "Al por mayor (× el costo)",
+      "detal": "Al detal (× el costo)",
+      "ventaAyuda": "El IVA ({{iva}} %) va aparte.",
+      "precios": "Tus precios",
+      "preciosAyuda": "Si compras más barato o a un proveedor fijo, pon tu precio: reemplaza el de referencia en las fichas nuevas y al actualizar precios.",
+      "insumo": "Insumo",
+      "referencia": "Referencia",
+      "tuPrecio": "Tu precio",
+      "tuPrecioDe": "Tu precio de {{nombre}}",
+      "proveedor": "Proveedor",
+      "proveedorDe": "Proveedor de {{nombre}}",
+      "guardar": "Guardar mis costos",
+      "guardando": "Guardando…",
+      "guardado": "Guardado.",
+      "volver": "Ir a mis fichas"
+    }
   }
 }

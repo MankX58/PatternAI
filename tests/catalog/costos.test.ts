@@ -48,6 +48,10 @@ describe('plantillas con precios y minutos', () => {
         expect(i, `${p.id}: ${a.precio}`).toBeDefined()
         expect(i!.unidad, `${p.id}: ${a.nombre}`).toBe(a.unidad === 'un' ? 'u' : a.unidad)
       }
+      for (const a of p.avios.filter((x) => x.largoDe)) {
+        expect(a.cantidad, `${p.id}: ${a.nombre}`).toBeNull()
+        expect(p.operaciones.find((o) => o.operacion === a.largoDe)?.largoCm, `${p.id}: ${a.largoDe}`).toBeGreaterThan(0)
+      }
     }
   })
 

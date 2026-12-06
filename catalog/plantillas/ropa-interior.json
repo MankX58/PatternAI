@@ -33,8 +33,8 @@
   ],
   "tiempos": { "minimo": 3, "maximo": 6, "confianza": "media", "nota": "Bóxer: Scanerp 4–6. El panty se toma igual.", "fuentes": [{ "url": "https://scanerp.pro/blog/sam-values-basic-garments-reference-table.html", "sitio": "Scanerp", "fecha": "2026-12-06" }] },
   "avios": [
-    { "nombre": "Resorte de pretina", "cantidad": null, "unidad": "m", "nota": "Cerca del 85 % del contorno de cintura de la prenda.", "precio": "elastico-plano" },
-    { "nombre": "Resorte de pierna", "cantidad": null, "unidad": "m", "nota": "Cerca del 85 % de la abertura de pierna.", "precio": null },
+    { "nombre": "Resorte de pretina", "cantidad": null, "unidad": "m", "nota": "Cerca del 85 % del contorno de cintura de la prenda.", "precio": "elastico-plano", "largoDe": "Pegar resorte de pretina", "tension": 0.85 },
+    { "nombre": "Resorte de pierna", "cantidad": null, "unidad": "m", "nota": "Cerca del 85 % de la abertura de pierna.", "precio": null, "largoDe": "Pegar resorte de piernas", "tension": 0.85 },
     { "nombre": "Etiqueta de composición y cuidado", "cantidad": 1, "unidad": "un", "precio": "etiqueta-composicion" },
     { "nombre": "Bolsa de empaque", "cantidad": 1, "unidad": "un", "precio": "bolsa-empaque" }
   ],
