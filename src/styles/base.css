@@ -1267,8 +1267,33 @@ html[data-navegado] .pagina > *, html[data-navegado] .lista-presets > li, html[d
 .proyecto-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
 .proyecto-panel { display: grid; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
 .proyecto-panel p { margin: 0; }
-.molde-guardar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3); border: 1px solid var(--brand-primario); border-radius: var(--radio); background: var(--superficie); }
-.molde-guardar .nota { margin: 0; }
+.molde-guardar { grid-column: 1 / -1; margin-top: 0; }
+.molde-guardar .estado { margin: 0; }
+.molde-guardar .estado[data-estado='error'] { color: var(--error); font-weight: 600; }
+/* Con la barra de guardar abajo, los paneles fijos del molde dejan su alto libre. */
+@media (min-width: 960px) {
+  .molde:has(.molde-guardar) .pasos-molde { max-height: calc(100vh - var(--alto-cabecera) - 2 * var(--sp-3) - 76px); }
+  .molde:has(.molde-guardar) .molde-mesa { height: calc(100vh - var(--alto-cabecera) - 190px - 76px); }
+}
+/* Foco a la vista (WCAG 2.4.11): lo que se enfoca o se busca no queda bajo la cabecera, el molde fijo ni las barras. */
+:root { scroll-padding-top: calc(var(--alto-cabecera) + 8px); }
+html:has(.barra-ficha) { scroll-padding-bottom: 84px; }
+@media (max-width: 959px) {
+  html:has(.molde:not([data-vista='tizada'])) { scroll-padding-top: calc(var(--alto-cabecera) + 32vh + 150px); }
+  /* Con la barra de guardar, la mesa cede un poco de alto para que los pasos sigan a la vista. */
+  .molde:has(.molde-guardar) .molde-mesa { height: 26vh; }
+  html:has(.molde-guardar):has(.molde:not([data-vista='tizada'])) { scroll-padding-top: calc(var(--alto-cabecera) + 26vh + 150px); }
+}
+@media (max-width: 719px) {
+  html:has(.barra-ficha) { scroll-padding-bottom: 150px; }
+  /* El estado va en su propio renglón, encima de los botones: al lado no le queda ancho. */
+  .barra-ficha.molde-guardar { flex-wrap: wrap; row-gap: 2px; }
+  .barra-ficha.molde-guardar .estado { order: -1; flex-basis: 100%; font-size: var(--t-s); }
+  body:has(.barra-ficha.molde-guardar) .avisos { bottom: calc(68px + 112px + env(safe-area-inset-bottom)); }
+  /* Sin nada que decir en el celular, la región de estado sigue en la página (para anunciar el guardado) sin ocupar renglón. */
+  .molde-guardar .solo-ancho { display: none; }
+  .barra-ficha.molde-guardar .estado:has(> .solo-ancho) { order: 0; flex-basis: 0; }
+}
 .mis-datos { display: grid; gap: var(--sp-3); max-width: 72ch; }
 .mis-datos section { display: grid; gap: var(--sp-2); justify-items: start; }
 .zona-peligro { padding: var(--sp-3) var(--sp-4); border: 1px solid var(--error); border-radius: var(--radio); }
@@ -1303,7 +1328,7 @@ html[data-navegado] .pagina > *, html[data-navegado] .lista-presets > li, html[d
 .foto-ia h2, .foto-sugerencias h2 { margin: 0; font-size: var(--t-l); }
 .foto-ia .nota, .foto-sugerencias .nota { margin: 0; }
 .casilla { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: var(--sp-2); min-height: 44px; padding: var(--sp-1) 0; cursor: pointer; }
-.casilla input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--brand-primario); }
+.casilla input { width: 24px; height: 24px; margin: 0; accent-color: var(--brand-primario); }
 .foto-sugerencias .casilla:has(input:not(:checked)) span { color: var(--texto-suave); text-decoration: line-through; text-decoration-color: var(--borde); }
 .foto-ficha .crear-ficha { display: grid; gap: var(--sp-3); }
 .procedencia[data-procedencia='ia'] { color: var(--enlace); font-weight: 600; }
@@ -1369,6 +1394,26 @@ html[data-navegado] .pagina > *, html[data-navegado] .lista-presets > li, html[d
 .resultado-costo small { display: block; font-weight: 400; }
 .falta-precio { display: inline-block; padding: 0 6px; border: 1px dashed var(--error); border-radius: var(--radio-cinta); color: var(--error); font-size: var(--t-xs); white-space: nowrap; }
 .mis-costos .rejilla { align-items: end; }
+/* CO-01: tres pasos numerados, precios por categoría y lo del contador plegado. */
+.paso-costo { display: grid; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
+.paso-costo h2 { display: flex; align-items: center; gap: var(--sp-2); }
+.paso-costo h2 .medida { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--brand-primario); color: var(--brand-primario-texto); font-size: var(--t-s); }
+.paso-costo .resultado-costo { background: var(--fondo); }
+.cuenta-propios { padding: 2px var(--sp-2); border: 1px solid var(--brand-primario); border-radius: var(--radio-cinta); font-size: var(--t-s); font-weight: 600; }
+.contador > summary > span { font-size: var(--t-m); }
+.contador > summary small { display: block; font-weight: 400; }
+/* Opciones largas: en el celular, una debajo de la otra en vez de partir las palabras. */
+@media (max-width: 719px) {
+  .segmentado-apila { display: grid; justify-self: stretch; border-radius: var(--radio); }
+  .segmentado-apila span { width: 100%; border-radius: calc(var(--radio) - 3px); }
+}
+.contador-cuerpo { display: grid; gap: var(--sp-2); padding-bottom: var(--sp-3); }
+.contador-cuerpo h3 { margin: var(--sp-3) 0 0; font-size: var(--t-m); }
+.fuentes-costos { margin: 0; padding-left: var(--sp-4); }
+.fuentes-costos li { padding: 2px 0; }
+.referencia-precio { display: inline-flex; align-items: center; gap: var(--sp-1); font-variant-numeric: tabular-nums; }
+.ayuda-pop > span { display: block; }
+.ayuda-pop > span + span { margin-top: var(--sp-1); }
 @media (max-width: 719px) {
   .mis-costos .tabla thead { display: none; }
   .mis-costos .tabla tr { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-1) var(--sp-2); padding: var(--sp-2) 0; border-bottom: 1px solid var(--borde); }
@@ -1406,7 +1451,8 @@ html[data-navegado] .pagina > *, html[data-navegado] .lista-presets > li, html[d
 .revision-guia dd { margin: 0; }
 .revision-prendas { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); column-gap: var(--sp-4); }
 .revision-prendas legend { font-weight: 700; margin-bottom: var(--sp-2); }
-.revision-prendas .casilla { grid-template-columns: auto 1fr auto; align-items: center; }
+.revision-prendas .casilla { grid-template-columns: auto 1fr auto; align-items: center; padding-inline: var(--sp-2); border-radius: var(--radio-s); }
+.revision-prendas .casilla:hover { background: var(--superficie); }
 @media (max-width: 519px) { .revision-guia div { grid-template-columns: 1fr; gap: 0; } }
 
 /* Paneles fijos con su propio desplazamiento (molde, editor, ficha y plano): barra delgada y sin riel, que solo se
@@ -1548,7 +1594,7 @@ line.guia-linea { stroke-dasharray: 8 4; }
 /* Campo con error: borde, signo y mensaje debajo, conectado con aria-describedby (no solo color). */
 .campo :is(input, select, textarea)[aria-invalid='true'], .tabla [aria-invalid='true'] { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
 .error-campo { display: flex; align-items: baseline; gap: var(--sp-1); margin: 0; color: var(--error); font-size: var(--t-s); font-weight: 600; }
-.error-campo::before { content: '!'; display: inline-grid; place-items: center; flex: none; width: 1.3em; height: 1.3em; border-radius: 50%; background: var(--error); color: var(--superficie); font-size: 0.8em; }
+.error-campo::before { content: '!' / ''; display: inline-grid; place-items: center; flex: none; width: 1.3em; height: 1.3em; border-radius: 50%; background: var(--error); color: var(--superficie); font-size: 0.8em; }
 /* Por qué un botón está desactivado: una línea al lado, conectada con aria-describedby. */
 .porque { margin: 0; color: var(--texto-suave); font-size: var(--t-s); }
 .cabecera .marca { display: inline-flex; align-items: center; min-height: var(--toque); }

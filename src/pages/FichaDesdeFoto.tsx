@@ -16,6 +16,8 @@ import { componerPlano } from '../ficha/componer.ts'
 import { croquisDeIa, fichaDesdeFoto } from '../ficha/desdeFoto.ts'
 import { ApiError, api } from '../lib/api.ts'
 import { reencodar } from '../lib/imagen.ts'
+import { separar } from '../lib/separar.ts'
+import { nombreDeHex } from '../ficha/colorCss.ts'
 
 const PRESETS = presetsJson as Preset[]
 const TIPOS = [...new Set(PRESETS.map((p) => p.tipo))]
@@ -125,7 +127,11 @@ export default function FichaDesdeFoto() {
     try {
       const { brand } = await api.marca()
       const marca: Marca = { nombre: brand?.nombre ?? '', responsable: brand?.responsable ?? '', coleccion: brand?.coleccion ?? '', tallas: brand?.tallas ?? ['S', 'M', 'L'], colores: brand?.colores ?? [] }
-      const colores = foto.hex.map((hex, i) => ({ hex, nombre: (usar.colores && ia?.colores[i]?.nombre) || '' }))
+      // Sin nombre de la IA, el más parecido de la tabla de colores (UI_AUDIT FO-03); se corrige en el editor.
+      const colores = foto.hex.map((hex, i) => {
+        const deIa = (usar.colores && ia?.colores[i]?.nombre) || ''
+        return { hex, nombre: deIa || nombreDeHex(hex), deIa: Boolean(deIa) }
+      })
       const preset = PRESETS.find((p) => p.slug === slug)
       const doc = fichaDesdeFoto({
         ia: elegido, plantilla: plantillaDe(tipo), preset, marca, colores, aspecto: foto.aspecto,
@@ -142,6 +148,8 @@ export default function FichaDesdeFoto() {
     }
   }
 
+  const errorIa = error?.startsWith('foto.error.') && error !== 'foto.error.crear' ? error : undefined
+  const sinIa = error === 'foto.error.ai_not_configured'
   const marcar = (k: Lista, i: number) => setUsar((u) => ({ ...u, [k]: u[k].map((v, j) => (j === i ? !v : v)) }))
   const pct = (v: number) => `${v * 100}%`
 
@@ -150,7 +158,8 @@ export default function FichaDesdeFoto() {
       <Volver href="#/fichas">{t('editor.volver')}</Volver>
       <h1>{t('foto.titulo')}</h1>
       <p className="nota">{t('foto.ayuda')}</p>
-      {error && <p className="aviso" data-tipo="error" role="alert">{t(error)}</p>}
+      {/* Los errores de la IA y de crear van junto a su botón (UI_AUDIT FO-02); aquí, solo el de la foto. */}
+      {error && !error.startsWith('foto.error.') && <p className="aviso" data-tipo="error" role="alert">{t(error)}</p>}
 
       <div className="mesa-ficha">
         <div className="mesa-ficha-dibujo">
@@ -162,7 +171,7 @@ export default function FichaDesdeFoto() {
                   <b>{l.letra}</b>
                 </span>
               ))}
-              {croquis?.callouts.map((c) => (
+              {separar(croquis?.callouts ?? [], 0.06).map((c) => (
                 <span key={c.n} className="foto-alfiler" style={{ left: pct(c.x), top: pct(c.y), '--i': c.n } as CSSProperties} aria-hidden="true">{c.n}</span>
               ))}
             </figure>
@@ -189,7 +198,7 @@ export default function FichaDesdeFoto() {
                 {foto.hex.map((h, i) => (
                   <li key={h}>
                     <span className="foto-muestra" style={{ background: h }} />
-                    <span>{(usar.colores && ia?.colores[i]?.nombre) || t('foto.sinNombre')}</span>
+                    <span>{(usar.colores && ia?.colores[i]?.nombre) || t('foto.aprox', { nombre: nombreDeHex(h) })}</span>
                     <code>{h.toUpperCase()}</code>
                   </li>
                 ))}
@@ -209,10 +218,12 @@ export default function FichaDesdeFoto() {
                 <input type="checkbox" checked={confirmo} onChange={(e) => setConfirmo(e.target.checked)} />
                 <span>{t('foto.confirmo')}</span>
               </label>
-              <button type="button" className="btn-etiqueta" disabled={!confirmo || estado !== 'listo'} onClick={() => void analizar()}>
+              {/* La IA es una opción: el botón principal de la página es "Crear ficha" (UI_AUDIT FO-01). */}
+              <button type="button" className="btn-herramienta" disabled={!confirmo || estado !== 'listo' || sinIa} aria-describedby={sinIa ? 'error-ia' : undefined} onClick={() => void analizar()}>
                 {estado === 'analizando' ? t('foto.analizando') : t('foto.analizar')}
               </button>
               {estado === 'analizando' && <p className="nota" role="status">{t('foto.espera')}</p>}
+              {errorIa && <p className="aviso" data-tipo="error" role="alert" id="error-ia">{t(errorIa)}</p>}
             </section>
           )}
 
@@ -287,9 +298,11 @@ export default function FichaDesdeFoto() {
                   <small className="nota" id="ayuda-diseno">{t('foto.disenoAyuda')}</small>
                 </div>
               )}
-              <button type="button" className="btn-etiqueta" disabled={!tipo || estado !== 'listo'} onClick={() => void crear()}>
+              <button type="button" className="btn-etiqueta" disabled={!tipo || estado !== 'listo'} aria-describedby={tipo ? undefined : 'falta-tipo'} onClick={() => void crear()}>
                 {estado === 'creando' ? t('foto.creando') : ia ? t('foto.crear') : t('foto.crearSinIa')}
               </button>
+              {!tipo && <small className="nota" id="falta-tipo">{t('foto.faltaTipo')}</small>}
+              {error === 'foto.error.crear' && <p className="aviso" data-tipo="error" role="alert">{t(error)}</p>}
             </section>
           )}
         </aside>

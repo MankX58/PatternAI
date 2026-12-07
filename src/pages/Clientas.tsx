@@ -8,7 +8,7 @@ import { conToma, ultimas, type Clienta, type ClientaGuardada } from '../../shar
 import { guardarPara, recargarTaller, useTaller } from '../clientas/taller.ts'
 import { api } from '../lib/api.ts'
 import { avisar, confirmar } from '../lib/avisos.ts'
-import { aCm, aMm, enCm } from '../clientas/cm.ts'
+import { aCm, aMm, enCm, revisarCm } from '../clientas/cm.ts'
 
 /** Las medidas de la figura, en el orden de sus números. */
 const PRINCIPALES = ['chest', 'waist', 'seat', 'neck', 'shoulderToShoulder', 'hpsToWaistBack', 'shoulderToWrist', 'inseam']
@@ -97,20 +97,46 @@ function FichaClienta({ clienta, recien, alGuardar, alBorrar }: { clienta?: Clie
   const [notas, setNotas] = useState(clienta?.notas ?? '')
   const [cm, setCm] = useState<Record<string, string>>(() => enCm(clienta ? ultimas(clienta) : {}))
   const [estado, setEstado] = useState<'' | 'guardando' | 'guardada' | 'invalida' | 'error'>(recien ? 'guardada' : '')
-  const campo = (k: string, n?: number) => (
-    <label key={k} className="campo">
-      <span>
-        {n !== undefined && <span className="guia-n" aria-hidden="true">{n}</span>}
-        {MEDIDAS[k]} <span className="medida">cm</span>
-      </span>
-      <input inputMode="decimal" value={cm[k] ?? ''} onChange={(e) => setCm({ ...cm, [k]: e.target.value })} />
-    </label>
-  )
+  // Cada medida se revisa al salir de su campo; al intentar guardar, todas (UI_AUDIT CL-01).
+  const [tocados, setTocados] = useState<Set<string>>(() => new Set())
+  const errorDe = (k: string) => {
+    const r = revisarCm(cm[k] ?? '')
+    if (!r) return undefined
+    const valor = (cm[k] ?? '').trim()
+    return r.sugerencia ? t('clientas.revisar.altaSugerencia', { valor, sugerencia: r.sugerencia }) : t(`clientas.revisar.${r.tipo}`, { valor })
+  }
+  const visible = (k: string) => (estado === 'invalida' || tocados.has(k) ? errorDe(k) : undefined)
+  const errores = [...(nombre.trim() ? [] : ['nombre']), ...[...PRINCIPALES, ...OTRAS].filter((k) => errorDe(k))]
+  const campo = (k: string, n?: number) => {
+    const error = visible(k)
+    return (
+      <div key={k} className="campo">
+        <label htmlFor={`cl-${k}`}>
+          {n !== undefined && <span className="guia-n" aria-hidden="true">{n}</span>}
+          {MEDIDAS[k]} <span className="medida">cm</span>
+        </label>
+        <input id={`cl-${k}`} inputMode="decimal" value={cm[k] ?? ''} aria-invalid={error ? true : undefined} aria-describedby={error ? `cl-${k}-error` : undefined}
+          onChange={(e) => setCm({ ...cm, [k]: e.target.value })} onBlur={() => setTocados((x) => new Set(x).add(k))} />
+        {error && <p className="error-campo" id={`cl-${k}-error`}>{error}</p>}
+      </div>
+    )
+  }
+  /** Lleva a un campo con error (abre "Otras medidas" si está ahí). */
+  const irA = (k: string) => {
+    const el = document.getElementById(`cl-${k}`)
+    el?.closest('details')?.setAttribute('open', '')
+    el?.focus()
+  }
 
   const guardar = async (e: FormEvent) => {
     e.preventDefault()
     const medidas = aMm(cm)
-    if (!medidas || !nombre.trim()) return setEstado('invalida')
+    if (!medidas || !nombre.trim()) {
+      setEstado('invalida')
+      const primero = errores[0]
+      if (primero) requestAnimationFrame(() => irA(primero))
+      return
+    }
     const antes = clienta ? ultimas(clienta) : {}
     const iguales = Object.keys(medidas).length === Object.keys(antes).length && Object.entries(medidas).every(([k, v]) => antes[k] === v)
     const tomas = iguales ? clienta?.tomas ?? [] : conToma(clienta?.tomas ?? [], medidas, hoy())
@@ -150,15 +176,30 @@ function FichaClienta({ clienta, recien, alGuardar, alBorrar }: { clienta?: Clie
     <section className="clienta" aria-labelledby="h-clienta">
       <form onSubmit={(e) => void guardar(e)}>
         <h2 id="h-clienta">{clienta ? clienta.nombre : t('clientas.nueva')}</h2>
-        <div className="rejilla-campos">
-          <label className="campo">
-            <span>{t('clientas.nombre')}</span>
-            <input value={nombre} maxLength={80} required onChange={(e) => setNombre(e.target.value)} />
-          </label>
-          <label className="campo">
-            <span>{t('clientas.notas')}</span>
-            <input value={notas} maxLength={500} placeholder={t('clientas.notasAyuda')} onChange={(e) => setNotas(e.target.value)} />
-          </label>
+        {estado === 'invalida' && errores.length > 0 && (
+          <div className="aviso" data-tipo="error" role="alert">
+            <p>{t('clientas.resumenErrores', { count: errores.length })}</p>
+            <ul>
+              {errores.map((k) => (
+                <li key={k}>
+                  <button type="button" className="btn-texto" onClick={() => irA(k)}>
+                    {k === 'nombre' ? t('clientas.nombre') : `${MEDIDAS[k]}: ${errorDe(k)}`}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div className="campo">
+          <label htmlFor="cl-nombre">{t('clientas.nombre')}</label>
+          <input id="cl-nombre" value={nombre} maxLength={80} autoComplete="off" aria-invalid={estado === 'invalida' && !nombre.trim() ? true : undefined}
+            aria-describedby={estado === 'invalida' && !nombre.trim() ? 'cl-nombre-error' : undefined} onChange={(e) => setNombre(e.target.value)} />
+          {estado === 'invalida' && !nombre.trim() && <p className="error-campo" id="cl-nombre-error">{t('clientas.revisar.nombre')}</p>}
+        </div>
+        <div className="campo">
+          <label htmlFor="cl-notas">{t('clientas.notas')}</label>
+          <textarea id="cl-notas" value={notas} maxLength={500} rows={2} aria-describedby="cl-notas-ayuda" onChange={(e) => setNotas(e.target.value)} />
+          <small className="nota" id="cl-notas-ayuda">{t('clientas.notasAyuda')}</small>
         </div>
         <div className="guia-medidas">
           <Figura />
@@ -173,14 +214,15 @@ function FichaClienta({ clienta, recien, alGuardar, alBorrar }: { clienta?: Clie
         </details>
         <div className="acciones">
           {/* Recién guardada, lo siguiente es elegirle un diseño: ese pasa a ser el botón principal (UI_AUDIT U-02). */}
-          <button className={estado === 'guardada' ? 'btn-texto' : 'btn-etiqueta'} disabled={estado === 'guardando'}>{estado === 'guardando' ? t('clientas.guardando') : t('clientas.guardar')}</button>
+          {/* Sin quitar el foco al apretar: si no, el aviso del campo que se deja aparece, corre el botón y el clic se pierde. */}
+          <button className={estado === 'guardada' ? 'btn-texto' : 'btn-etiqueta'} disabled={estado === 'guardando'} onMouseDown={(e) => e.preventDefault()}>{estado === 'guardando' ? t('clientas.guardando') : t('clientas.guardar')}</button>
           {clienta && Object.keys(ultimas(clienta)).length > 0 && (
             <button type="button" className={estado === 'guardada' ? 'btn-etiqueta' : 'btn-texto'} onClick={moldePara}>{t('clientas.hacerMolde', { nombre: clienta.nombre })}</button>
           )}
           {clienta && <button type="button" className="btn-texto" data-variante="peligro" onClick={() => void borrar()}>{t('clientas.borrar')}</button>}
         </div>
         <p role="status" className="nota">{estado === 'guardada' ? t('clientas.guardada') : ''}</p>
-        {(estado === 'invalida' || estado === 'error') && <p className="aviso" data-tipo="error" role="alert">{t(`clientas.${estado}`)}</p>}
+        {estado === 'error' && <p className="aviso" data-tipo="error" role="alert">{t('clientas.error')}</p>}
       </form>
       {tomas.length > 1 && (
         <details className="clienta-historial">

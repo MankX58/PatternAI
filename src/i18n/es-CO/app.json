@@ -242,11 +242,11 @@
     "sinSuperponer": "Para guardar en la ficha, apaga \"varias tallas\": la ficha lleva una sola talla.",
     "guardar": "Guardar en la ficha",
     "guardando": "Guardando…",
-    "guardado": "Guardado en la ficha.",
-    "errorGuardar": "No se pudo guardar. Si la ficha está abierta en otra pestaña, recarga e inténtalo de nuevo.",
+    "errorGuardar": "No se guardó en la ficha. Si está abierta en otra pestaña, recárgala y vuelve a guardar.",
     "medidasNota": "Parten de la talla elegida. Al guardar, tus medidas quedan en esta ficha (son datos personales: no se envían a ningún servicio y las borras desde «Mis datos»).",
     "para": "Para {{nombre}}, con sus medidas.",
-    "borrarTitulo": "¿Borrar la ficha {{numero}}?"
+    "borrarTitulo": "¿Borrar la ficha {{numero}}?",
+    "guardadoA": "Guardado en la ficha a las {{hora}}"
   },
   "misDatos": {
     "titulo": "Mis datos",
@@ -258,9 +258,9 @@
       "Tus fichas, con su historial de cambios y sus imágenes.",
       "Las medidas propias que guardaste en el molde de una ficha."
     ],
-    "gemini": "Las medidas y las fotos no se envían a ningún servicio de inteligencia artificial.",
+    "gemini": "Las medidas de tus clientas nunca se envían a la IA. Una foto de prenda solo se envía si tú la analizas en «Ficha desde una foto».",
     "descargarTitulo": "Descargar todo",
-    "descargarAyuda": "Un archivo de respaldo (formato JSON, el que leen otros programas) con todo lo de arriba, imágenes incluidas.",
+    "descargarAyuda": "Un archivo con todo lo de arriba, imágenes incluidas. Sirve de copia de seguridad o para llevar tus datos a otro programa.",
     "descargar": "Descargar mis datos",
     "borrarTitulo": "Borrar todo",
     "borrarAyuda": "Borra tu cuenta, tu marca, tus clientas y todas tus fichas con sus medidas e imágenes. No se puede deshacer: descarga tus datos antes si los quieres conservar.",
@@ -743,8 +743,7 @@
     "colores": "Colores de la prenda",
     "coloresAyuda": "Salen de la foto, sin IA. Van a las variantes de color de la ficha.",
     "sinColores": "No se distinguen colores en la foto: el fondo y la prenda se parecen mucho. Puedes escribirlos en la ficha.",
-    "sinNombre": "Sin nombre",
-    "iaTitulo": "Que la IA proponga el resto",
+    "iaTitulo": "¿Quieres que la IA proponga la descripción y las especificaciones?",
     "iaAviso": "La foto se envía a Gemini de Google. En el plan gratuito, Google puede usarla para mejorar sus productos y revisarla. Envía solo la prenda: nada de medidas, nombres ni caras.",
     "confirmo": "Confirmo que en la imagen no aparece ninguna clienta ni su cara.",
     "analizar": "Analizar con IA",
@@ -761,12 +760,12 @@
     "ninguno": "Ninguno",
     "disenoAyuda": "Con un diseño, la ficha queda unida a su molde y trae el corte y el consumo.",
     "crear": "Crear ficha con lo marcado",
-    "crearSinIa": "Crear ficha sin IA",
+    "crearSinIa": "Crear ficha",
     "creando": "Creando la ficha…",
     "error": {
       "ai": "La IA no pudo analizar la foto. Inténtalo de nuevo o crea la ficha sin IA.",
       "ai_quota": "Se acabó la cuota gratuita de IA por ahora. Crea la ficha sin IA o inténtalo más tarde.",
-      "ai_not_configured": "La IA todavía no está disponible aquí. Crea la ficha sin IA: los colores salen igual.",
+      "ai_not_configured": "El análisis con IA no está disponible ahora. Puedes crear la ficha sin IA: elige el tipo de prenda abajo.",
       "too_large": "La foto pesa más de 4 MB incluso reducida. Prueba con una más liviana.",
       "crear": "No se pudo crear la ficha. Revisa tu conexión e inténtalo de nuevo."
     },
@@ -778,7 +777,9 @@
     "tela": "Tela:",
     "avio": "Avío:",
     "proceso": "Proceso externo:",
-    "espera": "Con el plan gratuito de Gemini la respuesta puede tardar de 1 a 3 minutos cuando hay mucha demanda. No cierres esta página."
+    "espera": "Con el plan gratuito de Gemini la respuesta puede tardar de 1 a 3 minutos cuando hay mucha demanda. No cierres esta página.",
+    "aprox": "{{nombre}} (aprox.)",
+    "faltaTipo": "Primero elige el tipo de prenda."
   },
   "costos": {
     "loPoneLaMarca": "Lo pone la marca",
@@ -790,7 +791,7 @@
       "avio": "Avíos e insumos",
       "empaque": "Empaque",
       "proceso": "Procesos externos",
-      "maquina": "Máquinas (para la depreciación)"
+      "maquina": "Máquinas"
     },
     "unidad": {
       "m": "m",
@@ -801,38 +802,31 @@
     },
     "mis": {
       "titulo": "Mis costos",
-      "intro": "Con estos datos se calcula el costo de cada ficha. Lo que no pongas se toma de la tabla de {{ciudad}} (consultada el {{fecha}}), con su fuente.",
-      "nombreMarca": "Nombre de la marca",
+      "intro": "Con estos datos se calcula el costo de cada ficha. Lo que no pongas se toma de los precios de {{ciudad}}.",
       "quien": "Quién cose",
-      "confeccion": {
-        "nomina": "Taller propio con nómina",
-        "satelite": "Taller satélite"
-      },
       "sateliteAyuda": "En cada ficha pones lo que te cobra el taller por prenda (no hay tarifa publicada en Medellín: se cotiza con la muestra).",
-      "operarias": "Operarias",
+      "operarias": "Número de operarias",
       "salario": "Salario mensual de una operaria",
       "minimo": "Mínimo: {{valor}}",
       "eficiencia": "Eficiencia del taller (%)",
       "arl": "Clase de riesgo ARL",
       "clase": "Clase {{n}} ({{pct}} %)",
-      "empleador": "Tipo de empleador",
+      "empleador": "Aportes a salud, SENA e ICBF",
       "empleadores": {
-        "no-exonerado": "Paga salud, SENA e ICBF",
+        "no-exonerado": "Los pagas",
         "exonerado": "Exonerado (art. 114-1 ET)"
       },
-      "minuto": "Un minuto de operaria te cuesta $ {{valor}}.",
+      "minuto": "Un minuto de costura te cuesta $ {{valor}}.",
       "minutoComo": "Salario con prestaciones y seguridad social ÷ {{horas}} horas al mes.",
-      "gastos": "Gastos fijos del mes",
-      "gastosAyuda": "Si no los pones, la ficha suma un {{pct}} % de gastos generales sobre la confección. Con ellos también ves el punto de equilibrio.",
+      "gastos": "Lo que pagas al mes",
+      "gastosAyuda": "Si no pones arriendo ni servicios, cada ficha suma un {{pct}} % de gastos generales sobre la confección. Con ellos también ves cuántas prendas al mes necesitas vender.",
       "arriendo": "Arriendo",
-      "arriendoRef": "Bodega: $ {{valor}}/m²",
-      "servicios": "Servicios (energía, agua, internet)",
-      "serviciosRef": "EPM: $ {{valor}}/kWh",
+      "servicios": "Luz, agua e internet",
       "otros": "Otros gastos (contador, transporte…)",
-      "venta": "Precio de venta",
+      "venta": "Cómo vendes",
       "mayorista": "Al por mayor (× el costo)",
       "detal": "Al detal (× el costo)",
-      "ventaAyuda": "El IVA ({{iva}} %) va aparte.",
+      "ventaAyuda": "Lo usual es × 2 al por mayor y × 3 al detal. El IVA ({{iva}} %) va aparte.",
       "precios": "Tus precios",
       "preciosAyuda": "Si compras más barato o a un proveedor fijo, pon tu precio: reemplaza el de referencia en las fichas nuevas y al actualizar precios.",
       "insumo": "Insumo",
@@ -844,7 +838,41 @@
       "guardar": "Guardar mis costos",
       "guardando": "Guardando…",
       "guardado": "Guardado.",
-      "volver": "Ir a mis fichas"
+      "volver": "Ir a mis fichas",
+      "quienes": {
+        "sola": "Tú sola",
+        "operarias": "Con operarias",
+        "satelite": "Con un taller satélite"
+      },
+      "salarioSola": "Lo que te pagas al mes",
+      "propios_one": "{{count}} con tu precio",
+      "propios_other": "{{count}} con tu precio",
+      "contador": "Opciones del contador",
+      "contadorResumen": "Riesgo laboral, aportes, eficiencia, máquinas y de dónde salen los datos",
+      "arlAyuda": "Si tu contador no te ha dicho otra, déjala así.",
+      "empleadorAyuda": "Si tu contador no te ha dicho, déjalo así.",
+      "maquinas": "Precio de tus máquinas",
+      "fuentes": "De dónde salen los datos",
+      "fuentesAyuda": "Valores de {{ciudad}} consultados el {{fecha}}.",
+      "fuente": {
+        "salario": "Salario mínimo",
+        "auxilio": "Auxilio de transporte",
+        "horas": "Horas de trabajo al mes",
+        "carga": "Prestaciones y seguridad social",
+        "arl": "Clases de riesgo ARL",
+        "energia": "Tarifa de energía",
+        "arriendo": "Arriendo de bodegas",
+        "gastos": "Gastos generales",
+        "venta": "Precio de venta",
+        "iva": "IVA"
+      },
+      "deDonde": "De dónde sale el precio de {{nombre}}",
+      "consultado": "Consultado el {{fecha}} en",
+      "confianza": {
+        "alta": "Dato seguro: precio publicado.",
+        "media": "Dato aproximado: confírmalo con tu proveedor.",
+        "baja": "Dato estimado: mejor pon el tuyo."
+      }
     }
   },
   "hojas": {
@@ -1083,14 +1111,13 @@
     },
     "nombre": "Nombre",
     "notas": "Notas",
-    "notasAyuda": "Por ejemplo: prefiere la cintura alta",
+    "notasAyuda": "Por ejemplo: prefiere la cintura alta o pide el largo a la rodilla.",
     "medidas": "Medidas principales",
     "otras": "Otras medidas",
     "medida": "Medida",
     "guardar": "Guardar clienta",
     "guardando": "Guardando…",
     "guardada": "Clienta guardada.",
-    "invalida": "Revisa el nombre y que cada medida esté entre 1 y 300 cm.",
     "error": "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.",
     "borrar": "Borrar clienta",
     "confirmarBorrar": "¿Borrar a {{nombre}} con todas sus medidas? Las fichas hechas con sus medidas las conservan. No se puede deshacer.",
@@ -1121,7 +1148,16 @@
     "tablaGuardada": "Tabla de tallas guardada.",
     "borrarTitulo": "¿Borrar a {{nombre}}?",
     "borrada": "{{nombre}} quedó borrada.",
-    "tablaEnTaller": "La tabla de tallas de tu marca está en"
+    "tablaEnTaller": "La tabla de tallas de tu marca está en",
+    "resumenErrores_one": "Revisa 1 dato antes de guardar:",
+    "resumenErrores_other": "Revisa {{count}} datos antes de guardar:",
+    "revisar": {
+      "nombre": "Escribe el nombre de la clienta.",
+      "alta": "{{valor}} cm es demasiado: la medida va entre 1 y 300 cm.",
+      "altaSugerencia": "{{valor}} cm es demasiado. ¿Querías decir {{sugerencia}}?",
+      "baja": "{{valor}} cm es muy poco: la medida va entre 1 y 300 cm.",
+      "formato": "Escribe solo el número en centímetros, por ejemplo 92,5."
+    }
   },
   "ajustes": {
     "abrir": "Ajustar después de la prueba",

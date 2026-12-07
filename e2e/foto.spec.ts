@@ -134,13 +134,13 @@ test('sin IA la ficha sale igual de la foto', async ({ page }, info) => {
   await page.goto('/#/fichas/foto')
   await page.getByLabel('Elegir una foto o tomarla').setInputFiles({ name: 'prenda.png', mimeType: 'image/png', buffer: foto() })
   await page.getByLabel('Tipo de prenda').selectOption('falda')
-  await page.getByRole('button', { name: 'Crear ficha sin IA' }).click()
+  await page.getByRole('button', { name: 'Crear ficha', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Ficha FA-001' })).toBeVisible({ timeout: 20_000 })
   await expect(page.getByText('Lo sugirió la IA, revísalo')).toHaveCount(0)
   const id = /#\/fichas\/([^/]+)/.exec(page.url())![1]
   const { doc, images } = await (await page.request.get(`/api/sheets/${id}`)).json()
   expect(images).toEqual(expect.arrayContaining(['plano', 'plano.base']))
-  expect(doc.variantes[0].base).toEqual({ color: '', codigo: expect.stringMatching(/^#[0-9A-F]{6}$/), hilo: '' })
+  expect(doc.variantes[0].base).toEqual({ color: expect.stringMatching(/.+/), codigo: expect.stringMatching(/^#[0-9A-F]{6}$/), hilo: expect.any(String) }) // el color más parecido (FO-03); el hilo lo pone el editor al abrir
   expect(doc.specs.length).toBeGreaterThan(0)
   expect(llamadas).toBe(0)
 })

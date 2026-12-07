@@ -25,8 +25,13 @@ test('clientas: medidas, molde para una clienta y tabla de tallas de la marca', 
   // Una medida fuera de rango no se guarda.
   await ficha.getByLabel(/^2\s*Contorno de cintura/).fill('900')
   await ficha.getByRole('button', { name: 'Guardar clienta' }).click()
-  await expect(ficha.getByRole('alert')).toContainText('entre 1 y 300 cm')
-  await ficha.getByLabel(/^2\s*Contorno de cintura/).fill('76')
+  // El error va en el campo, con una sugerencia, y el foco va a él (UI_AUDIT CL-01).
+  const cintura = ficha.getByLabel(/^2\s*Contorno de cintura/)
+  await expect(cintura).toBeFocused()
+  await expect(cintura).toHaveAttribute('aria-invalid', 'true')
+  await expect(cintura).toHaveAccessibleDescription('900 cm es demasiado. ¿Querías decir 90?')
+  await expect(ficha.getByRole('alert')).toContainText('Revisa 1 dato antes de guardar')
+  await cintura.fill('76')
 
   // Elegir un diseño para ella: el catálogo lo avisa y el molde abre con sus medidas.
   await ficha.getByRole('button', { name: 'Elegir un diseño para Ana Prueba' }).click()

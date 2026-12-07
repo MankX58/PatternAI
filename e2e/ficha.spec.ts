@@ -199,7 +199,7 @@ test('proyecto: ajustar el molde con medidas propias, duplicar, borrar y mis dat
   const guardar = page.getByRole('button', { name: 'Guardar en la ficha' })
   await expect(guardar).toBeEnabled({ timeout: 20_000 }) // deshabilitado mientras se redibuja
   await guardar.click()
-  await expect(page.getByText('Guardado en la ficha.')).toBeVisible()
+  await expect(page.getByText(/^Guardado en la ficha a las/)).toBeVisible()
   await page.getByRole('link', { name: 'Volver a la ficha' }).click()
   const panel = page.getByRole('region', { name: 'Proyecto: molde y ficha' })
   await expect(panel).toContainText('molde en talla L')

@@ -48,11 +48,13 @@ interface Props {
   inicial?: { tallaId?: string; propias?: Record<string, number>; opciones?: Record<string, ValorOpcion>; clienta?: { id: string; nombre: string }; ajustes?: AjusteMolde[] }
   /** En un proyecto: guarda estos ajustes en la ficha. */
   guardar?: (m: MoldeGuardado) => Promise<void>
+  /** En un proyecto: la ficha a la que vuelve la barra de guardar. */
+  volverA?: string
   /** Avisa cada cambio de opciones (la página del diseño las comparte con el plano y la ficha). */
   alCambiar?: (opciones: Record<string, ValorOpcion>) => void
 }
 
-export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
+export default function Molde({ preset, inicial, guardar, volverA, alCambiar }: Props) {
   const { t } = useTranslation()
   const [tallaId, setTallaId] = useState(() => inicial?.tallaId ?? tallaPorDefecto(preset.publico))
   // "Molde para" una clienta (4c, desde la página Clientas): abre con sus medidas, salvo en un proyecto.
@@ -65,6 +67,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
   const [opciones, setOpciones] = useState<Record<string, ValorOpcion>>(inicial?.opciones ?? {})
   useEffect(() => alCambiar?.(opciones), [opciones, alCambiar])
   const [guardando, setGuardando] = useState<'' | 'si' | 'listo' | 'error'>('')
+  const [guardadoA, setGuardadoA] = useState('')
   const [herramienta, setHerramienta] = useState<'' | 'medidas' | 'escalado'>(() => ((inicial?.propias && Object.keys(inicial.propias).length) || para ? 'medidas' : ''))
   const [grupoVisto, setGrupoVisto] = useState<string>()
   const [direccion, setDireccion] = useState(1) // por dónde entra el contenido al cambiar de pestaña (1 = desde la derecha)
@@ -306,6 +309,7 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
     try {
       await guardar({ tallaId: talla.id, letra: talla.letra, linea: talla.grupo, propias, medidas, opciones, resultado, ajustes: prueba, ...(clientaActiva && { clienta: clientaActiva }) })
       setGuardando('listo')
+      setGuardadoA(new Date().toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' }))
     } catch {
       setGuardando('error')
     }
@@ -317,16 +321,6 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
         <Suspense fallback={null}>
           <Proyector svg={resultado.svg} piezas={resultado.piezas} alCerrar={cerrarProyector} />
         </Suspense>
-      )}
-      {guardar && (
-        <div className="molde-guardar" role="group" aria-label={t('proyecto.guardarGrupo')}>
-          <p className="nota">{t(superponer ? 'proyecto.sinSuperponer' : 'proyecto.guardarNota')}</p>
-          <button type="button" className="btn-etiqueta" disabled={cargando || !resultado || superponer || guardando === 'si'} onClick={() => void guardarEnFicha()}>
-            {guardando === 'si' ? t('proyecto.guardando') : t('proyecto.guardar')}
-          </button>
-          <p role="status" className="nota">{guardando === 'listo' ? t('proyecto.guardado') : ''}</p>
-          {guardando === 'error' && <p className="aviso" data-tipo="error" role="alert">{t('proyecto.errorGuardar')}</p>}
-        </div>
       )}
       <ol className="pasos-molde" aria-label={t('molde.pasos')}>
         {paso(1, t('molde.paso1'), t('molde.paso1Nota'), (
@@ -559,6 +553,21 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
         )}
         </div>
       </div>
+      {guardar && (
+        // Barra fija abajo (UI_AUDIT M-01): un solo principal, la hora del último guardado y la vuelta a la ficha.
+        <div className="barra-ficha molde-guardar" role="group" aria-label={t('proyecto.guardarGrupo')}>
+          <button type="button" className="btn-etiqueta" disabled={cargando || !resultado || superponer || guardando === 'si'} onClick={() => void guardarEnFicha()}>
+            {guardando === 'si' ? t('proyecto.guardando') : t('proyecto.guardar')}
+          </button>
+          <p className="estado" role="status" data-estado={guardando === 'error' ? 'error' : undefined}>
+            {guardando === 'error' ? t('proyecto.errorGuardar')
+              : superponer ? t('proyecto.sinSuperponer')
+              : guardadoA ? t('proyecto.guardadoA', { hora: guardadoA })
+              : <span className="solo-ancho">{t('proyecto.guardarNota')}</span>}
+          </p>
+          {volverA && <a className="btn-texto" href={volverA}>{t('proyecto.volverFicha')}</a>}
+        </div>
+      )}
     </div>
   )
 }

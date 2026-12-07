@@ -65,7 +65,7 @@ test('en un proyecto los ajustes se guardan con la ficha y vuelven al abrir el m
   const guardar = page.getByRole('button', { name: 'Guardar en la ficha' })
   await expect(guardar).toBeEnabled({ timeout: 20_000 })
   await guardar.click()
-  await expect(page.getByText('Guardado en la ficha.')).toBeVisible()
+  await expect(page.getByText(/^Guardado en la ficha a las/)).toBeVisible()
   const { doc } = await (await page.request.get(`/api/sheets/${id}`)).json()
   expect(doc.origen.ajustes).toEqual([expect.objectContaining({ tipo: 'largo', pieza: 'fs-stack-falda-creador.front', mm: 50 })])
 

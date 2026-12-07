@@ -83,7 +83,7 @@ describe('ficha desde la foto', () => {
 
   it('con diseño: proyecto con molde; lo de la IA queda como sugerido y el molde no lo pisa', () => {
     const preset = presets.find((p) => p.slug === 'vestido-bano-enterizo')!
-    const doc = fichaDesdeFoto({ ia: IA, plantilla: plantilla('vestido-de-bano'), preset, marca: laMarca, colores: IA.colores, aspecto: 1.5, hoy: '2026-12-06', t, tabla })
+    const doc = fichaDesdeFoto({ ia: IA, plantilla: plantilla('vestido-de-bano'), preset, marca: laMarca, colores: IA.colores.map((c) => ({ ...c, deIa: true })), aspecto: 1.5, hoy: '2026-12-06', t, tabla })
     expect(fichaDoc.safeParse(doc).success).toBe(true)
     expect(doc.origen?.opciones.escote).toBe('v')
     expect(doc.avios?.at(-1)).toEqual({ nombre: 'Argollas y reguladores', cantidad: 2, unidad: 'un', precio: null })

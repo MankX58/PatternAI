@@ -19,8 +19,8 @@ export interface EntradaFoto {
   /** Diseño del catálogo más parecido, si hay: da el molde y el resto del proyecto. */
   preset?: Preset
   marca: Marca
-  /** Colores de la foto (HEX sin IA; el nombre, si la IA lo puso). */
-  colores: { hex: string; nombre: string }[]
+  /** Colores de la foto (HEX sin IA); el nombre lo puso la IA (`deIa`) o es el más parecido de la tabla. */
+  colores: { hex: string; nombre: string; deIa?: boolean }[]
   /** Alto / ancho de la foto. */
   aspecto: number
   hoy: string
@@ -135,6 +135,7 @@ export function fichaDesdeFoto(e: EntradaFoto): FichaDoc {
     const v = doc.variantes[i]
     if (v) v.base = { color: c.nombre || v.base.color, codigo: c.hex.toUpperCase(), hilo: '' }
   })
-  if (e.colores.some((c) => c.nombre)) procedencia.variantes = 'ia'
+  if (e.colores.some((c) => c.deIa)) procedencia.variantes = 'ia'
+  else if (e.colores.some((c) => c.nombre)) procedencia.variantes = 'regla'
   return { ...doc, procedencia }
 }

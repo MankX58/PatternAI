@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { misCostos, type MisCostos } from '../../shared/schemas/costos.ts'
 import type { Marca } from '../../shared/schemas/marca.ts'
 import { CamposMarca, CamposTallas } from '../components/CamposMarca.tsx'
+import QuienCose from '../components/QuienCose.tsx'
 import { recargarTaller } from '../clientas/taller.ts'
 import { costoMinuto } from '../costos/escandallo.ts'
 import { TABLA } from '../costos/tabla.ts'
@@ -61,9 +62,9 @@ export default function Bienvenida() {
   if (base === undefined) return <p role="status">{t('taller.cargando')}</p>
 
   const nomina = mc.confeccion === 'nomina'
-  const numero = (id: 'operarias' | 'salario' | 'mayorista' | 'detal', min: number, max: number, paso: number, ayuda?: string) => (
+  const numero = (id: 'salario' | 'mayorista' | 'detal', min: number, max: number, paso: number, ayuda?: string) => (
     <div className="campo">
-      <label htmlFor={`bv-${id}`}>{t(`costos.mis.${id}`)}</label>
+      <label htmlFor={`bv-${id}`}>{t(id === 'salario' && mc.operarias === 1 ? 'costos.mis.salarioSola' : `costos.mis.${id}`)}</label>
       <input id={`bv-${id}`} className="medida" type="number" min={min} max={max} step={paso} value={mc[id] ?? ''} placeholder={ayuda}
         aria-describedby={ayuda ? `bv-${id}-ayuda` : undefined}
         onChange={(e) => {
@@ -93,22 +94,11 @@ export default function Bienvenida() {
           {PASOS[paso] === 'tallas' && <CamposTallas f={f} set={setF} />}
           {PASOS[paso] === 'tarifas' && (
             <>
-              <fieldset className="segmentado">
-                <legend>{t('costos.mis.quien')}</legend>
-                {(['nomina', 'satelite'] as const).map((v) => (
-                  <label key={v}>
-                    <input type="radio" name="bv-confeccion" checked={mc.confeccion === v} onChange={() => setMc({ ...mc, confeccion: v })} />
-                    <span>{t(`costos.mis.confeccion.${v}`)}</span>
-                  </label>
-                ))}
-              </fieldset>
-              {nomina ? (
+              <QuienCose mc={mc} cambiar={(p) => setMc({ ...mc, ...p })} id="bv" />
+              {nomina && (
                 <div className="rejilla-campos">
-                  {numero('operarias', 1, 500, 1)}
                   {numero('salario', 0, 100_000_000, 1000, t('costos.mis.minimo', { valor: pesos(TABLA.nomina.salarioMinimo.valor) }))}
                 </div>
-              ) : (
-                <p className="nota">{t('costos.mis.sateliteAyuda')}</p>
               )}
               <div className="rejilla-campos">
                 {numero('mayorista', 1, 10, 0.1)}

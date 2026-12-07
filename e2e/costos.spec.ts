@@ -13,13 +13,19 @@ test('Mis costos: nómina, gastos y un precio propio que usa la ficha nueva', as
   await context.addCookies((await r.json()).cookies)
 
   await page.goto('/#/mis-costos')
-  await page.getByLabel('Nombre de la marca').fill('Taller Costos')
+  // UI_AUDIT CO-01: tres pasos a la vista; lo del contador, plegado.
+  await expect(page.getByRole('radio', { name: 'Exonerado (art. 114-1 ET)' })).toBeHidden()
+  await page.getByText('Opciones del contador').click()
   await page.getByRole('radio', { name: 'Exonerado (art. 114-1 ET)' }).check()
-  await expect(page.getByText('Un minuto de operaria te cuesta $ 219,6.')).toBeVisible()
+  await expect(page.getByText('Un minuto de costura te cuesta $ 219,6.')).toBeVisible()
   await page.getByLabel('Arriendo').fill('1500000')
   await page.getByText('Telas (18)').click()
   await page.getByLabel('Tu precio de Licra de baño (nylon y elastano)').fill('30000')
   await page.getByLabel('Proveedor de Licra de baño (nylon y elastano)').fill('Proveedor del barrio')
+  await expect(page.getByText('Telas (18)')).toContainText('1 con tu precio')
+  await page.getByRole('button', { name: 'De dónde sale el precio de Licra de baño (nylon y elastano)' }).click()
+  await expect(page.locator('.ayuda-pop:popover-open')).toContainText(/Consultado el .+ en /)
+  await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Guardar mis costos' }).click()
   await expect(page.getByText('Guardado.')).toBeVisible()
 

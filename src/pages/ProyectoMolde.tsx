@@ -65,11 +65,11 @@ export default function ProyectoMolde({ id }: { id: string }) {
   const linea = origen.linea ?? (preset.publico === 'hombre' ? 'caballero' : 'dama')
   return (
     <article className="proyecto-molde">
-      {volver}
+      {/* "Volver a la ficha" va en la barra de guardar, abajo (UI_AUDIT M-01). */}
       <h1>{t('proyecto.moldeTitulo', { nombre: origen.nombre })}</h1>
       <p className="nota">{t('proyecto.moldeAyuda')}</p>
       <Suspense fallback={<p role="status">{t('molde.dibujando')}</p>}>
-        <Molde preset={preset} inicial={{ tallaId: `${linea}-${origen.talla}`, propias: origen.medidas, opciones: origen.opciones, ...(origen.clienta && { clienta: origen.clienta }), ajustes: origen.ajustes }} guardar={guardar} />
+        <Molde preset={preset} inicial={{ tallaId: `${linea}-${origen.talla}`, propias: origen.medidas, opciones: origen.opciones, ...(origen.clienta && { clienta: origen.clienta }), ajustes: origen.ajustes }} guardar={guardar} volverA={`#/fichas/${id}`} />
       </Suspense>
     </article>
   )
