@@ -1,0 +1,345 @@
+[
+ {
+  "nombre": "a01-catalogo",
+  "ruta": "#/",
+  "zona": false,
+  "titulo": "Catálogo de patrones – ConfeccIA",
+  "desborde": 0,
+  "controles": 112,
+  "campos": 1,
+  "menos44": 28,
+  "menos24": 1,
+  "ejemplos44": [
+   "a.saltar.saltar-local \"Ir a los resultados\" 1×1",
+   "button.filtro \"Todo\" 206×34",
+   "button.filtro \"Moldes base8\" 206×34",
+   "button.filtro \"Camisetas y tops7\" 206×34",
+   "button.filtro \"Accesorios7\" 206×34",
+   "button.filtro \"Histórico y disfraces6\" 206×34"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "a02-busqueda",
+  "ruta": "#/",
+  "zona": false,
+  "titulo": "Catálogo de patrones – ConfeccIA",
+  "desborde": 0,
+  "controles": 25,
+  "campos": 1,
+  "menos44": 12,
+  "menos24": 1,
+  "ejemplos44": [
+   "a.saltar.saltar-local \"Ir a los resultados\" 1×1",
+   "button.filtro \"Todo\" 206×34",
+   "button.filtro \"Vestido de baño5\" 206×34",
+   "button.filtro \"Mujer2\" 77×32",
+   "button.filtro \"Hombre1\" 93×32",
+   "button.filtro \"Unisex2\" 85×32"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "a03-busqueda-sin-resultados",
+  "ruta": "#/",
+  "zona": false,
+  "titulo": "Catálogo de patrones – ConfeccIA",
+  "desborde": 0,
+  "controles": 21,
+  "campos": 1,
+  "menos44": 12,
+  "menos24": 1,
+  "ejemplos44": [
+   "a.saltar.saltar-local \"Ir a los resultados\" 1×1",
+   "button.filtro \"Todo\" 206×34",
+   "button.filtro \"Mujer0\" 77×32",
+   "button.filtro \"Hombre0\" 93×32",
+   "button.filtro \"Unisex0\" 85×32",
+   "button.filtro \"Bebé0\" 74×32"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "a04-diseno",
+  "ruta": "#/catalogo/vestido-bano-enterizo",
+  "zona": false,
+  "titulo": "Vestido de baño enterizo clásico: Molde – ConfeccIA",
+  "desborde": 0,
+  "controles": 61,
+  "campos": 30,
+  "menos44": 16,
+  "menos24": 0,
+  "ejemplos44": [
+   "input \"\" 74×38",
+   "input \"\" 102×38",
+   "button.btn-herramienta \"Medidas de una clienta\" 212×40",
+   "button.btn-herramienta \"Ver varias tallas (escalado)\" 237×40",
+   "button \"Ajuste\" 77×40",
+   "button \"Estilo\" 73×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 13,
+  "ejemplos16": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 14px",
+   "p.nota.paso-molde-nota \"Empieza por una talla estándar; si coses\" 15px",
+   "p.nota.paso-molde-nota \"Cada cambio se ve al instante. Si no sab\" 15px",
+   "p.nota.paso-molde-nota \"El borde extra para coser: 1 cm lo común\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "a05-diseno-ficha-y-plano",
+  "ruta": "#/catalogo/vestido-bano-enterizo/ficha",
+  "zona": false,
+  "titulo": "Vestido de baño enterizo clásico: Ficha y plano – ConfeccIA",
+  "desborde": 0,
+  "controles": 33,
+  "campos": 13,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.btn-texto \"Imprimir para revisar con una modista\" 299×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 17,
+  "ejemplos16": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 14px",
+   "p.nota \"Vestido de baño de una pieza, con tirant\" 15px",
+   "p.nota \"Entra con Google para guardar la ficha. \" 15px",
+   "li \"Contorno de pecho\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "a06-molde-propio",
+  "ruta": "#/catalogo/vestido-bano-enterizo/molde",
+  "zona": false,
+  "titulo": "Vestido de baño enterizo clásico: Molde – ConfeccIA",
+  "desborde": 0,
+  "controles": 61,
+  "campos": 30,
+  "menos44": 16,
+  "menos24": 0,
+  "ejemplos44": [
+   "input \"\" 74×38",
+   "input \"\" 102×38",
+   "button.btn-herramienta \"Medidas de una clienta\" 212×40",
+   "button.btn-herramienta \"Ver varias tallas (escalado)\" 237×40",
+   "button \"Ajuste\" 77×40",
+   "button \"Estilo\" 73×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 13,
+  "ejemplos16": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 14px",
+   "p.nota.paso-molde-nota \"Empieza por una talla estándar; si coses\" 15px",
+   "p.nota.paso-molde-nota \"Cada cambio se ve al instante. Si no sab\" 15px",
+   "p.nota.paso-molde-nota \"El borde extra para coser: 1 cm lo común\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "a07-molde-freesewing",
+  "ruta": "#/catalogo/aaron/molde",
+  "zona": false,
+  "titulo": "Camiseta esqueleto Aaron: Molde – ConfeccIA",
+  "desborde": 0,
+  "controles": 57,
+  "campos": 25,
+  "menos44": 17,
+  "menos24": 0,
+  "ejemplos44": [
+   "input \"\" 74×38",
+   "input \"\" 102×38",
+   "button.btn-herramienta \"Medidas de una clienta\" 212×40",
+   "button.btn-herramienta \"Ver varias tallas (escalado)\" 237×40",
+   "button \"Ajuste\" 77×40",
+   "button \"Estilo\" 73×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 13,
+  "ejemplos16": [
+   "p.atribucion \"Basado en \"Aaron A-shirt\" de Joost De Co\" 14px",
+   "p.nota.paso-molde-nota \"Empieza por una talla estándar; si coses\" 15px",
+   "p.nota.paso-molde-nota \"Cada cambio se ve al instante. Si no sab\" 15px",
+   "p.nota.paso-molde-nota \"El borde extra para coser: 1 cm lo común\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "a08-tizada",
+  "ruta": "#/catalogo/aaron/molde",
+  "zona": false,
+  "titulo": "Camiseta esqueleto Aaron: Molde – ConfeccIA",
+  "desborde": 0,
+  "controles": 67,
+  "campos": 30,
+  "menos44": 24,
+  "menos24": 3,
+  "ejemplos44": [
+   "input \"\" 74×38",
+   "input \"\" 102×38",
+   "button.btn-herramienta \"Medidas de una clienta\" 212×40",
+   "button.btn-herramienta \"Ver varias tallas (escalado)\" 237×40",
+   "button \"Ajuste\" 77×40",
+   "button \"Estilo\" 73×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 11,
+  "ejemplos16": [
+   "p.atribucion \"Basado en \"Aaron A-shirt\" de Joost De Co\" 14px",
+   "p.nota.paso-molde-nota \"Empieza por una talla estándar; si coses\" 15px",
+   "p.nota.paso-molde-nota \"Cada cambio se ve al instante. Si no sab\" 15px",
+   "p.nota.paso-molde-nota \"El borde extra para coser: 1 cm lo común\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "a09-proyector",
+  "ruta": "#/catalogo/aaron/molde",
+  "zona": false,
+  "titulo": "Camiseta esqueleto Aaron: Molde – ConfeccIA",
+  "desborde": 0,
+  "controles": 7,
+  "campos": 2,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "a10-paso-a-paso",
+  "ruta": "#/catalogo/vestido-bano-enterizo/pasos",
+  "zona": false,
+  "titulo": "Vestido de baño enterizo clásico: Paso a paso – ConfeccIA",
+  "desborde": 0,
+  "controles": 43,
+  "campos": 9,
+  "menos44": 6,
+  "menos24": 0,
+  "ejemplos44": [
+   "button \"1Corta las piezas\" 240×40",
+   "button \"2Une el forro al delantero\" 240×40",
+   "button \"3Cose la entrepierna\" 240×40",
+   "button \"4Cose los costados\" 240×40",
+   "button \"5Arma los tirantes\" 240×40",
+   "button \"7Pon el resorte de las piernas\" 240×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 4,
+  "ejemplos16": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 14px",
+   "p.nota \"Sale del molde, con las opciones del dis\" 15px",
+   "p.avance \"0 de 9 pasos hechos\" 15px",
+   "p.atribucion \"Diseño y paso a paso de ConfeccIA (licen\" 14px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "a11-paso-a-paso-en-ingles",
+  "ruta": "#/catalogo/simone/pasos",
+  "zona": false,
+  "titulo": "Camisa Simone: Paso a paso – ConfeccIA",
+  "desborde": 0,
+  "controles": 21,
+  "campos": 2,
+  "menos44": 2,
+  "menos24": 0,
+  "ejemplos44": [
+   "button \"1Bust Darts\" 240×40",
+   "button \"2Follow Simon's Instructions\" 240×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 4,
+  "ejemplos16": [
+   "p.atribucion \"Basado en \"Simone button-down shirt\" de \" 14px",
+   "p.nota \"Sale del molde, con las opciones del dis\" 15px",
+   "p.avance \"0 de 2 pasos hechos\" 15px",
+   "p.atribucion \"Instrucciones e imágenes de FreeSewing (\" 14px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "a12-pide-sesion",
+  "ruta": "#/fichas",
+  "zona": false,
+  "titulo": "Tus fichas, guardadas en un solo lugar – ConfeccIA",
+  "desborde": 0,
+  "controles": 8,
+  "campos": 0,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "a13-revision-modista",
+  "ruta": "#/revision",
+  "zona": false,
+  "titulo": "Revisión de plantillas con una modista – ConfeccIA",
+  "desborde": 0,
+  "controles": 23,
+  "campos": 15,
+  "menos44": 15,
+  "menos24": 0,
+  "ejemplos44": [
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "a14-ruta-desconocida",
+  "ruta": "#/no-existe",
+  "zona": false,
+  "titulo": "No encontramos esta página – ConfeccIA",
+  "desborde": 0,
+  "controles": 9,
+  "campos": 0,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.btn-texto \"Ir a Mis fichas\" 133×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ }
+]

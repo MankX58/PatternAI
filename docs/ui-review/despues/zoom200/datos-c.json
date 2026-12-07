@@ -1,0 +1,196 @@
+[
+ {
+  "nombre": "c01-foto-vacia",
+  "ruta": "#/fichas/foto",
+  "zona": false,
+  "titulo": "Ficha desde una foto – ConfeccIA",
+  "desborde": 0,
+  "controles": 9,
+  "campos": 1,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 2,
+  "ejemplos16": [
+   "p.nota \"Sube una foto o un boceto de la prenda: \" 15px",
+   "p.nota \"Salen de la foto, sin IA. Van a las vari\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "c02-foto-cargada",
+  "ruta": "#/fichas/foto",
+  "zona": false,
+  "titulo": "Ficha desde una foto – ConfeccIA",
+  "desborde": 0,
+  "controles": 13,
+  "campos": 3,
+  "menos44": 3,
+  "menos24": 1,
+  "ejemplos44": [
+   "input.visualmente-oculto \"\" 1×1",
+   "input \"\" 24×24",
+   "button.btn-herramienta \"Analizar con IA\" 638×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 2,
+  "ejemplos16": [
+   "p.nota \"Sube una foto o un boceto de la prenda: \" 15px",
+   "p.nota \"La foto se envía a Gemini de Google. En \" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "c03-foto-sugerencias",
+  "ruta": "#/fichas/foto",
+  "zona": false,
+  "titulo": "Ficha desde una foto – ConfeccIA",
+  "desborde": 0,
+  "controles": 18,
+  "campos": 8,
+  "menos44": 7,
+  "menos24": 1,
+  "ejemplos44": [
+   "input.visualmente-oculto \"\" 1×1",
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 2,
+  "ejemplos16": [
+   "p.nota \"Sube una foto o un boceto de la prenda: \" 15px",
+   "p.nota \"Deja marcado lo que te sirve. En la fich\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "c04-dialogo-disenos",
+  "ruta": "#/fichas/foto",
+  "zona": false,
+  "titulo": "Ficha desde una foto – ConfeccIA",
+  "desborde": 0,
+  "controles": 25,
+  "campos": 14,
+  "menos44": 7,
+  "menos24": 1,
+  "ejemplos44": [
+   "input.visualmente-oculto \"\" 1×1",
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 2,
+  "ejemplos16": [
+   "p.nota \"Sube una foto o un boceto de la prenda: \" 15px",
+   "p.nota \"Deja marcado lo que te sirve. En la fich\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "c05-clientas-vacia",
+  "ruta": "#/clientas",
+  "zona": false,
+  "titulo": "Clientas – ConfeccIA",
+  "desborde": 0,
+  "controles": 9,
+  "campos": 0,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 3,
+  "ejemplos16": [
+   "p.nota \"Las medidas de tus clientas son datos pe\" 15px",
+   "p.nota \"Todavía no tienes clientas. Agrega la pr\" 15px",
+   "p.nota \"La tabla de tallas de tu marca está en M\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "c06-clienta-nueva",
+  "ruta": "#/clientas",
+  "zona": false,
+  "titulo": "Clientas – ConfeccIA",
+  "desborde": 0,
+  "controles": 51,
+  "campos": 40,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "summary \"Otras medidas\" 638×24"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 3,
+  "ejemplos16": [
+   "p.nota \"Las medidas de tus clientas son datos pe\" 15px",
+   "p.nota \"Todavía no tienes clientas. Agrega la pr\" 15px",
+   "p.nota \"La tabla de tallas de tu marca está en M\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "c07-clienta-error-medida",
+  "ruta": "#/clientas",
+  "zona": false,
+  "titulo": "Clientas – ConfeccIA",
+  "desborde": 0,
+  "controles": 52,
+  "campos": 40,
+  "menos44": 2,
+  "menos24": 0,
+  "ejemplos44": [
+   "button.btn-texto \"Contorno de cintura: 900 cm es demasiado\" 471×40",
+   "summary \"Otras medidas\" 638×24"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 4,
+  "ejemplos16": [
+   "p.nota \"Las medidas de tus clientas son datos pe\" 15px",
+   "p.nota \"Todavía no tienes clientas. Agrega la pr\" 15px",
+   "p.error-campo \"900 cm es demasiado. ¿Querías decir 90?\" 15px",
+   "p.nota \"La tabla de tallas de tu marca está en M\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "c08-clienta-guardada",
+  "ruta": "#/clientas",
+  "zona": false,
+  "titulo": "Clientas – ConfeccIA",
+  "desborde": 0,
+  "controles": 54,
+  "campos": 40,
+  "menos44": 3,
+  "menos24": 0,
+  "ejemplos44": [
+   "summary \"Otras medidas\" 638×24",
+   "button.btn-texto \"Guardar clienta\" 140×40",
+   "button.btn-texto \"Borrar clienta\" 128×40"
+  ],
+  "texto14": 1,
+  "ejemplos14": [
+   "strong \"Rosa Pérez\" 13.3333px"
+  ],
+  "cuerpo16": 3,
+  "ejemplos16": [
+   "p.nota \"Las medidas de tus clientas son datos pe\" 15px",
+   "p.nota \"Clienta guardada.\" 15px",
+   "p.nota \"La tabla de tallas de tu marca está en M\" 15px"
+  ],
+  "axe": []
+ }
+]

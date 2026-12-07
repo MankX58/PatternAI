@@ -1,0 +1,114 @@
+[
+ {
+  "nombre": "d01-mis-fichas-cargando",
+  "ruta": "#/fichas",
+  "zona": false,
+  "titulo": "Mis fichas – ConfeccIA",
+  "desborde": 0,
+  "controles": 8,
+  "campos": 0,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 1,
+  "ejemplos16": [
+   "p.nota.taller-falta \"Completa tu taller: falta las tarifas. C\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "d02-mis-fichas-error",
+  "ruta": "#/fichas",
+  "zona": false,
+  "titulo": "Mis fichas – ConfeccIA",
+  "desborde": 0,
+  "controles": 9,
+  "campos": 0,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "button.btn-texto \"Reintentar\" 105×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 1,
+  "ejemplos16": [
+   "p.nota.taller-falta \"Completa tu taller: falta las tarifas. C\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "d03-ficha-que-no-existe",
+  "ruta": "#/fichas/no-existe",
+  "zona": false,
+  "titulo": "No encontramos esta página – ConfeccIA",
+  "desborde": 0,
+  "controles": 9,
+  "campos": 0,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.btn-texto \"Ir al catálogo\" 126×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "d04-editor-no-guardo",
+  "ruta": "#/fichas/2d15b861-c8de-435e-8e27-f48e8e4614df",
+  "zona": false,
+  "titulo": "Ficha FT-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 65,
+  "campos": 35,
+  "menos44": 35,
+  "menos24": 1,
+  "ejemplos44": [
+   "button \"Línea\" 69×36",
+   "button \"Tipo de prenda\" 132×36",
+   "button \"Cantidades por talla\" 165×36",
+   "button \"Color de la variante 1\" 171×36",
+   "button \"Plano\" 70×36",
+   "button \"Especificaciones\" 142×36"
+  ],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 2,
+  "ejemplos16": [
+   "p.nota \"El código y el hilo salen solos del colo\" 15px",
+   "p.estado \"No se guardaron los últimos cambios. Rei\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "d05-foto-ia-no-disponible",
+  "ruta": "#/fichas/foto",
+  "zona": false,
+  "titulo": "Ficha desde una foto – ConfeccIA",
+  "desborde": 0,
+  "controles": 13,
+  "campos": 3,
+  "menos44": 3,
+  "menos24": 1,
+  "ejemplos44": [
+   "input.visualmente-oculto \"\" 1×1",
+   "input \"\" 24×24",
+   "button.btn-herramienta \"Analizar con IA\" 400×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 2,
+  "ejemplos16": [
+   "p.nota \"Sube una foto o un boceto de la prenda: \" 15px",
+   "p.nota \"La foto se envía a Gemini de Google. En \" 15px"
+  ],
+  "axe": []
+ }
+]

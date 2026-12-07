@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test'
 /** El autoguardado terminó. El estado de la barra no es una región viva: solo se anuncian los errores (E-03). */
 export const guardado = (page: Page) => page.locator('.barra-ficha .estado[data-estado="guardado"]')
 
-export const parte = (page: Page, nombre: 'La ficha' | 'Corte y costos' | 'Compartir') => page.getByRole('tab', { name: nombre, exact: true }).click()
+export const parte = (page: Page, nombre: 'La ficha' | 'Corte y costos' | 'Compartir') => page.getByRole('tab', { name: new RegExp(`^${nombre}`) }).click() // el de costos lleva el costo en su nombre
 
 /** Abre "Descargar", elige qué bajar y devuelve la descarga. */
 export async function descargar(page: Page, que: 'Excel' | 'PDF en A4' | 'PDF en carta') {

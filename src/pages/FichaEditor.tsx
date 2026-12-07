@@ -431,10 +431,11 @@ export default function FichaEditor({ id }: { id: string }) {
       <div className="partes-ficha" role="tablist" aria-label={t('editor.partes')} onKeyDown={teclasPestanas}>
         {PARTES.map((p) => (
           <button key={p} type="button" role="tab" id={`tab-parte-${p}`} aria-controls={`parte-${p}`} aria-selected={p === parte} tabIndex={p === parte ? 0 : -1}
-            aria-labelledby={`nombre-parte-${p}`} aria-describedby={p === 'costos' && costo ? 'resumen-costo' : undefined} onClick={() => setParte(p)}>
-            <span id={`nombre-parte-${p}`}>{t(`editor.parte.${p}`)}</span>
+            onClick={() => setParte(p)}>
+            {/* El nombre es todo el texto visible, con el costo (WCAG 2.5.3, nombre que contiene la etiqueta). */}
+            <span>{t(`editor.parte.${p}`)}</span>
             {p === 'costos' && costo && (
-              <small id="resumen-costo">
+              <small>
                 {t('editor.costo', { valor: dinero(costo.costo) })}
                 {costo.faltan.length > 0 && <span className="resumen-faltan">{t('editor.costoFaltan', { count: costo.faltan.length })}</span>}
               </small>

@@ -1,0 +1,459 @@
+[
+ {
+  "nombre": "b01-mis-fichas-vacia",
+  "ruta": "#/fichas",
+  "zona": false,
+  "titulo": "Mis fichas – ConfeccIA",
+  "desborde": 0,
+  "controles": 12,
+  "campos": 0,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "b02-menu-cuenta",
+  "ruta": "#/fichas",
+  "zona": false,
+  "titulo": "Mis fichas – ConfeccIA",
+  "desborde": 0,
+  "controles": 16,
+  "campos": 0,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "b03-mis-costos",
+  "ruta": "#/mis-costos",
+  "zona": false,
+  "titulo": "Mis costos – ConfeccIA",
+  "desborde": 0,
+  "controles": 160,
+  "campos": 95,
+  "menos44": 7,
+  "menos24": 7,
+  "ejemplos44": [
+   "a \"La República\" 95×21",
+   "a \"La República\" 95×21",
+   "a \"Alegra\" 48×21",
+   "a \"Coltebienes\" 87×21",
+   "a \"GAT\" 30×21",
+   "a \"GAT\" 30×21"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "b03b-mis-costos-contador",
+  "ruta": "#/mis-costos",
+  "zona": false,
+  "titulo": "Mis costos – ConfeccIA",
+  "desborde": 0,
+  "controles": 160,
+  "campos": 95,
+  "menos44": 7,
+  "menos24": 7,
+  "ejemplos44": [
+   "a \"La República\" 95×21",
+   "a \"La República\" 95×21",
+   "a \"Alegra\" 48×21",
+   "a \"Coltebienes\" 87×21",
+   "a \"GAT\" 30×21",
+   "a \"GAT\" 30×21"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "b04-mis-datos",
+  "ruta": "#/mis-datos",
+  "zona": false,
+  "titulo": "Mis datos – ConfeccIA",
+  "desborde": 0,
+  "controles": 10,
+  "campos": 1,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "b06-arma-tu-taller",
+  "ruta": "#/bienvenida",
+  "zona": false,
+  "titulo": "Arma tu taller – ConfeccIA",
+  "desborde": 0,
+  "controles": 12,
+  "campos": 3,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "b06b-arma-tu-taller-tallas",
+  "ruta": "#/bienvenida",
+  "zona": false,
+  "titulo": "Arma tu taller – ConfeccIA",
+  "desborde": 0,
+  "controles": 21,
+  "campos": 11,
+  "menos44": 7,
+  "menos24": 0,
+  "ejemplos44": [
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "b06c-arma-tu-taller-tarifas",
+  "ruta": "#/bienvenida",
+  "zona": false,
+  "titulo": "Arma tu taller – ConfeccIA",
+  "desborde": 0,
+  "controles": 16,
+  "campos": 6,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "b06d-arma-tu-taller-listo",
+  "ruta": "#/bienvenida",
+  "zona": false,
+  "titulo": "Arma tu taller – ConfeccIA",
+  "desborde": 0,
+  "controles": 10,
+  "campos": 0,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "b06e-mi-taller",
+  "ruta": "#/mi-taller",
+  "zona": false,
+  "titulo": "Mi taller – ConfeccIA",
+  "desborde": 0,
+  "controles": 28,
+  "campos": 16,
+  "menos44": 7,
+  "menos24": 0,
+  "ejemplos44": [
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24",
+   "input \"\" 24×24"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "b05-ficha-y-plano-con-sesion",
+  "ruta": "#/catalogo/vestido-bano-enterizo/ficha",
+  "zona": false,
+  "titulo": "Vestido de baño enterizo clásico: Ficha y plano – ConfeccIA",
+  "desborde": 0,
+  "controles": 40,
+  "campos": 20,
+  "menos44": 7,
+  "menos24": 0,
+  "ejemplos44": [
+   "input \"\" 41×44",
+   "input \"\" 41×44",
+   "input \"\" 41×44",
+   "input \"\" 41×44",
+   "input \"\" 41×44",
+   "input \"\" 41×44"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 12,
+  "ejemplos16": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 14px",
+   "li \"Contorno de pecho\" 15px",
+   "li \"Contorno de cintura\" 15px",
+   "li \"Contorno de glúteo\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b07-editor-desde-diseno",
+  "ruta": "#/fichas/ae90d521-9383-4c56-b672-391592fb8a72",
+  "zona": false,
+  "titulo": "Ficha VB-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 110,
+  "campos": 51,
+  "menos44": 23,
+  "menos24": 1,
+  "ejemplos44": [
+   "button.croquis-punto \"Punto que señala el número 1, Escote red\" 28×28",
+   "button.croquis-numero \"Número 1, Escote redondo: arrástralo o m\" 34×34",
+   "button.croquis-punto \"Punto que señala el número 2, Tirantes d\" 28×28",
+   "button.croquis-numero \"Número 2, Tirantes delgados: arrástralo \" 34×34",
+   "button.croquis-punto \"Punto que señala el número 3, Sisa\" 28×28",
+   "button.croquis-numero \"Número 3, Sisa: arrástralo o muévelo con\" 34×34"
+  ],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 1,
+  "ejemplos16": [
+   "p.estado \"Guardado hace un momento\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b08-hoja-materiales",
+  "ruta": "#/fichas/ae90d521-9383-4c56-b672-391592fb8a72",
+  "zona": true,
+  "titulo": "Ficha VB-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 69,
+  "campos": 35,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 1,
+  "ejemplos16": [
+   "p.estado \"Guardado hace un momento\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b09-hoja-procesos",
+  "ruta": "#/fichas/ae90d521-9383-4c56-b672-391592fb8a72",
+  "zona": true,
+  "titulo": "Ficha VB-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 89,
+  "campos": 44,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 1,
+  "ejemplos16": [
+   "p.estado \"Guardado hace un momento\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b10-hoja-costos",
+  "ruta": "#/fichas/ae90d521-9383-4c56-b672-391592fb8a72",
+  "zona": true,
+  "titulo": "Ficha VB-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 29,
+  "campos": 1,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 1,
+  "ejemplos16": [
+   "p.estado \"Guardado hace un momento\" 15px"
+  ],
+  "axe": [
+   {
+    "id": "target-size",
+    "impacto": "serious",
+    "ayuda": "All touch targets must be 24px large, or leave sufficient space",
+    "nodos": 1,
+    "ejemplos": [
+     ".btn-texto[href$=\"#/mis-costos\"]"
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "b11-cotizacion",
+  "ruta": "#/fichas/ae90d521-9383-4c56-b672-391592fb8a72",
+  "zona": true,
+  "titulo": "Ficha VB-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 30,
+  "campos": 8,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "input \"\" 24×24"
+  ],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 1,
+  "ejemplos16": [
+   "p.estado \"Guardado hace un momento\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b12-compras",
+  "ruta": "#/fichas/ae90d521-9383-4c56-b672-391592fb8a72",
+  "zona": true,
+  "titulo": "Ficha VB-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 24,
+  "campos": 0,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 1,
+  "ejemplos16": [
+   "p.estado \"Guardado hace un momento\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b13-orden-de-corte",
+  "ruta": "#/fichas/ae90d521-9383-4c56-b672-391592fb8a72",
+  "zona": true,
+  "titulo": "Ficha VB-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 22,
+  "campos": 1,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 1,
+  "ejemplos16": [
+   "p.estado \"Guardado hace un momento\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b14-molde-del-proyecto",
+  "ruta": "#/fichas/ae90d521-9383-4c56-b672-391592fb8a72/molde",
+  "zona": false,
+  "titulo": "Molde de la ficha: Vestido de baño enterizo clásico – ConfeccIA",
+  "desborde": 0,
+  "controles": 58,
+  "campos": 30,
+  "menos44": 9,
+  "menos24": 0,
+  "ejemplos44": [
+   "input \"\" 41×44",
+   "input \"\" 41×44",
+   "input \"\" 41×44",
+   "input \"\" 41×44",
+   "input \"\" 41×44",
+   "input \"\" 41×44"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "b15-editor-en-blanco",
+  "ruta": "#/fichas/ae645d89-2f84-4528-8fec-355d90284878",
+  "zona": false,
+  "titulo": "Ficha FT-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 64,
+  "campos": 35,
+  "menos44": 1,
+  "menos24": 1,
+  "ejemplos44": [
+   "input.visualmente-oculto \"\" 1×1"
+  ],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 1,
+  "ejemplos16": [
+   "p.estado \"Guardado\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b16-mis-fichas-con-fichas",
+  "ruta": "#/fichas",
+  "zona": false,
+  "titulo": "Mis fichas – ConfeccIA",
+  "desborde": 0,
+  "controles": 11,
+  "campos": 0,
+  "menos44": 0,
+  "menos24": 0,
+  "ejemplos44": [],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ }
+]

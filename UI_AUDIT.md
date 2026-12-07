@@ -1,6 +1,6 @@
 # Revisión de UI/UX y accesibilidad de ConfeccIA
 
-Recorrido "antes" del 2026-12-07 sobre la rama `fase-4` (commit `f9d9fe2`). Este documento es solo diagnóstico: **no se ha cambiado código de producto**. Cada hallazgo trae una propuesta; se implementa pantalla por pantalla cuando lo apruebes.
+Recorrido "antes" del 2026-12-07 sobre la rama `fase-4` (commit `f9d9fe2`). **Aplicado completo el 2026-12-07 en la rama `revision-ui`** (un commit por paso; resultado en `docs/ui-review/despues/resumen.md`, `docs/ui-review/despues/lighthouse.md` y PLAN.md §7.8). Lo que sigue es el diagnóstico tal como se aprobó.
 
 ## 1. Resumen
 

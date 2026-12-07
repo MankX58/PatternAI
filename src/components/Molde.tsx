@@ -527,7 +527,7 @@ export default function Molde({ preset, inicial, guardar, volverA, alCambiar }: 
         )}
         {error && <p className="aviso" data-tipo="error" role="alert">{t('molde.error')}</p>}
         {resultado && resultado.errores.length > 0 && <p className="aviso" role="alert">{t('molde.avisoMedidas')}</p>}
-        <div className="tapete molde-mesa" ref={visor} aria-label={t('molde.mesa')} role="region">
+        <div className="tapete molde-mesa" ref={visor} aria-label={t('molde.mesa')} role="region" tabIndex={0 /* se desliza con las flechas (WCAG 2.1.1) */}>
           {svgUrl && resultado && mesa && (
             // Con los ajustes abiertos, tocar el molde elige la pieza y el punto del ajuste.
             <div className="molde-hoja" data-tocar={verAjustes || undefined} onClick={(e) => {

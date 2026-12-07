@@ -330,6 +330,13 @@ a.pieza:hover { filter: brightness(0.97); }
 }
 .menu-cuenta a:hover, .menu-cuenta button:hover { background: var(--hover); }
 
+/* Pantallas medianas (y el escritorio con zoom al 200 %): la cuenta queda en su inicial y todo cabe sin desborde. */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .cabecera { gap: var(--sp-2); }
+  .nav-principal a { padding: 0 var(--sp-2); }
+  .cuenta-nombre { display: none; }
+  .cuenta-boton { padding: 0 var(--sp-1); }
+}
 /* Móvil: la navegación baja a una barra fija con iconos, al alcance del pulgar. */
 @media (max-width: 719px) {
   .cabecera { gap: var(--sp-2); }
@@ -1538,7 +1545,7 @@ html:has(.barra-ficha) { scroll-padding-bottom: 84px; }
 .clientas-lado { display: grid; gap: var(--sp-2); }
 .clientas-cabeza { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; justify-content: space-between; }
 .clientas-lista { display: grid; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; }
-.clientas-lista button { display: grid; width: 100%; min-height: var(--toque); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--borde-campo); border-radius: var(--radio); background: var(--superficie); color: var(--texto); text-align: left; cursor: pointer; }
+.clientas-lista button { display: grid; width: 100%; min-height: var(--toque); font: inherit; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--borde-campo); border-radius: var(--radio); background: var(--superficie); color: var(--texto); text-align: left; cursor: pointer; }
 .clientas-lista button small { color: var(--texto-suave); }
 .clientas-lista button[aria-current] { border-color: var(--brand-primario); box-shadow: inset 4px 0 0 var(--brand-primario); }
 .clienta, .clientas-guia, .tabla-marca { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }

@@ -534,6 +534,41 @@ Propuesta: seis funciones, cada una una subfase con punto de control.
 - **4e:** el largo del molde cambia en lo pedido y nada más.
 - **4f:** PDF de cotización y texto de WhatsApp sin datos de otra clienta.
 
+### 7.8 Revisión de UI y accesibilidad (aplicada el 2026-12-07)
+
+Pedido de la usuaria: revisar la interfaz completa (UI/UX y WCAG 2.2 AA) y, tras aprobar el diagnóstico, "aplica todas las correcciones de corrido". El diagnóstico, con 58 hallazgos y su propuesta, está en `UI_AUDIT.md`. Rama `revision-ui`, un commit por paso:
+
+| Paso | Qué cambió |
+|---|---|
+| 1 | Tokens y base: bordes de campos a 3:1, texto de 14 px como mínimo, cifras tabulares y objetivos táctiles de 44 px. |
+| 2 | Shell: título por página y foco al `h1`, saltar al contenido, avisos con Deshacer, confirmación propia, tema claro/oscuro, Clientas en la barra y página no encontrada. |
+| 3 | Componentes: pestañas con flechas, regiones que se deslizan con Tab, nombres accesibles, cruceta táctil en el plano y la tizada, proyector con la página inerte. |
+| 4–5 | Catálogo y primer uso: asistente "Arma tu taller" (3 pasos que se saltan), Mi taller, Mis fichas con un solo botón principal, error con Reintentar. |
+| 6 | Editor: tres partes en pestañas, barra fija con Descargar y Más, guardado con su hora y reintentos. |
+| 7 | Hojas y compartir: tarjetas en el celular, primera columna fija, Deshacer, términos con "?". |
+| 8 | Foto (la IA es opcional), clientas (errores junto al campo), Mis costos (tres pasos y lo del contador plegado) y el molde del proyecto (barra de guardar). |
+| Cierre | Recorrido "después", Lighthouse, protocolo de la prueba con 3 personas (`docs/ui-review/usuarias.md`) y este plan. |
+
+**Lo que no cambió:** el Excel y el PDF exportados con sus hojas adicionales, las rutas del API y los esquemas, salvo los campos opcionales de `brand.datos` (sin migración).
+
+**Cómo se verificó:** el mismo recorrido del "antes" (48 pantallas en celular, escritorio, los dos en oscuro y escritorio con zoom al 200 %; `docs/ui-review/despues/resumen.md`), Lighthouse móvil (`docs/ui-review/despues/lighthouse.md`), 259 pruebas unitarias y 58 E2E.
+
+| Proyecto | axe serias (nodos) | < 24 px | < 44 px | Texto < 14 px |
+|---|---|---|---|---|
+| Escritorio | 36 → 0 | 142 → 38 | 1276 → 708 | 945 → 10 |
+| Escritorio oscuro | 44 → 0 | 142 → 38 | 1266 → 708 | 939 → 10 |
+| Celular | 9 → 2 | 142 → 27 | 690 → 154 | 1033 → 10 |
+| Celular oscuro | 10 → 1 | 142 → 27 | 690 → 154 | 1033 → 10 |
+| Zoom al 200 % | 12 → 0 | 143 → 39 | 1234 → 732 | 939 → 10 |
+
+- Críticas: 0 antes y después. Desbordes horizontales: 0.
+- Lo que queda en el celular es `target-size`: botones que la cabecera o una barra fija tapan a medias en la posición de la captura (al desplazarse quedan libres).
+- Lo que queda por debajo de 44 px: en el celular, casillas de 24 px con su etiqueta clicable, enlaces dentro de un texto, radios ocultos bajo su botón y los puntos del plano (que también se mueven con la cruceta); en escritorio, controles de 34 a 40 px (WCAG 2.2 AA pide 24).
+- El texto de menos de 14 px que queda es un texto oculto para lectores de pantalla.
+- Quedan en 14–15 px algunas notas secundarias del celular (atribución, avance del paso a paso, estado del guardado, error del campo).
+- Lighthouse móvil: accesibilidad 100 en las 4 rutas. Rendimiento: catálogo 93, paso a paso 92 y Mis fichas 95. **El diseño queda en 86**; el commit del "antes" medido el mismo día da 87–90, así que no lo bajó esta revisión. Para pasar de 90 de forma estable habría que aligerar las fuentes (decisión de diseño, §9).
+- Pendiente de la usuaria: la prueba con 3 personas (`docs/ui-review/usuarias.md`, solo el protocolo).
+
 ## 8. Riesgos
 
 | Riesgo | Mitigación |

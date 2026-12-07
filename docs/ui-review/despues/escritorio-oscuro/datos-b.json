@@ -1,0 +1,559 @@
+[
+ {
+  "nombre": "b01-mis-fichas-vacia",
+  "ruta": "#/fichas",
+  "zona": false,
+  "titulo": "Mis fichas – ConfeccIA",
+  "desborde": 0,
+  "controles": 12,
+  "campos": 0,
+  "menos44": 4,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.btn-texto \"Arma tu taller (3 pasos)\" 197×40",
+   "button.btn-texto \"Ahora no\" 96×40",
+   "a.btn-texto \"Desde una foto\" 138×40",
+   "button.btn-texto \"Nueva ficha en blanco\" 187×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "b02-menu-cuenta",
+  "ruta": "#/fichas",
+  "zona": false,
+  "titulo": "Mis fichas – ConfeccIA",
+  "desborde": 0,
+  "controles": 16,
+  "campos": 0,
+  "menos44": 4,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.btn-texto \"Arma tu taller (3 pasos)\" 197×40",
+   "button.btn-texto \"Ahora no\" 96×40",
+   "a.btn-texto \"Desde una foto\" 138×40",
+   "button.btn-texto \"Nueva ficha en blanco\" 187×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "b03-mis-costos",
+  "ruta": "#/mis-costos",
+  "zona": false,
+  "titulo": "Mis costos – ConfeccIA",
+  "desborde": 0,
+  "controles": 160,
+  "campos": 95,
+  "menos44": 100,
+  "menos24": 12,
+  "ejemplos44": [
+   "input \"\" 85×38",
+   "input \"\" 135×38",
+   "input \"\" 186×38",
+   "input.medida \"Tu precio de Dril Vulcano 100 % algodón\" 219×36",
+   "input \"Proveedor de Dril Vulcano 100 % algodón\" 219×36",
+   "input.medida \"Tu precio de Dril Orión 65/35\" 219×36"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 16,
+  "ejemplos16": [
+   "p.nota \"Si no pones arriendo ni servicios, cada \" 15px",
+   "p.nota \"Lo usual es × 2 al por mayor y × 3 al de\" 15px",
+   "p.nota \"Si compras más barato o a un proveedor f\" 15px",
+   "p.nota \"Si tu contador no te ha dicho, déjalo as\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b03b-mis-costos-contador",
+  "ruta": "#/mis-costos",
+  "zona": false,
+  "titulo": "Mis costos – ConfeccIA",
+  "desborde": 0,
+  "controles": 160,
+  "campos": 95,
+  "menos44": 100,
+  "menos24": 12,
+  "ejemplos44": [
+   "input \"\" 85×38",
+   "input \"\" 135×38",
+   "input \"\" 186×38",
+   "input.medida \"Tu precio de Dril Vulcano 100 % algodón\" 219×36",
+   "input \"Proveedor de Dril Vulcano 100 % algodón\" 219×36",
+   "input.medida \"Tu precio de Dril Orión 65/35\" 219×36"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 16,
+  "ejemplos16": [
+   "p.nota \"Si no pones arriendo ni servicios, cada \" 15px",
+   "p.nota \"Lo usual es × 2 al por mayor y × 3 al de\" 15px",
+   "p.nota \"Si compras más barato o a un proveedor f\" 15px",
+   "p.nota \"Si tu contador no te ha dicho, déjalo as\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b04-mis-datos",
+  "ruta": "#/mis-datos",
+  "zona": false,
+  "titulo": "Mis datos – ConfeccIA",
+  "desborde": 0,
+  "controles": 10,
+  "campos": 1,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.btn-texto \"Descargar mis datos\" 175×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 1,
+  "ejemplos16": [
+   "p.nota \"Las medidas de tus clientas nunca se env\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b06-arma-tu-taller",
+  "ruta": "#/bienvenida",
+  "zona": false,
+  "titulo": "Arma tu taller – ConfeccIA",
+  "desborde": 0,
+  "controles": 12,
+  "campos": 3,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "button.btn-texto \"Saltar por ahora\" 145×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 1,
+  "ejemplos16": [
+   "p.nota \"Va en el encabezado de cada ficha. Si aú\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b06b-arma-tu-taller-tallas",
+  "ruta": "#/bienvenida",
+  "zona": false,
+  "titulo": "Arma tu taller – ConfeccIA",
+  "desborde": 0,
+  "controles": 21,
+  "campos": 11,
+  "menos44": 2,
+  "menos24": 0,
+  "ejemplos44": [
+   "button.btn-texto \"Saltar por ahora\" 145×40",
+   "button.btn-texto \"Atrás\" 70×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 2,
+  "ejemplos16": [
+   "p.nota \"Las tallas que más produces y hasta 3 co\" 15px",
+   "p.nota \"El nombre (negro, coral) o el código (#F\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b06c-arma-tu-taller-tarifas",
+  "ruta": "#/bienvenida",
+  "zona": false,
+  "titulo": "Arma tu taller – ConfeccIA",
+  "desborde": 0,
+  "controles": 16,
+  "campos": 6,
+  "menos44": 5,
+  "menos24": 0,
+  "ejemplos44": [
+   "input \"\" 85×38",
+   "input \"\" 135×38",
+   "input \"\" 186×38",
+   "button.btn-texto \"Saltar por ahora\" 145×40",
+   "button.btn-texto \"Atrás\" 70×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 2,
+  "ejemplos16": [
+   "p.nota \"Para calcular el costo de cada prenda. T\" 15px",
+   "p.nota \"Los gastos del mes y tus precios de tela\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b06d-arma-tu-taller-listo",
+  "ruta": "#/bienvenida",
+  "zona": false,
+  "titulo": "Arma tu taller – ConfeccIA",
+  "desborde": 0,
+  "controles": 10,
+  "campos": 0,
+  "menos44": 2,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.btn-texto \"Ficha desde una foto\" 179×40",
+   "a.btn-texto \"Registrar una clienta\" 177×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 1,
+  "ejemplos16": [
+   "p.nota \"Todo esto lo cambias cuando quieras en M\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b06e-mi-taller",
+  "ruta": "#/mi-taller",
+  "zona": false,
+  "titulo": "Mi taller – ConfeccIA",
+  "desborde": 0,
+  "controles": 28,
+  "campos": 16,
+  "menos44": 5,
+  "menos24": 0,
+  "ejemplos44": [
+   "input \"\" 74×38",
+   "input \"\" 102×38",
+   "button.btn-texto \"Agregar talla\" 124×40",
+   "button.btn-texto \"Empezar con XS a 3XL\" 190×40",
+   "a.btn-texto \"Ir a Mis costos\" 710×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 4,
+  "ejemplos16": [
+   "p.nota \"El nombre (negro, coral) o el código (#F\" 15px",
+   "p.nota \"Si tu marca tiene sus propias medidas po\" 15px",
+   "p.nota \"Sin tabla propia: el molde usa las talla\" 15px",
+   "p.nota \"El costo del minuto, los gastos del mes,\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b05-ficha-y-plano-con-sesion",
+  "ruta": "#/catalogo/vestido-bano-enterizo/ficha",
+  "zona": false,
+  "titulo": "Vestido de baño enterizo clásico: Ficha y plano – ConfeccIA",
+  "desborde": 0,
+  "controles": 40,
+  "campos": 20,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.btn-texto \"Imprimir para revisar con una modista\" 299×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 16,
+  "ejemplos16": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 14px",
+   "p.nota \"Vestido de baño de una pieza, con tirant\" 15px",
+   "li \"Contorno de pecho\" 15px",
+   "li \"Contorno de cintura\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b07-editor-desde-diseno",
+  "ruta": "#/fichas/c26c0842-c834-40c0-9db2-fec6f8dc2856",
+  "zona": false,
+  "titulo": "Ficha VB-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 110,
+  "campos": 51,
+  "menos44": 63,
+  "menos24": 1,
+  "ejemplos44": [
+   "button \"Cantidades por talla\" 165×36",
+   "a.btn-texto \"Ajustar el molde\" 147×40",
+   "button.btn-icono \"Quitar la talla S\" 36×36",
+   "button.btn-icono \"Quitar la talla M\" 36×36",
+   "button.btn-icono \"Quitar la talla L\" 36×36",
+   "button.btn-texto \"Agregar talla\" 124×40"
+  ],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 6,
+  "ejemplos16": [
+   "p.nota \"4 opciones del diseño elegidas.\" 15px",
+   "p.nota \"El código y el hilo salen solos del colo\" 15px",
+   "p.nota \"Arrastra cada número y su punto a la par\" 15px",
+   "p.nota \"Toca un número para ponerlo en el plano \" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b08-hoja-materiales",
+  "ruta": "#/fichas/c26c0842-c834-40c0-9db2-fec6f8dc2856",
+  "zona": true,
+  "titulo": "Ficha VB-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 69,
+  "campos": 35,
+  "menos44": 50,
+  "menos24": 0,
+  "ejemplos44": [
+   "button \"Cantidades por talla\" 165×36",
+   "button \"Materiales\" 105×38",
+   "button \"Procesos\" 94×38",
+   "button \"Costos\" 79×38",
+   "input \"Material 1\" 319×36",
+   "select \"Tela de Tela principal\" 166×40"
+  ],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 6,
+  "ejemplos16": [
+   "p.nota \"Salen del molde y de la plantilla del ti\" 15px",
+   "p.nota \"El total suma un 4 % de merma de tela (r\" 15px",
+   "p.nota \"Acomoda las piezas del molde sobre la te\" 15px",
+   "p.nota \"Largo de cada costura × el factor de su \" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b09-hoja-procesos",
+  "ruta": "#/fichas/c26c0842-c834-40c0-9db2-fec6f8dc2856",
+  "zona": true,
+  "titulo": "Ficha VB-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 89,
+  "campos": 44,
+  "menos44": 70,
+  "menos24": 0,
+  "ejemplos44": [
+   "button \"Cantidades por talla\" 165×36",
+   "button \"Materiales\" 105×38",
+   "button \"Procesos\" 94×38",
+   "button \"Costos\" 79×38",
+   "input \"Operación 1\" 235×36",
+   "select \"Máquina de la operación 1\" 142×40"
+  ],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 4,
+  "ejemplos16": [
+   "p.nota \"Salen del molde y de la plantilla del ti\" 15px",
+   "p.nota \"Taller pequeño en Bogotá (tesis, tablas \" 15px",
+   "p.nota.hojas-pie \"Precios del 07/12/2026 (Medellín y Valle\" 15px",
+   "p.estado \"Guardado hace un momento\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b10-hoja-costos",
+  "ruta": "#/fichas/c26c0842-c834-40c0-9db2-fec6f8dc2856",
+  "zona": true,
+  "titulo": "Ficha VB-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 29,
+  "campos": 1,
+  "menos44": 8,
+  "menos24": 0,
+  "ejemplos44": [
+   "button \"Cantidades por talla\" 165×36",
+   "button \"Materiales\" 105×38",
+   "button \"Procesos\" 94×38",
+   "button \"Costos\" 79×38",
+   "button.btn-texto \"Actualizar a los precios de hoy\" 246×40",
+   "a.btn-texto \"Mis costos\" 107×40"
+  ],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 4,
+  "ejemplos16": [
+   "p.nota \"Salen del molde y de la plantilla del ti\" 15px",
+   "p.nota \"Pon los gastos del mes para ver cuántas \" 15px",
+   "p.nota.hojas-pie \"Precios del 07/12/2026 (Medellín y Valle\" 15px",
+   "p.estado \"Guardado hace un momento\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b11-cotizacion",
+  "ruta": "#/fichas/c26c0842-c834-40c0-9db2-fec6f8dc2856",
+  "zona": true,
+  "titulo": "Ficha VB-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 30,
+  "campos": 8,
+  "menos44": 11,
+  "menos24": 1,
+  "ejemplos44": [
+   "button \"Cantidades por talla\" 165×36",
+   "button \"Cotización\" 104×38",
+   "button \"Compras\" 93×38",
+   "button \"Orden de corte\" 135×38",
+   "input \"\" 144×40",
+   "input \"\" 167×40"
+  ],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 2,
+  "ejemplos16": [
+   "p.nota \"Lo que se comparte sale de esta ficha: n\" 15px",
+   "p.estado \"Guardado hace un momento\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b12-compras",
+  "ruta": "#/fichas/c26c0842-c834-40c0-9db2-fec6f8dc2856",
+  "zona": true,
+  "titulo": "Ficha VB-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 24,
+  "campos": 0,
+  "menos44": 9,
+  "menos24": 0,
+  "ejemplos44": [
+   "button \"Cantidades por talla\" 165×36",
+   "button \"Cotización\" 104×38",
+   "button \"Compras\" 93×38",
+   "button \"Orden de corte\" 135×38",
+   "a.btn-texto \"Enviar a Mercado Libre por WhatsApp\" 294×40",
+   "a.btn-texto \"Enviar a Textti (en línea) por WhatsApp\" 302×40"
+  ],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 3,
+  "ejemplos16": [
+   "p.nota \"Lo que se comparte sale de esta ficha: n\" 15px",
+   "p.nota \"Para 1 prenda (la curva de tallas). El p\" 15px",
+   "p.estado \"Guardado hace un momento\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b13-orden-de-corte",
+  "ruta": "#/fichas/c26c0842-c834-40c0-9db2-fec6f8dc2856",
+  "zona": true,
+  "titulo": "Ficha VB-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 22,
+  "campos": 1,
+  "menos44": 6,
+  "menos24": 0,
+  "ejemplos44": [
+   "button \"Cantidades por talla\" 165×36",
+   "button \"Cotización\" 104×38",
+   "button \"Compras\" 93×38",
+   "button \"Orden de corte\" 135×38",
+   "a.btn-texto \"Enviar por WhatsApp\" 178×40",
+   "button.btn-texto \"Más acciones\" 62×40"
+  ],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 3,
+  "ejemplos16": [
+   "p.nota \"Lo que se comparte sale de esta ficha: n\" 15px",
+   "p.nota \"La orden lleva la tizada: 1,23 m de larg\" 15px",
+   "p.estado \"Guardado hace un momento\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b14-molde-del-proyecto",
+  "ruta": "#/fichas/c26c0842-c834-40c0-9db2-fec6f8dc2856/molde",
+  "zona": false,
+  "titulo": "Molde de la ficha: Vestido de baño enterizo clásico – ConfeccIA",
+  "desborde": 0,
+  "controles": 58,
+  "campos": 30,
+  "menos44": 18,
+  "menos24": 0,
+  "ejemplos44": [
+   "input \"\" 74×38",
+   "input \"\" 102×38",
+   "button.btn-herramienta \"Medidas de una clienta\" 212×40",
+   "button.btn-herramienta \"Ver varias tallas (escalado)\" 237×40",
+   "button \"Ajuste\" 77×40",
+   "button \"Estilo\" 73×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 12,
+  "ejemplos16": [
+   "p.nota \"Cambia la talla, tus medidas o las opcio\" 15px",
+   "p.nota.paso-molde-nota \"Empieza por una talla estándar; si coses\" 15px",
+   "p.nota.paso-molde-nota \"Cada cambio se ve al instante. Si no sab\" 15px",
+   "p.nota.paso-molde-nota \"El borde extra para coser: 1 cm lo común\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b15-editor-en-blanco",
+  "ruta": "#/fichas/5d814284-9b2d-41ab-be9e-c6d3779fa3de",
+  "zona": false,
+  "titulo": "Ficha FT-001 – ConfeccIA",
+  "desborde": 0,
+  "controles": 64,
+  "campos": 35,
+  "menos44": 34,
+  "menos24": 1,
+  "ejemplos44": [
+   "button \"Tipo de prenda\" 132×36",
+   "button \"Descripción\" 110×36",
+   "button \"Cantidades por talla\" 165×36",
+   "button \"Color de la variante 1\" 171×36",
+   "button \"Plano\" 70×36",
+   "button \"Especificaciones\" 142×36"
+  ],
+  "texto14": 1,
+  "ejemplos14": [
+   "span.visualmente-oculto \"Ver la hoja en grande\" 13.3333px"
+  ],
+  "cuerpo16": 2,
+  "ejemplos16": [
+   "p.nota \"El código y el hilo salen solos del colo\" 15px",
+   "p.estado \"Guardado\" 15px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b16-mis-fichas-con-fichas",
+  "ruta": "#/fichas",
+  "zona": false,
+  "titulo": "Mis fichas – ConfeccIA",
+  "desborde": 0,
+  "controles": 11,
+  "campos": 0,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.btn-texto \"Ficha desde una foto\" 179×40"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ }
+]

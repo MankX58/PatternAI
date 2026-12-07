@@ -5,6 +5,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test'
 import { Canvas } from '../../tests/helpers/png.ts'
+import { guardado } from '../../e2e/ayuda.ts'
 
 const FASE = process.env.UI_FASE ?? 'antes'
 const ETIQUETAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
@@ -139,10 +140,10 @@ test('a: sin sesión (catálogo, diseño, molde, pasos, revisión)', async ({ pa
   await page.goto('/#/catalogo/vestido-bano-enterizo/ficha')
   await r.capturar('a05-diseno-ficha-y-plano')
   await page.goto('/#/catalogo/vestido-bano-enterizo/molde')
-  await expect(page.locator('.tapete svg').first()).toBeVisible({ timeout: 30_000 })
+  await expect(page.locator('.molde-papel').first()).toBeVisible({ timeout: 30_000 })
   await r.capturar('a06-molde-propio')
   await page.goto('/#/catalogo/aaron/molde')
-  await expect(page.locator('.tapete svg').first()).toBeVisible({ timeout: 30_000 })
+  await expect(page.locator('.molde-papel').first()).toBeVisible({ timeout: 30_000 })
   await r.capturar('a07-molde-freesewing')
   await page.getByRole('tab', { name: 'Tizada' }).click()
   await page.waitForTimeout(1500)
@@ -166,7 +167,7 @@ test('a: sin sesión (catálogo, diseño, molde, pasos, revisión)', async ({ pa
   r.guardar()
 })
 
-test('b: primer uso (fichas vacías, cuenta, crear ficha, editor)', async ({ page }, info) => {
+test('b: primer uso (fichas vacías, cuenta, asistente, Mi taller, crear ficha, editor)', async ({ page }, info) => {
   const r = new Recorrido(page, info, 'b')
   await sesion(page, info, 'b')
   await page.goto('/#/fichas')
@@ -176,28 +177,47 @@ test('b: primer uso (fichas vacías, cuenta, crear ficha, editor)', async ({ pag
   await r.capturar('b02-menu-cuenta')
   await page.keyboard.press('Escape')
   await page.goto('/#/mis-costos')
+  await expect(page.getByRole('heading', { name: 'Mis costos' })).toBeVisible()
   await r.capturar('b03-mis-costos')
+  await page.getByText('Opciones del contador').click()
+  await r.capturar('b03b-mis-costos-contador')
   await page.goto('/#/mis-datos')
   await r.capturar('b04-mis-datos')
 
-  // Primera ficha desde un diseño: pide los datos de la marca.
+  // Primer uso (UI_AUDIT U-01): "Arma tu taller" en 3 pasos y, después, Mi taller.
+  await page.goto('/#/bienvenida')
+  await expect(page.getByLabel('Marca', { exact: true })).toBeVisible()
+  await r.capturar('b06-arma-tu-taller')
+  await page.getByLabel('Marca', { exact: true }).fill('Taller Luz')
+  await page.getByLabel('Responsable de las fichas').fill('Marta')
+  await page.getByLabel('Colección actual').fill('Verano 2027')
+  await page.getByRole('button', { name: 'Guardar y seguir' }).click()
+  await expect(page.getByRole('heading', { name: 'Paso 2 de 3: Tallas y colores' })).toBeFocused()
+  await page.getByLabel('Color 1').fill('Negro')
+  await page.getByLabel('Color 2').fill('Coral')
+  await r.capturar('b06b-arma-tu-taller-tallas')
+  await page.getByRole('button', { name: 'Guardar y seguir' }).click()
+  await expect(page.getByRole('heading', { name: /^Paso 3 de 3/ })).toBeFocused()
+  await r.capturar('b06c-arma-tu-taller-tarifas')
+  await page.getByRole('button', { name: 'Guardar y terminar' }).click()
+  await expect(page.getByRole('heading', { name: 'Listo. ¿Qué quieres hacer primero?' })).toBeVisible()
+  await r.capturar('b06d-arma-tu-taller-listo')
+  await page.goto('/#/mi-taller')
+  await expect(page.getByLabel('Marca', { exact: true })).toHaveValue('Taller Luz')
+  await r.capturar('b06e-mi-taller')
+
   await page.goto('/#/catalogo/vestido-bano-enterizo/ficha')
   const crear = page.getByRole('button', { name: 'Crear ficha con este diseño' })
   await expect(crear).toBeEnabled({ timeout: 30_000 })
   await r.capturar('b05-ficha-y-plano-con-sesion')
   await crear.click()
-  await expect(page.getByLabel('Marca', { exact: true })).toBeVisible()
-  await r.capturar('b06-datos-de-la-marca')
-  await page.getByLabel('Marca', { exact: true }).fill('Taller Luz')
-  await page.getByLabel('Responsable', { exact: true }).fill('Marta')
-  await page.getByLabel('Colección', { exact: true }).fill('Verano 2027')
-  await page.getByLabel('Colores frecuentes').fill('Negro, Coral')
-  await page.getByRole('button', { name: 'Guardar y crear la ficha' }).click()
   await expect(page.getByRole('heading', { name: 'Ficha VB-001' })).toBeVisible({ timeout: 30_000 })
-  await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible({ timeout: 20_000 })
+  await expect(guardado(page)).toBeVisible({ timeout: 20_000 })
   await r.capturar('b07-editor-desde-diseno')
   const id = /#\/fichas\/([\w-]+)/.exec(page.url())?.[1]
 
+  // El editor en tres partes (UI_AUDIT E-02).
+  await page.getByRole('tab', { name: /^Corte y costos/ }).click()
   const hojas = page.getByRole('region', { name: 'Materiales, procesos y costos' })
   await hojas.scrollIntoViewIfNeeded()
   await r.capturar('b08-hoja-materiales', hojas)
@@ -205,6 +225,7 @@ test('b: primer uso (fichas vacías, cuenta, crear ficha, editor)', async ({ pag
   await r.capturar('b09-hoja-procesos', hojas)
   await hojas.getByRole('tab', { name: 'Costos' }).click()
   await r.capturar('b10-hoja-costos', hojas)
+  await page.getByRole('tab', { name: /^Compartir/ }).click()
   const compartir = page.getByRole('region', { name: 'Cotizar y compartir' })
   await compartir.scrollIntoViewIfNeeded()
   await r.capturar('b11-cotizacion', compartir)
@@ -215,13 +236,13 @@ test('b: primer uso (fichas vacías, cuenta, crear ficha, editor)', async ({ pag
   await r.capturar('b13-orden-de-corte', compartir)
 
   await page.goto(`/#/fichas/${id}/molde`)
-  await expect(page.locator('.tapete svg').first()).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByRole('button', { name: 'Guardar en la ficha' })).toBeEnabled({ timeout: 30_000 })
   await r.capturar('b14-molde-del-proyecto')
 
   await page.goto('/#/fichas')
   await page.getByRole('button', { name: 'Nueva ficha' }).click()
   await expect(page.getByRole('heading', { name: /^Ficha / })).toBeVisible()
-  await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible({ timeout: 20_000 })
+  await expect(guardado(page)).toBeVisible({ timeout: 20_000 })
   await r.capturar('b15-editor-en-blanco')
   await page.goto('/#/fichas')
   await expect(page.locator('main a[href^="#/fichas/"]').first()).toBeVisible()
@@ -316,7 +337,7 @@ test('d: carga y errores', async ({ page }, info) => {
   // Guardado que falla.
   await page.goto('/#/fichas')
   await page.getByRole('button', { name: 'Nueva ficha' }).click()
-  await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible({ timeout: 20_000 })
+  await expect(guardado(page)).toBeVisible({ timeout: 20_000 })
   await page.route('**/api/sheets/*', (route) => (route.request().method() === 'PUT' ? route.fulfill({ status: 500, body: 'error' }) : route.continue()))
   await page.getByLabel('Descripción', { exact: true }).fill('Blusa de lino')
   await page.waitForTimeout(3000)
