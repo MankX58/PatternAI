@@ -16,6 +16,7 @@ import type { Preset } from '../catalog/buscar.ts'
 import { consumoConTizada, tallasDeFicha } from '../ficha/tizadaFicha.ts'
 import { tallasDe } from '../molde/tallas.ts'
 import type { TablaTallas } from '../../shared/schemas/marca.ts'
+import { teclasPestanas } from '../lib/pestanas.ts'
 
 const Tizada = lazy(() => import('./Tizada.tsx'))
 const presets = presetsJson as Preset[]
@@ -112,7 +113,7 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
   const materiales = (
     <>
       <h3>{t('hojas.telas')} <Origen p={doc.procedencia?.consumo} aceptar={() => cambiar(() => undefined, 'consumo')} /></h3>
-      <div className="tabla-desliza">
+      <div className="tabla-desliza" tabIndex={0} role="region" aria-label={t('hojas.telas')}>
         <table className="tabla" data-densidad="densa">
           <thead>
             <tr>
@@ -182,7 +183,7 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
       )}
 
       <h3>{t('hojas.avios')} <Origen p={doc.procedencia?.avios} aceptar={() => cambiar(() => undefined, 'avios')} /></h3>
-      <div className="tabla-desliza">
+      <div className="tabla-desliza" tabIndex={0} role="region" aria-label={t('hojas.avios')}>
         <table className="tabla" data-densidad="densa">
           <thead>
             <tr>
@@ -265,7 +266,7 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
           {plantilla.tiempos.fuentes.map((f) => <Fuente key={f.url} f={f} />)}
         </p>
       )}
-      <div className="tabla-desliza">
+      <div className="tabla-desliza" tabIndex={0} role="region" aria-label={t('hojas.operaciones')}>
         <table className="tabla" data-densidad="densa">
           <thead>
             <tr>
@@ -418,9 +419,9 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
   return (
     <section className="hojas-ficha" aria-labelledby="h-hojas">
       <h2 id="h-hojas">{t('hojas.titulo')}</h2>
-      <div className="separadores" role="tablist" aria-label={t('hojas.titulo')}>
+      <div className="segmentos" role="tablist" aria-label={t('hojas.titulo')} onKeyDown={teclasPestanas}>
         {PESTANAS.map((x, i) => (
-          <button key={x} type="button" role="tab" id={`tab-hoja-${x}`} aria-selected={x === pestana} aria-controls="hoja-activa"
+          <button key={x} type="button" role="tab" id={`tab-hoja-${x}`} aria-selected={x === pestana} tabIndex={x === pestana ? 0 : -1} aria-controls="hoja-activa"
             onClick={() => { setDir(i >= PESTANAS.indexOf(pestana) ? 1 : -1); setPestana(x) }}>
             {t(`hojas.pestana.${x}`)}
           </button>

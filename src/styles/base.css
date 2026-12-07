@@ -503,6 +503,25 @@ a.pieza:hover { filter: brightness(0.97); }
 .hoja-tallas { display: flex; gap: 2px; }
 .hoja-tallas span { flex: 1; display: grid; text-align: center; border-right: 1px solid #e3ddd2; }
 .hoja-variante { height: 40px; }
+.hoja-abrir { display: block; width: 100%; max-width: 340px; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radio-s); }
+.hoja-abrir:hover .hoja-a4 { box-shadow: var(--sombra-flota); }
+.hoja-abrir:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+.hoja-abrir .hoja-zona { cursor: inherit; }
+/* La hoja en grande: cada zona es un botón de 44 px con su nombre a la vista. */
+.hoja-grande { width: min(820px, 96vw); max-height: 92vh; padding: var(--sp-4); border: 0; border-radius: var(--radio); background: var(--superficie); color: var(--texto); box-shadow: var(--sombra-flota); }
+.hoja-grande::backdrop { background: rgb(0 0 0 / 0.5); }
+.hoja-grande-cabeza { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.hoja-grande-cabeza h2 { margin: 0; }
+.hoja-grande .hoja-a4 { max-width: none; aspect-ratio: auto; gap: 4px; padding: var(--sp-3); font-size: var(--t-xs); }
+.hoja-grande .hoja-zona { min-height: 44px; padding: 6px 8px; white-space: normal; }
+.hoja-grande .hoja-specs, .hoja-grande .hoja-plano { height: auto; min-height: 200px; font-size: inherit; }
+.hoja-grande .hoja-plano { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 6px 8px; }
+.hoja-grande .hoja-plano img { max-height: 320px; align-self: center; }
+.hoja-grande .hoja-tallas { flex-wrap: wrap; align-items: center; }
+.hoja-grande .hoja-tallas > b { flex-basis: 100%; }
+.hoja-grande .hoja-desc, .hoja-grande .hoja-variante { height: auto; }
+.hoja-vacio { color: #8a2c19; font-style: italic; }
+@media (max-width: 719px) { .hoja-grande .hoja-zona { grid-column: 1 / -1; } }
 
 /* ── Plano (3c): el dibujo con números y lupas a la izquierda, las especificaciones numeradas a la derecha. */
 .plano-rejilla { display: grid; gap: var(--sp-4); }
@@ -1360,7 +1379,6 @@ html[data-navegado] .pagina > *, html[data-navegado] .lista-presets > li, html[d
 /* Materiales, procesos y costos en el editor (3h) */
 .hojas-ficha { display: grid; gap: var(--sp-2); }
 /* Las pestañas se apoyan en el borde de la tarjeta (el margen anula el espacio de la rejilla), no se montan sobre ella. */
-.hojas-ficha > .separadores { margin-bottom: calc(-1 * var(--sp-2) - 1px); }
 .hojas-ficha h3 { margin: var(--sp-3) 0 var(--sp-1); font-size: var(--t-m); }
 .hojas-ficha h3:first-child { margin-top: 0; }
 .tabla-desliza { position: relative; overflow-x: auto; }
@@ -1407,8 +1425,6 @@ html[data-navegado] .pagina > *, html[data-navegado] .lista-presets > li, html[d
 }
 
 /* ── Tizada (4a): las piezas de papel sobre la tela ─────────────────── */
-.separadores.vistas-mesa { margin-bottom: var(--sp-2); }
-.vistas-mesa button[aria-selected='true'] { border-bottom-color: var(--brand-primario); }
 .tizada { display: grid; gap: var(--sp-2); min-width: 0; }
 .tizada > .nota { margin: 0; }
 .tizada-controles { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-2) var(--sp-3); }
@@ -1573,3 +1589,35 @@ main:focus, h1:focus { outline: none; }
 .confirmar::backdrop { background: rgb(30 27 24 / 0.55); }
 .confirmar h2 { font-size: var(--t-l); }
 .confirmar .acciones { justify-content: flex-end; margin-top: var(--sp-4); }
+
+/* Revisión de UI, paso 3 (UI_AUDIT G-04 a G-07, G-10, D-01). */
+/* Pestañas de segundo nivel (dentro de otra pestaña o sección): selector segmentado, no pestañas de carpeta. */
+.segmentos[role='tablist'] { width: fit-content; max-width: 100%; margin-bottom: var(--sp-2); background: var(--superficie); }
+.segmentos [role='tab'] {
+  flex: none; min-height: 38px; padding: 0 var(--sp-3); border: 0; border-radius: var(--radio-cinta); background: none;
+  color: var(--texto-suave); font: 600 var(--t-s) / 1 var(--f-ui); white-space: nowrap; cursor: pointer; transition: background 0.2s, color 0.2s;
+}
+.segmentos [role='tab']:hover { color: var(--texto); background: var(--hover); }
+.segmentos [role='tab'][aria-selected='true'] { background: var(--brand-primario); color: var(--brand-primario-texto); }
+.segmentos [role='tab']:focus-visible { outline: 3px solid var(--foco); outline-offset: -3px; }
+.segmentos[role='tablist'] + .grupo-opciones { border-radius: var(--radio); }
+@media (pointer: coarse) { .segmentos [role='tab'] { min-height: 44px; } }
+/* Regiones que se deslizan: se enfocan con Tab y se mueven con las flechas. */
+.vista-hojas-fila:focus-visible, .tabla-desliza:focus-visible, .tabla-marca-scroll:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+/* Cruceta: mover sin arrastrar (números y lupas del plano, piezas de la tizada). */
+.cruceta-fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.cruceta-fila > span { font-weight: 600; }
+.cruceta { display: inline-grid; grid-template: 'a b c' 44px 'd e f' 44px / 44px 44px 44px; gap: 4px; }
+.cruceta button { display: grid; place-items: center; border: 1px solid var(--borde-campo); border-radius: var(--radio); background: var(--superficie); color: var(--texto); font: 700 var(--t-l) / 1 var(--f-ui); cursor: pointer; }
+.cruceta button:hover { background: var(--hover); }
+.cruceta button:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.cruceta-arriba { grid-area: b; } .cruceta-izquierda { grid-area: d; } .cruceta-abajo { grid-area: e; } .cruceta-derecha { grid-area: f; }
+.croquis [aria-pressed='true'] { outline: 3px solid var(--foco); outline-offset: 2px; }
+/* Proyector: se usa de pie y a distancia; botones de 56 px y el nombre en su propia línea. */
+.proyector-barra { font-size: var(--t-m); }
+.proyector-barra button, .proyector-barra select, .proyector-barra input { min-height: 56px; min-width: 56px; }
+.proyector-barra button:focus-visible, .proyector-barra select:focus-visible, .proyector-barra input:focus-visible, .proyector-mostrar:focus-visible { outline: 3px solid #ffd34d; outline-offset: 2px; }
+.proyector-nombre { flex-basis: 100%; }
+.proyector-nombre input { width: min(20rem, 100%); }
+.proyector-ayuda { font-size: var(--t-s); }
+.proyector-mostrar { width: 56px; height: 56px; }

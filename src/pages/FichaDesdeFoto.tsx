@@ -276,7 +276,7 @@ export default function FichaDesdeFoto() {
               {parecidos.length > 0 && (
                 <div className="campo">
                   <span id="titulo-diseno">{t('foto.diseno')}</span>
-                  <button type="button" className="diseno-elegido" aria-labelledby="titulo-diseno nombre-diseno ver-disenos" aria-describedby="ayuda-diseno" onClick={() => dialogo.current?.showModal()}>
+                  <button type="button" className="diseno-elegido" aria-describedby="titulo-diseno ayuda-diseno" onClick={() => dialogo.current?.showModal()}>
                     {elegidoPreset ? <img src={lamina(elegidoPreset)} alt="" /> : <span className="diseno-ninguno" aria-hidden="true" />}
                     <span>
                       <b id="nombre-diseno">{elegidoPreset?.nombre ?? t('foto.ninguno')}</b>

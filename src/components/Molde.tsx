@@ -18,6 +18,7 @@ import { useMolde } from '../molde/useMolde.ts'
 import { aplicarAjustes } from '../molde/ajustesMolde.ts'
 import AjustesMolde, { GuiaAjuste, type Guia } from './AjustesMolde.tsx'
 import { opcionesDe, planoDe } from '../planos/index.ts'
+import { teclasPestanas } from '../lib/pestanas.ts'
 
 const Tizada = lazy(() => import('./Tizada.tsx'))
 const Proyector = lazy(() => import('./Proyector.tsx'))
@@ -412,11 +413,11 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
           <>
             {/* Los grupos de opciones como separadores de un costurero: uno a la vista, los demás a un toque. */}
             {grupos.length > 1 && (
-              <div className="separadores" role="tablist" aria-label={t('molde.gruposOpciones')}>
+              <div className="separadores" role="tablist" aria-label={t('molde.gruposOpciones')} onKeyDown={teclasPestanas}>
                 {grupos.map(([g, ops]) => {
                   const n = cambiosGrupo(ops)
                   return (
-                    <button key={g} type="button" role="tab" id={`tab-${g}`} aria-selected={g === grupoActivo} aria-controls="grupo-opciones" onClick={() => { setDireccion(grupos.findIndex(([x]) => x === g) >= indiceGrupo ? 1 : -1); setGrupoVisto(g) }}>
+                    <button key={g} type="button" role="tab" id={`tab-${g}`} aria-selected={g === grupoActivo} tabIndex={g === grupoActivo ? 0 : -1} aria-controls="grupo-opciones" onClick={() => { setDireccion(grupos.findIndex(([x]) => x === g) >= indiceGrupo ? 1 : -1); setGrupoVisto(g) }}>
                       {t(`molde.grupo.${g}`, { defaultValue: legible(g) })}
                       {n > 0 && <span className="punto-cambio" title={t('molde.cambios', { count: n })}><span className="visualmente-oculto">{t('molde.cambios', { count: n })}</span></span>}
                     </button>
@@ -496,9 +497,9 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
       </ol>
 
       <div className="molde-visor" ref={visorRef}>
-        <div className="separadores vistas-mesa" role="tablist" aria-label={t('molde.vistas')}>
+        <div className="segmentos vistas-mesa" role="tablist" aria-label={t('molde.vistas')} onKeyDown={teclasPestanas}>
           {(['molde', 'tizada'] as const).map((v) => (
-            <button key={v} type="button" role="tab" id={`vista-${v}`} aria-selected={vista === v} aria-controls={`panel-${v}`} onClick={() => setVista(v)}>
+            <button key={v} type="button" role="tab" id={`vista-${v}`} aria-selected={vista === v} tabIndex={vista === v ? 0 : -1} aria-controls={`panel-${v}`} onClick={() => setVista(v)}>
               {t(v === 'molde' ? 'molde.vistaMolde' : 'molde.vistaTizada')}
             </button>
           ))}
@@ -599,7 +600,7 @@ function VistaHojas({ paginas, papel, src, molde }: { paginas: Pagina[]; papel: 
   const hojas = papel === 'plotter' ? paginas : [{ ...PAPELES[papel], colocadas: [], portada: true }, ...paginas]
   return (
     <figure className="vista-hojas">
-      <ol className="vista-hojas-fila" aria-label={t('molde.vistaHojas', { count: hojas.length })} key={papel}>
+      <ol className="vista-hojas-fila" aria-label={t('molde.vistaHojas', { count: hojas.length })} key={papel} tabIndex={0}>
         {hojas.map((h, i) => {
           const k = ALTO / Math.max(h.alto, papel === 'plotter' ? h.ancho * 0.75 : 0)
           return (
@@ -610,7 +611,7 @@ function VistaHojas({ paginas, papel, src, molde }: { paginas: Pagina[]; papel: 
                   <img src={src} alt="" style={{ width: molde.ancho * k, height: molde.alto * k, left: -c.recorte.x * k, top: -c.recorte.y * k }} />
                 </span>
               ))}
-              {(h as Pagina).tramo && <small className="vista-tramo">{(h as Pagina).tramo?.etiqueta}</small>}
+              {(h as Pagina).tramo && <small className="vista-tramo" aria-hidden="true">{(h as Pagina).tramo?.etiqueta}</small>}
             </li>
           )
         })}

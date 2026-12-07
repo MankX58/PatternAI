@@ -291,7 +291,7 @@ function TablaMarca() {
           {filas.length === 0 ? (
             <p className="nota">{t('clientas.tablaVacia')}</p>
           ) : (
-            <div className="tabla-marca-scroll">
+            <div className="tabla-marca-scroll" tabIndex={0} role="region" aria-labelledby="h-tabla-marca">
               <table className="tabla" data-densidad="densa">
                 <thead>
                   <tr>

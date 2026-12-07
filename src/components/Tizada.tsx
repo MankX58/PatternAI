@@ -7,6 +7,7 @@ import type { AjusteMolde } from '../../shared/schemas/ajustes.ts'
 import type { Ajustes } from '../molde/motor.ts'
 import { Mesa, dOcupada, dPieza, forma, girar180, metrosPorPrenda, rotulo, svgTizada, voltear, type PiezaTizada, type Tizada as TTizada } from '../molde/tizada.ts'
 import { useTizada } from '../molde/useMolde.ts'
+import Cruceta from './Cruceta.tsx'
 
 const Proyector = lazy(() => import('./Proyector.tsx'))
 const ANCHOS = [90, 110, 140, 150, 160]
@@ -244,6 +245,11 @@ export default function Tizada({ slug, nombre, tallas, ajustesMolde, prendasEdit
             </figcaption>
           </figure>
           <p className="nota">{t('tizada.ayudaMover')}</p>
+          {elegida !== undefined && piezas[elegida] && (
+            // En pantalla la tela está acostada: arriba es +x (a lo ancho) y a la derecha, +y (a lo largo), como las flechas.
+            <Cruceta etiqueta={t('tizada.cruceta', { pieza: `${piezas[elegida].pieza} (${piezas[elegida].talla})` })}
+              alMover={(dx, dy) => { const p = piezas[elegida]; if (p) mover(elegida, p.x - dy * c, p.y + dx * c) }} />
+          )}
           <div className="acciones">
             {usar && <button type="button" className="btn-etiqueta" disabled={cargando || !metros} onClick={() => usar({ tizada: editada, metros, anchoCm })}>{t('tizada.usar')}</button>}
             <button type="button" className="btn-texto" disabled={elegida === undefined || unSentido} onClick={() => elegida !== undefined && girar(elegida)}>{t('tizada.girar')}</button>

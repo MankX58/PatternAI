@@ -30,7 +30,10 @@ test('plano con números que se mueven y una lupa, compuesto en el Excel', async
   await page.getByLabel('Cantidad M', { exact: true }).fill('14')
   await expect(page.locator('.medidor-ficha').getByRole('button', { name: 'Cantidades por talla' })).toBeHidden()
   if (!(await page.locator('.hoja-plegable').evaluate((d: HTMLDetailsElement) => d.open))) await page.getByText('Así va la hoja').click()
-  await expect(page.getByRole('group', { name: 'Vista previa de la hoja' }).getByRole('button', { name: 'FICHA No.: VB-001' })).toBeVisible()
+  await page.getByRole('button', { name: 'Ver la hoja en grande' }).click()
+  const hoja = page.getByRole('dialog', { name: 'Vista previa de la hoja' })
+  await hoja.getByRole('button', { name: 'FICHA No. VB-001' }).click()
+  await expect(hoja).toBeHidden()
 
   // Los números del plano paramétrico ya están puestos sobre el dibujo.
   const uno = page.getByRole('button', { name: /^Número 1, Escote redondo/ })

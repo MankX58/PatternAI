@@ -74,7 +74,10 @@
     "irSpecs_one": "Especificaciones: {{count}}",
     "irSpecs_other": "Especificaciones: {{count}}",
     "irPlano": "Plano",
-    "irTallas": "Curva de tallas"
+    "irTallas": "Curva de tallas",
+    "abrir": "Ver la hoja en grande",
+    "cerrar": "Cerrar",
+    "nota": "Toca una zona para ir a su campo. Lo punteado está vacío."
   },
   "editor": {
     "creadaDesde": "Creada desde el patrón",
@@ -453,7 +456,7 @@
     "especificacionesN_one": "{{count}} especificación",
     "especificacionesN_other": "{{count}} especificaciones",
     "alt": "Dibujo base del plano",
-    "ayudaArrastrar": "Arrastra cada número y su punto a la parte de la prenda que describe. Las lupas amplían un detalle al costado del plano.",
+    "ayudaArrastrar": "Arrastra cada número y su punto a la parte de la prenda que describe, o tócalo y muévelo con las flechas de abajo. Las lupas amplían un detalle al costado del plano.",
     "ayudaNumeros": "Toca un número para ponerlo en el plano o quitarlo.",
     "ponerNumero": "Poner el número {{n}} en el plano",
     "quitarNumero": "Quitar el número {{n}} del plano",
@@ -577,6 +580,12 @@
         "ninguno": "Sin bolsillos",
         "costura": "En la costura"
       }
+    },
+    "cruceta": {
+      "numero": "Mover el número {{n}} ({{nombre}})",
+      "punto": "Mover el punto del número {{n}}",
+      "lupa": "Mover la lupa {{letra}}",
+      "tirador": "Tamaño de la lupa {{letra}} (→ agranda)"
     }
   },
   "catalogo": {
@@ -943,7 +952,8 @@
     "calcular": "Medir el consumo con la tizada",
     "calcularNota": "Acomoda las piezas del molde sobre la tela por su contorno real, una prenda de cada talla de la curva, y mide cuánta tela gasta cada una.",
     "sinMolde": "Sin molde para {{tallas}}: la tizada no las incluye.",
-    "usado": "Listo: el consumo de la tizada quedó en la ficha."
+    "usado": "Listo: el consumo de la tizada quedó en la ficha.",
+    "cruceta": "Mover {{pieza}}"
   },
   "proyector": {
     "titulo": "Proyector",
@@ -1199,5 +1209,11 @@
     "texto": "Puede que el enlace esté mal escrito o que la página ya no exista.",
     "catalogo": "Ir al catálogo",
     "fichas": "Ir a Mis fichas"
+  },
+  "cruceta": {
+    "arriba": "Mover arriba",
+    "abajo": "Mover abajo",
+    "izquierda": "Mover a la izquierda",
+    "derecha": "Mover a la derecha"
   }
 }

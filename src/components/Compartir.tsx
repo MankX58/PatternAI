@@ -15,6 +15,7 @@ import { svgAPng } from '../lib/imagen.ts'
 import { tallasDe } from '../molde/tallas.ts'
 import { svgTizada } from '../molde/tizada.ts'
 import { useTizada } from '../molde/useMolde.ts'
+import { teclasPestanas } from '../lib/pestanas.ts'
 
 const presets = presetsJson as Preset[]
 const PESTANAS = ['cotizacion', 'compras', 'orden'] as const
@@ -191,9 +192,9 @@ export default function Compartir({ doc, id, papel }: { doc: FichaDoc; id: strin
     <section className="compartir" aria-labelledby="h-compartir">
       <h2 id="h-compartir">{t('compartir.titulo')}</h2>
       <p className="nota">{t('compartir.nota')}</p>
-      <div className="separadores" role="tablist" aria-label={t('compartir.titulo')}>
+      <div className="segmentos" role="tablist" aria-label={t('compartir.titulo')} onKeyDown={teclasPestanas}>
         {PESTANAS.map((x) => (
-          <button key={x} type="button" role="tab" id={`tab-compartir-${x}`} aria-selected={x === pestana} aria-controls="compartir-activa" onClick={() => setPestana(x)}>
+          <button key={x} type="button" role="tab" id={`tab-compartir-${x}`} aria-selected={x === pestana} tabIndex={x === pestana ? 0 : -1} aria-controls="compartir-activa" onClick={() => setPestana(x)}>
             {t(`compartir.pestana.${x}`)}
           </button>
         ))}

@@ -31,9 +31,13 @@ export default function Proyector({ svg, piezas = [], alCerrar }: Props) {
   const [controles, setControles] = useState(true)
   const arrastre = useRef<{ x: number; y: number; px: number; py: number }>(undefined)
 
-  // Pantalla completa al abrir; al salir de ella (Esc), se cierra el proyector.
+  // Pantalla completa al abrir; al salir de ella (Esc), se cierra el proyector. Mientras está abierto, la página de
+  // atrás queda `inert` (el foco no se escapa, UI_AUDIT G-04) y al cerrar el foco vuelve al botón que lo abrió.
   useEffect(() => {
     const el = caja.current
+    const antes = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const raiz = document.getElementById('root')
+    raiz?.setAttribute('inert', '')
     void el?.requestFullscreen?.().catch(() => undefined)
     el?.focus()
     const salir = () => !document.fullscreenElement && alCerrar()
@@ -41,6 +45,8 @@ export default function Proyector({ svg, piezas = [], alCerrar }: Props) {
     return () => {
       document.removeEventListener('fullscreenchange', salir)
       if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined)
+      raiz?.removeAttribute('inert')
+      antes?.focus()
     }
   }, [alCerrar])
 
@@ -116,7 +122,7 @@ export default function Proyector({ svg, piezas = [], alCerrar }: Props) {
             <button type="button" onClick={aplicarMedida} disabled={!medido}>{t('proyector.ajustar')}</button>
             <button type="button" aria-label={t('proyector.achicar')} onClick={() => setPxMm(pxMm * 0.995)}>−</button>
             <button type="button" aria-label={t('proyector.agrandar')} onClick={() => setPxMm(pxMm * 1.005)}>+</button>
-            <label>
+            <label className="proyector-nombre">
               <span>{t('proyector.nombre')}</span>
               <input value={nombre} maxLength={40} onChange={(e) => setNombre(e.target.value)} />
             </label>
