@@ -2,6 +2,7 @@
 // envíe nada sin la confirmación, que lo propuesto se vea sobre la foto y se pueda quitar, que la ficha salga con las
 // sugerencias marcadas como de la IA y que se acepten con un clic. El camino sin IA también arma la ficha.
 import { expect, test, type Page } from '@playwright/test'
+import { guardado, parte } from './ayuda.ts'
 import { Canvas } from '../tests/helpers/png.ts'
 
 /** "Foto" de una prenda: fondo claro, cuerpo azul petróleo y franja coral. */
@@ -95,19 +96,21 @@ test('ficha desde una foto con sugerencias de la IA', async ({ page }, info) => 
   await expect(page.getByRole('heading', { name: 'Ficha VB-001' })).toBeVisible({ timeout: 20_000 })
   const descripcion = page.locator('#f-meta-descripcion')
   await expect(descripcion).toHaveValue(ANALISIS.descripcion)
-  await expect(page.getByText('sugerido por la IA').first()).toBeVisible()
+  await expect(page.getByText('Lo sugirió la IA, revísalo').first()).toBeVisible()
 
   // Aceptar con un clic: deja de ser sugerencia.
   const aceptar = page.getByRole('button', { name: 'Aceptar' })
-  // Tela y avíos de la IA en la pestaña Materiales (se carga aparte): se espera antes de contar.
+  // Tela y avíos de la IA en la pestaña Materiales, en "Corte y costos".
+  await parte(page, 'Corte y costos')
   await expect(page.getByRole('region', { name: 'Materiales, procesos y costos' }).getByRole('button', { name: 'Aceptar' })).toHaveCount(2)
+  await parte(page, 'La ficha')
   const antes = await aceptar.count()
   expect(antes).toBeGreaterThanOrEqual(3) // descripción, especificaciones y colores
   await aceptar.first().click()
   await expect(aceptar).toHaveCount(antes - 1)
 
   const id = /#\/fichas\/([^/]+)/.exec(page.url())![1]
-  await expect(page.getByText('Guardado', { exact: true })).toBeVisible({ timeout: 10_000 })
+  await expect(guardado(page)).toBeVisible({ timeout: 10_000 })
   const { doc, images } = await (await page.request.get(`/api/sheets/${id}`)).json()
   expect(images).toEqual(expect.arrayContaining(['plano', 'plano.base']))
   expect(doc.specs.map((s: { label: string }) => s.label)).toEqual(['Escote', 'Franja'])
@@ -133,7 +136,7 @@ test('sin IA la ficha sale igual de la foto', async ({ page }, info) => {
   await page.getByLabel('Tipo de prenda').selectOption('falda')
   await page.getByRole('button', { name: 'Crear ficha sin IA' }).click()
   await expect(page.getByRole('heading', { name: 'Ficha FA-001' })).toBeVisible({ timeout: 20_000 })
-  await expect(page.getByText('sugerido por la IA')).toHaveCount(0)
+  await expect(page.getByText('Lo sugirió la IA, revísalo')).toHaveCount(0)
   const id = /#\/fichas\/([^/]+)/.exec(page.url())![1]
   const { doc, images } = await (await page.request.get(`/api/sheets/${id}`)).json()
   expect(images).toEqual(expect.arrayContaining(['plano', 'plano.base']))

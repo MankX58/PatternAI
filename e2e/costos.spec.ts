@@ -1,6 +1,7 @@
 // Materiales, procesos y costos (3g–3h): Mis costos una vez, y la ficha del catálogo sale costeada con esos datos.
 // Las operaciones sin puntada, largo o minutos se completan con la plantilla.
 import { expect, test } from '@playwright/test'
+import { descargar, guardado, parte } from './ayuda.ts'
 import { readFileSync } from 'node:fs'
 import JSZip from 'jszip'
 import { nuevaFicha } from '../shared/schemas/ficha.ts'
@@ -36,6 +37,7 @@ test('Mis costos: nómina, gastos y un precio propio que usa la ficha nueva', as
   expect(doc.costeo.parametros.minuto).toBeCloseTo(219.56, 1)
 
   // 3h: las tres pestañas en el editor.
+  await parte(page, 'Corte y costos')
   const hojas = page.getByRole('region', { name: 'Materiales, procesos y costos' })
   const material = (precio: string) => (doc.consumo as { material: string; precio: string }[]).find((c) => c.precio === precio)!.material
   await expect(hojas.getByLabel(`Precio de ${material('licra-bano')}`)).toHaveValue('30000')
@@ -48,14 +50,14 @@ test('Mis costos: nómina, gastos y un precio propio que usa la ficha nueva', as
   await expect(hojas.getByRole('row', { name: /^Costo por prenda/ })).toBeVisible()
   await expect(hojas.getByText(/prendas al mes para cubrir/)).toBeVisible()
   await hojas.getByLabel('Minutos de corte por prenda').fill('10')
-  await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
+  await expect(guardado(page)).toBeVisible()
 
-  const guardado = (await (await page.request.get(`/api/sheets/${id}`)).json()).doc
-  expect(guardado.costeo.precios['forro-bano']).toEqual({ valor: 15000, origen: 'usuaria' })
-  expect(guardado.costeo.corteMinutos).toBe(10)
-  expect(guardado.procesos).toEqual([{ nombre: 'Estampado DTF', cantidad: 1, precio: 'dtf' }])
+  const enBd = (await (await page.request.get(`/api/sheets/${id}`)).json()).doc
+  expect(enBd.costeo.precios['forro-bano']).toEqual({ valor: 15000, origen: 'usuaria' })
+  expect(enBd.costeo.corteMinutos).toBe(10)
+  expect(enBd.procesos).toEqual([{ nombre: 'Estampado DTF', cantidad: 1, precio: 'dtf' }])
 
-  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
+  const download = await descargar(page, 'Excel')
   const zip = await JSZip.loadAsync(readFileSync(await download.path()))
   const libro = await zip.file('xl/workbook.xml')!.async('string')
   expect([...libro.matchAll(/<sheet [^>]*name="([^"]+)"/g)].map((m) => m[1])).toEqual(['Hoja1', 'Corte y medidas', 'Materiales', 'Procesos', 'Costos'])
@@ -85,6 +87,7 @@ test('ficha de antes de la 3f: las operaciones se completan con la plantilla y l
   const { id } = await (await page.request.post('/api/sheets', { data: { doc } })).json()
 
   await page.goto(`/#/fichas/${id}`)
+  await parte(page, 'Corte y costos')
   const hojas = page.getByRole('region', { name: 'Materiales, procesos y costos' })
   await hojas.getByRole('tab', { name: 'Procesos' }).click()
   await expect(hojas.getByText(/^4,2 minutos por prenda/)).toBeVisible()
@@ -94,13 +97,13 @@ test('ficha de antes de la 3f: las operaciones se completan con la plantilla y l
   await hojas.getByRole('button', { name: 'Estimar con lo típico de esa máquina' }).click()
   await expect(hojas.getByText(/^5,25 minutos por prenda/)).toBeVisible()
   await expect(hojas.getByText('A 1 operación le falta el largo o los minutos.')).toBeHidden()
-  await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
+  await expect(guardado(page)).toBeVisible()
 
-  const guardado = (await (await page.request.get(`/api/sheets/${id}`)).json()).doc
-  expect(guardado.operaciones[2]).toEqual({ operacion: 'Pegar resorte de piernas', maquina: 'zigzag', puntada: '304', largoCm: 110, minutos: 1.2 })
-  expect(guardado.operaciones[7]).toMatchObject({ puntada: '304', largoCm: 90, minutos: 1.05 })
+  const enBd = (await (await page.request.get(`/api/sheets/${id}`)).json()).doc
+  expect(enBd.operaciones[2]).toEqual({ operacion: 'Pegar resorte de piernas', maquina: 'zigzag', puntada: '304', largoCm: 110, minutos: 1.2 })
+  expect(enBd.operaciones[7]).toMatchObject({ puntada: '304', largoCm: 90, minutos: 1.05 })
 
-  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
+  const download = await descargar(page, 'Excel')
   const zip = await JSZip.loadAsync(readFileSync(await download.path()))
   const hojasXml = await Promise.all(zip.file(/xl\/worksheets\/sheet\d+\.xml$/).map((f) => f.async('string')))
   const procesos = hojasXml.find((x) => x.includes('Operaciones en orden')) ?? ''

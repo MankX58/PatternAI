@@ -2,6 +2,7 @@
 // sin escribir nada a mano (la marca ya está guardada).
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+import { descargar, guardado } from './ayuda.ts'
 import JSZip from 'jszip'
 
 test('cierre de la Fase 2: buscar, talla, escote, molde en carta, paso a paso y ficha en xlsx', async ({ page, context }, info) => {
@@ -69,8 +70,8 @@ test('cierre de la Fase 2: buscar, talla, escote, molde en carta, paso a paso y 
   await crear.click()
   await expect(page.getByRole('heading', { name: 'Ficha VB-001' })).toBeVisible({ timeout: 20_000 })
   await expect(page.getByLabel(/^Marca/)).toHaveValue('Taller Cierre')
-  await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
-  const [x] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
+  await expect(guardado(page)).toBeVisible()
+  const x = await descargar(page, 'Excel')
   const zip = await JSZip.loadAsync(readFileSync(await x.path()))
   expect(zip.file(/xl\/media\//)).toHaveLength(2) // el plano y la paleta de la variante negra
   const dibujo = (await Promise.all(zip.file(/xl\/drawings\/drawing\d+\.xml$/).map((f) => f.async('string')))).join('')

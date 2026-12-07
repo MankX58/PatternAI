@@ -64,7 +64,6 @@
   "avance": {
     "titulo": "Avance de la ficha",
     "al": "Tu ficha está al {{pct}} %",
-    "falta": "Te falta:",
     "lista": "Lista para descargar.",
     "item": {
       "tallas": "Tallas",
@@ -72,11 +71,12 @@
       "color": "Color de la variante 1",
       "plano": "Plano",
       "specs": "Especificaciones"
-    }
+    },
+    "faltan_one": "Te falta 1 dato",
+    "faltan_other": "Te faltan {{count}} datos"
   },
   "hoja": {
     "titulo": "Vista previa de la hoja",
-    "ver": "Así va la hoja",
     "vacio": "vacío",
     "encabezado": "FICHA TÉCNICA",
     "fecha": "FECHA",
@@ -110,7 +110,7 @@
       "molde": "del molde",
       "plantilla": "de la plantilla",
       "usuaria": "editado",
-      "ia": "sugerido por la IA",
+      "ia": "Lo sugirió la IA, revísalo",
       "anterior": "de tu última ficha",
       "tizada": "de la tizada"
     },
@@ -122,7 +122,7 @@
       "guardado": "Guardado",
       "guardando": "Guardando…",
       "pendiente": "Cambios sin guardar",
-      "error": "No se pudo guardar. Se reintentará con el próximo cambio."
+      "error": "No se guardaron los últimos cambios. Reintentando… No cierres esta página."
     },
     "encabezado": "Encabezado",
     "meta": {
@@ -162,13 +162,11 @@
     "bocetoAyuda": "Foto o dibujo en JPG o PNG. Se reduce y se le quitan los datos de la cámara antes de subirlo.",
     "bocetoAlt": "Boceto de la ficha",
     "subiendo": "Subiendo…",
-    "exportar": "Descargar Excel",
     "exportarAyuda": "El Excel sale en el formato de tu taller; el PDF trae la misma hoja y las hojas de corte, materiales, procesos y costos, listo para imprimir.",
     "aceptarIa": "Aceptar",
     "exportando": "Preparando el Excel…",
     "noCabe": "El Excel se descargó, pero este texto puede no caber en su celda. Acórtalo o revisa el alto de la fila en Excel:",
     "campoVariante": "Variante {{n}}, {{rol}}: {{campo}}",
-    "pdf": "Descargar PDF",
     "haciendoPdf": "Armando el PDF…",
     "pdfPapel": "Papel del PDF",
     "papel": {
@@ -191,7 +189,37 @@
       "quitado": "Degradado quitado: la tela base quedó del primer color."
     },
     "tallaQuitada": "Talla {{n}} quitada.",
-    "specQuitada": "Especificación «{{n}}» quitada."
+    "specQuitada": "Especificación «{{n}}» quitada.",
+    "recuperado": "Listo: los cambios ya se guardaron.",
+    "hace": {
+      "ahora": "hace un momento",
+      "min_one": "hace {{count}} min",
+      "min_other": "hace {{count}} min",
+      "hora": "a las {{hora}}"
+    },
+    "guardarAhora": "Guardar ahora",
+    "partes": "Partes de la ficha",
+    "parte": {
+      "ficha": "La ficha",
+      "costos": "Corte y costos",
+      "compartir": "Compartir"
+    },
+    "costo": "{{valor}} por prenda",
+    "costoFaltan_one": ", falta {{count}} dato",
+    "costoFaltan_other": ", faltan {{count}} datos",
+    "descargar": "Descargar",
+    "excel": "Excel",
+    "pdfEn": {
+      "a4": "PDF en A4",
+      "carta": "PDF en carta"
+    },
+    "mas": "Más",
+    "masAcciones": "acciones",
+    "moldeProyecto": "Molde del proyecto",
+    "noCabeAviso_one": "El Excel se descargó, pero 1 texto puede no caber en su celda.",
+    "noCabeAviso_other": "El Excel se descargó, pero {{count}} textos pueden no caber en su celda.",
+    "verCuales": "Ver cuáles",
+    "errorPdf": "No se pudo armar el PDF. Recarga la página e inténtalo de nuevo."
   },
   "proyecto": {
     "titulo": "Proyecto: molde y ficha",
@@ -269,7 +297,7 @@
     },
     "sinMarca": "La ficha salió sin marca. Ponla una vez en Mi taller y las siguientes salen con ella.",
     "completarTaller": "Ir a Mi taller",
-    "lista": "Tu ficha está lista. Revisa lo marcado con un punto y descárgala al final de la página."
+    "lista": "Tu ficha está lista. Revisa lo marcado con un punto y descárgala con el botón Descargar, abajo."
   },
   "plantilla": {
     "titulo": "Plantilla de ficha: {{nombre}}",

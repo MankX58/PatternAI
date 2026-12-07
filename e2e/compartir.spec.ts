@@ -1,6 +1,7 @@
 // Cotizar y compartir (4f): cotización en PDF de una página, compras por proveedor y orden de corte con la tizada;
 // los textos de WhatsApp no llevan datos de otra clienta.
 import { expect, test, type Download, type Locator } from '@playwright/test'
+import { parte } from './ayuda.ts'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const paginas = async (d: Download) => {
@@ -30,6 +31,7 @@ test('cotización, compras y orden de corte desde una ficha del catálogo', asyn
   await crear.click()
   await expect(page.getByRole('heading', { name: 'Proyecto: molde y ficha' })).toBeVisible({ timeout: 20_000 })
 
+  await parte(page, 'Compartir')
   const seccion = page.getByRole('region', { name: 'Cotizar y compartir' })
   await seccion.scrollIntoViewIfNeeded()
   await seccion.getByLabel('Para', { exact: true }).fill('Lucía')

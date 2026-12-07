@@ -1,6 +1,7 @@
 // Flujo de punta a punta: sesión sembrada (solo NODE_ENV=test) → nueva ficha → autoguardado → reabrir → xlsx.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+import { descargar, guardado, mas, parte } from './ayuda.ts'
 import JSZip from 'jszip'
 import { testSketch } from '../tests/helpers/png.ts'
 
@@ -33,7 +34,7 @@ test('crear, guardar, reabrir y exportar una ficha en el formato del taller', as
   await page.getByLabel('Detalle', { exact: true }).fill('Ribete de rubber band de 0,5 cm')
   await page.getByLabel('Subir boceto', { exact: true }).setInputFiles({ name: 'boceto.png', mimeType: 'image/png', buffer: Buffer.from(testSketch(600, 800)) })
   await expect(page.getByRole('img', { name: 'Dibujo base del plano' })).toBeVisible()
-  await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
+  await expect(guardado(page)).toBeVisible()
 
   // Reabrir: los datos vienen de la BD, no del estado de la página.
   await page.reload()
@@ -45,7 +46,7 @@ test('crear, guardar, reabrir y exportar una ficha en el formato del taller', as
   await page.getByRole('link', { name: /VB-777/ }).click()
 
   await expect(page.getByText(/Google Sheets/)).toBeVisible() // hay especificaciones: aviso del cuadro de texto
-  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
+  const download = await descargar(page, 'Excel')
   expect(download.suggestedFilename()).toBe('ficha-VB-777.xlsx')
   const bytes = readFileSync(await download.path())
 
@@ -72,9 +73,9 @@ test('crear, guardar, reabrir y exportar una ficha en el formato del taller', as
   // Texto que no cabe en su celda (3j): el Excel sale igual y el editor dice qué campo revisar y lleva a él.
   const marca = page.locator('#f-meta-marca')
   await marca.fill('Confecciones La Modista de Medellín y Compañía S.A.S. Ltda')
-  await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
-  await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
-  const aviso = page.getByRole('status').filter({ hasText: 'puede no caber en su celda' })
+  await expect(guardado(page)).toBeVisible()
+  await descargar(page, 'Excel')
+  const aviso = page.locator('#no-caben')
   await expect(aviso).toBeVisible()
   await aviso.getByRole('button', { name: 'Marca' }).click()
   await expect(marca).toBeFocused()
@@ -124,18 +125,20 @@ test('arma el taller con el asistente y crea la ficha desde un preset sin escrib
   await expect(page.getByRole('img', { name: /^Paleta de la variante 1: Negro #121212/ })).toBeVisible()
   await expect(page.getByRole('img', { name: 'Dibujo base del plano' })).toBeVisible()
   await expect(page.getByLabel('Parte', { exact: true }).first()).toHaveValue('Escote en V')
+  await parte(page, 'Corte y costos')
   const molde = page.getByRole('region', { name: 'Corte y medidas' })
   await expect(molde.getByRole('row', { name: /Delantero/ }).first()).toBeVisible()
   const hojas = page.getByRole('region', { name: 'Materiales, procesos y costos' })
   await expect(hojas.getByText('Calculado con las piezas del molde', { exact: false }).first()).toBeAttached()
 
   // Editar un dato lo marca como editado.
+  await parte(page, 'La ficha')
   await page.getByLabel(/^Colección/).fill('Invierno')
   await page.getByLabel('Cantidad S', { exact: true }).fill('7')
   await expect(page.getByText('editado')).toBeVisible()
-  await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
+  await expect(guardado(page)).toBeVisible()
 
-  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
+  const download = await descargar(page, 'Excel')
   const zip = await JSZip.loadAsync(readFileSync(await download.path()))
   const cell = await cellReader(zip)
   expect(cell('G4')).toBe('TIPO PRENDA  Vestido de baño')
@@ -148,8 +151,7 @@ test('arma el taller con el asistente y crea la ficha desde un preset sin escrib
 
   // PDF (3k): la hoja del taller y las cuatro hojas adicionales, a tamaño A4 o carta exacto.
   for (const [papel, caja] of [['A4', '595.276 841.89'], ['Carta', '612 792']] as const) {
-    await page.getByRole('group', { name: 'Papel del PDF' }).getByRole('radio', { name: papel }).check()
-    const [pdf] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar PDF' }).click()])
+    const pdf = await descargar(page, papel === 'A4' ? 'PDF en A4' : 'PDF en carta')
     expect(pdf.suggestedFilename()).toBe('ficha-VB-001.pdf')
     const texto = readFileSync(await pdf.path()).toString('latin1')
     expect(texto.startsWith('%PDF-1.4')).toBe(true)
@@ -184,9 +186,11 @@ test('proyecto: ajustar el molde con medidas propias, duplicar, borrar y mis dat
   await expect(page.getByRole('heading', { name: 'Proyecto: molde y ficha' })).toBeVisible({ timeout: 20_000 })
   // Metros de la tela principal en la pestaña Materiales.
   const metros = () => page.getByRole('region', { name: 'Materiales, procesos y costos' }).getByLabel(/^Metros de /).first()
+  await parte(page, 'Corte y costos')
   const consumoAntes = await metros().inputValue()
 
   // Molde del proyecto: talla L y una medida propia, guardado en la ficha.
+  await parte(page, 'La ficha')
   await page.getByRole('link', { name: 'Ajustar el molde' }).click()
   await expect(page.getByRole('heading', { name: /Molde de la ficha/ })).toBeVisible()
   await page.getByRole('radio', { name: 'L', exact: true }).check()
@@ -200,14 +204,16 @@ test('proyecto: ajustar el molde con medidas propias, duplicar, borrar y mis dat
   const panel = page.getByRole('region', { name: 'Proyecto: molde y ficha' })
   await expect(panel).toContainText('molde en talla L')
   await expect(panel).toContainText('Con 1 medida propia.')
+  await parte(page, 'Corte y costos')
   await expect(metros()).not.toHaveValue(consumoAntes)
+  await parte(page, 'La ficha')
 
   // Variante: se duplica, se abre la copia y se puede borrar.
   const original = page.url()
-  await page.getByRole('button', { name: 'Duplicar para una variante' }).click()
+  await mas(page, 'Duplicar para una variante')
   await expect.poll(() => page.url()).not.toBe(original)
   await expect(panel).toContainText('Con 1 medida propia.')
-  await page.getByRole('button', { name: 'Borrar ficha' }).click()
+  await mas(page, 'Borrar ficha')
   await page.getByRole('dialog', { name: /¿Borrar la ficha/ }).getByRole('button', { name: 'Borrar ficha' }).click()
   await expect(page.getByRole('heading', { name: 'Mis fichas' })).toBeVisible()
   await expect(page.locator('.lista-fichas li')).toHaveCount(1)
@@ -261,12 +267,12 @@ test('un color por su código y una tela base en degradado, en la paleta y en el
   await expect(page.getByLabel('Variante 2, Tela base, Hilo', { exact: true })).toHaveValue('Negro')
   await expect(page.getByRole('img', { name: 'Paleta de la variante 2: Morado #47243B, Negro #0A0508, Rojo vino #43050A' })).toBeVisible()
   await expect(page.getByRole('img', { name: 'Paleta de la variante 1: Rojo #F54927' })).toBeVisible()
-  await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
+  await expect(guardado(page)).toBeVisible()
 
   // Reabrir: el degradado se guardó.
   await page.reload()
   await expect(page.getByLabel('Nombre del color 3 del degradado')).toHaveValue('Rojo vino')
-  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
+  const download = await descargar(page, 'Excel')
   const zip = await JSZip.loadAsync(readFileSync(await download.path()))
   const cell = await cellReader(zip)
   expect(['B17', 'C17', 'D17'].map(cell)).toEqual(['Rojo', '#F54927', 'Rojo'])

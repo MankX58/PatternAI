@@ -476,10 +476,11 @@ a.pieza:hover { filter: brightness(0.97); }
 .avance-faltan button { min-height: 36px; padding: 0 var(--sp-3); border: 1px dashed var(--brand-primario); border-radius: var(--radio-cinta); background: none; color: var(--texto); font: 600 var(--t-xs) / 1.2 var(--f-ui); cursor: pointer; }
 .avance-faltan button:hover { background: var(--fondo); }
 .avance-faltan button:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
-.hoja-plegable > summary { min-height: 44px; display: flex; align-items: center; gap: var(--sp-2); cursor: pointer; font-weight: 600; list-style: none; }
-.hoja-plegable > summary::-webkit-details-marker { display: none; }
-.hoja-plegable > summary::before { content: '+'; font: 400 var(--t-m) / 1 var(--f-medida); transition: transform 0.2s; }
-.hoja-plegable[open] > summary::before { transform: rotate(45deg); }
+/* Lo que falta, plegable en pantallas angostas. */
+.avance-detalle > summary { min-height: var(--toque); display: flex; align-items: center; gap: var(--sp-2); cursor: pointer; font-weight: 600; list-style: none; }
+.avance-detalle > summary::-webkit-details-marker { display: none; }
+.avance-detalle > summary::before { content: '+'; font: 400 var(--t-m) / 1 var(--f-medida); transition: transform 0.2s; }
+.avance-detalle[open] > summary::before { transform: rotate(45deg); }
 /* La hoja A4 en pequeño: 12 columnas como A:L, texto diminuto, zonas vacías punteadas. */
 .hoja-a4 {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; align-content: start;
@@ -580,10 +581,6 @@ a.pieza:hover { filter: brightness(0.97); }
 .lupa-fila { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: var(--sp-2); }
 .lupa-fila > .croquis-letra { margin-bottom: 8px; }
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
-.exportar {
-  border-top: 2px dashed var(--borde);
-  padding-top: var(--sp-4);
-}
 .exportar-fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); }
 
 /* ── Catálogo ─────────────────────────────────────────────────────── */
@@ -1309,10 +1306,12 @@ html[data-navegado] .pagina > *, html[data-navegado] .lista-presets > li, html[d
 .casilla input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--brand-primario); }
 .foto-sugerencias .casilla:has(input:not(:checked)) span { color: var(--texto-suave); text-decoration: line-through; text-decoration-color: var(--borde); }
 .foto-ficha .crear-ficha { display: grid; gap: var(--sp-3); }
-.procedencia[data-procedencia='ia'] { --punto: var(--acento); color: var(--acento); font-weight: 600; }
+.procedencia[data-procedencia='ia'] { color: var(--enlace); font-weight: 600; }
+/* Lo de la IA, en azul tiza con un destello (UI_AUDIT E-04): pide revisión, no alarma como un error. */
+.procedencia[data-procedencia='ia']::before { content: '✦' / ''; width: auto; height: auto; border-radius: 0; background: none; font-size: 1.1em; }
 .btn-aceptar-ia {
-  min-height: 28px; padding: 0 12px; border: 0; border-radius: var(--radio-cinta);
-  background: var(--acento); color: var(--fondo); font: 600 var(--t-xs) / 1 var(--f-ui); cursor: pointer; transition: filter 0.2s;
+  min-height: var(--toque); padding: 0 var(--sp-3); border: 0; border-radius: var(--radio-cinta);
+  background: var(--enlace); color: var(--fondo); font: 600 var(--t-xs) / 1 var(--f-ui); cursor: pointer; transition: filter 0.2s;
 }
 .btn-aceptar-ia:hover { filter: brightness(1.1); }
 /* Elegir el diseño parecido con imágenes: tarjeta con el elegido y ventana con la foto al lado de cada diseño. */
@@ -1665,3 +1664,68 @@ main:focus, h1:focus { outline: none; }
 .lista-fichas.esqueleto .ficha-lamina { border: 1.5px dashed var(--borde); background: none; box-shadow: none; animation: respira 1.6s ease-in-out infinite alternate; }
 @keyframes respira { to { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) { .lista-fichas.esqueleto .ficha-lamina { animation: none; } }
+
+/* ── Editor en tres partes (UI_AUDIT E-02, E-07) ─────────────────────
+   Índice fijo bajo la cabecera, barra de acciones fija abajo (sobre la barra de navegación en el celular). */
+.partes-ficha {
+  position: sticky; top: var(--alto-cabecera); z-index: 6;
+  display: flex; gap: var(--sp-1); margin: 0 0 var(--sp-4); padding-top: var(--sp-2);
+  border-bottom: 1px solid var(--borde); background: var(--fondo); overflow-x: auto; scrollbar-width: none;
+}
+.partes-ficha [role='tab'] {
+  display: grid; align-content: center; min-height: var(--toque); padding: var(--sp-1) var(--sp-3);
+  border: 0; border-bottom: 3px solid transparent; background: none; color: var(--texto-suave);
+  font: 600 var(--t-m) / 1.2 var(--f-ui); text-align: left; white-space: nowrap; cursor: pointer;
+}
+.partes-ficha [role='tab'] small { font: 400 var(--t-s) / 1.3 var(--f-ui); font-variant-numeric: tabular-nums; }
+.partes-ficha [role='tab']:hover { color: var(--texto); }
+.partes-ficha [aria-selected='true'] { color: var(--texto); border-bottom-color: var(--brand-primario); }
+.partes-ficha [role='tab']:focus-visible { outline: 3px solid var(--foco); outline-offset: -3px; }
+.barra-ficha {
+  position: sticky; bottom: 0; z-index: 6;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3);
+  margin-top: var(--sp-5); padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--borde); border-bottom: 0; border-radius: var(--radio) var(--radio) 0 0;
+  background: var(--superficie); box-shadow: var(--sombra-flota);
+}
+.barra-ficha .estado { flex: 1; min-width: 0; }
+.barra-ficha .estado time { font-variant-numeric: tabular-nums; }
+.menu-ficha {
+  position: fixed; inset: auto var(--sp-3) calc(88px + env(safe-area-inset-bottom)) auto; margin: 0;
+  width: min(300px, calc(100% - 2 * var(--sp-3))); padding: var(--sp-2);
+  border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); color: var(--texto); box-shadow: var(--sombra-flota);
+}
+.menu-ficha:popover-open { display: grid; gap: 2px; animation: subir 0.2s both; }
+.menu-ficha :is(button, a) {
+  display: flex; align-items: center; min-height: var(--toque); padding: 0 var(--sp-3); border: 0; border-radius: var(--radio-s);
+  background: none; color: var(--texto); font: 600 var(--t-m) / 1.2 var(--f-ui); text-align: left; text-decoration: none; cursor: pointer;
+}
+.menu-ficha :is(button, a):hover { background: var(--fondo); }
+.menu-ficha :is(button, a):focus-visible { outline: 3px solid var(--foco); outline-offset: -3px; }
+.menu-ficha button:disabled { color: var(--texto-suave); cursor: not-allowed; }
+.menu-ficha [data-variante='peligro'] { color: var(--error); }
+.menu-ficha .nota { margin: var(--sp-2) var(--sp-3) var(--sp-1); }
+@supports (position-anchor: --a) {
+  @media (min-width: 720px) {
+  #btn-descargar { anchor-name: --descargar; }
+  #btn-mas { anchor-name: --mas; }
+  #menu-descargar { position-anchor: --descargar; inset: auto auto anchor(top) anchor(left); margin-bottom: var(--sp-2); }
+  #menu-mas { position-anchor: --mas; inset: auto anchor(right) anchor(top) auto; margin-bottom: var(--sp-2); }
+  }
+}
+/* Los avisos suben sobre la barra. */
+body:has(.barra-ficha) .avisos { bottom: 84px; }
+@media (max-width: 719px) {
+  .barra-ficha { bottom: calc(68px + env(safe-area-inset-bottom)); margin-inline: calc(-1 * var(--sp-3)); border-inline: 0; border-radius: 0; }
+  .menu-ficha { inset: auto var(--sp-3) calc(68px + 72px + env(safe-area-inset-bottom)); width: auto; }
+  .barra-ficha { flex-wrap: nowrap; padding-block: var(--sp-1); }
+  .barra-ficha .estado { line-height: 1.25; }
+  .resumen-faltan { display: none; }
+  body:has(.barra-ficha) .avisos { bottom: calc(76px + 72px + env(safe-area-inset-bottom)); }
+}
+/* La hoja en pequeño solo en la columna ancha; en las demás, un botón con texto. */
+@media (max-width: 1199px) {
+  .editor-lateral .hoja-abrir { display: inline-flex; align-items: center; width: auto; min-height: var(--toque); padding: 0 var(--sp-3); border: 1px solid var(--borde-campo); border-radius: var(--radio-cinta); color: var(--texto); font-weight: 600; cursor: pointer; justify-self: start; }
+  .editor-lateral .hoja-abrir .hoja-a4 { display: none; }
+  .editor-lateral .hoja-abrir > .visualmente-oculto { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; clip-path: none; white-space: normal; }
+}

@@ -2,6 +2,7 @@
 // se agrega una lupa y el PNG que va al Excel sale compuesto (1600 × 1280, la proporción de E7:L7).
 import { readFileSync, writeFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+import { descargar, guardado } from './ayuda.ts'
 import JSZip from 'jszip'
 
 test('plano con números que se mueven y una lupa, compuesto en el Excel', async ({ page, context }, info) => {
@@ -24,12 +25,14 @@ test('plano con números que se mueven y una lupa, compuesto en el Excel', async
   // El medidor dice cuánto falta y lleva al campo; la hoja A4 también.
   await expect(page.getByRole('heading', { name: /^Tu ficha está al \d+ %$/ })).toBeVisible()
   await expect(page.locator('.medidor-ficha').getByRole('button', { name: 'Ficha No.' })).toBeHidden() // 3e: ya viene
+  // En pantallas angostas lo que falta viene plegado.
+  const falta = page.locator('.avance-detalle')
+  if (!(await falta.evaluate((d: HTMLDetailsElement) => d.open))) await falta.locator('summary').click()
   await page.locator('.medidor-ficha').getByRole('button', { name: 'Cantidades por talla' }).click()
   await expect(page.getByLabel('Cantidad S', { exact: true })).toBeFocused()
   await page.getByLabel('Cantidad S', { exact: true }).fill('10')
   await page.getByLabel('Cantidad M', { exact: true }).fill('14')
   await expect(page.locator('.medidor-ficha').getByRole('button', { name: 'Cantidades por talla' })).toBeHidden()
-  if (!(await page.locator('.hoja-plegable').evaluate((d: HTMLDetailsElement) => d.open))) await page.getByText('Así va la hoja').click()
   await page.getByRole('button', { name: 'Ver la hoja en grande' }).click()
   const hoja = page.getByRole('dialog', { name: 'Vista previa de la hoja' })
   await hoja.getByRole('button', { name: 'FICHA No. VB-001' }).click()
@@ -61,10 +64,10 @@ test('plano con números que se mueven y una lupa, compuesto en el Excel', async
   // El plano se rearma solo (con el último cambio: la lupa con su texto).
   await expect.poll(plano, { timeout: 15_000 }).not.toBe(inicial)
   await expect(page.getByText('Actualizando el plano…')).toBeHidden({ timeout: 15_000 })
-  await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
+  await expect(guardado(page)).toBeVisible()
   await page.screenshot({ path: `test-results/plano-${info.project.name}.png`, fullPage: true })
 
-  const [x] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
+  const x = await descargar(page, 'Excel')
   const zip = await JSZip.loadAsync(readFileSync(await x.path()))
   const media = zip.file(/xl\/media\//)
   expect(media).toHaveLength(2) // el plano compuesto y la paleta de la variante negra; el dibujo base no va al Excel

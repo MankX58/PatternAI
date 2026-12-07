@@ -2,6 +2,7 @@
 // descargan a escala 1:1. En la ficha del vestido de baño, el consumo medido con la tizada reemplaza la estimación.
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+import { parte } from './ayuda.ts'
 
 test('tizada en el molde y en la ficha', async ({ page, context }, info) => {
   test.setTimeout(120_000)
@@ -51,6 +52,7 @@ test('tizada en el molde y en la ficha', async ({ page, context }, info) => {
   await crear.click()
   await expect(page.getByRole('heading', { name: /^Ficha VB-\d+$/ })).toBeVisible({ timeout: 20_000 })
 
+  await parte(page, 'Corte y costos')
   const hojas = page.getByRole('region', { name: 'Materiales, procesos y costos' })
   await hojas.getByRole('button', { name: 'Medir el consumo con la tizada' }).click()
   const enFicha = hojas.locator('.tizada')

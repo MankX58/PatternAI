@@ -1,5 +1,6 @@
 // Creador de faldas y vestidos (4d): las opciones cambian el molde, el plano y la ficha que se crea.
 import { expect, test, type Page } from '@playwright/test'
+import { parte } from './ayuda.ts'
 
 /**
  * Marca una opción y espera a que quede marcada. Primero la centra a mano: el panel de opciones es fijo y con su
@@ -60,10 +61,12 @@ test('vestido: sin manga y corte imperio llegan a la ficha', async ({ page, cont
   await expect(page.getByRole('heading', { name: 'Ficha VE-001' })).toBeVisible({ timeout: 20_000 })
   await expect(page.getByLabel(/^Descripción/)).toHaveValue(/Manga: Sin manga; Unión de la falda: Corte imperio/)
   await expect(page.getByLabel('Parte', { exact: true }).first()).toHaveValue('Escote redondo')
+  await parte(page, 'Corte y costos')
   const corte = page.getByRole('region', { name: 'Corte y medidas' })
   await expect(corte.getByRole('row', { name: /Delantero del cuerpo/ })).toBeVisible()
   await expect(corte.getByRole('row', { name: /Sesgo/ })).toBeVisible()
   await expect(corte.getByRole('row', { name: /^Manga/ })).toHaveCount(0)
+  await parte(page, 'La ficha')
   await expect(page.getByRole('img', { name: 'Dibujo base del plano' })).toBeVisible()
   expect(errors).toEqual([])
 })
