@@ -55,11 +55,7 @@ test('vestido: sin manga y corte imperio llegan a la ficha', async ({ page, cont
   await expect(page.getByText('Corte imperio.')).toBeAttached()
   const crear = page.getByRole('button', { name: 'Crear ficha con este diseño' })
   await expect(crear).toBeEnabled({ timeout: 20_000 })
-  await crear.click()
-  await page.getByLabel('Marca', { exact: true }).fill('Taller E2E')
-  await page.getByLabel('Responsable', { exact: true }).fill('Ana')
-  await page.getByLabel('Colección', { exact: true }).fill('Verano 2027')
-  await page.getByRole('button', { name: 'Guardar y crear la ficha' }).click()
+  await crear.click() // sin marca la ficha sale igual (UI_AUDIT D-04)
 
   await expect(page.getByRole('heading', { name: 'Ficha VE-001' })).toBeVisible({ timeout: 20_000 })
   await expect(page.getByLabel(/^Descripción/)).toHaveValue(/Manga: Sin manga; Unión de la falda: Corte imperio/)

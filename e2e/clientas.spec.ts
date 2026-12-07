@@ -43,8 +43,8 @@ test('clientas: medidas, molde para una clienta y tabla de tallas de la marca', 
   const { clientas } = await (await page.request.get('/api/clientas')).json()
   expect(clientas[0].tomas.at(-1).medidas.chest).toBe(980)
 
-  // Tabla de tallas de la marca: el molde muestra sus tallas en vez de XS–3XL.
-  await page.goto('/#/clientas')
+  // Tabla de tallas de la marca (en Mi taller): el molde muestra sus tallas en vez de XS–3XL.
+  await page.goto('/#/mi-taller')
   const tabla = page.locator('.tabla-marca')
   await tabla.getByRole('button', { name: 'Empezar con XS a 3XL' }).click()
   // En el celular nada se sale de la pantalla (la tabla se desliza dentro de su caja).
@@ -56,7 +56,7 @@ test('clientas: medidas, molde para una clienta y tabla de tallas de la marca', 
   const tallas = page.locator('.tallas-letras').first()
   await expect(tallas.getByRole('radio', { name: '6' })).toBeAttached({ timeout: 20_000 })
   await expect(tallas.getByRole('radio', { name: 'XS' })).toHaveCount(0)
-  await expect(page.locator('.cinta-medidas small')).toHaveText('Tallas de tu marca (las cambias en Clientas y tallas).')
+  await expect(page.locator('.cinta-medidas small')).toHaveText('Tallas de tu marca (las cambias en Mi taller).')
 
   // Mis datos: la exportación trae a la clienta.
   const datos = await (await page.request.get('/api/me/export')).json()

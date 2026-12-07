@@ -17,6 +17,8 @@ const MisCostos = lazy(() => import('./pages/MisCostos.tsx'))
 const Clientas = lazy(() => import('./pages/Clientas.tsx'))
 const Revision = lazy(() => import('./pages/Revision.tsx'))
 const FichaDesdeFoto = lazy(() => import('./pages/FichaDesdeFoto.tsx'))
+const MiTaller = lazy(() => import('./pages/MiTaller.tsx'))
+const Bienvenida = lazy(() => import('./pages/Bienvenida.tsx'))
 
 function useHash() {
   const [hash, setHash] = useState(window.location.hash)
@@ -69,9 +71,11 @@ export function Shell() {
   const misDatos = route === '/mis-datos'
   const misCostos = route === '/mis-costos'
   const clientas = route === '/clientas'
+  const miTaller = route === '/mi-taller'
+  const bienvenida = route === '/bienvenida'
   useTituloYFoco(route)
   const [, presetSlug, pestana] = /^\/catalogo\/([\w-]+)(?:\/(molde|ficha|pasos))?$/.exec(route) ?? []
-  const cuenta = misDatos || misCostos
+  const cuenta = misDatos || misCostos || miTaller || bienvenida
   const enFichas = route === '/fichas' || Boolean(fichaId) || cuenta || clientas || desdeFoto
   const conocida = enFichas || route === '/' || route === '/revision' || Boolean(presetSlug)
 
@@ -126,7 +130,7 @@ export function Shell() {
           </section>
         ) : (
           <Suspense fallback={<p role="status">{t('fichas.cargando')}</p>}>
-            {misDatos ? <MisDatos /> : misCostos ? <MisCostos /> : clientas ? <Clientas /> : desdeFoto ? <FichaDesdeFoto /> : fichaId && enMolde ? <ProyectoMolde key={fichaId} id={fichaId} /> : fichaId ? <FichaEditor key={fichaId} id={fichaId} /> : <Fichas />}
+            {misDatos ? <MisDatos /> : misCostos ? <MisCostos /> : miTaller ? <MiTaller /> : bienvenida ? <Bienvenida /> : clientas ? <Clientas /> : desdeFoto ? <FichaDesdeFoto /> : fichaId && enMolde ? <ProyectoMolde key={fichaId} id={fichaId} /> : fichaId ? <FichaEditor key={fichaId} id={fichaId} /> : <Fichas />}
           </Suspense>
         )}
       </main>
@@ -158,6 +162,7 @@ function Cuenta({ nombre, correo, activa }: { nombre: string; correo: string; ac
           <strong>{nombre}</strong>
           <small>{correo}</small>
         </p>
+        <a href="#/mi-taller" onClick={cerrar}>{t('nav.miTaller')}</a>
         <a href="#/mis-costos" onClick={cerrar}>{t('nav.misCostos')}</a>
         <a href="#/mis-datos" onClick={cerrar}>{t('nav.misDatos')}</a>
         <button onClick={() => { cerrar(); void salir() }}>{t('sesion.salir')}</button>

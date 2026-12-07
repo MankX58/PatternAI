@@ -49,7 +49,7 @@ test('ficha desde una foto con sugerencias de la IA', async ({ page }, info) => 
   })
 
   await page.goto('/#/fichas')
-  await page.getByRole('link', { name: 'Ficha desde una foto' }).first().click()
+  await page.getByRole('link', { name: 'Desde una foto' }).click() // sin fichas, desde el estado vacío
   await page.getByLabel('Elegir una foto o tomarla').setInputFiles({ name: 'prenda.png', mimeType: 'image/png', buffer: foto() })
   // Colores sin IA: los dos de la prenda, sin el fondo.
   await expect(page.locator('.foto-muestras li')).toHaveCount(2)

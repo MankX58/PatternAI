@@ -42,7 +42,8 @@ export default function Catalogo() {
   const q = useDeferredValue(f.q)
   const tipoNombre = (k: string) => t(`catalogo.tipo.${k}`)
   const { resultados, facetas } = useMemo(() => buscar(presets, { ...f, q }, (k) => t(`catalogo.tipo.${k}`)), [f, q, t])
-  const hayFiltros = Boolean(f.q || f.tipo || f.publico || f.tela || f.dificultadMax)
+  const hayFacetas = Boolean(f.tipo || f.publico || f.tela || f.dificultadMax)
+  const hayFiltros = hayFacetas || Boolean(f.q)
   const tipos = Object.keys(t('catalogo.tipo', { returnObjects: true }) as Record<string, string>)
 
   // Una opción de filtro: nombre y, a la derecha, cuántos patrones quedan. En escritorio es una fila de la lista lateral.
@@ -98,6 +99,8 @@ export default function Catalogo() {
           </label>
         </section>
 
+        {/* Con el teclado, los tipos de prenda y los filtros se pueden saltar (UI_AUDIT G-02). */}
+        <a className="saltar saltar-local" href="#resultados" onClick={(e) => { e.preventDefault(); document.getElementById('resultados')?.focus() }}>{t('catalogo.irResultados')}</a>
         {/* Los tipos van en una lista lateral fija (en móvil, una fila de pestañas que se desliza). */}
         <aside className="catalogo-lado" aria-label={t('catalogo.tipoPrenda')}>
           <div className="fila-tipos" ref={filaTipos} role="group" aria-labelledby="h-tipos">
@@ -120,20 +123,26 @@ export default function Catalogo() {
           )}
         </div>
 
-        <div className="resumen-resultados">
+        <div className="resumen-resultados" id="resultados" tabIndex={-1}>
           <p role="status">{t('catalogo.resultados', { count: resultados.length })}</p>
-          {hayFiltros && <button className="btn-texto" onClick={() => setF({ q: '' })}>{t('catalogo.limpiar')}</button>}
+          {hayFiltros && <button className="btn-texto" onClick={() => setF({ q: '' })}>{t(hayFacetas ? 'catalogo.limpiar' : 'catalogo.borrarBusqueda')}</button>}
         </div>
 
         {resultados.length === 0 ? (
-          <p className="aviso">{t('catalogo.sinResultados')}</p>
+          <div className="aviso sin-resultados">
+            <p>{f.q.trim() ? t('catalogo.sinResultadosQ', { q: f.q.trim() }) : t('catalogo.sinResultados')}</p>
+            <div className="acciones">
+              <button type="button" className="btn-etiqueta" onClick={() => setF({ q: '' })}>{t('catalogo.verTodos')}</button>
+              <a className="btn-texto" href="#/fichas/foto">{t('catalogo.desdeFoto')}</a>
+            </div>
+          </div>
         ) : (
           <ul className="lista-presets">
             {resultados.map((p, i) => (
               <li key={p.slug} style={{ '--i': i } as CSSProperties}>
                 <a className="preset" id={`preset-${p.slug}`} href={`#/catalogo/${p.slug}`} data-visto={p.slug === visto || undefined}>
                   <span className="preset-lamina">
-                    <img className="lamina" src={p.plano ? `/catalog/planos/${p.slug}.svg` : `/catalog/${p.slug}.svg`} alt="" loading="lazy" width="320" height="200" />
+                    <img className="lamina" src={p.plano ? `/catalog/planos/${p.slug}.svg` : `/catalog/${p.slug}.svg`} alt="" loading={i < 4 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} width="320" height="200" />
                     <span className="insignias">
                       {p.molde && <span className="insignia">{t('catalogo.insignia.molde')}</span>}
                       {(p.plano || p.parametrico) && <span className="insignia">{t('catalogo.insignia.plano')}</span>}
@@ -142,9 +151,11 @@ export default function Catalogo() {
                   <strong className="preset-nombre">{p.nombre}</strong>
                   <span className="preset-meta">{p.publico === 'bebe' ? tipoNombre(p.tipo) : t('catalogo.tipoPublico', { tipo: tipoNombre(p.tipo), publico: t(`catalogo.publico.${p.publico}`).toLowerCase() })}</span>
                   <span className="preset-pie">
+                    {/* La dificultad en palabra y en puntadas: las hechas, llenas; las que faltan, punteadas (UI_AUDIT S-03). */}
                     <span className="puntadas" title={t('catalogo.dificultad', { n: p.dificultad })}>
-                      {[1, 2, 3, 4, 5].map((n) => <i key={n} data-llena={n <= p.dificultad || undefined} />)}
-                      <span className="visualmente-oculto">{t('catalogo.dificultad', { n: p.dificultad })}</span>
+                      <span aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <i key={n} data-llena={n <= p.dificultad || undefined} />)}</span>
+                      <span>{t(`catalogo.nivelPalabra.${p.dificultad}`)}</span>
+                      <span className="visualmente-oculto">{` (${t('catalogo.dificultad', { n: p.dificultad })})`}</span>
                     </span>
                   </span>
                   <small className="atribucion">{p.attribution}</small>

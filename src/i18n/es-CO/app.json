@@ -9,7 +9,8 @@
     "misCostos": "Mis costos",
     "clientas": "Clientas",
     "saltar": "Saltar al contenido",
-    "clientasCorto": "Clientas"
+    "clientasCorto": "Clientas",
+    "miTaller": "Mi taller"
   },
   "sesion": {
     "entrar": "Entrar con Google",
@@ -30,17 +31,35 @@
   "fichas": {
     "titulo": "Mis fichas",
     "nueva": "Nueva ficha",
-    "vacio": "Aún no tienes fichas. La forma más rápida: elige un diseño del catálogo y crea la ficha desde él, ya llena.",
-    "irCatalogo": "Elegir un diseño",
+    "vacio": "Aún no tienes fichas. La forma más rápida: elige un diseño del catálogo y la ficha sale ya llena.",
+    "irCatalogo": "Elegir un diseño del catálogo",
     "sinNumero": "Ficha sin número",
     "sinDescripcion": "Sin descripción",
-    "cargando": "Cargando fichas…",
+    "cargando": "Cargando tus fichas…",
     "desdeFoto": "Ficha desde una foto",
     "buscar": "Buscar en tus fichas",
     "buscarAyuda": "Número, prenda, colección…",
     "sinResultados": "Ninguna ficha coincide con esa búsqueda.",
     "coleccion": "colección {{nombre}}",
-    "colores": "Colores: {{colores}}"
+    "colores": "Colores: {{colores}}",
+    "desdeFotoCorto": "Desde una foto",
+    "enBlanco": "Nueva ficha en blanco",
+    "reintentar": "Reintentar",
+    "error": {
+      "red": "No hay internet. Tus fichas siguen guardadas; vuelve a intentar cuando tengas señal.",
+      "servidor": "ConfeccIA no respondió. Tus fichas están guardadas; intenta de nuevo en un momento."
+    },
+    "invitaTitulo": "Primero, arma tu taller",
+    "invitaTexto": "Tu marca, tus tallas y tus tarifas en 3 pasos cortos. Así cada ficha sale llena y con su costo.",
+    "invitaEmpezar": "Arma tu taller (3 pasos)",
+    "invitaAhoraNo": "Ahora no",
+    "faltaTaller": "Completa tu taller: falta {{lista}}.",
+    "falta": {
+      "marca": "el nombre de la marca",
+      "tarifas": "las tarifas"
+    },
+    "y": " y ",
+    "completarTaller": "Completar en Mi taller"
   },
   "avance": {
     "titulo": "Avance de la ficha",
@@ -213,7 +232,7 @@
     ],
     "gemini": "Las medidas y las fotos no se envían a ningún servicio de inteligencia artificial.",
     "descargarTitulo": "Descargar todo",
-    "descargarAyuda": "Un archivo JSON con todo lo de arriba, imágenes incluidas.",
+    "descargarAyuda": "Un archivo de respaldo (formato JSON, el que leen otros programas) con todo lo de arriba, imágenes incluidas.",
     "descargar": "Descargar mis datos",
     "borrarTitulo": "Borrar todo",
     "borrarAyuda": "Borra tu cuenta, tu marca, tus clientas y todas tus fichas con sus medidas e imágenes. No se puede deshacer: descarga tus datos antes si los quieres conservar.",
@@ -228,7 +247,7 @@
     "boton": "Crear ficha con este diseño",
     "creando": "Armando la ficha…",
     "esperaMolde": "Dibujando el molde para calcular el consumo…",
-    "sesion": "Entra con tu cuenta de Google para guardar la ficha.",
+    "sesion": "Entra con Google para guardar la ficha. Es gratis y tus datos solo los ves tú.",
     "marcaTitulo": "Datos de tu marca",
     "marcaAyuda": "Se piden una sola vez: con ellos se llena cada ficha nueva. Los cambias cuando quieras.",
     "nombre": "Marca",
@@ -247,7 +266,10 @@
       "hombre": "Masculino",
       "unisex": "Unisex",
       "bebe": "Bebé"
-    }
+    },
+    "sinMarca": "La ficha salió sin marca. Ponla una vez en Mi taller y las siguientes salen con ella.",
+    "completarTaller": "Ir a Mi taller",
+    "lista": "Tu ficha está lista. Revisa lo marcado con un punto y descárgala al final de la página."
   },
   "plantilla": {
     "titulo": "Plantilla de ficha: {{nombre}}",
@@ -384,7 +406,7 @@
     "papelesNota": {
       "carta": "En casa",
       "a4": "En casa",
-      "plotter": "Copistería"
+      "plotter": "Copistería, una hoja grande"
     },
     "paginas_one": "{{count}} página",
     "paginas_other": "{{count}} páginas",
@@ -446,7 +468,9 @@
     "vistaTizada": "Tizada",
     "vistas": "Qué ver en la mesa",
     "verTizada": "Ver cuánta tela gasta (tizada)",
-    "tallasMarcaNota": "Tallas de tu marca (las cambias en Clientas y tallas)."
+    "tallasMarcaNota": "Tallas de tu marca (las cambias en Mi taller).",
+    "siguienteFicha": "¿Quieres la ficha técnica de este diseño?",
+    "irFicha": "Crear la ficha técnica"
   },
   "plano": {
     "titulo": "Plano",
@@ -590,7 +614,7 @@
   },
   "catalogo": {
     "titulo": "Catálogo de patrones",
-    "intro": "Elige un diseño y saca el molde a tu talla, el paso a paso y la ficha técnica.",
+    "intro": "Elige un diseño para ver su molde a tu talla, el paso a paso y la ficha técnica. No necesitas cuenta para mirar.",
     "buscar": "Buscar patrón",
     "buscarAyuda": "Vestido de baño, licra, hoodie…",
     "todosTipos": "Todo",
@@ -666,7 +690,19 @@
       "plana": "Plana"
     },
     "resumen": "{{tipo}}, {{publico}}, tela {{tela}}. {{dificultad}}.",
-    "tipoPublico": "{{tipo}}, {{publico}}"
+    "tipoPublico": "{{tipo}}, {{publico}}",
+    "irResultados": "Ir a los resultados",
+    "borrarBusqueda": "Borrar búsqueda",
+    "sinResultadosQ": "No encontramos «{{q}}». Prueba con otra palabra (por ejemplo, «blusa» o «pantalón»), mira todos los diseños o crea la ficha desde una foto.",
+    "verTodos": "Ver todos los diseños",
+    "desdeFoto": "Ficha desde una foto",
+    "nivelPalabra": {
+      "1": "Fácil",
+      "2": "Fácil",
+      "3": "Intermedia",
+      "4": "Avanzada",
+      "5": "Avanzada"
+    }
   },
   "foto": {
     "titulo": "Ficha desde una foto",
@@ -702,7 +738,7 @@
     "error": {
       "ai": "La IA no pudo analizar la foto. Inténtalo de nuevo o crea la ficha sin IA.",
       "ai_quota": "Se acabó la cuota gratuita de IA por ahora. Crea la ficha sin IA o inténtalo más tarde.",
-      "ai_not_configured": "La IA no está configurada todavía. Crea la ficha sin IA.",
+      "ai_not_configured": "La IA todavía no está disponible aquí. Crea la ficha sin IA: los colores salen igual.",
       "too_large": "La foto pesa más de 4 MB incluso reducida. Prueba con una más liviana.",
       "crear": "No se pudo crear la ficha. Revisa tu conexión e inténtalo de nuevo."
     },
@@ -942,7 +978,7 @@
     "usar": "Usar este consumo en la ficha",
     "girar": "Girar la pieza elegida",
     "reacomodar": "Volver a acomodar solas",
-    "descargar": "Descargar tizada (SVG a escala 1:1)",
+    "descargar": "Descargar tizada a tamaño real (para el plotter)",
     "listaCortador": "Lista para el cortador",
     "talla": "Talla {{talla}}",
     "tituloSvg": "Tizada de {{nombre}}",
@@ -984,7 +1020,7 @@
     "ayuda": "Mueve el dibujo con el dedo o con las flechas (1 cm; con Mayús, 10 cm). R gira, E pone en espejo, H oculta los controles y Esc sale."
   },
   "clientas": {
-    "titulo": "Clientas y tallas",
+    "titulo": "Clientas",
     "privacidad": "Las medidas de tus clientas son datos personales: solo tú las ves, no se envían a ningún servicio de inteligencia artificial y las borras o descargas desde Mis datos.",
     "lista": "Tus clientas",
     "nueva": "Nueva clienta",
@@ -1045,7 +1081,8 @@
     "quitarTabla": "Volver a las tallas estándar",
     "tablaGuardada": "Tabla de tallas guardada.",
     "borrarTitulo": "¿Borrar a {{nombre}}?",
-    "borrada": "{{nombre}} quedó borrada."
+    "borrada": "{{nombre}} quedó borrada.",
+    "tablaEnTaller": "La tabla de tallas de tu marca está en"
   },
   "ajustes": {
     "abrir": "Ajustar después de la prueba",
@@ -1215,5 +1252,53 @@
     "abajo": "Mover abajo",
     "izquierda": "Mover a la izquierda",
     "derecha": "Mover a la derecha"
+  },
+  "taller": {
+    "titulo": "Mi taller",
+    "intro": "Lo que se repite en todas tus fichas: tu marca, tus tallas y colores, y la tabla de tallas con medidas. Cada ficha nueva sale con esto.",
+    "asistente": "Arma tu taller",
+    "pasos": "Pasos para armar tu taller",
+    "pasoDe": "Paso {{n}} de {{total}}: {{nombre}}",
+    "paso": {
+      "marca": "Tu marca",
+      "tallas": "Tallas y colores",
+      "tarifas": "Tarifas"
+    },
+    "ayuda": {
+      "marca": "Va en el encabezado de cada ficha. Si aún no tienes marca, salta este paso: la ficha sale igual.",
+      "tallas": "Las tallas que más produces y hasta 3 colores frecuentes, uno por variante. Las cambias en cada ficha.",
+      "tarifas": "Para calcular el costo de cada prenda. Trae los valores de Medellín 2026; cámbialos si los tuyos son otros."
+    },
+    "nombre": "Marca",
+    "responsable": "Responsable de las fichas",
+    "coleccion": "Colección actual",
+    "tallas": "Tallas que produces",
+    "otrasTallas": "Otras tallas",
+    "otrasTallasAyuda": "Si usas números u otras letras, sepáralas con comas (por ejemplo 6, 8, 10). Hasta 7 tallas en total.",
+    "muchasTallas": "Son más de 7 tallas: la ficha tiene espacio para 7. Quita alguna.",
+    "colores": "Colores frecuentes",
+    "coloresAyuda": "El nombre (negro, coral) o el código (#F54927).",
+    "color": "Color {{n}}",
+    "minuto": "Con estos datos, el minuto de confección te cuesta $ {{valor}}.",
+    "masEnCostos": "Los gastos del mes y tus precios de telas y avíos se ponen después en Mis costos.",
+    "siguiente": "Guardar y seguir",
+    "terminar": "Guardar y terminar",
+    "saltar": "Saltar por ahora",
+    "atras": "Atrás",
+    "guardar": "Guardar",
+    "guardando": "Guardando…",
+    "guardado": "Guardado. Las fichas nuevas salen con estos datos.",
+    "invalida": "Revisa los datos: hasta 7 tallas de 12 letras o números, hasta 3 colores y textos de hasta 60 letras.",
+    "error": "No se guardó. Revisa tu conexión e inténtalo otra vez; lo que escribiste sigue aquí.",
+    "cargando": "Cargando los datos de tu taller…",
+    "listo": "Listo. ¿Qué quieres hacer primero?",
+    "listoNota": "Todo esto lo cambias cuando quieras en Mi taller, en el menú de tu cuenta.",
+    "camino": {
+      "catalogo": "Elegir un diseño del catálogo",
+      "foto": "Ficha desde una foto",
+      "clienta": "Registrar una clienta"
+    },
+    "costosNota": "El costo del minuto, los gastos del mes, cómo vendes y tus precios de telas y avíos.",
+    "irCostos": "Ir a Mis costos"
   }
 }

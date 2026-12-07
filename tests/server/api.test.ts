@@ -122,7 +122,7 @@ describe('sesión y aislamiento por usuaria (requireUser + owner_id)', () => {
 describe('validación de entradas (zod)', () => {
   it('rechaza cuerpo inválido, campos extra, JSON roto y otro content-type', async () => {
     const u = await login('zod@example.com')
-    expect((await putJson('/api/brand', { nombre: '' }, u.headers)).status).toBe(400)
+    expect((await putJson('/api/brand', { nombre: 7 }, u.headers)).status).toBe(400)
     expect((await putJson('/api/brand', { nombre: 'X', admin: true }, u.headers)).status).toBe(400)
     expect((await putJson('/api/brand', { nombre: 'x'.repeat(61) }, u.headers)).status).toBe(400)
     const broken = await call('/api/brand', { method: 'PUT', body: '{', headers: { 'content-type': 'application/json' }, auth: u.headers })

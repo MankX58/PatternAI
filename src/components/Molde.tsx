@@ -483,6 +483,8 @@ export default function Molde({ preset, inicial, guardar, alCambiar }: Props) {
               <button type="button" className="btn-texto" onClick={() => setProyectar(true)}>{t('proyector.proyectar')}</button>
             </div>
             {armando === 'error' && <p className="aviso" data-tipo="error" role="alert">{t('molde.errorPdf')}</p>}
+            {/* El siguiente paso después de imprimir (UI_AUDIT U-02); en un proyecto la ficha ya existe. */}
+            {!guardar && <p className="nota">{t('molde.siguienteFicha')} <a href={`#/catalogo/${preset.slug}/ficha`}>{t('molde.irFicha')}</a></p>}
             <button type="button" className="btn-herramienta" aria-pressed={vista === 'tizada'} onClick={() => { setVista('tizada'); visorRef.current?.scrollIntoView({ block: 'nearest' }) }}>{t('molde.verTizada')}</button>
             <details className="como-armar">
               <summary>{t('molde.comoArmar')}</summary>

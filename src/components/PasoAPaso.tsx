@@ -88,18 +88,19 @@ export default function PasoAPaso({ preset }: { preset: Preset }) {
           <thead>
             <tr><th scope="col">{t('pasos.pieza')}</th><th scope="col">{t('pasos.cantidad')}</th><th scope="col">{t('pasos.tela')}</th><th scope="col">{t('pasos.como')}</th></tr>
           </thead>
-          <tbody>
-            {resultado.corte.flatMap((c) =>
-              c.materiales.map((m, j) => (
-                <tr key={`${c.pieza}-${j}`}>
-                  <th scope="row">{j === 0 ? c.pieza : ''}</th>
+          {/* Una pieza que se corta en varias telas es un grupo de filas con su nombre una vez (UI_AUDIT D-03). */}
+          {resultado.corte.map((c, k) => (
+            <tbody key={`${c.pieza}-${k}`}>
+              {c.materiales.map((m, j) => (
+                <tr key={j}>
+                  {j === 0 && <th scope={c.materiales.length > 1 ? 'rowgroup' : 'row'} rowSpan={c.materiales.length}>{c.pieza}</th>}
                   <td className="medida">{m.cantidad}</td>
                   <td>{m.material}</td>
                   <td>{[m.doblez && t('pasos.doblez'), m.espejo && t('pasos.espejo'), m.sesgo && t('pasos.sesgo'), !m.sesgo && c.hilo && t('pasos.hilo')].filter(Boolean).join(' · ')}</td>
                 </tr>
-              )),
-            )}
-          </tbody>
+              ))}
+            </tbody>
+          ))}
         </table>
       ) : (
         <p role="status">{t('molde.dibujando')}</p>

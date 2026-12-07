@@ -263,7 +263,7 @@ test('c: foto con IA y clientas', async ({ page }, info) => {
   await page.getByRole('button', { name: 'Analizar con IA' }).click()
   await expect(page.getByRole('heading', { name: 'Lo que propone la IA' })).toBeVisible()
   await r.capturar('c03-foto-sugerencias')
-  await page.getByRole('button', { name: /^Diseño parecido del catálogo/ }).click()
+  await page.getByRole('button', { description: /^Diseño parecido del catálogo/ }).click()
   const ventana = page.getByRole('dialog', { name: 'Elige el diseño más parecido a tu foto' })
   await expect(ventana).toBeVisible()
   await ventana.evaluate((el) => Promise.all(el.getAnimations().map((x) => x.finished)))

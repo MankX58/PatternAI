@@ -1,37 +1,21 @@
-// Clientas y tallas (4c): las medidas de cada clienta con su historial de tomas, y la tabla de tallas de la marca.
+// Clientas (4c): las medidas de cada clienta con su historial de tomas (la tabla de tallas de la marca está en Mi taller).
 // Las medidas son datos personales: solo las ve la dueña de la cuenta y nunca van a Gemini. Se escriben en cm y
 // se guardan en mm (las claves son las de FreeSewing, así el molde las usa tal cual).
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useMemo, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MEDIDAS } from '../../catalog/es.ts'
 import { conToma, ultimas, type Clienta, type ClientaGuardada } from '../../shared/schemas/clienta.ts'
-import { marca as esquemaMarca, type Marca, type TablaTallas } from '../../shared/schemas/marca.ts'
 import { guardarPara, recargarTaller, useTaller } from '../clientas/taller.ts'
 import { api } from '../lib/api.ts'
 import { avisar, confirmar } from '../lib/avisos.ts'
-import { TALLAS } from '../molde/tallas.ts'
+import { aCm, aMm, enCm } from '../clientas/cm.ts'
 
 /** Las medidas de la figura, en el orden de sus números. */
 const PRINCIPALES = ['chest', 'waist', 'seat', 'neck', 'shoulderToShoulder', 'hpsToWaistBack', 'shoulderToWrist', 'inseam']
 const OTRAS = Object.keys(MEDIDAS).filter((k) => !PRINCIPALES.includes(k)).sort((a, b) => (MEDIDAS[a] ?? a).localeCompare(MEDIDAS[b] ?? b, 'es'))
-/** Columnas de la tabla de tallas de la marca. */
-const COLUMNAS = ['chest', 'waist', 'seat', 'hpsToWaistBack', 'inseam']
 
 const hoy = () => new Date().toLocaleDateString('sv') // AAAA-MM-DD en hora local
 const fecha = (iso?: string) => (iso ? new Date(`${iso}T12:00`).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' }) : '')
-const aCm = (mm?: number) => (mm === undefined ? '' : String(mm / 10).replace('.', ','))
-/** cm escritos → mm; vacío = sin medida; fuera de 1–300 cm = inválido. */
-function aMm(cm: Record<string, string>): Record<string, number> | undefined {
-  const out: Record<string, number> = {}
-  for (const [k, v] of Object.entries(cm)) {
-    if (!v.trim()) continue
-    const n = Number(v.replace(',', '.'))
-    if (!(n >= 1 && n <= 300)) return undefined
-    out[k] = Math.round(n * 10)
-  }
-  return out
-}
-const enCm = (mm: Record<string, number>) => Object.fromEntries(Object.entries(mm).map(([k, v]) => [k, aCm(v)]))
 
 export default function Clientas() {
   const { t } = useTranslation()
@@ -87,7 +71,7 @@ export default function Clientas() {
           </section>
         )}
       </div>
-      <TablaMarca />
+      <p className="nota">{t('clientas.tablaEnTaller')} <a href="#/mi-taller">{t('nav.miTaller')}</a>.</p>
     </article>
   )
 }
@@ -188,9 +172,10 @@ function FichaClienta({ clienta, recien, alGuardar, alBorrar }: { clienta?: Clie
           <div className="rejilla-campos">{OTRAS.map((k) => campo(k))}</div>
         </details>
         <div className="acciones">
-          <button className="btn-etiqueta" disabled={estado === 'guardando'}>{estado === 'guardando' ? t('clientas.guardando') : t('clientas.guardar')}</button>
+          {/* Recién guardada, lo siguiente es elegirle un diseño: ese pasa a ser el botón principal (UI_AUDIT U-02). */}
+          <button className={estado === 'guardada' ? 'btn-texto' : 'btn-etiqueta'} disabled={estado === 'guardando'}>{estado === 'guardando' ? t('clientas.guardando') : t('clientas.guardar')}</button>
           {clienta && Object.keys(ultimas(clienta)).length > 0 && (
-            <button type="button" className="btn-texto" onClick={moldePara}>{t('clientas.hacerMolde', { nombre: clienta.nombre })}</button>
+            <button type="button" className={estado === 'guardada' ? 'btn-etiqueta' : 'btn-texto'} onClick={moldePara}>{t('clientas.hacerMolde', { nombre: clienta.nombre })}</button>
           )}
           {clienta && <button type="button" className="btn-texto" data-variante="peligro" onClick={() => void borrar()}>{t('clientas.borrar')}</button>}
         </div>
@@ -217,114 +202,6 @@ function FichaClienta({ clienta, recien, alGuardar, alBorrar }: { clienta?: Clie
             </tbody>
           </table>
         </details>
-      )}
-    </section>
-  )
-}
-
-/** Tabla de tallas de la marca: reemplaza en el molde las tallas estándar de su línea. */
-function TablaMarca() {
-  const { t } = useTranslation()
-  const [marca, setMarca] = useState<(Partial<Marca> & { nombre: string }) | null>()
-  const [linea, setLinea] = useState<TablaTallas['linea']>('dama')
-  const [filas, setFilas] = useState<{ nombre: string; cm: Record<string, string> }[]>([])
-  const [nombreMarca, setNombreMarca] = useState('')
-  const [estado, setEstado] = useState<'' | 'guardando' | 'guardada' | 'invalida' | 'error'>('')
-  useEffect(() => {
-    api.marca().then(
-      ({ brand }) => {
-        setMarca(brand)
-        if (brand?.tablaTallas) {
-          setLinea(brand.tablaTallas.linea)
-          setFilas(brand.tablaTallas.tallas.map((x) => ({ nombre: x.nombre, cm: enCm(Object.fromEntries(Object.entries(x.medidas).filter((e): e is [string, number] => typeof e[1] === 'number'))) })))
-        }
-      },
-      () => setMarca(null),
-    )
-  }, [])
-  const estandar = () =>
-    setFilas(TALLAS.filter((x) => x.grupo === linea).map((x) => ({ nombre: x.letra, cm: Object.fromEntries(COLUMNAS.map((k) => [k, aCm(x.medidas[k] === undefined ? undefined : Math.round(x.medidas[k] / 10) * 10)])) })))
-  const cambiar = (i: number, f: { nombre: string; cm: Record<string, string> }) => setFilas(filas.map((x, j) => (j === i ? f : x)))
-
-  const guardar = async (quitar = false) => {
-    const tallas = filas.filter((f) => f.nombre.trim()).map((f) => ({ nombre: f.nombre.trim(), medidas: aMm(f.cm) }))
-    if (tallas.some((x) => !x.medidas)) return setEstado('invalida')
-    const base: Partial<Marca> = { ...(marca ?? { nombre: nombreMarca }) }
-    delete base.tablaTallas
-    const r = esquemaMarca.safeParse({ ...base, ...(!quitar && tallas.length > 0 && { tablaTallas: { linea, tallas } }) })
-    if (!r.success) return setEstado('invalida')
-    setEstado('guardando')
-    try {
-      const { brand } = await api.guardarMarca(r.data)
-      setMarca(brand)
-      if (quitar) setFilas([])
-      await recargarTaller()
-      setEstado('guardada')
-    } catch {
-      setEstado('error')
-    }
-  }
-
-  return (
-    <section className="tabla-marca" aria-labelledby="h-tabla-marca">
-      <h2 id="h-tabla-marca">{t('clientas.tablaTitulo')}</h2>
-      <p className="nota">{t('clientas.tablaAyuda')}</p>
-      {marca === undefined ? (
-        <p role="status">{t('clientas.cargando')}</p>
-      ) : (
-        <>
-          {!marca && (
-            <label className="campo">
-              <span>{t('clientas.nombreMarca')}</span>
-              <input value={nombreMarca} maxLength={60} onChange={(e) => setNombreMarca(e.target.value)} />
-            </label>
-          )}
-          <fieldset className="segmentado">
-            <legend className="visualmente-oculto">{t('molde.linea')}</legend>
-            {(['dama', 'caballero'] as const).map((g) => (
-              <label key={g}>
-                <input type="radio" name="linea-marca" checked={linea === g} onChange={() => setLinea(g)} />
-                <span>{t(`molde.${g}`)}</span>
-              </label>
-            ))}
-          </fieldset>
-          {filas.length === 0 ? (
-            <p className="nota">{t('clientas.tablaVacia')}</p>
-          ) : (
-            <div className="tabla-marca-scroll" tabIndex={0} role="region" aria-labelledby="h-tabla-marca">
-              <table className="tabla" data-densidad="densa">
-                <thead>
-                  <tr>
-                    <th scope="col">{t('clientas.talla')}</th>
-                    {COLUMNAS.map((k) => <th scope="col" key={k}>{MEDIDAS[k]} <span className="medida">cm</span></th>)}
-                    <th scope="col"><span className="visualmente-oculto">{t('clientas.quitarTalla')}</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filas.map((f, i) => (
-                    <tr key={i}>
-                      <td><input aria-label={t('clientas.nombreTalla', { n: i + 1 })} value={f.nombre} maxLength={12} onChange={(e) => cambiar(i, { ...f, nombre: e.target.value })} /></td>
-                      {COLUMNAS.map((k) => (
-                        <td key={k}>
-                          <input inputMode="decimal" aria-label={`${MEDIDAS[k]} (${f.nombre || i + 1})`} value={f.cm[k] ?? ''} onChange={(e) => cambiar(i, { ...f, cm: { ...f.cm, [k]: e.target.value } })} />
-                        </td>
-                      ))}
-                      <td><button type="button" className="btn-icono" data-variante="quitar" aria-label={t('clientas.quitarTallaN', { nombre: f.nombre || i + 1 })} onClick={() => setFilas(filas.filter((_, j) => j !== i))}>×</button></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-          <div className="acciones">
-            <button type="button" className="btn-texto" disabled={filas.length >= 12} onClick={() => setFilas([...filas, { nombre: '', cm: {} }])}>{t('clientas.agregarTalla')}</button>
-            {filas.length === 0 && <button type="button" className="btn-texto" onClick={estandar}>{t('clientas.empezarEstandar')}</button>}
-            <button type="button" className="btn-etiqueta" disabled={estado === 'guardando' || (!marca && !nombreMarca.trim())} onClick={() => void guardar()}>{t('clientas.guardarTabla')}</button>
-            {marca?.tablaTallas && <button type="button" className="btn-texto" data-variante="peligro" onClick={() => void guardar(true)}>{t('clientas.quitarTabla')}</button>}
-          </div>
-          <p role="status" className="nota">{estado === 'guardada' ? t('clientas.tablaGuardada') : ''}</p>
-          {(estado === 'invalida' || estado === 'error') && <p className="aviso" data-tipo="error" role="alert">{t(`clientas.${estado}`)}</p>}
-        </>
       )}
     </section>
   )

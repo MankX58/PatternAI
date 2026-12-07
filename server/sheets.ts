@@ -218,7 +218,7 @@ export async function exportSheet(db: Db, user: SessionUser, id: string) {
   const mc = misCostos.safeParse((b?.datos as { costos?: unknown } | null)?.costos ?? {}).data
   const costeo = doc.costeo ? completarCosteo(doc, tabla, mc, doc.costeo) : armarCosteo(doc, tabla, mc, new Date().toISOString().slice(0, 10))
   const corte = hojaCorte(doc)
-  const fill = { ...fichaToFill(doc, images, b?.nombre), extraSheets: [...(corte ? [corte] : []), ...hojasCosto(doc, escandallo(doc, costeo), costeo)] }
+  const fill = { ...fichaToFill(doc, images, b?.nombre || undefined), extraSheets: [...(corte ? [corte] : []), ...hojasCosto(doc, escandallo(doc, costeo), costeo)] }
   const { bytes, overflow } = await exportWorkbook(await loadTemplate(), formatoTaller, fill)
   // Los campos cuyo texto puede no caber van en una cabecera: el editor avisa y lleva a ellos (3j).
   return new Response(bytes as Uint8Array<ArrayBuffer>, {

@@ -741,10 +741,11 @@ a.pieza:hover { filter: brightness(0.97); }
 .preset-nombre { font: 600 var(--t-l) / 1.2 var(--f-display); }
 .preset-meta { color: var(--texto-suave); font-size: var(--t-s); }
 .preset-pie { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: 2px; }
-/* Dificultad como puntadas: cinco rayitas, llenas hasta el nivel. */
-.puntadas { display: inline-flex; gap: 3px; margin-right: var(--sp-1); }
-.puntadas i { width: 10px; height: 3px; border-radius: var(--radio-s); background: var(--borde); }
-.puntadas i[data-llena] { background: var(--acento); }
+/* Dificultad: la palabra y cinco puntadas; las hechas son rayas llenas y las que faltan, un hilván punteado. */
+.puntadas { display: inline-flex; align-items: center; gap: var(--sp-2); margin-right: var(--sp-1); color: var(--texto-suave); font-size: var(--t-s); }
+.puntadas > span[aria-hidden] { display: inline-flex; align-items: center; gap: 3px; }
+.puntadas i { width: 10px; height: 0; border-top: 2px dotted var(--texto-suave); }
+.puntadas i[data-llena] { height: 3px; border: 0; border-radius: var(--radio-s); background: var(--acento); }
 .preset-lamina { position: relative; display: block; }
 /* Etiquetas prendidas en la esquina del dibujo: qué trae el diseño. */
 .insignias { position: absolute; top: 8px; left: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
@@ -1621,3 +1622,46 @@ main:focus, h1:focus { outline: none; }
 .proyector-nombre input { width: min(20rem, 100%); }
 .proyector-ayuda { font-size: var(--t-s); }
 .proyector-mostrar { width: 56px; height: 56px; }
+.resumen-resultados:focus { outline: none; }
+.sin-resultados { display: grid; gap: var(--sp-3); }
+.sin-resultados p { margin: 0; }
+.corte tbody + tbody { border-top: 2px solid var(--borde); }
+.corte th[rowspan] { vertical-align: top; }
+/* "Ir a los resultados": oculto hasta que llega el foco, y entonces encima del catálogo. */
+.catalogo { position: relative; }
+.saltar-local { top: 0; left: 0; }
+.saltar-local:not(:focus) { width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Revisión de UI, paso 5: primer uso (UI_AUDIT U-01, F-01 a F-03). */
+.bienvenida, .mi-taller { display: grid; gap: var(--sp-4); max-width: 760px; }
+.bienvenida h1, .mi-taller h1 { margin: 0; }
+/* Los 3 pasos: el actual, en el color de la marca; los hechos, con el borde en hilván. */
+.bienvenida-pasos { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin: 0; padding: 0; list-style: none; }
+.bienvenida-pasos li { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--texto-suave); font-weight: 600; }
+.bienvenida-pasos .medida { display: grid; place-items: center; width: 32px; height: 32px; border: 1.5px solid var(--borde-campo); border-radius: 50%; }
+.bienvenida-pasos [aria-current='step'] { color: var(--texto); }
+.bienvenida-pasos [aria-current='step'] .medida { border-color: var(--brand-primario); background: var(--brand-primario); color: var(--brand-primario-texto); }
+.bienvenida-pasos [data-hecho] .medida { border-style: dashed; border-color: var(--brand-primario); }
+.bienvenida-paso, .taller-marca, .taller-costos { display: grid; gap: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
+.bienvenida-paso h2, .taller-marca h2, .taller-costos h2 { margin: 0; }
+.bienvenida-paso h2:focus { outline: none; }
+.bienvenida-paso .acciones, .taller-marca .acciones { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.bienvenida-caminos { display: grid; gap: var(--sp-2); justify-items: start; margin: 0; padding: 0; list-style: none; }
+.medida-resumen { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tallas-marca legend, .colores-marca legend { padding: 0 0 var(--sp-1); font-weight: 600; }
+.tallas-marca:not(.margenes) { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); max-width: 460px; }
+.colores-marca { display: grid; gap: var(--sp-2); grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin: 0; padding: 0; border: 0; min-width: 0; }
+.colores-marca legend, .colores-marca > p { grid-column: 1 / -1; margin: 0; }
+.muestra-color { display: flex; align-items: center; gap: var(--sp-2); }
+.muestra-color i { flex: none; width: 24px; height: 24px; border: 1px solid var(--borde-campo); border-radius: 50%; }
+.muestra-color i[data-sin-color] { background: repeating-linear-gradient(45deg, transparent 0 3px, var(--borde) 3px 4px); }
+.muestra-color input { flex: 1; min-width: 0; }
+.taller-invita { display: grid; gap: var(--sp-2); max-width: 40rem; }
+.taller-invita h2, .taller-invita p { margin: 0; }
+.taller-invita .acciones { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.taller-falta { margin: 0; }
+.aviso[role='alert'] > p { margin: 0 0 var(--sp-2); }
+/* Cargando: láminas vacías con borde punteado (sin moverse si se pide menos movimiento). */
+.lista-fichas.esqueleto .ficha-lamina { border: 1.5px dashed var(--borde); background: none; box-shadow: none; animation: respira 1.6s ease-in-out infinite alternate; }
+@keyframes respira { to { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .lista-fichas.esqueleto .ficha-lamina { animation: none; } }

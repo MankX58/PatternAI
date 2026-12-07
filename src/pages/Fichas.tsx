@@ -1,9 +1,11 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
+import type { Marca } from '../../shared/schemas/marca.ts'
 import { normalizar } from '../catalog/buscar.ts'
 import { colorCss } from '../ficha/colorCss.ts'
 import { crearFichaEnBlanco } from '../ficha/crear.ts'
-import { api, type FichaResumen } from '../lib/api.ts'
+import { ApiError, api, type FichaResumen } from '../lib/api.ts'
+import { bienvenidaVista, verBienvenida } from '../lib/bienvenida.ts'
 
 /** Sin dibujo: las letras del número ("VB" de VB-001) o las iniciales de la prenda. */
 const prefijo = (numero: string, tipo: string) =>
@@ -12,23 +14,35 @@ const prefijo = (numero: string, tipo: string) =>
 export default function Fichas() {
   const { t, i18n } = useTranslation()
   const [fichas, setFichas] = useState<FichaResumen[]>()
-  const [error, setError] = useState(false)
+  // Sin red o el servidor que falla: se dice cuál y se ofrece reintentar (UI_AUDIT F-02).
+  const [error, setError] = useState<'red' | 'servidor'>()
   const [creando, setCreando] = useState(false)
+  const [marca, setMarca] = useState<Partial<Marca> | null>()
+  const [invitar, setInvitar] = useState(() => !bienvenidaVista())
+  const fallo = (e: unknown) => setError(e instanceof ApiError ? 'servidor' : 'red')
 
-  useEffect(() => {
-    api.listar().then((r) => setFichas(r.sheets), () => setError(true))
+  const pedir = useCallback(() => {
+    api.listar().then((r) => setFichas(r.sheets), fallo)
+    api.marca().then((r) => setMarca(r.brand), () => setMarca(undefined))
   }, [])
+  useEffect(pedir, [pedir])
+  const reintentar = () => {
+    setError(undefined)
+    pedir()
+  }
 
   const nueva = async () => {
     setCreando(true)
     try {
       const f = await crearFichaEnBlanco()
       window.location.hash = `#/fichas/${f.id}`
-    } catch {
-      setError(true)
+    } catch (e) {
+      fallo(e)
       setCreando(false)
     }
   }
+  // Lo que falta del taller se pide aquí, no en mitad de otra tarea (UI_AUDIT U-01).
+  const faltan = marca === undefined ? [] : [!marca?.nombre && 'marca', !marca?.costos && 'tarifas'].filter((x): x is string => Boolean(x))
 
   const fecha = (iso: string) => new Date(iso).toLocaleDateString(i18n.language, { day: 'numeric', month: 'short', year: 'numeric' })
   // Buscar por número, prenda, patrón, colección, marca o descripción (sin tildes ni mayúsculas).
@@ -42,19 +56,50 @@ export default function Fichas() {
     <>
       <div className="encabezado-pagina">
         <h1>{t('fichas.titulo')}</h1>
-        <div className="acciones-fichas">
-          <a className="btn-etiqueta" href="#/fichas/foto">{t('fichas.desdeFoto')}</a>
-          <button className="btn-texto" onClick={() => void nueva()} disabled={creando}>{t('fichas.nueva')}</button>
-        </div>
+        {/* Con fichas, "Nueva ficha" es el único botón principal; sin fichas, el camino lo da el estado vacío (F-01). */}
+        {Boolean(fichas?.length) && (
+          <div className="acciones-fichas">
+            <button className="btn-etiqueta" onClick={() => void nueva()} disabled={creando}>{t('fichas.nueva')}</button>
+            <a className="btn-texto" href="#/fichas/foto">{t('fichas.desdeFoto')}</a>
+          </div>
+        )}
       </div>
-      {error && <p className="aviso" data-tipo="error" role="alert">{t('error.red')}</p>}
-      {!fichas && !error && <p role="status">{t('fichas.cargando')}</p>}
+      {faltan.length > 0 && (invitar && !marca ? (
+        <section className="aviso taller-invita" aria-labelledby="h-invita">
+          <h2 id="h-invita">{t('fichas.invitaTitulo')}</h2>
+          <p>{t('fichas.invitaTexto')}</p>
+          <div className="acciones">
+            <a className="btn-texto" href="#/bienvenida">{t('fichas.invitaEmpezar')}</a>
+            <button type="button" className="btn-texto" onClick={() => { verBienvenida(); setInvitar(false) }}>{t('fichas.invitaAhoraNo')}</button>
+          </div>
+        </section>
+      ) : (
+        <p className="nota taller-falta">
+          {t('fichas.faltaTaller', { lista: faltan.map((x) => t(`fichas.falta.${x}`)).join(t('fichas.y')) })}{' '}
+          <a href="#/mi-taller">{t('fichas.completarTaller')}</a>
+        </p>
+      ))}
+      {error && (
+        <div className="aviso" data-tipo="error" role="alert">
+          <p>{t(`fichas.error.${error}`)}</p>
+          <button type="button" className="btn-texto" onClick={reintentar}>{t('fichas.reintentar')}</button>
+        </div>
+      )}
+      {!fichas && !error && (
+        <>
+          <p role="status">{t('fichas.cargando')}</p>
+          <ul className="lista-fichas esqueleto" aria-hidden="true">
+            {[0, 1, 2].map((i) => <li key={i}><span className="ficha-tarjeta"><span className="ficha-lamina" /></span></li>)}
+          </ul>
+        </>
+      )}
       {fichas?.length === 0 && (
         <div className="vacio">
           <p>{t('fichas.vacio')}</p>
           <div className="acciones-fichas">
             <a className="btn-etiqueta" href="#/">{t('fichas.irCatalogo')}</a>
-            <a className="btn-texto" href="#/fichas/foto">{t('fichas.desdeFoto')}</a>
+            <a className="btn-texto" href="#/fichas/foto">{t('fichas.desdeFotoCorto')}</a>
+            <button type="button" className="btn-texto" onClick={() => void nueva()} disabled={creando}>{t('fichas.enBlanco')}</button>
           </div>
         </div>
       )}
@@ -65,7 +110,7 @@ export default function Fichas() {
           <input type="search" value={q} placeholder={t('fichas.buscarAyuda')} onChange={(e) => setQ(e.target.value)} />
         </label>
       )}
-      {visibles && visibles.length === 0 && <p className="aviso">{t('fichas.sinResultados')}</p>}
+      {q.trim() && visibles?.length === 0 && <p className="aviso">{t('fichas.sinResultados')}</p>}
       {visibles && visibles.length > 0 && (
         <ul className="lista-fichas">
           {visibles.map((f, i) => {

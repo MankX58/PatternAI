@@ -23,7 +23,7 @@ export function Avisos() {
             <span>{a.texto}</span>
             {a.deshacer && (
               <button type="button" className="btn-texto" onClick={() => { a.deshacer?.(); quitarAviso(a.id) }}>
-                {t('avisos.deshacer')}
+                {a.etiqueta ?? t('avisos.deshacer')}
               </button>
             )}
             <button type="button" className="btn-icono" aria-label={t('avisos.cerrar')} onClick={() => quitarAviso(a.id)}>×</button>

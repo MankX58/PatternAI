@@ -2,7 +2,7 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import presetsJson from '../catalog/presets.json'
-import type { Preset } from '../catalog/buscar.ts'
+import { buscar, type Preset } from '../catalog/buscar.ts'
 import { MEDIDAS } from '../../catalog/es.ts'
 import PlanoParametrico, { OpcionesPlano } from '../components/PlanoParametrico.tsx'
 import { leerBusqueda, marcarVisto } from '../catalog/memoria.ts'
@@ -140,7 +140,9 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
 /** Vuelve al catálogo tal como quedó: dice a qué búsqueda vuelve y la flecha se adelanta al pasar el puntero. */
 function VolverCatalogo() {
   const { t } = useTranslation()
-  const q = leerBusqueda().q.trim()
+  // Una búsqueda vieja sin resultados no se nombra (UI_AUDIT D-02): el botón dice solo "Volver al catálogo".
+  const f = leerBusqueda()
+  const q = f.q.trim() && buscar(presets, f, (k) => t(`catalogo.tipo.${k}`)).resultados.length > 0 ? f.q.trim() : ''
   return (
     <a className="volver-catalogo" href="#/">
       <svg className="volver-flecha" viewBox="0 0 24 24" aria-hidden="true">

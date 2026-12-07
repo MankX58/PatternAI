@@ -1,6 +1,7 @@
 // "Crear ficha con este diseño" (2h): arma la ficha en el navegador (molde del Worker + plantilla + marca),
-// la guarda, sube el plano como PNG y abre el editor. Los datos fijos de la marca se piden una sola vez.
-import { useMemo, useState, type FormEvent } from 'react'
+// la guarda, sube el plano como PNG y abre el editor. Los datos de la marca salen de Mi taller; si faltan, la ficha
+// sale igual y un aviso lleva a completarlos (UI_AUDIT D-04), no un formulario en mitad de la tarea.
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { marca as esquemaMarca, type Marca } from '../../shared/schemas/marca.ts'
 import type { Preset } from '../catalog/buscar.ts'
@@ -9,6 +10,7 @@ import { crearFicha } from '../ficha/crear.ts'
 import { fichaDesdePreset } from '../ficha/desdePreset.ts'
 import { api } from '../lib/api.ts'
 import { authClient, entrar } from '../lib/auth-client.ts'
+import { avisar } from '../lib/avisos.ts'
 import { componerPlano } from '../ficha/componer.ts'
 import { svgAPng } from '../lib/imagen.ts'
 import type { Resultado, ValorOpcion } from '../molde/motor.ts'
@@ -58,14 +60,11 @@ function ConMolde({ medidas, ...p }: PanelProps & { medidas: Record<string, numb
   return <Panel {...p} molde={resultado} dibujando={cargando || !resultado} />
 }
 
-const separar = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean)
-
 function Panel({ preset, opciones, callouts, croquis, detalles, planoSvg, lista, talla, setTallaId, para, molde, dibujando }: PanelProps) {
   const { t } = useTranslation()
   const { data: session, isPending } = authClient.useSession()
-  const [fase, setFase] = useState<'listo' | 'marca' | 'creando'>('listo')
+  const [fase, setFase] = useState<'listo' | 'creando'>('listo')
   const [error, setError] = useState<string>()
-  const [form, setForm] = useState({ nombre: '', responsable: '', coleccion: '', tallas: 'S, M, L, XL', colores: '' })
   const conPara = preset.molde && para && Object.keys(para.medidas).length > 0 ? para : undefined
 
   const armar = async (m: Marca) => {
@@ -91,6 +90,7 @@ function Panel({ preset, opciones, callouts, croquis, detalles, planoSvg, lista,
           await api.subirImagen(f.id, 'plano', doc.croquis ? await componerPlano(png, doc.croquis, doc.specs.length) : png)
         })().catch(() => undefined)
       window.location.hash = `#/fichas/${f.id}`
+      avisar(t('crear.lista'))
     } catch {
       setError('crear.error')
       setFase('listo')
@@ -101,26 +101,14 @@ function Panel({ preset, opciones, callouts, croquis, detalles, planoSvg, lista,
     setFase('creando')
     try {
       const { brand } = await api.marca()
-      const completa = brand && esquemaMarca.safeParse(brand)
-      if (brand?.tallas && completa?.success) return await armar(completa.data)
-      setForm((f) => ({ ...f, nombre: brand?.nombre ?? '' }))
-      setFase('marca')
+      const m = esquemaMarca.safeParse(brand ?? {})
+      const marca = m.success ? m.data : esquemaMarca.parse({})
+      if (!marca.nombre) avisar(t('crear.sinMarca'), () => { window.location.hash = '#/mi-taller' }, t('crear.completarTaller'))
+      await armar(marca)
     } catch {
       setError('crear.error')
       setFase('listo')
     }
-  }
-
-  const guardarMarca = async (e: FormEvent) => {
-    e.preventDefault()
-    const r = esquemaMarca.safeParse({ ...form, tallas: separar(form.tallas), colores: separar(form.colores) })
-    if (!r.success) return setError('crear.marcaInvalida')
-    try {
-      await api.guardarMarca(r.data)
-    } catch {
-      return setError('crear.error')
-    }
-    await armar(r.data)
   }
 
   return (
@@ -132,27 +120,6 @@ function Panel({ preset, opciones, callouts, croquis, detalles, planoSvg, lista,
           <p className="nota">{t('crear.sesion')}</p>
           <button type="button" className="btn-etiqueta" onClick={() => void entrar()}>{t('sesion.entrar')}</button>
         </>
-      ) : fase === 'marca' ? (
-        <form className="marca-form" onSubmit={(e) => void guardarMarca(e)}>
-          <h3>{t('crear.marcaTitulo')}</h3>
-          <p className="nota">{t('crear.marcaAyuda')}</p>
-          <div className="rejilla-campos">
-            {(['nombre', 'responsable', 'coleccion'] as const).map((k) => (
-              <label className="campo" key={k}>
-                <span>{t(`crear.${k}`)}</span>
-                <input value={form[k]} maxLength={60} required={k === 'nombre'} onChange={(e) => setForm({ ...form, [k]: e.target.value })} />
-              </label>
-            ))}
-            {(['tallas', 'colores'] as const).map((k) => (
-              <label className="campo" key={k}>
-                <span>{t(`crear.${k}`)}</span>
-                <input value={form[k]} maxLength={200} aria-describedby={`ayuda-${k}`} onChange={(e) => setForm({ ...form, [k]: e.target.value })} />
-                <small className="nota" id={`ayuda-${k}`}>{t(`crear.${k}Ayuda`)}</small>
-              </label>
-            ))}
-          </div>
-          <button className="btn-etiqueta">{t('crear.guardarYCrear')}</button>
-        </form>
       ) : (
         <div className="crear-acciones">
           {preset.molde && (

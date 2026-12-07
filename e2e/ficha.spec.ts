@@ -81,13 +81,28 @@ test('crear, guardar, reabrir y exportar una ficha en el formato del taller', as
   expect(errors).toEqual([])
 })
 
-test('crear la ficha desde un preset sin escribir nada más que los datos de la marca (una vez)', async ({ page, context }, info) => {
+test('arma el taller con el asistente y crea la ficha desde un preset sin escribir nada más', async ({ page, context }, info) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   const r = await page.request.post('/api/test/session', { data: { email: `e2e-preset-${info.project.name}@example.com` } })
   await context.addCookies((await r.json()).cookies)
 
-  await page.goto('/')
+  // Primero, "Arma tu taller" (UI_AUDIT U-01): se ofrece en Mis fichas y cada paso guarda.
+  await page.goto('/#/fichas')
+  await page.getByRole('link', { name: 'Arma tu taller (3 pasos)' }).click()
+  await page.getByLabel('Marca', { exact: true }).fill('Taller E2E')
+  await page.getByLabel('Responsable de las fichas').fill('Ana')
+  await page.getByLabel('Colección actual').fill('Verano 2027')
+  await page.getByRole('button', { name: 'Guardar y seguir' }).click()
+  await expect(page.getByRole('heading', { name: 'Paso 2 de 3: Tallas y colores' })).toBeFocused()
+  await page.getByRole('checkbox', { name: 'XL', exact: true }).check()
+  await page.getByLabel('Color 1').fill('Negro')
+  await page.getByLabel('Color 2').fill('Coral')
+  await page.getByRole('button', { name: 'Guardar y seguir' }).click()
+  await page.getByRole('button', { name: 'Saltar por ahora' }).click()
+  await expect(page.getByRole('heading', { name: 'Listo. ¿Qué quieres hacer primero?' })).toBeVisible()
+  await page.getByRole('link', { name: 'Elegir un diseño del catálogo' }).click()
+
   await page.getByRole('searchbox', { name: 'Buscar patrón' }).fill('vestido de baño')
   await page.locator('.preset').first().click()
   await page.getByRole('link', { name: 'Ficha y plano' }).click()
@@ -95,13 +110,6 @@ test('crear la ficha desde un preset sin escribir nada más que los datos de la 
   const crear = page.getByRole('button', { name: 'Crear ficha con este diseño' })
   await expect(crear).toBeEnabled({ timeout: 20_000 }) // espera el molde para calcular el consumo
   await crear.click()
-
-  // Primera vez: los datos fijos de la marca.
-  await page.getByLabel('Marca', { exact: true }).fill('Taller E2E')
-  await page.getByLabel('Responsable', { exact: true }).fill('Ana')
-  await page.getByLabel('Colección', { exact: true }).fill('Verano 2027')
-  await page.getByLabel('Colores frecuentes').fill('Negro, Coral')
-  await page.getByRole('button', { name: 'Guardar y crear la ficha' }).click()
 
   await expect(page.getByRole('heading', { name: 'Ficha VB-001' })).toBeVisible({ timeout: 20_000 }) // 3e: número por tipo
   await expect(page.getByLabel(/^Tipo de prenda/)).toHaveValue('Vestido de baño')
