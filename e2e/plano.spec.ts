@@ -64,10 +64,13 @@ test('plano con números que se mueven y una lupa, compuesto en el Excel', async
   const [x] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
   const zip = await JSZip.loadAsync(readFileSync(await x.path()))
   const media = zip.file(/xl\/media\//)
-  expect(media).toHaveLength(1) // el plano compuesto; el dibujo base no va al Excel
-  const png = await media[0]!.async('uint8array')
-  writeFileSync(`test-results/plano-excel-${info.project.name}.png`, png)
-  const dv = new DataView(png.buffer, png.byteOffset)
-  expect([dv.getUint32(16), dv.getUint32(20)]).toEqual([1600, 1280])
+  expect(media).toHaveLength(2) // el plano compuesto y la paleta de la variante negra; el dibujo base no va al Excel
+  const tamanos = await Promise.all(media.map(async (f) => {
+    const png = await f.async('uint8array')
+    const dv = new DataView(png.buffer, png.byteOffset)
+    return { png, tamano: [dv.getUint32(16), dv.getUint32(20)] }
+  }))
+  expect(tamanos.map((x) => x.tamano).sort((a, b) => b[0]! - a[0]!)).toEqual([[1600, 1280], [1400, 640]])
+  writeFileSync(`test-results/plano-excel-${info.project.name}.png`, tamanos.find((x) => x.tamano[0] === 1600)!.png)
   expect(errors).toEqual([])
 })

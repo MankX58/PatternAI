@@ -57,9 +57,11 @@ test('crear, guardar, reabrir y exportar una ficha en el formato del taller', as
   expect(['B9', 'C9', 'D9', 'E9'].map(cell)).toEqual(['S', 'M', 'L', 'XL'])
   expect(['B10', 'C10', 'E10'].map(cell)).toEqual([12, 18, 6])
   expect(cell('B17')).toBe('Negro')
-  expect(cell('C17')).toBe('N01')
+  expect(cell('C17')).toBe('N01') // el código escrito queda
+  expect(cell('D17')).toBe('Negro') // hilo tono a tono, solo
   expect(cell('H18')).toBe('Marfil 120')
-  expect(zip.file(/xl\/media\//)).toHaveLength(1) // el boceto; las paletas de ejemplo se quitaron
+  // El boceto y las paletas de las variantes 1 (negro) y 2 (hilo marfil); las de ejemplo de la plantilla se quitaron.
+  expect(zip.file(/xl\/media\//)).toHaveLength(3)
 
   // El cuadro de texto lleva la especificación y la plantilla conserva su página A4.
   const drawings = await Promise.all(zip.file(/xl\/drawings\/drawing\d+\.xml$/).map((f) => f.async('string')))
@@ -107,6 +109,11 @@ test('crear la ficha desde un preset sin escribir nada más que los datos de la 
   await expect(page.getByLabel(/^Marca/)).toHaveValue('Taller E2E')
   await expect(page.getByLabel(/^Descripción/)).toHaveValue(/Escote: En V/)
   await expect(page.getByLabel('Variante 2, Tela base, Color', { exact: true })).toHaveValue('Coral')
+  // Código, hilo y forro salen del color; cada variante con su paleta.
+  await expect(page.getByLabel('Variante 2, Tela base, Código', { exact: true })).toHaveValue('#F0766A')
+  await expect(page.getByLabel('Variante 2, Tela complemento, Color', { exact: true })).toHaveValue('Piel')
+  await expect(page.getByRole('img', { name: /^Paleta de la variante 2: Coral #F0766A, Piel #E0B99A/ })).toBeVisible()
+  await expect(page.getByRole('img', { name: /^Paleta de la variante 1: Negro #121212/ })).toBeVisible()
   await expect(page.getByRole('img', { name: 'Dibujo base del plano' })).toBeVisible()
   await expect(page.getByLabel('Parte', { exact: true }).first()).toHaveValue('Escote en V')
   const molde = page.getByRole('region', { name: 'Corte y medidas' })
@@ -125,8 +132,9 @@ test('crear la ficha desde un preset sin escribir nada más que los datos de la 
   const cell = await cellReader(zip)
   expect(cell('G4')).toBe('TIPO PRENDA  Vestido de baño')
   expect(['B9', 'C9', 'D9', 'E9'].map(cell)).toEqual(['S', 'M', 'L', 'XL'])
-  expect(cell('B17')).toBe('Negro')
-  expect(zip.file(/xl\/media\//)).toHaveLength(1) // el plano
+  expect(['B17', 'C17', 'D17', 'B18'].map(cell)).toEqual(['Negro', '#121212', 'Negro', 'Negro']) // forro negro con base negra
+  expect(['F17', 'G17', 'H17', 'F18', 'G18', 'H18'].map(cell)).toEqual(['Coral', '#F0766A', 'Coral', 'Piel', '#E0B99A', 'Coral'])
+  expect(zip.file(/xl\/media\//)).toHaveLength(3) // el plano y las paletas de las variantes 1 y 2
   const drawings = await Promise.all(zip.file(/xl\/drawings\/drawing\d+\.xml$/).map((f) => f.async('string')))
   expect(drawings.join('')).toContain('Escote en V')
 

@@ -72,7 +72,7 @@ test('cierre de la Fase 2: buscar, talla, escote, molde en carta, paso a paso y 
   await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
   const [x] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
   const zip = await JSZip.loadAsync(readFileSync(await x.path()))
-  expect(zip.file(/xl\/media\//)).toHaveLength(1)
+  expect(zip.file(/xl\/media\//)).toHaveLength(2) // el plano y la paleta de la variante negra
   const dibujo = (await Promise.all(zip.file(/xl\/drawings\/drawing\d+\.xml$/).map((f) => f.async('string')))).join('')
   expect(dibujo).toContain('Escote en V')
   expect(errors).toEqual([])

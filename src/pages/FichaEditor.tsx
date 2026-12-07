@@ -11,6 +11,7 @@ import HojaA4 from '../components/HojaA4.tsx'
 import Origen from '../components/Origen.tsx'
 import { avance } from '../ficha/avance.ts'
 import { componerPlano } from '../ficha/componer.ts'
+import { claveCelda, completarVariantes, dibujarPaleta, paletaDe, ranuraPaleta } from '../ficha/paleta.ts'
 
 const CompositorPlano = lazy(() => import('../components/CompositorPlano.tsx'))
 const HojasFicha = lazy(() => import('../components/HojasFicha.tsx'))
@@ -37,6 +38,13 @@ export default function FichaEditor({ id }: { id: string }) {
   const compuesto = useRef<string>(undefined) // clave del croquis con el que se armó el plano guardado
   const [subiendo, setSubiendo] = useState(false)
   const [errorImagen, setErrorImagen] = useState<string>()
+  // Paletas de las variantes: se dibujan y se suben solas cuando cambian los colores (como el plano compuesto).
+  const [paletasEn, setPaletasEn] = useState<Set<string>>() // ranuras paleta.N con imagen; undefined = cargando
+  const ranuras = useRef(new Set<string>()) // lo mismo, para la cola de subidas
+  const [paletasHechas, setPaletasHechas] = useState<string>() // clave de las paletas ya subidas
+  const [vPaleta, setVPaleta] = useState(0)
+  const subidas = useRef<(string | undefined)[]>([])
+  const cola = useRef(Promise.resolve())
   const [duplicando, setDuplicando] = useState(false)
   const [descargando, setDescargando] = useState(false)
   const [papel, setPapel] = useState<'a4' | 'carta'>('a4')
@@ -50,7 +58,12 @@ export default function FichaEditor({ id }: { id: string }) {
     api.leer(id).then(
       (f) => {
         rev.current = f.rev
-        setDoc(f.doc)
+        // Código, hilo y tela complementaria que se deducen del color (también en fichas de antes): se guardan solos.
+        const completo = completarVariantes(f.doc)
+        setDoc(completo)
+        if (completo !== f.doc) setEstado('pendiente')
+        ranuras.current = new Set(f.images.filter((s) => s.startsWith('paleta.')))
+        setPaletasEn(new Set(ranuras.current))
         const v = Date.now()
         if (f.images.includes('plano')) setBoceto(v)
         if (f.images.includes('plano.base')) setBase({ slot: 'plano.base', v })
@@ -102,6 +115,41 @@ export default function FichaEditor({ id }: { id: string }) {
     return () => clearTimeout(timer)
   }, [clave, base, doc, id])
 
+  const paletas = doc ? doc.variantes.map((_, i) => paletaDe(doc, i, (k, o) => t(k, o ?? {}))) : []
+  const clavePaletas = JSON.stringify(paletas)
+  const cargado = paletasEn !== undefined
+  useEffect(() => {
+    if (!cargado) return
+    const lista = JSON.parse(clavePaletas) as ReturnType<typeof paletaDe>[]
+    // Al abrir no hay que esperar; después, 1,2 s tras el último cambio. Las subidas van en cola, una a la vez.
+    const timer = setTimeout(() => {
+      cola.current = cola.current
+        .then(async () => {
+          for (const [i, p] of lista.entries()) {
+            const k = JSON.stringify(p)
+            const slot = ranuraPaleta(i)
+            const antes = subidas.current[i]
+            subidas.current[i] = k
+            if (antes === k) continue
+            if (antes === undefined && ranuras.current.has(slot) === Boolean(p)) continue // lo guardado ya está al día
+            if (p) await api.subirImagen(id, slot, await dibujarPaleta(p))
+            else if (ranuras.current.has(slot)) await api.quitarImagen(id, slot)
+            if (p) ranuras.current.add(slot)
+            else ranuras.current.delete(slot)
+            setVPaleta((v) => v + 1)
+          }
+          setPaletasEn(new Set(ranuras.current))
+          setPaletasHechas(clavePaletas)
+        })
+        .catch(() => {
+          subidas.current = []
+          setErrorImagen('red')
+          setPaletasHechas(clavePaletas) // se puede descargar igual, sin la paleta
+        })
+    }, subidas.current.length ? 1200 : 0)
+    return () => clearTimeout(timer)
+  }, [clavePaletas, cargado, id])
+
   useEffect(() => {
     if (estado === 'guardado') return
     const avisar = (e: BeforeUnloadEvent) => e.preventDefault()
@@ -118,7 +166,7 @@ export default function FichaEditor({ id }: { id: string }) {
     fn(d)
     if (campo && d.procedencia?.[campo]) d.procedencia[campo] = 'usuaria'
     ediciones.current++
-    setDoc(d)
+    setDoc(completarVariantes(d))
     setEstado((e) => (e === 'guardando' || e === 'conflicto' ? e : 'pendiente'))
   }
 
@@ -248,7 +296,13 @@ export default function FichaEditor({ id }: { id: string }) {
       aria-label={`${t('editor.variante', { n: v + 1 })}, ${etiqueta}, ${t(`editor.${k}`)}`}
       value={doc.variantes[v]?.[rol][k] ?? ''}
       maxLength={k === 'codigo' ? 30 : 40}
-      onChange={(e) => cambiar((d) => void (en(d.variantes, v)[rol][k] = e.target.value), 'variantes')}
+      onChange={(e) =>
+        cambiar((d) => {
+          en(d.variantes, v)[rol][k] = e.target.value
+          // Lo escrito en esta celda ya no se llena solo.
+          d.procedencia = { ...d.procedencia, [claveCelda(v, rol, k)]: 'usuaria' }
+        }, 'variantes')
+      }
     />
   )
 
@@ -388,9 +442,14 @@ export default function FichaEditor({ id }: { id: string }) {
 
       <section aria-labelledby="h-variantes">
         <h2 id="h-variantes">{t('editor.variantes')} {origen('variantes')}</h2>
+        <p className="nota">{t('editor.variantesSolas')}</p>
         <div className="variantes">
           {doc.variantes.map((_, v) => (
-            <table className="tabla" data-densidad="densa" key={v}>
+            <div className="variante" key={v}>
+            {paletasEn?.has(`paleta.${v}`) && paletas[v] && (
+              <img className="paleta-variante" src={api.imagenUrl(id, ranuraPaleta(v), vPaleta)} alt={t('editor.paletaAlt', { n: v + 1, colores: paletas[v].muestras.map((m) => `${m.nombre} ${m.hex}`).join(', ') })} />
+            )}
+            <table className="tabla" data-densidad="densa">
               <caption>{t('editor.variante', { n: v + 1 })}</caption>
               <thead>
                 <tr>
@@ -414,6 +473,7 @@ export default function FichaEditor({ id }: { id: string }) {
                 })}
               </tbody>
             </table>
+            </div>
           ))}
         </div>
       </section>
@@ -497,7 +557,7 @@ export default function FichaEditor({ id }: { id: string }) {
 
       <footer className="exportar">
         <div className="exportar-fila">
-          <button type="button" className="btn-etiqueta" disabled={estado !== 'guardado' || descargando} onClick={() => void descargar()}>
+          <button type="button" className="btn-etiqueta" disabled={estado !== 'guardado' || descargando || paletasHechas !== clavePaletas} onClick={() => void descargar()}>
             {descargando ? t('editor.exportando') : t('editor.exportar')}
           </button>
         </div>
@@ -511,7 +571,7 @@ export default function FichaEditor({ id }: { id: string }) {
               </label>
             ))}
           </fieldset>
-          <button type="button" className="btn-etiqueta" disabled={estado !== 'guardado' || haciendoPdf} onClick={() => void descargarPdf()}>
+          <button type="button" className="btn-etiqueta" disabled={estado !== 'guardado' || haciendoPdf || paletasHechas !== clavePaletas} onClick={() => void descargarPdf()}>
             {haciendoPdf ? t('editor.haciendoPdf') : t('editor.pdf')}
           </button>
         </div>

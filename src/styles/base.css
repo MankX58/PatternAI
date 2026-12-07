@@ -440,8 +440,11 @@ a.pieza:hover { filter: brightness(0.97); }
   gap: 0 var(--sp-5);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
 }
-.variantes { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.variantes { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
 .variantes caption { text-align: left; font-weight: 600; padding-bottom: var(--sp-1); }
+/* Paleta de la variante: la misma imagen que va al Excel y al PDF, en su proporción (A12:D15). */
+.variante { display: grid; gap: var(--sp-2); align-content: start; }
+.paleta-variante { display: block; width: 100%; aspect-ratio: 1400 / 640; border: 1px solid var(--borde); border-radius: var(--radio); background: #fff; }
 .variantes th[scope='row'] { white-space: nowrap; font-weight: 400; color: var(--texto); }
 .tabla input { min-width: 0; }
 /* ── Avance y hoja (3c): en pantallas anchas, columna fija a la derecha; en las demás, arriba y la hoja plegada. */

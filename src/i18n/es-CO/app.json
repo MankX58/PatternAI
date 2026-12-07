@@ -150,7 +150,9 @@
     "papel": {
       "a4": "A4",
       "carta": "Carta"
-    }
+    },
+    "variantesSolas": "El código y el hilo salen solos del color de la tela base, y también la tela complementaria si la ficha la lleva. Si tu proveedor usa otro código, escríbelo encima.",
+    "paletaAlt": "Paleta de la variante {{n}}: {{colores}}"
   },
   "proyecto": {
     "titulo": "Proyecto: molde y ficha",
@@ -1150,5 +1152,12 @@
       "compras": "Compras",
       "orden": "Orden de corte"
     }
+  },
+  "paleta": {
+    "titulo": "PALETA – VARIANTE {{n}}",
+    "unica": "PALETA – VARIANTE ÚNICA",
+    "base": "tela base",
+    "comp": "tela comp",
+    "hilo": "hilo"
   }
 }
