@@ -1721,6 +1721,8 @@ body:has(.barra-ficha) .avisos { bottom: 84px; }
   .barra-ficha { flex-wrap: nowrap; padding-block: var(--sp-1); }
   .barra-ficha .estado { line-height: 1.25; }
   .resumen-faltan { display: none; }
+  .partes-ficha [role='tab'] { padding-inline: var(--sp-2); }
+  .partes-ficha [role='tab'] small { max-width: 8.5rem; white-space: normal; }
   body:has(.barra-ficha) .avisos { bottom: calc(76px + 72px + env(safe-area-inset-bottom)); }
 }
 /* La hoja en pequeño solo en la columna ancha; en las demás, un botón con texto. */
@@ -1728,4 +1730,47 @@ body:has(.barra-ficha) .avisos { bottom: 84px; }
   .editor-lateral .hoja-abrir { display: inline-flex; align-items: center; width: auto; min-height: var(--toque); padding: 0 var(--sp-3); border: 1px solid var(--borde-campo); border-radius: var(--radio-cinta); color: var(--texto); font-weight: 600; cursor: pointer; justify-self: start; }
   .editor-lateral .hoja-abrir .hoja-a4 { display: none; }
   .editor-lateral .hoja-abrir > .visualmente-oculto { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; clip-path: none; white-space: normal; }
+}
+
+/* ── Hojas de la ficha (UI_AUDIT H-01, H-02) ─────────────────────────
+   En escritorio: la primera columna queda fija al deslizar y los totales a la derecha, con cifras tabulares.
+   En el celular: cada fila es una tarjeta, con el nombre de cada dato encima de su campo. */
+.hojas-ficha .tabla-desliza th[scope='row'] { position: sticky; left: 0; z-index: 1; background: var(--superficie); }
+.hojas-ficha .tabla td.medida[data-col] { text-align: right; font-variant-numeric: tabular-nums; }
+.hojas-ficha .tabla td.acciones-fila { text-align: right; }
+@media (max-width: 719px) {
+  .hojas-ficha .tabla-desliza { overflow: visible; }
+  .hojas-ficha .tabla-desliza .tabla { min-width: 0; }
+  .hojas-ficha .tabla-desliza :is(.tabla, tbody) { display: block; }
+  .hojas-ficha .tabla-desliza thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hojas-ficha .tabla-desliza tr {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-3);
+    margin-bottom: var(--sp-3); padding: var(--sp-3); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie);
+  }
+  .hojas-ficha .tabla-desliza tr > :is(th, td) { display: grid; gap: 4px; align-content: start; padding: 0; border: 0; position: static; text-align: left; }
+  .hojas-ficha .tabla-desliza tr > :is(th[scope='row'], td.acciones-fila) { grid-column: 1 / -1; }
+  .hojas-ficha .tabla-desliza :is(th, td)[data-col]::before { content: attr(data-col); font: 600 var(--t-s) / 1.2 var(--f-ui); color: var(--texto-suave); }
+  .hojas-ficha .tabla-desliza th[scope='row'] input { min-width: 0; }
+  .hojas-ficha .tabla-desliza :is(input, select) { width: 100%; min-height: var(--toque); }
+  .hojas-ficha .tabla-desliza .cantidad-unidad input { width: 100%; }
+  .hojas-ficha .tabla-desliza td.num-fila { display: none; }
+  .hojas-ficha .tabla-desliza td.acciones-fila { display: flex; justify-content: flex-end; gap: var(--sp-2); }
+  .hojas-ficha .tabla-desliza td.medida { font-size: var(--t-m); font-weight: 600; }
+}
+/* "?" con una línea de explicación. */
+.btn-ayuda {
+  display: inline-grid; place-items: center; width: var(--toque); height: var(--toque); margin: calc((var(--toque) - 24px) / -2) 0;
+  padding: 0; border: 0; border-radius: 50%; background: none; color: var(--enlace); font: 700 var(--t-s) / 1 var(--f-ui); cursor: pointer; vertical-align: middle;
+}
+.btn-ayuda::before { content: ''; position: absolute; width: 24px; height: 24px; border: 1.5px solid currentColor; border-radius: 50%; }
+.btn-ayuda { position: relative; }
+.btn-ayuda:focus-visible { outline: 3px solid var(--foco); outline-offset: -6px; }
+.ayuda-pop {
+  margin: auto; max-width: min(22rem, calc(100% - 2 * var(--sp-4))); padding: var(--sp-3);
+  border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); color: var(--texto);
+  box-shadow: var(--sombra-flota); font: 400 var(--t-m) / 1.45 var(--f-ui); text-align: left;
+}
+@supports (position-area: bottom) {
+  .btn-ayuda { anchor-name: var(--ancla); }
+  .ayuda-pop { position-anchor: var(--ancla); inset: auto; margin: var(--sp-1) 0 0; position-area: bottom span-right; position-try-fallbacks: flip-block, flip-inline; }
 }

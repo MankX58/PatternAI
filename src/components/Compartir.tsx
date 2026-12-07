@@ -16,6 +16,7 @@ import { tallasDe } from '../molde/tallas.ts'
 import { svgTizada } from '../molde/tizada.ts'
 import { useTizada } from '../molde/useMolde.ts'
 import { teclasPestanas } from '../lib/pestanas.ts'
+import { avisar } from '../lib/avisos.ts'
 
 const presets = presetsJson as Preset[]
 const PESTANAS = ['cotizacion', 'compras', 'orden'] as const
@@ -39,6 +40,18 @@ async function planoDe(id: string): Promise<Blob | undefined> {
 const WhatsApp = ({ texto, children }: { texto: string; children: string }) => (
   <a className="btn-texto" href={enlaceWhatsApp(texto)} target="_blank" rel="noopener noreferrer">{children}</a>
 )
+
+/** Pesos con separador de miles fuera del campo ("$ 52.000"); mientras se escribe, solo las cifras (UI_AUDIT P-01). */
+function CampoDinero({ id, etiqueta, valor, poner }: { id: string; etiqueta: string; valor: number; poner: (n: number) => void }) {
+  const [foco, setFoco] = useState(false)
+  return (
+    <label className="campo" htmlFor={id}>
+      <span>{etiqueta}</span>
+      <input id={id} className="medida" inputMode="numeric" value={!valor ? '' : foco ? String(Math.round(valor)) : plata(valor)}
+        onFocus={() => setFoco(true)} onBlur={() => setFoco(false)} onChange={(ev) => poner(Number(ev.target.value.replace(/\D/g, '')) || 0)} />
+    </label>
+  )
+}
 
 export default function Compartir({ doc, id, papel }: { doc: FichaDoc; id: string; papel: PapelFicha }) {
   const { t } = useTranslation()
@@ -97,13 +110,6 @@ export default function Compartir({ doc, id, papel }: { doc: FichaDoc; id: strin
     }
   }
 
-  const dinero = (id: string, etiqueta: string, valor: number, poner: (n: number) => void) => (
-    <label className="campo" htmlFor={id}>
-      <span>{etiqueta}</span>
-      <input id={id} inputMode="numeric" value={valor ? String(Math.round(valor)) : ''} onChange={(ev) => poner(Number(ev.target.value.replace(/\D/g, '')) || 0)} />
-    </label>
-  )
-
   const cotizar = (
     <>
       <div className="rejilla-campos">
@@ -131,8 +137,8 @@ export default function Compartir({ doc, id, papel }: { doc: FichaDoc; id: strin
       </fieldset>
       {!precios && <p className="nota">{t('compartir.sinCosteo')}</p>}
       <div className="rejilla-campos">
-        {(tipo === 'otro' || !precios) && dinero('cot-propio', t('compartir.precioPropio'), propio, setPropio)}
-        {dinero('cot-abono', t('compartir.abono'), cot.abono, setAbono)}
+        {(tipo === 'otro' || !precios) && <CampoDinero id="cot-propio" etiqueta={t('compartir.precioPropio')} valor={propio} poner={setPropio} />}
+        <CampoDinero id="cot-abono" etiqueta={t('compartir.abono')} valor={cot.abono} poner={setAbono} />
         <label className="campo" htmlFor="cot-entrega">
           <span>{t('compartir.entrega')}</span>
           <input id="cot-entrega" type="date" value={entrega} onChange={(ev) => setEntrega(ev.target.value)} />
@@ -152,9 +158,19 @@ export default function Compartir({ doc, id, papel }: { doc: FichaDoc; id: strin
   )
 
   const grupos = e && doc.costeo ? listaCompras(e, doc.costeo, prendas, t('compartir.sinProveedor')) : []
+  const copiarCompras = () =>
+    navigator.clipboard.writeText(grupos.map((g) => textoCompras(g, doc, tt)).join('\n\n')).then(
+      () => avisar(t('compartir.comprasCopiadas')),
+      () => avisar(t('compartir.noCopio')),
+    )
   const compras = (
     <>
       <p className="nota">{t('compartir.prendasLote', { count: prendas })} {t('compartir.proveedorNota')}</p>
+      {grupos.length > 0 && (
+        <div className="acciones">
+          <button type="button" className="btn-etiqueta" onClick={() => void copiarCompras()}>{t('compartir.copiarCompras')}</button>
+        </div>
+      )}
       {grupos.map((g) => (
         <div className="compras-proveedor" key={g.proveedor}>
           <h3>{g.proveedor}</h3>

@@ -918,10 +918,10 @@
       "corte": "Corte",
       "corteMin": "Minutos de corte por prenda",
       "minPrenda": "min por prenda",
-      "cif": "Gastos del taller",
-      "cifPct": "{{pct}} % sobre la confección (gastos generales)",
+      "cif": "Gastos del taller por prenda",
+      "cifPct": "{{pct}} % sobre la confección, para arriendo, luz y lo demás",
       "cifMes": "Gastos del mes ({{valor}}) repartidos entre los minutos de {{operarias}} operaria(s)",
-      "depreciacion": "Depreciación de máquinas",
+      "depreciacion": "Desgaste de las máquinas",
       "depreciacionComo": "Precio ÷ 10 años, por minuto de uso"
     },
     "faltan": "No suman todavía porque falta su precio o cantidad: {{lista}}.",
@@ -929,7 +929,7 @@
     "mayorista": "Al por mayor (× {{x}})",
     "detal": "Al detal (× {{x}})",
     "conIva": "Con IVA: {{valor}}",
-    "equilibrio": "Punto de equilibrio",
+    "equilibrio": "Prendas al mes para no perder",
     "equilibrioN": "Vendiendo al por mayor, necesitas {{n}} prendas al mes para cubrir {{fijos}} de gastos fijos y nómina.",
     "sinMargen": "Al por mayor no queda margen sobre los materiales: revisa el factor de venta.",
     "equilibrioFalta": "Pon los gastos del mes para ver cuántas prendas necesitas vender.",
@@ -939,7 +939,18 @@
     "falta": "Falta",
     "faltanDatos_one": "A 1 operación le falta el largo o los minutos.",
     "faltanDatos_other": "A {{count}} operaciones les falta el largo o los minutos.",
-    "estimar": "Estimar con lo típico de esa máquina"
+    "estimar": "Estimar con lo típico de esa máquina",
+    "quitado": "Se quitó {{nombre}}.",
+    "sinNombre": "la fila",
+    "ayuda": {
+      "eficiencia": {
+        "termino": "Eficiencia",
+        "texto": "De cada hora pagada, cuánto se cose de verdad. 80 % es lo normal en un taller pequeño."
+      },
+      "gastos": "Arriendo, luz, agua y lo demás que se paga aunque no se cosa, repartido entre las prendas.",
+      "desgaste": "Lo que pierden las máquinas con el uso: su precio repartido en 10 años de trabajo, según los minutos que esta prenda las usa.",
+      "equilibrio": "Cuántas prendas tienes que vender al mes, al por mayor, para pagar los gastos fijos y la nómina."
+    }
   },
   "pdfFicha": {
     "titulo": "FICHA TÉCNICA",
@@ -1246,7 +1257,10 @@
       "cotizacion": "Cotización",
       "compras": "Compras",
       "orden": "Orden de corte"
-    }
+    },
+    "copiarCompras": "Copiar lista de compras",
+    "comprasCopiadas": "Lista de compras copiada. Pégala donde la necesites.",
+    "noCopio": "No se pudo copiar. Selecciona el texto y cópialo a mano."
   },
   "paleta": {
     "titulo": "PALETA – VARIANTE {{n}}",
@@ -1328,5 +1342,8 @@
     },
     "costosNota": "El costo del minuto, los gastos del mes, cómo vendes y tus precios de telas y avíos.",
     "irCostos": "Ir a Mis costos"
+  },
+  "ayuda": {
+    "que": "Qué es: {{termino}}"
   }
 }

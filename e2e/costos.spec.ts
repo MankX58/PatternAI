@@ -42,6 +42,12 @@ test('Mis costos: nómina, gastos y un precio propio que usa la ficha nueva', as
   const material = (precio: string) => (doc.consumo as { material: string; precio: string }[]).find((c) => c.precio === precio)!.material
   await expect(hojas.getByLabel(`Precio de ${material('licra-bano')}`)).toHaveValue('30000')
   await hojas.getByLabel(`Precio de ${material('forro-bano')}`).fill('15000')
+  // Quitar un avío se puede deshacer (UI_AUDIT G-08).
+  const bolsa = hojas.getByRole('button', { name: 'Quitar Bolsa de empaque' })
+  await bolsa.click()
+  await expect(bolsa).toHaveCount(0)
+  await page.getByRole('button', { name: 'Deshacer' }).click()
+  await expect(bolsa).toHaveCount(1)
   await hojas.getByRole('tab', { name: 'Procesos' }).click()
   await expect(hojas.getByText(/^38,5 minutos por prenda/)).toBeVisible()
   await hojas.getByLabel('Agregar estampado, bordado u otro…').selectOption({ label: 'Estampado DTF' })

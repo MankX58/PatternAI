@@ -17,6 +17,8 @@ import { consumoConTizada, tallasDeFicha } from '../ficha/tizadaFicha.ts'
 import { tallasDe } from '../molde/tallas.ts'
 import type { TablaTallas } from '../../shared/schemas/marca.ts'
 import { teclasPestanas } from '../lib/pestanas.ts'
+import { avisar } from '../lib/avisos.ts'
+import Ayuda from './Ayuda.tsx'
 
 const Tizada = lazy(() => import('./Tizada.tsx'))
 const presets = presetsJson as Preset[]
@@ -100,13 +102,21 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
       if (d.costeo) d.costeo.precios[clave] = { valor: null, origen: 'usuaria', ...d.costeo.precios[clave], proveedor }
     })
   const total = (l: Linea) => (l.total === null ? <span className="falta-precio">{t(l.cantidad === null ? 'hojas.faltaCantidad' : 'costos.loPoneLaMarca')}</span> : dinero(l.total))
-  const precioYProveedor = (clave: string, l: Linea | undefined, nombre: string, dec = 0) => (
+  const precioYProveedor = (clave: string, l: Linea | undefined, nombre: string, col: string, dec = 0) => (
     <>
-      <td><Num valor={l?.precio} dec={dec} etiqueta={t('hojas.precioDe', { nombre })} placeholder={t('hojas.falta')} poner={(v) => ponerPrecio(clave, v)} /></td>
-      <td><input aria-label={t('costos.mis.proveedorDe', { nombre })} maxLength={80} value={c.precios[clave]?.proveedor ?? ''} onChange={(ev) => ponerProveedor(clave, ev.target.value)} /></td>
+      <td data-col={col}><Num valor={l?.precio} dec={dec} etiqueta={t('hojas.precioDe', { nombre })} placeholder={t('hojas.falta')} poner={(v) => ponerPrecio(clave, v)} /></td>
+      <td data-col={t('costos.mis.proveedor')}><input aria-label={t('costos.mis.proveedorDe', { nombre })} maxLength={80} value={c.precios[clave]?.proveedor ?? ''} onChange={(ev) => ponerProveedor(clave, ev.target.value)} /></td>
     </>
   )
-  const quitar = (nombre: string, fn: () => void) => <button type="button" className="btn-icono" data-variante="quitar" aria-label={t('hojas.quitar', { nombre })} onClick={fn}>×</button>
+  /** Quita la fila y ofrece "Deshacer" unos segundos (UI_AUDIT G-08): vuelve al mismo lugar de la lista. */
+  const quitar = (nombre: string, lista: 'avios' | 'operaciones' | 'procesos', i: number) => (
+    <button type="button" className="btn-icono" data-variante="quitar" aria-label={t('hojas.quitar', { nombre })} onClick={() => {
+      const fila = doc[lista]?.[i]
+      if (!fila) return
+      cambiar((d) => void d[lista]?.splice(i, 1), lista)
+      avisar(t('hojas.quitado', { nombre: nombre || t('hojas.sinNombre') }), () => cambiar((d) => void ((d[lista] ??= []) as (typeof fila)[]).splice(i, 0, fila), lista))
+    }}>×</button>
+  )
   const telas = TABLA.items.filter((i) => i.categoria === 'tela')
   const agregable = (cats: string[]) => TABLA.items.filter((i) => cats.includes(i.categoria))
 
@@ -130,11 +140,11 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
               const l = e.telas[i]
               return (
                 <tr key={i}>
-                  <th scope="row">
+                  <th scope="row" data-col={t('plantilla.material')}>
                     <input aria-label={t('hojas.materialN', { n: i + 1 })} maxLength={60} value={m.material} onChange={(ev) => cambiar((d) => void (d.consumo?.[i] && (d.consumo[i].material = ev.target.value)), 'consumo')} />
                     {m.nota && <span className="nota plantilla-como">{m.nota}</span>}
                   </th>
-                  <td>
+                  <td data-col={t('hojas.tela')}>
                     <select
                       aria-label={t('hojas.telaDe', { nombre: m.material })}
                       value={m.precio ?? ''}
@@ -149,9 +159,9 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
                       {telas.map((tt) => <option key={tt.id} value={tt.id}>{`${tt.nombre} (${tt.anchoCm} cm)`}</option>)}
                     </select>
                   </td>
-                  <td><Num valor={m.metros} dec={2} max={10} etiqueta={t('hojas.metrosDe', { nombre: m.material })} poner={(v) => v && cambiar((d) => void (d.consumo?.[i] && (d.consumo[i].metros = v)), 'consumo')} /></td>
-                  {precioYProveedor(claveTela(m), l, m.material)}
-                  <td className="medida">{l && total(l)}</td>
+                  <td data-col={t('hojas.metros')}><Num valor={m.metros} dec={2} max={10} etiqueta={t('hojas.metrosDe', { nombre: m.material })} poner={(v) => v && cambiar((d) => void (d.consumo?.[i] && (d.consumo[i].metros = v)), 'consumo')} /></td>
+                  {precioYProveedor(claveTela(m), l, m.material, t('hojas.precioM'))}
+                  <td className="medida" data-col={t('hojas.total')}>{l && total(l)}</td>
                 </tr>
               )
             })}
@@ -200,20 +210,20 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
               const l = e.avios[i]
               return (
                 <tr key={i}>
-                  <th scope="row">
+                  <th scope="row" data-col={t('plantilla.avio')}>
                     <input aria-label={t('hojas.avioN', { n: i + 1 })} maxLength={60} value={a.nombre} onChange={(ev) => cambiar((d) => void (d.avios?.[i] && (d.avios[i].nombre = ev.target.value)), 'avios')} />
                     {a.largoDe && a.cantidad === null && l?.cantidad != null && <span className="nota plantilla-como">{t('hojas.medido', { m: numero(l.cantidad), op: a.largoDe, pct: numero((a.tension ?? 1) * 100, 1) })}</span>}
                   </th>
-                  <td>
+                  <td data-col={t('plantilla.cantidad')}>
                     <span className="cantidad-unidad">
                       <Num valor={a.cantidad} dec={2} max={1000} etiqueta={t('hojas.cantidadDe', { nombre: a.nombre })} placeholder={a.largoDe ? t('hojas.segunLargo') : t('plantilla.segunMolde')}
                         poner={(v) => cambiar((d) => void (d.avios?.[i] && (d.avios[i].cantidad = v && v > 0 ? v : null)), 'avios')} />
                       {t(`plantilla.unidades.${a.unidad}`)}
                     </span>
                   </td>
-                  {precioYProveedor(claveAvio(a), l, a.nombre)}
-                  <td className="medida">{l && total(l)}</td>
-                  <td>{quitar(a.nombre, () => cambiar((d) => void d.avios?.splice(i, 1), 'avios'))}</td>
+                  {precioYProveedor(claveAvio(a), l, a.nombre, t('hojas.precioU'))}
+                  <td className="medida" data-col={t('hojas.total')}>{l && total(l)}</td>
+                  <td className="acciones-fila">{quitar(a.nombre, 'avios', i)}</td>
                 </tr>
               )
             })}
@@ -284,9 +294,9 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
               const puntadas = PUNTADAS_MAQUINA[o.maquina]
               return (
                 <tr key={i}>
-                  <td className="medida">{i + 1}</td>
-                  <th scope="row"><input aria-label={t('hojas.operacionN', { n: i + 1 })} maxLength={120} value={o.operacion} onChange={(ev) => cambiar((d) => void (d.operaciones?.[i] && (d.operaciones[i].operacion = ev.target.value)), 'operaciones')} /></th>
-                  <td>
+                  <td className="medida num-fila">{i + 1}</td>
+                  <th scope="row" data-col={`${t('plantilla.operacion')} ${i + 1}`}><input aria-label={t('hojas.operacionN', { n: i + 1 })} maxLength={120} value={o.operacion} onChange={(ev) => cambiar((d) => void (d.operaciones?.[i] && (d.operaciones[i].operacion = ev.target.value)), 'operaciones')} /></th>
+                  <td data-col={t('plantilla.maquina')}>
                     <select aria-label={t('hojas.maquinaDe', { n: i + 1 })} value={o.maquina}
                       onChange={(ev) => cambiar((d) => {
                         const x = d.operaciones?.[i]
@@ -298,18 +308,18 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
                       {MAQUINAS.map((m) => <option key={m} value={m}>{t(`plantilla.maquinas.${m}`)}</option>)}
                     </select>
                   </td>
-                  <td>
+                  <td data-col={t('hojas.puntada')}>
                     {puntadas ? (
                       <select aria-label={t('hojas.puntadaDe', { n: i + 1 })} value={o.puntada ?? puntadas[0]} onChange={(ev) => cambiar((d) => void (d.operaciones?.[i] && (d.operaciones[i].puntada = ev.target.value as (typeof puntadas)[number])), 'operaciones')}>
                         {puntadas.map((p) => <option key={p} value={p}>{p}</option>)}
                       </select>
                     ) : '—'}
                   </td>
-                  <td>{puntadas ? <Num valor={o.largoCm} max={3000} etiqueta={t('hojas.largoDe', { n: i + 1 })} poner={(v) => cambiar((d) => { const x = d.operaciones?.[i]; if (x) { if (v) x.largoCm = v; else delete x.largoCm } }, 'operaciones')} /> : '—'}</td>
-                  <td><Num valor={o.minutos} dec={2} max={240} etiqueta={t('hojas.minutosDe', { n: i + 1 })} placeholder={t('hojas.falta')} poner={(v) => cambiar((d) => { const x = d.operaciones?.[i]; if (x) { if (v === null) delete x.minutos; else x.minutos = v } }, 'operaciones')} /></td>
+                  <td data-col={t('hojas.largo')}>{puntadas ? <Num valor={o.largoCm} max={3000} etiqueta={t('hojas.largoDe', { n: i + 1 })} poner={(v) => cambiar((d) => { const x = d.operaciones?.[i]; if (x) { if (v) x.largoCm = v; else delete x.largoCm } }, 'operaciones')} /> : '—'}</td>
+                  <td data-col={t('hojas.minutos')}><Num valor={o.minutos} dec={2} max={240} etiqueta={t('hojas.minutosDe', { n: i + 1 })} placeholder={t('hojas.falta')} poner={(v) => cambiar((d) => { const x = d.operaciones?.[i]; if (x) { if (v === null) delete x.minutos; else x.minutos = v } }, 'operaciones')} /></td>
                   <td className="acciones-fila">
                     {i > 0 && <button type="button" className="btn-icono" aria-label={t('hojas.subir', { n: i + 1 })} onClick={() => cambiar((d) => { const l = d.operaciones; if (l?.[i] && l[i - 1]) [l[i - 1], l[i]] = [l[i], l[i - 1]] as [typeof l[number], typeof l[number]] }, 'operaciones')}>↑</button>}
-                    {quitar(o.operacion, () => cambiar((d) => void d.operaciones?.splice(i, 1), 'operaciones'))}
+                    {quitar(o.operacion, 'operaciones', i)}
                   </td>
                 </tr>
               )
@@ -324,10 +334,11 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
           <button type="button" className="btn-texto" onClick={() => cambiar((d) => void (d.operaciones = completarOperaciones(d.operaciones, { ...contexto, tipicos: true })))}>{t('hojas.estimar')}</button>
         </p>
       )}
-      <p className="subtotal-hoja">{t('hojas.minutosTotal', { min: numero(e.confeccion.minutos), efectivos: numero(e.confeccion.efectivos, 1), pct: numero(c.parametros.eficiencia * 100) })}</p>
+      <p className="subtotal-hoja">{t('hojas.minutosTotal', { min: numero(e.confeccion.minutos), efectivos: numero(e.confeccion.efectivos, 1), pct: numero(c.parametros.eficiencia * 100) })} <Ayuda termino={t('hojas.ayuda.eficiencia.termino')} texto={t('hojas.ayuda.eficiencia.texto')} /></p>
 
       <h3>{t('hojas.externos')} <Origen p={doc.procedencia?.procesos} aceptar={() => cambiar(() => undefined, 'procesos')} /></h3>
       {(doc.procesos ?? []).length > 0 && (
+        <div className="tabla-desliza" tabIndex={0} role="region" aria-label={t('hojas.externos')}>
         <table className="tabla" data-densidad="densa">
           <thead>
             <tr>
@@ -344,16 +355,17 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
               const l = e.procesos[i]
               return (
                 <tr key={i}>
-                  <th scope="row"><input aria-label={t('hojas.procesoN', { n: i + 1 })} maxLength={60} value={x.nombre} onChange={(ev) => cambiar((d) => void (d.procesos?.[i] && (d.procesos[i].nombre = ev.target.value)), 'procesos')} /></th>
-                  <td><Num valor={x.cantidad} dec={1} max={20} etiqueta={t('hojas.cantidadDe', { nombre: x.nombre })} poner={(v) => v && cambiar((d) => void (d.procesos?.[i] && (d.procesos[i].cantidad = v)), 'procesos')} /></td>
-                  {precioYProveedor(claveProceso(x), l, x.nombre)}
-                  <td className="medida">{l && total(l)}</td>
-                  <td>{quitar(x.nombre, () => cambiar((d) => void d.procesos?.splice(i, 1), 'procesos'))}</td>
+                  <th scope="row" data-col={t('hojas.proceso')}><input aria-label={t('hojas.procesoN', { n: i + 1 })} maxLength={60} value={x.nombre} onChange={(ev) => cambiar((d) => void (d.procesos?.[i] && (d.procesos[i].nombre = ev.target.value)), 'procesos')} /></th>
+                  <td data-col={t('plantilla.cantidad')}><Num valor={x.cantidad} dec={1} max={20} etiqueta={t('hojas.cantidadDe', { nombre: x.nombre })} poner={(v) => v && cambiar((d) => void (d.procesos?.[i] && (d.procesos[i].cantidad = v)), 'procesos')} /></td>
+                  {precioYProveedor(claveProceso(x), l, x.nombre, t('hojas.precioU'))}
+                  <td className="medida" data-col={t('hojas.total')}>{l && total(l)}</td>
+                  <td className="acciones-fila">{quitar(x.nombre, 'procesos', i)}</td>
                 </tr>
               )
             })}
           </tbody>
         </table>
+        </div>
       )}
       <Agregar etiqueta={t('hojas.agregarProceso')} opciones={agregable(['proceso'])} otro={t('hojas.otroProceso')}
         elegir={(id, nombre) => cambiar((d) => void (d.procesos ??= []).push({ nombre, cantidad: 1, precio: id }), 'procesos')} />
@@ -361,7 +373,7 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
   )
 
   const p = c.parametros
-  const fila = (concepto: string, como: ReactNode, valor: ReactNode, clase?: string) => (
+  const fila = (concepto: ReactNode, como: ReactNode, valor: ReactNode, clase?: string) => (
     <tr className={clase}>
       <th scope="row">{concepto}</th>
       <td>{como}</td>
@@ -388,8 +400,8 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
             <span className="cantidad-unidad"><Num valor={c.corteMinutos} dec={1} max={240} etiqueta={t('hojas.c.corteMin')} placeholder={t('hojas.falta')} poner={(v) => cambiar((d) => void (d.costeo && (d.costeo.corteMinutos = v)))} /> {t('hojas.c.minPrenda')}</span>,
             e.confeccion.corte === null ? <span className="falta-precio">{t('costos.loPoneLaMarca')}</span> : dinero(e.confeccion.corte),
           )}
-          {fila(t('hojas.c.cif'), p.fijosMes === null ? t('hojas.c.cifPct', { pct: numero(p.gastosGenerales * 100) }) : t('hojas.c.cifMes', { valor: dinero(p.fijosMes), operarias: p.operarias }), dinero(e.cif.gastos ?? 0))}
-          {fila(t('hojas.c.depreciacion'), t('hojas.c.depreciacionComo'), dinero(e.cif.depreciacion))}
+          {fila(<>{t('hojas.c.cif')} <Ayuda termino={t('hojas.c.cif')} texto={t('hojas.ayuda.gastos')} /></>, p.fijosMes === null ? t('hojas.c.cifPct', { pct: numero(p.gastosGenerales * 100) }) : t('hojas.c.cifMes', { valor: dinero(p.fijosMes), operarias: p.operarias }), dinero(e.cif.gastos ?? 0))}
+          {fila(<>{t('hojas.c.depreciacion')} <Ayuda termino={t('hojas.c.depreciacion')} texto={t('hojas.ayuda.desgaste')} /></>, t('hojas.c.depreciacionComo'), dinero(e.cif.depreciacion))}
           {fila(t('hojas.costoPrenda'), '', dinero(e.costo), 'fila-total')}
         </tbody>
       </table>
@@ -406,7 +418,7 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
         ))}
       </div>
 
-      <h3>{t('hojas.equilibrio')}</h3>
+      <h3>{t('hojas.equilibrio')} <Ayuda termino={t('hojas.equilibrio')} texto={t('hojas.ayuda.equilibrio')} /></h3>
       {e.equilibrio ? (
         <p>{e.equilibrio.prendas === null ? t('hojas.sinMargen') : t('hojas.equilibrioN', { n: e.equilibrio.prendas.toLocaleString('es-CO'), fijos: dinero(e.equilibrio.fijos) })}</p>
       ) : (
