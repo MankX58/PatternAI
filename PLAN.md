@@ -566,7 +566,7 @@ Pedido de la usuaria: revisar la interfaz completa (UI/UX y WCAG 2.2 AA) y, tras
 - Lo que queda por debajo de 44 px: en el celular, casillas de 24 px con su etiqueta clicable, enlaces dentro de un texto, radios ocultos bajo su botón y los puntos del plano (que también se mueven con la cruceta); en escritorio, controles de 34 a 40 px (WCAG 2.2 AA pide 24).
 - El texto de menos de 14 px que queda es un texto oculto para lectores de pantalla.
 - Quedan en 14–15 px algunas notas secundarias del celular (atribución, avance del paso a paso, estado del guardado, error del campo).
-- Lighthouse móvil: accesibilidad 100 en las 4 rutas. Rendimiento: catálogo 93, paso a paso 92 y Mis fichas 95. **El diseño queda en 86**; el commit del "antes" medido el mismo día da 87–90, así que no lo bajó esta revisión. Para pasar de 90 de forma estable habría que aligerar las fuentes (decisión de diseño, §9).
+- Lighthouse móvil (mediana de varias corridas): accesibilidad 100 en las 4 rutas. Rendimiento: catálogo 95, diseño 93 (10 corridas entre 92 y 96; el "antes" daba 87–90), paso a paso 91 y Mis fichas 96. Para llegar ahí, Fraunces quedó solo con el eje de peso (aprobado por la usuaria), "Crear ficha" se monta en el cuadro siguiente al del plano y Mis fichas espera a la marca antes de mostrar la lista (sin CLS).
 - Pendiente de la usuaria: la prueba con 3 personas (`docs/ui-review/usuarias.md`, solo el protocolo).
 
 ## 8. Riesgos
@@ -594,7 +594,7 @@ Pedido de la usuaria: revisar la interfaz completa (UI/UX y WCAG 2.2 AA) y, tras
 - **Concepto:** la app es el tapete verde de corte. La cuadrícula sutil (1 cm = 8 px de grid) es el fondo de las áreas de trabajo; las fichas y tarjetas son **papel kraft** encima con borde de tijera dentada y costura punteada; las anotaciones son **tiza azul**; el acento es el **alfiler rojo**.
 - **Paleta (luz de taller):** tinta `#1E1B18` · crudo `#F4EFE6` (fondo) · kraft `#E6D5B8` (tarjetas) · verde tapete `#2F5D50` · azul tiza `#3C6A8C` · rojo alfiler `#B8312A` (acento). Contrastes medidos: alfiler/crudo 5,22 ✓, tiza/crudo 5,05 ✓, tapete/crudo 6,54 ✓, tinta/kraft 11,9 ✓. Alfiler sobre kraft da 4,15: solo vale para texto grande o íconos, nunca para texto normal.
 - **Taller de noche:** fondo `#121B18`, superficie `#1B2925`, texto `#ECE5D8`, tiza `#A7C3D8`, alfiler `#E3584F`.
-- **Tipos (OFL, auto-hospedados):** *Fraunces* (display, títulos con "costura" óptica) · *Atkinson Hyperlegible Next* (UI, hecha para baja visión, ideal en celular) · *IBM Plex Mono* con cifras tabulares (medidas).
+- **Tipos (OFL, auto-hospedados):** *Fraunces* (display; solo el eje de peso desde el 2026-12-07: el de tamaño óptico pesaba 30 KB más y dejaba la página del diseño bajo 90 en Lighthouse) · *Atkinson Hyperlegible Next* (UI, hecha para baja visión, ideal en celular) · *IBM Plex Mono* con cifras tabulares (medidas).
 - **Firmas visuales:** stepper del brief como **cinta métrica** que avanza; barra de progreso con **aguja que cose** (sin movimiento si `prefers-reduced-motion`); estados de proyecto como **etiquetas colgantes**; botones de acción principal con forma de **etiqueta de ropa con ojal**.
 - **Por qué:** el tapete verde es un fondo de contraste para tablas largas, y el kraft queda reservado a las "piezas" (tarjetas). La ornamentación vive en los bordes, nunca dentro de las celdas de medidas.
 

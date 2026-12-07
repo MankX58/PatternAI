@@ -13,17 +13,20 @@ const prefijo = (numero: string, tipo: string) =>
 
 export default function Fichas() {
   const { t, i18n } = useTranslation()
-  const [fichas, setFichas] = useState<FichaResumen[]>()
+  const [lista, setFichas] = useState<FichaResumen[]>()
   // Sin red o el servidor que falla: se dice cuál y se ofrece reintentar (UI_AUDIT F-02).
   const [error, setError] = useState<'red' | 'servidor'>()
   const [creando, setCreando] = useState(false)
   const [marca, setMarca] = useState<Partial<Marca> | null>()
   const [invitar, setInvitar] = useState(() => !bienvenidaVista())
+  // La lista se muestra cuando también llegó la marca: si no, la invitación al taller aparece encima y la empuja (CLS).
+  const [marcaLista, setMarcaLista] = useState(false)
+  const fichas = marcaLista ? lista : undefined
   const fallo = (e: unknown) => setError(e instanceof ApiError ? 'servidor' : 'red')
 
   const pedir = useCallback(() => {
     api.listar().then((r) => setFichas(r.sheets), fallo)
-    api.marca().then((r) => setMarca(r.brand), () => setMarca(undefined))
+    api.marca().then((r) => setMarca(r.brand), () => setMarca(undefined)).finally(() => setMarcaLista(true))
   }, [])
   useEffect(pedir, [pedir])
   const reintentar = () => {

@@ -19,6 +19,12 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
   const { t } = useTranslation()
   const p = presets.find((x) => x.slug === slug)
   useEffect(() => marcarVisto(slug), [slug])
+  // Crear ficha y la plantilla se piden después de pintar el plano: así sus módulos no retrasan el dibujo (LCP).
+  const [pintado, setPintado] = useState(false)
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setPintado(true))
+    return () => cancelAnimationFrame(id)
+  }, [])
   // Opciones del molde: las comparten el molde, el plano paramétrico y la ficha que se crea, al pasar de una pestaña a otra.
   const [opciones, setOpciones] = useState<Record<string, ValorOpcion>>({})
   const pl = planoDe(slug)
@@ -96,13 +102,13 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
               <h2 id="h-configurar">{t('catalogo.configurar')}</h2>
               <p className="nota">{p.descripcion}</p>
               {pl && <OpcionesPlano plano={pl} o={o} cambiar={cambiar} />}
-              <Suspense fallback={null}>
+              {pintado && <Suspense fallback={null}>
                 {pl && plano ? (
                   <CrearFicha preset={p} opciones={opcionesFicha} callouts={plano.callouts} croquis={pl.croquis(plano.callouts)} planoSvg={pl.dibujar(o, { marcas: false }).svg} detalles={detallesDe(pl, o, t)} />
                 ) : (
                   <CrearFicha preset={p} opciones={opcionesFicha} />
                 )}
-              </Suspense>
+              </Suspense>}
             </aside>
           </div>
 
@@ -126,9 +132,9 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
                   </>
                 )}
               </div>
-              <Suspense fallback={null}>
+              {pintado && <Suspense fallback={null}>
                 <PlantillaTipo tipo={p.tipo} />
-              </Suspense>
+              </Suspense>}
             </div>
           </section>
         </>
