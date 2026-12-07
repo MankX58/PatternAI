@@ -1550,6 +1550,26 @@ line.guia-linea { stroke-dasharray: 8 4; }
 }
 /* Sin transparencias si la usuaria lo pide en su sistema. */
 @media (prefers-reduced-transparency: reduce) {
-  ::backdrop { background: var(--fondo, #f4efe6); }
+  :root dialog::backdrop { background: var(--fondo, #f4efe6); }
   .proyector-barra { background: #141414; }
 }
+
+/* ── Shell (UI_AUDIT G-02, G-08, S-09) ─────────────────────────────── */
+.saltar { position: absolute; left: var(--sp-3); top: -100px; z-index: 50; padding: var(--sp-2) var(--sp-3); border: 2px solid var(--foco); border-radius: var(--radio); background: var(--superficie); color: var(--texto); font-weight: 600; text-decoration: none; }
+.saltar:focus { top: var(--sp-2); }
+main:focus, h1:focus { outline: none; }
+.tema-boton { display: grid; place-items: center; width: var(--toque); height: var(--toque); padding: 0; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.tema-boton:hover { background: rgb(255 255 255 / 0.1); }
+.menu-cuenta button[aria-pressed='true'] { box-shadow: inset 4px 0 0 var(--brand-primario); background: var(--hover); }
+@media (max-width: 719px) { .tema-boton { border-color: transparent; } }
+/* Avisos abajo de la pantalla (encima de la barra en el celular) y la ventana de confirmar. */
+.avisos { position: fixed; left: 50%; bottom: var(--sp-4); z-index: 60; display: grid; gap: var(--sp-2); width: min(34rem, calc(100% - 2 * var(--sp-3))); transform: translateX(-50%); pointer-events: none; }
+@media (max-width: 719px) { .avisos { bottom: calc(76px + env(safe-area-inset-bottom)); } }
+.aviso-flotante { display: flex; align-items: center; gap: var(--sp-2); margin: 0; padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-4); border-radius: var(--radio); background: var(--texto); color: var(--fondo); box-shadow: var(--sombra-flota); pointer-events: auto; animation: subir 0.25s both; }
+.aviso-flotante > span { flex: 1; padding: var(--sp-2) 0; }
+.aviso-flotante .btn-texto, .aviso-flotante .btn-icono { color: inherit; border-color: currentColor; }
+.aviso-flotante .btn-icono { border-color: transparent; }
+.confirmar { width: min(28rem, calc(100vw - 2 * var(--sp-3))); padding: var(--sp-4); border: 0; border-radius: var(--radio); background: var(--superficie); color: var(--texto); box-shadow: var(--sombra-flota); }
+.confirmar::backdrop { background: rgb(30 27 24 / 0.55); }
+.confirmar h2 { font-size: var(--t-l); }
+.confirmar .acciones { justify-content: flex-end; margin-top: var(--sp-4); }

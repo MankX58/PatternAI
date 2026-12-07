@@ -199,8 +199,8 @@ test('proyecto: ajustar el molde con medidas propias, duplicar, borrar y mis dat
   await page.getByRole('button', { name: 'Duplicar para una variante' }).click()
   await expect.poll(() => page.url()).not.toBe(original)
   await expect(panel).toContainText('Con 1 medida propia.')
-  page.once('dialog', (d) => void d.accept())
   await page.getByRole('button', { name: 'Borrar ficha' }).click()
+  await page.getByRole('dialog', { name: /¿Borrar la ficha/ }).getByRole('button', { name: 'Borrar ficha' }).click()
   await expect(page.getByRole('heading', { name: 'Mis fichas' })).toBeVisible()
   await expect(page.locator('.lista-fichas li')).toHaveCount(1)
 

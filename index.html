@@ -5,6 +5,10 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ConfeccIA</title>
+    <script>
+      // Tema elegido por la usuaria (claro u oscuro), antes de pintar; sin elegir, sigue al sistema.
+      try { var tema = localStorage.getItem('confeccia:tema'); if (tema === 'claro' || tema === 'oscuro') document.documentElement.dataset.theme = tema } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

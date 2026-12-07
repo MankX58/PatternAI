@@ -7,7 +7,9 @@
     "cuenta": "Tu cuenta",
     "principal": "Navegación principal",
     "misCostos": "Mis costos",
-    "clientas": "Clientas y tallas"
+    "clientas": "Clientas",
+    "saltar": "Saltar al contenido",
+    "clientasCorto": "Clientas"
   },
   "sesion": {
     "entrar": "Entrar con Google",
@@ -162,8 +164,12 @@
       "quitarColor": "Quitar el color {{n}} del degradado",
       "ayuda": "De 2 a 4 colores, en el orden en que pasa la tela. Elige cada color, escribe su código (#F54927) o su nombre; si el código no tiene nombre en la tabla, toma el más parecido y puedes cambiarlo.",
       "otroColor": "Añadir otro color",
-      "quitar": "Quitar el degradado"
-    }
+      "quitar": "Quitar el degradado",
+      "colorQuitado": "Color {{nombre}} quitado del degradado.",
+      "quitado": "Degradado quitado: la tela base quedó del primer color."
+    },
+    "tallaQuitada": "Talla {{n}} quitada.",
+    "specQuitada": "Especificación «{{n}}» quitada."
   },
   "proyecto": {
     "titulo": "Proyecto: molde y ficha",
@@ -189,7 +195,8 @@
     "guardado": "Guardado en la ficha.",
     "errorGuardar": "No se pudo guardar. Si la ficha está abierta en otra pestaña, recarga e inténtalo de nuevo.",
     "medidasNota": "Parten de la talla elegida. Al guardar, tus medidas quedan en esta ficha (son datos personales: no se envían a ningún servicio y las borras desde «Mis datos»).",
-    "para": "Para {{nombre}}, con sus medidas."
+    "para": "Para {{nombre}}, con sus medidas.",
+    "borrarTitulo": "¿Borrar la ficha {{numero}}?"
   },
   "misDatos": {
     "titulo": "Mis datos",
@@ -1026,7 +1033,9 @@
     "empezarEstandar": "Empezar con XS a 3XL",
     "guardarTabla": "Guardar tabla de tallas",
     "quitarTabla": "Volver a las tallas estándar",
-    "tablaGuardada": "Tabla de tallas guardada."
+    "tablaGuardada": "Tabla de tallas guardada.",
+    "borrarTitulo": "¿Borrar a {{nombre}}?",
+    "borrada": "{{nombre}} quedó borrada."
   },
   "ajustes": {
     "abrir": "Ajustar después de la prueba",
@@ -1171,5 +1180,24 @@
     "comp": "tela comp",
     "hilo": "hilo",
     "degradado": "degradado"
+  },
+  "tema": {
+    "titulo": "Tema: claro u oscuro",
+    "sistema": "Como el teléfono",
+    "claro": "Claro",
+    "oscuro": "Oscuro"
+  },
+  "avisos": {
+    "deshacer": "Deshacer",
+    "cerrar": "Cerrar el aviso"
+  },
+  "confirmar": {
+    "cancelar": "Cancelar"
+  },
+  "noEncontrada": {
+    "titulo": "No encontramos esta página",
+    "texto": "Puede que el enlace esté mal escrito o que la página ya no exista.",
+    "catalogo": "Ir al catálogo",
+    "fichas": "Ir a Mis fichas"
   }
 }

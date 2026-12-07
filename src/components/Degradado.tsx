@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import type { FichaDoc } from '../../shared/schemas/ficha.ts'
 import { hexCompleto, hexDeNombre, luminancia, nombreDeHex } from '../ficha/colorCss.ts'
 import { claveCelda, hexDe, type ColorDegradado } from '../ficha/paleta.ts'
+import { avisar } from '../lib/avisos.ts'
 
 type Cambiar = (fn: (d: FichaDoc) => void, campo?: string) => void
 
@@ -110,6 +111,17 @@ export function Degradado({ v, variante, cambiar }: { v: number; variante: Ficha
         [claveCelda(v, 'base', 'codigo')]: hexDeNombre(primero.nombre) === primero.hex ? 'regla' : 'usuaria',
       }
     }, 'variantes')
+  const quitarConAviso = () => {
+    quitarDegradado()
+    avisar(t('editor.degradado.quitado'), () =>
+      cambiar((d) => {
+        const x = d.variantes[v]
+        if (!x) return
+        x.degradado = colores
+        deRegla(d, v)
+      }, 'variantes'),
+    )
+  }
 
   return (
     <fieldset className="degradado">
@@ -123,7 +135,10 @@ export function Degradado({ v, variante, cambiar }: { v: number; variante: Ficha
             i={i}
             n={colores.length}
             poner={(nuevo) => editar((l) => l.map((x, j) => (j === i ? nuevo : x)))}
-            quitar={() => editar((l) => l.filter((_, j) => j !== i))}
+            quitar={() => {
+              editar((l) => l.filter((_, j) => j !== i))
+              avisar(t('editor.degradado.colorQuitado', { nombre: c.nombre || c.hex }), () => editar((l) => [...l.slice(0, i), c, ...l.slice(i)]))
+            }}
           />
         ))}
       </ol>
@@ -134,7 +149,7 @@ export function Degradado({ v, variante, cambiar }: { v: number; variante: Ficha
             {t('editor.degradado.otroColor')}
           </button>
         )}
-        <button type="button" className="btn-texto" data-variante="peligro" onClick={quitarDegradado}>
+        <button type="button" className="btn-texto" data-variante="peligro" onClick={quitarConAviso}>
           {t('editor.degradado.quitar')}
         </button>
       </div>

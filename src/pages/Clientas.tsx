@@ -8,6 +8,7 @@ import { conToma, ultimas, type Clienta, type ClientaGuardada } from '../../shar
 import { marca as esquemaMarca, type Marca, type TablaTallas } from '../../shared/schemas/marca.ts'
 import { guardarPara, recargarTaller, useTaller } from '../clientas/taller.ts'
 import { api } from '../lib/api.ts'
+import { avisar, confirmar } from '../lib/avisos.ts'
 import { TALLAS } from '../molde/tallas.ts'
 
 /** Las medidas de la figura, en el orden de sus números. */
@@ -141,11 +142,13 @@ function FichaClienta({ clienta, recien, alGuardar, alBorrar }: { clienta?: Clie
     }
   }
   const borrar = async () => {
-    if (!clienta || !window.confirm(t('clientas.confirmarBorrar', { nombre: clienta.nombre }))) return
+    if (!clienta) return
+    if (!(await confirmar({ titulo: t('clientas.borrarTitulo', { nombre: clienta.nombre }), texto: t('clientas.confirmarBorrar', { nombre: clienta.nombre }), boton: t('clientas.borrar') }))) return
     try {
       await api.borrarClienta(clienta.id)
       await recargarTaller()
       alBorrar()
+      avisar(t('clientas.borrada', { nombre: clienta.nombre }))
     } catch {
       setEstado('error')
     }

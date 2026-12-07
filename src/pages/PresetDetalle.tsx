@@ -39,7 +39,7 @@ export default function PresetDetalle({ slug, pestana }: { slug: string; pestana
   return (
     <article className="preset-detalle">
       <VolverCatalogo />
-      <h1>{p.nombre}</h1>
+      <h1 data-titulo={`${p.nombre}: ${t(activa === 'molde' ? 'catalogo.pestanaMolde' : activa === 'pasos' ? 'catalogo.pestanaPasos' : 'catalogo.pestanaFicha')}`}>{p.nombre}</h1>
       <p className="preset-tipo">
         {t('catalogo.resumen', {
           tipo: t(`catalogo.tipo.${p.tipo}`),

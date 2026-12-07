@@ -1,5 +1,5 @@
 // Editor de la ficha (Formato Taller): autoguardado con control de rev, plano con números y lupas, y descarga del xlsx.
-import { Suspense, lazy, useEffect, useRef, useState, type ChangeEvent, type CSSProperties } from 'react'
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import Volver from '../components/Volver.tsx'
 import type { Croquis, FichaDoc, SlotGuardado } from '../../shared/schemas/ficha.ts'
@@ -13,6 +13,7 @@ import { avance } from '../ficha/avance.ts'
 import { componerPlano } from '../ficha/componer.ts'
 import { claveCelda, completarVariantes, degradadoDe, dibujarPaleta, hexDe, paletaDe, ranuraPaleta } from '../ficha/paleta.ts'
 import { Degradado } from '../components/Degradado.tsx'
+import { avisar, confirmar } from '../lib/avisos.ts'
 
 const CompositorPlano = lazy(() => import('../components/CompositorPlano.tsx'))
 const HojasFicha = lazy(() => import('../components/HojasFicha.tsx'))
@@ -54,6 +55,11 @@ export default function FichaEditor({ id }: { id: string }) {
   const [noCaben, setNoCaben] = useState<string[]>([])
   const rev = useRef(0)
   const ediciones = useRef(0)
+  // La ficha más reciente: dos cambios seguidos (o un "Deshacer" segundos después) parten de ella y no de la del render.
+  const docRef = useRef<FichaDoc>(undefined)
+  useLayoutEffect(() => {
+    docRef.current = doc
+  }, [doc])
 
   useEffect(() => {
     api.leer(id).then(
@@ -163,12 +169,19 @@ export default function FichaEditor({ id }: { id: string }) {
 
   /** `campo`: lo editado deja de ser automático (procedencia → usuaria). */
   const cambiar = (fn: (d: FichaDoc) => void, campo?: string) => {
-    const d = structuredClone(doc)
+    const d = structuredClone(docRef.current ?? doc)
     fn(d)
     if (campo && d.procedencia?.[campo]) d.procedencia[campo] = 'usuaria'
     ediciones.current++
-    setDoc(completarVariantes(d))
+    const nuevo = completarVariantes(d)
+    docRef.current = nuevo
+    setDoc(nuevo)
     setEstado((e) => (e === 'guardando' || e === 'conflicto' ? e : 'pendiente'))
+  }
+  /** Quita algo y ofrece "Deshacer" por unos segundos (UI_AUDIT G-08): `volver` lo repone en la ficha de ese momento. */
+  const quitar = (texto: string, fn: (d: FichaDoc) => void, volver: (d: FichaDoc) => void, campo?: string) => {
+    cambiar(fn, campo)
+    avisar(texto, () => cambiar(volver, campo))
   }
 
   /** Dibujo nuevo (o ninguno): los números y lupas anteriores ya no corresponden, y el molde del proyecto ya no lo regenera. */
@@ -233,7 +246,7 @@ export default function FichaEditor({ id }: { id: string }) {
   }
 
   const borrar = async () => {
-    if (!window.confirm(t('proyecto.confirmarBorrar'))) return
+    if (!(await confirmar({ titulo: t('proyecto.borrarTitulo', { numero: doc.meta.ficha || t('fichas.sinNumero') }), texto: t('proyecto.confirmarBorrar'), boton: t('proyecto.borrar') }))) return
     await api.borrar(id).then(() => { window.location.hash = '#/fichas' }, () => setEstado('error'))
   }
 
@@ -423,7 +436,7 @@ export default function FichaEditor({ id }: { id: string }) {
                     />
                   </td>
                   <td>
-                    <button className="btn-icono" data-variante="quitar" aria-label={t('editor.quitarTalla', { n: talla.nombre || i + 1 })} onClick={() => cambiar((d) => void d.tallas.splice(i, 1), 'tallas')}>×</button>
+                    <button className="btn-icono" data-variante="quitar" aria-label={t('editor.quitarTalla', { n: talla.nombre || i + 1 })} onClick={() => quitar(t('editor.tallaQuitada', { n: talla.nombre || i + 1 }), (d) => void d.tallas.splice(i, 1), (d) => void d.tallas.splice(i, 0, talla), 'tallas')}>×</button>
                   </td>
                 </tr>
               ))}
@@ -530,10 +543,13 @@ export default function FichaEditor({ id }: { id: string }) {
                     <span>{t('editor.specText')}</span>
                     <input value={s.text} maxLength={300} onChange={(e) => cambiar((d) => void (en(d.specs, i).text = e.target.value), 'specs')} />
                   </label>
-                  <button className="btn-icono" data-variante="quitar" aria-label={t('editor.quitarSpec', { n: i + 1 })} onClick={() => cambiar((d) => {
+                  <button className="btn-icono" data-variante="quitar" aria-label={t('editor.quitarSpec', { n: i + 1 })} onClick={() => quitar(t('editor.specQuitada', { n: s.label || i + 1 }), (d) => {
                     d.specs.splice(i, 1)
                     // Los números que siguen bajan uno, como la lista.
                     if (d.croquis) d.croquis.callouts = d.croquis.callouts.filter((c) => c.n !== i + 1).map((c) => (c.n > i + 1 ? { ...c, n: c.n - 1 } : c))
+                  }, (d) => {
+                    d.specs.splice(i, 0, s)
+                    if (doc.croquis) d.croquis = structuredClone(doc.croquis)
                   }, 'specs')}>×</button>
                 </li>
               ))}
