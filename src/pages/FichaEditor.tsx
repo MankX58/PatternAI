@@ -1,5 +1,5 @@
 // Editor de la ficha (Formato Taller): autoguardado con control de rev, plano con números y lupas, y descarga del xlsx.
-import { Suspense, lazy, useEffect, useRef, useState, type ChangeEvent } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState, type ChangeEvent, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import Volver from '../components/Volver.tsx'
 import type { Croquis, FichaDoc, SlotGuardado } from '../../shared/schemas/ficha.ts'
@@ -11,7 +11,8 @@ import HojaA4 from '../components/HojaA4.tsx'
 import Origen from '../components/Origen.tsx'
 import { avance } from '../ficha/avance.ts'
 import { componerPlano } from '../ficha/componer.ts'
-import { claveCelda, completarVariantes, dibujarPaleta, paletaDe, ranuraPaleta } from '../ficha/paleta.ts'
+import { claveCelda, completarVariantes, degradadoDe, dibujarPaleta, hexDe, paletaDe, ranuraPaleta } from '../ficha/paleta.ts'
+import { Degradado } from '../components/Degradado.tsx'
 
 const CompositorPlano = lazy(() => import('../components/CompositorPlano.tsx'))
 const HojasFicha = lazy(() => import('../components/HojasFicha.tsx'))
@@ -290,9 +291,19 @@ export default function FichaEditor({ id }: { id: string }) {
   const progreso = avance(doc, boceto !== undefined)
   const faltan = progreso.items.filter((i) => !i.hecho)
 
+  /** Muestra al borde de la celda del código: el color que se reconoció (o el degradado). */
+  const muestra = (v: number, rol: 'base' | 'comp') => {
+    const x = doc.variantes[v]
+    if (!x) return undefined
+    const d = rol === 'base' ? degradadoDe(x) : undefined
+    const hex = d ? d.map((c) => c.hex) : [hexDe(x[rol])].filter((h): h is string => !!h)
+    return hex.length ? ({ '--muestra': `linear-gradient(to bottom, ${[...hex, ...hex].slice(0, Math.max(2, hex.length)).join(', ')})` } as CSSProperties) : undefined
+  }
   const tela = (v: number, rol: 'base' | 'comp', k: 'color' | 'codigo' | 'hilo', etiqueta: string) => (
     <input
       id={`f-var-${v}-${rol}-${k}`}
+      className={k === 'codigo' && muestra(v, rol) ? 'con-muestra' : undefined}
+      style={k === 'codigo' ? muestra(v, rol) : undefined}
       aria-label={`${t('editor.variante', { n: v + 1 })}, ${etiqueta}, ${t(`editor.${k}`)}`}
       value={doc.variantes[v]?.[rol][k] ?? ''}
       maxLength={k === 'codigo' ? 30 : 40}
@@ -444,7 +455,7 @@ export default function FichaEditor({ id }: { id: string }) {
         <h2 id="h-variantes">{t('editor.variantes')} {origen('variantes')}</h2>
         <p className="nota">{t('editor.variantesSolas')}</p>
         <div className="variantes">
-          {doc.variantes.map((_, v) => (
+          {doc.variantes.map((variante, v) => (
             <div className="variante" key={v}>
             {paletasEn?.has(`paleta.${v}`) && paletas[v] && (
               <img className="paleta-variante" src={api.imagenUrl(id, ranuraPaleta(v), vPaleta)} alt={t('editor.paletaAlt', { n: v + 1, colores: paletas[v].muestras.map((m) => `${m.nombre} ${m.hex}`).join(', ') })} />
@@ -473,6 +484,7 @@ export default function FichaEditor({ id }: { id: string }) {
                 })}
               </tbody>
             </table>
+            <Degradado v={v} variante={variante} cambiar={cambiar} />
             </div>
           ))}
         </div>

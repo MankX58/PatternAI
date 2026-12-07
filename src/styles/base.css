@@ -446,6 +446,17 @@ a.pieza:hover { filter: brightness(0.97); }
 .variante { display: grid; gap: var(--sp-2); align-content: start; }
 .paleta-variante { display: block; width: 100%; aspect-ratio: 1400 / 640; border: 1px solid var(--borde); border-radius: var(--radio); background: #fff; }
 .variantes th[scope='row'] { white-space: nowrap; font-weight: 400; color: var(--texto); }
+/* El color reconocido en la celda del código (o el degradado), en una franja al borde. */
+.variantes .tabla input.con-muestra { background: var(--muestra) left / 10px 100% no-repeat, var(--superficie); padding-left: calc(var(--sp-2) + 12px); }
+.variante > .btn-texto { justify-self: start; }
+.degradado { display: grid; gap: var(--sp-2); margin: 0; padding: var(--sp-3); border: 1px solid var(--borde); border-radius: var(--radio); }
+.degradado legend { font-weight: 600; padding: 0 var(--sp-1); }
+.degradado-franja { height: 20px; border: 1px solid var(--borde); border-radius: var(--radio); }
+.degradado ol { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.degradado-color { display: grid; grid-template-columns: var(--toque) 9ch minmax(0, 1fr) var(--toque); gap: var(--sp-2); align-items: center; }
+.degradado-color input:not([type='color']) { width: 100%; min-width: 0; min-height: var(--toque); padding: var(--sp-2); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); color: var(--texto); font: inherit; }
+.degradado-color input[type='color'] { width: var(--toque); height: var(--toque); padding: 2px; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); cursor: pointer; }
+.degradado-acciones { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .tabla input { min-width: 0; }
 /* ── Avance y hoja (3c): en pantallas anchas, columna fija a la derecha; en las demás, arriba y la hoja plegada. */
 @media (min-width: 1200px) {

@@ -18,6 +18,8 @@ const unidad = z.number().min(0).max(1)
 export const LETRAS_LUPA = ['A', 'B', 'C'] as const
 
 const tela = z.object({ color: texto(40), codigo: texto(30), hilo: texto(40) }).strict()
+/** Tela base en degradado: de 2 a 4 colores en orden, cada uno con su nombre y su HEX. */
+const degradado = z.array(z.object({ nombre: texto(40), hex: z.string().regex(/^#[0-9A-Fa-f]{6}$/) }).strict()).min(2).max(4)
 
 export const fichaDoc = z
   .object({
@@ -37,7 +39,7 @@ export const fichaDoc = z
       .array(z.object({ nombre: texto(12), cantidad: z.number().int().min(0).max(1_000_000).nullable() }).strict())
       .max(7),
     curvaColor: z.object({ color: texto(40), cantidad: z.number().int().min(0).max(1_000_000).nullable() }).strict(),
-    variantes: z.array(z.object({ base: tela, comp: tela }).strict()).length(3),
+    variantes: z.array(z.object({ base: tela, comp: tela, degradado: degradado.optional() }).strict()).length(3),
     specs: z.array(z.object({ label: texto(40), text: texto(300) }).strict()).max(12),
     // Desde la 2h: lo que trae una ficha creada desde un preset. Opcional (las fichas en blanco no lo tienen).
     /** Preset, talla y opciones de los que salió la ficha. */

@@ -223,6 +223,55 @@ test('proyecto: ajustar el molde con medidas propias, duplicar, borrar y mis dat
   expect(errors).toEqual([])
 })
 
+test('un color por su código y una tela base en degradado, en la paleta y en el Excel', async ({ page, context }, info) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  const r = await page.request.post('/api/test/session', { data: { email: `e2e-degradado-${info.project.name}@example.com` } })
+  await context.addCookies((await r.json()).cookies)
+  await page.goto('/#/fichas')
+  await page.getByRole('button', { name: 'Nueva ficha' }).click()
+
+  // Un código sin nombre en la tabla: queda en Código y el color toma el nombre más parecido.
+  await page.getByLabel('Variante 1, Tela base, Color', { exact: true }).fill('#F54927')
+  await expect(page.getByLabel('Variante 1, Tela base, Color', { exact: true })).toHaveValue('Rojo')
+  await expect(page.getByLabel('Variante 1, Tela base, Código', { exact: true })).toHaveValue('#F54927')
+  await expect(page.getByLabel('Variante 1, Tela base, Hilo', { exact: true })).toHaveValue('Rojo')
+
+  await page.getByRole('button', { name: 'Tela base en degradado' }).nth(1).click()
+  await page.getByLabel('Nombre del color 1 del degradado').fill('Morado') // nombre de la tabla: trae su color
+  await expect(page.getByLabel('Código del color 1 del degradado')).toHaveValue('#6C3A8C')
+  await page.getByLabel('Código del color 1 del degradado').fill('#47243B') // el nombre escrito se queda
+  await expect(page.getByLabel('Nombre del color 1 del degradado')).toHaveValue('Morado')
+  await page.getByLabel('Código del color 2 del degradado').fill('#0A0508')
+  await expect(page.getByLabel('Nombre del color 2 del degradado')).toHaveValue('Negro')
+  await page.getByRole('button', { name: 'Añadir otro color' }).click()
+  await page.getByLabel('Código del color 3 del degradado').fill('#43050a')
+  await page.getByLabel('Nombre del color 3 del degradado').fill('Rojo vino') // el color propio se queda
+  await expect(page.getByLabel('Elegir el color 3 del degradado')).toHaveValue('#43050a')
+  await expect(page.getByLabel('Variante 2, Tela base, Color', { exact: true })).toHaveValue('Degradado morado, negro y rojo vino')
+  await expect(page.getByLabel('Variante 2, Tela base, Código', { exact: true })).toHaveValue('#47243B #0A0508 #43050A')
+  await expect(page.getByLabel('Variante 2, Tela base, Hilo', { exact: true })).toHaveValue('Negro')
+  await expect(page.getByRole('img', { name: 'Paleta de la variante 2: Morado #47243B, Negro #0A0508, Rojo vino #43050A' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Paleta de la variante 1: Rojo #F54927' })).toBeVisible()
+  await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
+
+  // Reabrir: el degradado se guardó.
+  await page.reload()
+  await expect(page.getByLabel('Nombre del color 3 del degradado')).toHaveValue('Rojo vino')
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
+  const zip = await JSZip.loadAsync(readFileSync(await download.path()))
+  const cell = await cellReader(zip)
+  expect(['B17', 'C17', 'D17'].map(cell)).toEqual(['Rojo', '#F54927', 'Rojo'])
+  expect(['F17', 'G17', 'H17'].map(cell)).toEqual(['Degradado morado, negro y rojo vino', '#47243B #0A0508 #43050A', 'Negro'])
+  expect(zip.file(/xl\/media\//)).toHaveLength(2) // las paletas de las variantes 1 y 2
+
+  // Quitar el degradado: la tela base queda del primer color.
+  await page.getByRole('button', { name: 'Quitar el degradado' }).click()
+  await expect(page.getByLabel('Variante 2, Tela base, Color', { exact: true })).toHaveValue('Morado')
+  await expect(page.getByLabel('Variante 2, Tela base, Código', { exact: true })).toHaveValue('#47243B')
+  expect(errors).toEqual([])
+})
+
 /** Valores de Hoja1 leídos del XML (ExcelJS no carga bajo el runner de Playwright). */
 async function cellReader(zip: JSZip) {
   const sst = [...((await zip.file('xl/sharedStrings.xml')!.async('string')).matchAll(/<si>([\s\S]*?)<\/si>/g))].map((m) =>

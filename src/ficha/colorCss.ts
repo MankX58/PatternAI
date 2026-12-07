@@ -2,21 +2,27 @@
 // que se llena solo en las variantes de color y las paletas de la ficha. Si no se reconoce, null: no se inventa un color.
 import { normalizar } from '../catalog/buscar.ts'
 
-/** Referencia de cada nombre de color de tela (el código del proveedor textil, si lo hay, lo escribe la marca). */
-const NOMBRES: Record<string, string> = {
-  negro: '#121212', blanco: '#ffffff', 'blanco hueso': '#f2ede1', hueso: '#f2ede1', marfil: '#f4efe0', crudo: '#efe6d2', perla: '#ece9e2',
-  beige: '#d9c3a0', arena: '#d6c3a3', piel: '#e0b99a', nude: '#e0b99a', camel: '#b98a55', caqui: '#b5a27a', khaki: '#b5a27a',
-  cafe: '#6b4a32', marron: '#6b4a32', chocolate: '#4a2f22', terracota: '#b5583a', cobre: '#b4693e', bronce: '#8c6b3e', dorado: '#c9a23a',
-  champana: '#e8d7b4', gris: '#8c8c8c', 'gris jaspe': '#a7a7a2', jaspe: '#a7a7a2', plata: '#c4c7cc', plateado: '#c4c7cc', grafito: '#3a3a3c',
-  azul: '#2f5aa8', 'azul rey': '#2251c9', 'azul cielo': '#87c3e8', 'azul oscuro': '#1d2f5e', 'azul marino': '#1b2a4a', marino: '#1b2a4a',
-  'azul petroleo': '#1f5b6b', petroleo: '#1f5b6b', 'azul turqui': '#1b3f8b', turqui: '#1b3f8b', celeste: '#8ec3e6', 'azul bebe': '#b8d8f0',
-  turquesa: '#2bb3b1', aguamarina: '#7fd6c2', verde: '#3c8a4e', 'verde militar': '#4b5320', militar: '#4b5320', oliva: '#6b7a3a',
-  'verde oliva': '#6b7a3a', esmeralda: '#1f8a5b', 'verde esmeralda': '#1f8a5b', menta: '#a8e0c6', 'verde menta': '#a8e0c6',
-  'verde limon': '#a6c93a', 'verde botella': '#1f4d35', amarillo: '#f2c230', mostaza: '#c99a2e', naranja: '#e9782f', durazno: '#f6b89a',
-  salmon: '#f29f84', coral: '#f0766a', rojo: '#c8312a', 'rojo vino': '#6d1f2c', vinotinto: '#6d1f2c', vino: '#6d1f2c', borgona: '#6d1f2c',
-  rosado: '#f2a7bd', rosa: '#f2a7bd', 'rosa palo': '#d8a7a8', 'palo de rosa': '#d8a7a8', fucsia: '#d6338a', magenta: '#c2307f',
-  lila: '#b9a3d6', lavanda: '#c9b8e6', morado: '#6c3a8c', violeta: '#6c3a8c', uva: '#5b2a5e', berenjena: '#4a2341',
-}
+/**
+ * Referencia de cada nombre de color de tela (el código del proveedor textil, si lo hay, lo escribe la marca). Con el
+ * mismo HEX, el primero es el nombre que se propone al elegir un color con el selector.
+ */
+const COLORES: [string, string][] = [
+  ['Negro', '#121212'], ['Blanco', '#ffffff'], ['Blanco hueso', '#f2ede1'], ['Hueso', '#f2ede1'], ['Marfil', '#f4efe0'], ['Crudo', '#efe6d2'],
+  ['Perla', '#ece9e2'], ['Beige', '#d9c3a0'], ['Arena', '#d6c3a3'], ['Piel', '#e0b99a'], ['Nude', '#e0b99a'], ['Camel', '#b98a55'],
+  ['Caqui', '#b5a27a'], ['Khaki', '#b5a27a'], ['Café', '#6b4a32'], ['Marrón', '#6b4a32'], ['Chocolate', '#4a2f22'], ['Terracota', '#b5583a'],
+  ['Cobre', '#b4693e'], ['Bronce', '#8c6b3e'], ['Dorado', '#c9a23a'], ['Champaña', '#e8d7b4'], ['Gris', '#8c8c8c'], ['Gris jaspe', '#a7a7a2'],
+  ['Jaspe', '#a7a7a2'], ['Plata', '#c4c7cc'], ['Plateado', '#c4c7cc'], ['Grafito', '#3a3a3c'], ['Azul', '#2f5aa8'], ['Azul rey', '#2251c9'],
+  ['Azul cielo', '#87c3e8'], ['Azul oscuro', '#1d2f5e'], ['Azul marino', '#1b2a4a'], ['Marino', '#1b2a4a'], ['Azul petróleo', '#1f5b6b'],
+  ['Petróleo', '#1f5b6b'], ['Azul turquí', '#1b3f8b'], ['Turquí', '#1b3f8b'], ['Celeste', '#8ec3e6'], ['Azul bebé', '#b8d8f0'],
+  ['Turquesa', '#2bb3b1'], ['Aguamarina', '#7fd6c2'], ['Verde', '#3c8a4e'], ['Verde militar', '#4b5320'], ['Militar', '#4b5320'],
+  ['Verde oliva', '#6b7a3a'], ['Oliva', '#6b7a3a'], ['Verde esmeralda', '#1f8a5b'], ['Esmeralda', '#1f8a5b'], ['Verde menta', '#a8e0c6'],
+  ['Menta', '#a8e0c6'], ['Verde limón', '#a6c93a'], ['Verde botella', '#1f4d35'], ['Amarillo', '#f2c230'], ['Mostaza', '#c99a2e'],
+  ['Naranja', '#e9782f'], ['Durazno', '#f6b89a'], ['Salmón', '#f29f84'], ['Coral', '#f0766a'], ['Rojo', '#c8312a'], ['Rojo vino', '#6d1f2c'],
+  ['Vinotinto', '#6d1f2c'], ['Vino', '#6d1f2c'], ['Borgoña', '#6d1f2c'], ['Rosado', '#f2a7bd'], ['Rosa', '#f2a7bd'], ['Rosa palo', '#d8a7a8'],
+  ['Palo de rosa', '#d8a7a8'], ['Fucsia', '#d6338a'], ['Magenta', '#c2307f'], ['Lila', '#b9a3d6'], ['Lavanda', '#c9b8e6'], ['Morado', '#6c3a8c'],
+  ['Violeta', '#6c3a8c'], ['Uva', '#5b2a5e'], ['Berenjena', '#4a2341'],
+]
+const NOMBRES: Record<string, string> = Object.fromEntries(COLORES.map(([n, h]) => [normalizar(n), h]))
 
 const HEX = /^#?([0-9a-f]{6}|[0-9a-f]{3})$/i
 
@@ -26,6 +32,9 @@ export function hexValido(codigo: string): string | null {
   if (!m) return null
   return `#${(m.length === 3 ? [...m].map((c) => c + c).join('') : m).toUpperCase()}`
 }
+
+/** Un código escrito completo ("#F54927" o "F54927"). Mientras se escribe, "#F54" no cuenta: aún no es el color. */
+export const hexCompleto = (s: string) => (/^#?[0-9a-f]{6}$/i.test(s.trim()) ? hexValido(s) : null)
 
 const mezclar = (hex: string, con: number, t: number) =>
   `#${[1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - t) + con * t).toString(16).padStart(2, '0')).join('')}`
@@ -43,6 +52,23 @@ export function hexDeNombre(nombre: string): string | null {
   return mezclar(raiz, m[2] === 'claro' ? 255 : 0, m[2] === 'claro' ? 0.45 : 0.4).toUpperCase()
 }
 
+const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number]
+
+/** El nombre de la tabla más parecido a un color (para el color elegido con el selector del degradado). */
+export function nombreDeHex(hex: string): string {
+  const [r, g, b] = rgb(hex)
+  let mejor = COLORES[0] as [string, string]
+  let menor = Infinity
+  for (const c of COLORES) {
+    const [r2, g2, b2] = rgb(c[1])
+    // Distancia con el peso de cada canal en el ojo ("redmean"): basta para nombrar un color de tela.
+    const m = (r + r2) / 2
+    const d = (2 + m / 256) * (r - r2) ** 2 + 4 * (g - g2) ** 2 + (2 + (255 - m) / 256) * (b - b2) ** 2
+    if (d < menor) [mejor, menor] = [c, d]
+  }
+  return mejor[0]
+}
+
 /** Luminancia relativa (0 = negro, 1 = blanco) de un HEX "#RRGGBB". */
 export function luminancia(hex: string): number {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -52,6 +78,7 @@ export function luminancia(hex: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
+/** Color de una muestra: el código si es un HEX, el del nombre o, en un degradado ("#47243B #0A0508"), el primero. */
 export function colorCss(nombre: string, codigo: string): string | null {
-  return hexValido(codigo) ?? hexDeNombre(nombre)
+  return hexValido(codigo) ?? hexDeNombre(nombre) ?? hexValido(/#[0-9a-f]{6}/i.exec(codigo)?.[0] ?? '')
 }
