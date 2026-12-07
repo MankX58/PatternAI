@@ -8,6 +8,7 @@ import type { Plantilla } from '../../shared/schemas/plantilla.ts'
 import type { Preset } from '../catalog/buscar.ts'
 import type { Corte, Pieza, ValorOpcion } from '../molde/motor.ts'
 import type { Callout } from '../planos/vestido-bano.ts'
+import { escalaTalla, escalarLargos } from './operaciones.ts'
 
 type T = (clave: string, opciones?: Record<string, unknown>) => string
 
@@ -82,6 +83,16 @@ export function fichaDesdePreset(e: Entrada): FichaDoc {
   const comoCorta = (m: Corte['materiales'][number], hilo: boolean) =>
     [m.doblez && t('pasos.doblez'), m.espejo && t('pasos.espejo'), m.sesgo && t('pasos.sesgo'), !m.sesgo && hilo && t('pasos.hilo')].filter(Boolean).join(', ') || '—'
 
+  const origen: NonNullable<FichaDoc['origen']> = {
+    preset: preset.slug,
+    nombre: corta(preset.nombre, 80),
+    talla: e.talla,
+    ...(e.linea && { linea: e.linea }),
+    ...(e.medidas && Object.keys(e.medidas).length > 0 && { medidas: e.medidas, ...(e.clienta && { clienta: { id: e.clienta.id, nombre: corta(e.clienta.nombre, 80) } }) }),
+    ...(e.ajustes?.length && { ajustes: e.ajustes }),
+    opciones: Object.fromEntries(Object.entries(e.opciones).filter(([k, v]) => k.length <= 40 && (typeof v !== 'string' || v.length <= 40))),
+  }
+
   return {
     meta: {
       fecha: de('meta.fecha', 'regla', e.hoy),
@@ -99,28 +110,21 @@ export function fichaDesdePreset(e: Entrada): FichaDoc {
     specs: de('specs', e.callouts?.length ? 'preset' : 'plantilla', specs),
     // Los números del plano, donde los dibuja el plano paramétrico; luego se mueven en el editor (3c).
     croquis: e.callouts?.length && e.croquis ? de('croquis', 'preset', e.croquis) : undefined,
-    origen: {
-      preset: preset.slug,
-      nombre: corta(preset.nombre, 80),
-      talla: e.talla,
-      ...(e.linea && { linea: e.linea }),
-      ...(e.medidas && Object.keys(e.medidas).length > 0 && { medidas: e.medidas, ...(e.clienta && { clienta: { id: e.clienta.id, nombre: corta(e.clienta.nombre, 80) } }) }),
-      ...(e.ajustes?.length && { ajustes: e.ajustes }),
-      opciones: Object.fromEntries(Object.entries(e.opciones).filter(([k, v]) => k.length <= 40 && (typeof v !== 'string' || v.length <= 40))),
-    },
+    origen,
     corte: e.molde
       ? de('corte', 'molde', e.molde.corte.flatMap((c) => c.materiales.map((m) => ({ pieza: corta(c.pieza, 60), cantidad: m.cantidad, material: corta(m.material, 40), como: corta(comoCorta(m, c.hilo), 120) }))).slice(0, 40))
       : undefined,
     consumo: e.molde?.corte.length ? de('consumo', 'molde', consumoDesdeMolde(e.molde.corte, e.molde.piezas, plantilla.consumo, t)) : de('consumo', 'plantilla', plantilla.consumo),
     puntosMedida: de('puntosMedida', 'plantilla', plantilla.puntosMedida),
-    operaciones: de('operaciones', 'plantilla', plantilla.operaciones),
+    // Los minutos son por prenda y no cambian con la talla; el largo de costura (hilo y resortes) sí.
+    operaciones: de('operaciones', 'plantilla', escalarLargos(plantilla.operaciones, escalaTalla(origen))),
     avios: de('avios', 'plantilla', plantilla.avios),
     procedencia,
   }
 }
 
 /** Lo que depende del molde y de sus opciones: se recalcula al ajustar el molde del proyecto. */
-const RECALCULABLES = ['meta.descripcion', 'specs', 'croquis', 'corte', 'consumo'] as const
+const RECALCULABLES = ['meta.descripcion', 'specs', 'croquis', 'corte', 'consumo', 'operaciones'] as const
 
 /**
  * Proyecto (2i): el molde cambió (talla, medidas u opciones). Recalcula lo que salía del molde y de las opciones,
@@ -138,6 +142,7 @@ export function actualizarFicha(doc: FichaDoc, e: Omit<Entrada, 'marca' | 'hoy'>
     else if (campo === 'specs') out.specs = nueva.specs
     else if (campo === 'croquis') out.croquis = nueva.croquis && { ...nueva.croquis, lupas: doc.croquis?.lupas ?? [] }
     else if (campo === 'corte') out.corte = nueva.corte
+    else if (campo === 'operaciones') out.operaciones = nueva.operaciones
     else out.consumo = nueva.consumo
     const p = nueva.procedencia?.[campo]
     if (p) procedencia[campo] = p

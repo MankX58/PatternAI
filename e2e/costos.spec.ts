@@ -1,7 +1,9 @@
 // Materiales, procesos y costos (3g–3h): Mis costos una vez, y la ficha del catálogo sale costeada con esos datos.
+// Las operaciones sin puntada, largo o minutos se completan con la plantilla.
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import JSZip from 'jszip'
+import { nuevaFicha } from '../shared/schemas/ficha.ts'
 
 test('Mis costos: nómina, gastos y un precio propio que usa la ficha nueva', async ({ page, context }, info) => {
   const errors: string[] = []
@@ -60,5 +62,50 @@ test('Mis costos: nómina, gastos y un precio propio que usa la ficha nueva', as
   const hojasXml = await Promise.all(zip.file(/xl\/worksheets\/sheet\d+\.xml$/).map((f) => f.async('string')))
   expect(hojasXml.join('')).toContain('Estampado DTF')
   expect(hojasXml.join('')).toMatch(/<f>Materiales!E\d+<\/f>/)
+  expect(errors).toEqual([])
+})
+
+test('ficha de antes de la 3f: las operaciones se completan con la plantilla y lo nuevo se estima', async ({ page, context }, info) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  const r = await page.request.post('/api/test/session', { data: { email: `e2e-operaciones-${info.project.name}@example.com` } })
+  await context.addCookies((await r.json()).cookies)
+  // Ropa interior (panty Uma) con las operaciones como venían antes: solo nombre y máquina, y una propia.
+  const doc = nuevaFicha()
+  doc.meta = { ...doc.meta, ficha: 'RI-001', tipoPrenda: 'Ropa interior' }
+  doc.origen = { preset: 'uma', nombre: 'Panty Uma', talla: 'M', linea: 'dama', opciones: {} }
+  doc.operaciones = [
+    ...['Pegar refuerzo de entrepierna:fileteadora', 'Cerrar un costado:fileteadora', 'Pegar resorte de piernas:zigzag', 'Pegar resorte de pretina:zigzag', 'Cerrar el otro costado:fileteadora', 'Presillar costados:presilladora', 'Revisar, despitar y empacar:manual'].map((x) => {
+      const [operacion, maquina] = x.split(':') as [string, 'manual']
+      return { operacion, maquina }
+    }),
+    { operacion: 'Pegar encaje decorativo', maquina: 'zigzag' },
+  ]
+  doc.procedencia = { operaciones: 'plantilla' }
+  const { id } = await (await page.request.post('/api/sheets', { data: { doc } })).json()
+
+  await page.goto(`/#/fichas/${id}`)
+  const hojas = page.getByRole('region', { name: 'Materiales, procesos y costos' })
+  await hojas.getByRole('tab', { name: 'Procesos' }).click()
+  await expect(hojas.getByText(/^4,2 minutos por prenda/)).toBeVisible()
+  await expect(hojas.getByLabel('Puntada de la operación 1')).toHaveValue('514')
+  await expect(hojas.getByLabel('Largo de costura de la operación 3')).toHaveValue('110')
+  await expect(hojas.getByText('A 1 operación le falta el largo o los minutos.')).toBeVisible()
+  await hojas.getByRole('button', { name: 'Estimar con lo típico de esa máquina' }).click()
+  await expect(hojas.getByText(/^5,25 minutos por prenda/)).toBeVisible()
+  await expect(hojas.getByText('A 1 operación le falta el largo o los minutos.')).toBeHidden()
+  await expect(page.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible()
+
+  const guardado = (await (await page.request.get(`/api/sheets/${id}`)).json()).doc
+  expect(guardado.operaciones[2]).toEqual({ operacion: 'Pegar resorte de piernas', maquina: 'zigzag', puntada: '304', largoCm: 110, minutos: 1.2 })
+  expect(guardado.operaciones[7]).toMatchObject({ puntada: '304', largoCm: 90, minutos: 1.05 })
+
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar Excel' }).click()])
+  const zip = await JSZip.loadAsync(readFileSync(await download.path()))
+  const hojasXml = await Promise.all(zip.file(/xl\/worksheets\/sheet\d+\.xml$/).map((f) => f.async('string')))
+  const procesos = hojasXml.find((x) => x.includes('Operaciones en orden')) ?? ''
+  expect(procesos).toContain('Pegar refuerzo de entrepierna')
+  expect(procesos).toContain('—')
+  expect(procesos).toMatch(/<v>5\.25<\/v>/)
   expect(errors).toEqual([])
 })

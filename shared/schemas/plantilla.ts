@@ -8,11 +8,11 @@ const texto = (max: number) => z.string().min(1).max(max)
 export const MAQUINAS = ['plana', 'fileteadora', 'recubridora', 'collarin', 'zigzag', 'presilladora', 'ojaladora', 'botonadora', 'manual', 'plancha'] as const
 
 export const puntoMedida = z.object({ codigo: texto(4), nombre: texto(60), comoMedir: texto(200), tolerancia: z.number().min(0).max(5) }).strict()
-/** Puntadas que puede hacer cada máquina de costura; las demás no cosen con hilo (3f). */
+/** Puntadas que puede hacer cada máquina de costura; las demás no cosen con hilo (3f). La primera es la de costumbre. */
 export const PUNTADAS_MAQUINA: Partial<Record<(typeof MAQUINAS)[number], readonly (typeof PUNTADAS)[number][]>> = {
   plana: ['301'],
   zigzag: ['304'],
-  fileteadora: ['504', '514', '516'],
+  fileteadora: ['514', '504', '516'],
   recubridora: ['406'],
   collarin: ['602', '605'],
 }

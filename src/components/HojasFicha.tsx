@@ -1,6 +1,6 @@
 // Las tres hojas de la ficha en el editor (3h): Materiales, Procesos y Costos. Todo se puede editar; los totales
 // salen del escandallo determinista (src/costos/escandallo.ts) con la foto de precios de la ficha.
-import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PUNTADAS_MAQUINA, MAQUINAS } from '../../shared/schemas/plantilla.ts'
 import type { MisCostos } from '../../shared/schemas/costos.ts'
@@ -9,7 +9,8 @@ import { api } from '../lib/api.ts'
 import { TABLA } from '../costos/tabla.ts'
 import Origen from './Origen.tsx'
 import { armarCosteo, claveAvio, claveProceso, claveTela, completarCosteo, escandallo, ponerTela, type Linea } from '../costos/escandallo.ts'
-import { plantillaPorNombre } from '../catalog/plantillas.ts'
+import { PLANTILLAS, plantillaDe, plantillaPorNombre } from '../catalog/plantillas.ts'
+import { completarOperaciones, escalaTalla, faltan, type Contexto } from '../ficha/operaciones.ts'
 import presetsJson from '../catalog/presets.json'
 import type { Preset } from '../catalog/buscar.ts'
 import { consumoConTizada, tallasDeFicha } from '../ficha/tizadaFicha.ts'
@@ -64,16 +65,26 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
   // Tizada (4a): solo si la ficha viene de un diseño con molde.
   const preset = presets.find((p) => p.slug === doc.origen?.preset && p.molde)
   const curva = preset && tallasDeFicha(doc, preset.publico, doc.origen?.clienta?.nombre ?? t('molde.aMedida'), tallasDe(tabla))
+  // Plantilla de la prenda: por el tipo escrito en la ficha o, si se cambió, por el diseño del que salió.
+  const tipoDiseno = presets.find((p) => p.slug === doc.origen?.preset)?.tipo
+  const plantilla = plantillaPorNombre(doc.meta.tipoPrenda) ?? (tipoDiseno ? plantillaDe(tipoDiseno) : undefined)
+  const contexto = useMemo<Contexto>(() => ({ plantillas: PLANTILLAS, ...(plantilla && { propia: plantilla }), escala: escalaTalla(doc.origen) }), [plantilla, doc.origen])
 
   useEffect(() => {
     api.marca().then(({ brand }) => { setMc(brand?.costos); setTabla(brand?.tablaTallas) }, () => setMc(undefined))
   }, [])
-  // Foto de precios: una ficha de antes de la 3g la recibe; lo agregado después (otra tela, un avío) se completa.
+  // Operaciones sin puntada, largo o minutos (fichas de antes de la 3f): se toman de la misma operación en la plantilla.
+  // Foto de precios: una ficha de antes de la 3g la recibe; lo agregado después (otra tela, un avío, el hilo) se completa.
+  // Un solo cambio para las dos: dos `cambiar` seguidos parten del mismo doc y el segundo borraría el primero.
   useEffect(() => {
     if (mc === null) return
-    if (!doc.costeo) cambiar((d) => void (d.costeo = armarCosteo(d, TABLA, mc, hoy())))
-    else if (completarCosteo(doc, TABLA, mc, doc.costeo) !== doc.costeo) cambiar((d) => void (d.costeo = d.costeo && completarCosteo(d, TABLA, mc, d.costeo)))
-  }, [doc, mc, cambiar])
+    const ops = completarOperaciones(doc.operaciones, contexto)
+    if (ops === doc.operaciones && doc.costeo && completarCosteo(doc, TABLA, mc, doc.costeo) === doc.costeo) return
+    cambiar((d) => {
+      if (d.operaciones) d.operaciones = completarOperaciones(d.operaciones, contexto)
+      d.costeo = d.costeo ? completarCosteo(d, TABLA, mc, d.costeo) : armarCosteo(d, TABLA, mc, hoy())
+    })
+  }, [doc, mc, cambiar, contexto])
 
   if (!doc.costeo) return <p role="status">{t('hojas.preparando')}</p>
   const c = doc.costeo
@@ -244,7 +255,7 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
   )
 
   const ops = doc.operaciones ?? []
-  const plantilla = plantillaPorNombre(doc.meta.tipoPrenda)
+  const sinDatos = faltan(ops)
   const procesos = (
     <>
       <h3>{t('hojas.operaciones')}</h3>
@@ -306,6 +317,12 @@ export default function HojasFicha({ doc, cambiar }: { doc: FichaDoc; cambiar: C
         </table>
       </div>
       <button type="button" className="btn-texto" onClick={() => cambiar((d) => void (d.operaciones ??= []).push({ operacion: '', maquina: 'plana', puntada: '301' }), 'operaciones')}>{t('hojas.agregarOperacion')}</button>
+      {sinDatos > 0 && (
+        <p className="nota">
+          {t('hojas.faltanDatos', { count: sinDatos })}{' '}
+          <button type="button" className="btn-texto" onClick={() => cambiar((d) => void (d.operaciones = completarOperaciones(d.operaciones, { ...contexto, tipicos: true })))}>{t('hojas.estimar')}</button>
+        </p>
+      )}
       <p className="subtotal-hoja">{t('hojas.minutosTotal', { min: numero(e.confeccion.minutos), efectivos: numero(e.confeccion.efectivos, 1), pct: numero(c.parametros.eficiencia * 100) })}</p>
 
       <h3>{t('hojas.externos')} <Origen p={doc.procedencia?.procesos} aceptar={() => cambiar(() => undefined, 'procesos')} /></h3>

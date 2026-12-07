@@ -843,7 +843,10 @@
     "lote": "Lote de {{n}} prendas: {{valor}}.",
     "preciosDel": "Precios del {{fecha}} ({{ciudad}}).",
     "actualizar": "Actualizar a los precios de hoy",
-    "falta": "Falta"
+    "falta": "Falta",
+    "faltanDatos_one": "A 1 operación le falta el largo o los minutos.",
+    "faltanDatos_other": "A {{count}} operaciones les falta el largo o los minutos.",
+    "estimar": "Estimar con lo típico de esa máquina"
   },
   "pdfFicha": {
     "titulo": "FICHA TÉCNICA",

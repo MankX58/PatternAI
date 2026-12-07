@@ -3,6 +3,7 @@
 // servidor, el PDF y los tests.
 import type { Costeo } from '../../shared/schemas/costos.ts'
 import type { FichaDoc } from '../../shared/schemas/ficha.ts'
+import { PUNTADAS_MAQUINA } from '../../shared/schemas/plantilla.ts'
 import { filas, type Block, type Cell, type ExtraSheet } from '../lib/xlsx-patch/extra-sheets.ts'
 import type { Escandallo, Linea } from './escandallo.ts'
 
@@ -102,7 +103,8 @@ export function hojasCosto(doc: FichaDoc, e: Escandallo, c: Costeo): ExtraSheet[
       {
         title: 'Operaciones en orden (minutos estándar por prenda)',
         columns: [{ header: '#', kind: 'number' }, { header: 'Operación' }, { header: 'Máquina' }, { header: 'Puntada' }, { header: 'Largo (cm)', kind: 'number' }, { header: 'Minutos', kind: 'number' }],
-        rows: ops.map((o, i) => [i + 1, o.operacion, MAQUINAS[o.maquina] ?? o.maquina, o.puntada ?? '', o.largoCm ?? null, o.minutos ?? null]),
+        // Sin puntada ni largo en lo que no cose con hilo (presillar, planchar, empacar): "—", no un vacío.
+        rows: ops.map((o, i) => [i + 1, o.operacion, MAQUINAS[o.maquina] ?? o.maquina, ...(PUNTADAS_MAQUINA[o.maquina] ? [o.puntada ?? '', o.largoCm ?? null] : ['—', '—']), o.minutos ?? null]),
         total: { label: 'Minutos por prenda', kind: 'number' },
       },
       {
