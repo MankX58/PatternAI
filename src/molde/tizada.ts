@@ -396,29 +396,84 @@ export const metrosPorPrenda = (t: Tizada) => (t.prendas ? Math.ceil((t.largoMm 
 export const dPieza = (p: Pick<PiezaTizada, 'trazos' | 'x' | 'y'>) =>
   p.trazos.map((s) => 'M' + s.map(([x, y]) => `${(x + p.x).toFixed(1)},${(y + p.y).toFixed(1)}`).join('L')).join('')
 
-/** El área que la pieza ocupa en la cuadrícula (lo que la tizada le reserva), como `d` de SVG. */
-export function dOcupada(p: Pick<PiezaTizada, 'x' | 'y' | 'forma'>, celda: number): string {
-  const { filas, h } = p.forma
-  const out: string[] = []
-  for (let r = 0; r < h; ) {
-    if ((filas[2 * r] ?? -1) < 0) {
-      r++
-      continue
-    }
-    const izq: string[] = []
-    const der: string[] = []
-    for (; r < h && (filas[2 * r] ?? -1) >= 0; r++) {
-      const a = p.x + (filas[2 * r] ?? 0) * celda
-      const b = p.x + ((filas[2 * r + 1] ?? 0) + 1) * celda
-      const y0 = p.y + r * celda
-      izq.push(`${a},${y0}`, `${a},${y0 + celda}`)
-      der.unshift(`${b},${y0}`, `${b},${y0 + celda}`)
-    }
-    // der quedó al revés por pares: se vuelve a ordenar de abajo hacia arriba.
-    const subir: string[] = []
-    for (let i = 0; i < der.length; i += 2) subir.push(der[i + 1] ?? '', der[i] ?? '')
-    out.push(`M${[...izq, ...subir].join('L')}Z`)
+type Tramo = [number, number]
+/** Cruces de un trazo con la horizontal y (corte semiabierto: no cuenta el punto de abajo de cada tramo). */
+function cruces(s: Pt[], y: number, out: number[]) {
+  for (let i = 1; i < s.length; i++) {
+    const [ax, ay] = s[i - 1] ?? [0, 0]
+    const [bx, by] = s[i] ?? [0, 0]
+    if (ay !== by && y >= Math.min(ay, by) && y < Math.max(ay, by)) out.push(ax + ((y - ay) * (bx - ax)) / (by - ay))
   }
+}
+
+/** Lo que cubre la pieza en cada renglón de `paso` mm (en mm de la pieza). Cada trazo cubre de su primer a su último cruce
+ *  (los abiertos, cerrados por su cuerda: así una pieza al doblez llega hasta el doblez), sin pasar de la primera y la última
+ *  línea del contorno, y los tramos que se tocan se unen. Se guarda por pieza: se pide en cada arrastre. */
+const renglones = new WeakMap<Pt[][], { y: number; tramos: Tramo[] }[]>()
+function filasRelleno(trazos: Pt[][], paso: number) {
+  const hecho = renglones.get(trazos)
+  if (hecho) return hecho
+  const ys = trazos.flat().map((q) => q[1])
+  const out: { y: number; tramos: Tramo[] }[] = []
+  const y0 = Math.min(...ys)
+  const y1 = Math.max(...ys)
+  for (let k = 0, n = Math.ceil((y1 - y0) / paso); ys.length && k <= n; k++) {
+    const y = Math.min(y0 + k * paso, y1 - 0.01)
+    const todos: number[] = []
+    for (const s of trazos) cruces(s, y, todos)
+    const min = Math.min(...todos)
+    const max = Math.max(...todos)
+    const tramos: Tramo[] = []
+    for (const s of trazos) {
+      const xs: number[] = []
+      cruces(s.length > 2 ? [...s, s[0] ?? [0, 0]] : s, y, xs)
+      if (xs.length) tramos.push([Math.max(min, Math.min(...xs)), Math.min(max, Math.max(...xs))])
+    }
+    tramos.sort((a, b) => a[0] - b[0])
+    const unidos: Tramo[] = []
+    for (const [a, b] of tramos) {
+      const u = unidos.at(-1)
+      if (u && a <= u[1] + 1) u[1] = Math.max(u[1], b)
+      else unidos.push([a, b])
+    }
+    out.push({ y, tramos: unidos })
+  }
+  renglones.set(trazos, out)
+  return out
+}
+
+/** El relleno de una pieza puesta, como `d` de SVG: sigue la silueta de cada forma de la pieza, sin la escalera de la cuadrícula. */
+export function dRelleno(p: Pick<PiezaTizada, 'trazos' | 'x' | 'y'>, paso = 2): string {
+  const out: string[] = []
+  const punto = (x: number, y: number) => `${(x + p.x).toFixed(1)},${(y + p.y).toFixed(1)}`
+  type Corrida = { izq: string[]; der: string[]; ult: Tramo }
+  const cerrar = (c: Corrida) => out.push(`M${[...c.izq, ...c.der.reverse()].join('L')}Z`)
+  let activas: Corrida[] = []
+  let yAnt = 0
+  for (const { y, tramos } of filasRelleno(p.trazos, paso)) {
+    const siguen: Corrida[] = []
+    const usadas = new Set<Corrida>()
+    for (const t of tramos) {
+      const toca = activas.filter((c) => t[0] <= c.ult[1] && t[1] >= c.ult[0])
+      const sola = toca.length === 1 && tramos.filter((u) => toca[0] && u[0] <= toca[0].ult[1] && u[1] >= toca[0].ult[0]).length === 1
+      if (sola && toca[0]) {
+        const c = toca[0]
+        c.izq.push(punto(t[0], y))
+        c.der.push(punto(t[1], y))
+        c.ult = t
+        siguen.push(c)
+        usadas.add(c)
+      } else {
+        // Se parte o se junta: otra figura que arranca en el renglón de antes, para que no quede una raya entre las dos.
+        const desde = toca.length ? [punto(t[0], yAnt), punto(t[0], y)] : [punto(t[0], y)]
+        siguen.push({ izq: desde, der: toca.length ? [punto(t[1], yAnt), punto(t[1], y)] : [punto(t[1], y)], ult: t })
+      }
+    }
+    for (const c of activas) if (!usadas.has(c)) cerrar(c)
+    activas = siguen
+    yAnt = y
+  }
+  for (const c of activas) cerrar(c)
   return out.join('')
 }
 
@@ -433,17 +488,19 @@ export function svgTizada(t: Tizada, textos: { doblez: string; orillo: string; t
   const L = Math.max(t.largoMm, 10)
   const A = t.anchoMm
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  // Primero todos los rellenos y luego los contornos: así ningún relleno tapa la línea de la pieza de al lado.
+  const rellenos = t.piezas.map((p) => `<path d="${dRelleno(p)}" fill="${colores.pieza}"/>`)
   const piezas = t.piezas.map((p) => {
     const texto = `${p.pieza} (${p.talla})`
     const { cx, cy, tam } = rotulo(p, t.celda, texto)
     // El texto se escribe derecho en la tizada acostada: se gira 90° de vuelta en su sitio.
-    return `<g><path d="${dOcupada(p, t.celda)}" fill="${colores.pieza}"/><path d="${dPieza(p)}" fill="none" stroke="${colores.linea}" stroke-width="1"/>`
+    return `<g><path d="${dPieza(p)}" fill="none" stroke="${colores.linea}" stroke-width="1"/>`
       + `<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" transform="rotate(90 ${cx.toFixed(1)} ${cy.toFixed(1)})" font-size="${tam.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" fill="${colores.linea}">${esc(texto)}</text></g>`
   })
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${L}mm" height="${A}mm" viewBox="0 0 ${L} ${A}">`
     + `<title>${esc(textos.titulo)}</title>`
     + `<rect width="${L}" height="${A}" fill="${colores.tela}"/>`
-    + `<g transform="translate(0 ${A}) rotate(-90)">${piezas.join('')}</g>`
+    + `<g transform="translate(0 ${A}) rotate(-90)">${rellenos.join('')}${piezas.join('')}</g>`
     + `<text x="8" y="${A - 8}" font-size="14" font-family="sans-serif" fill="${colores.linea}">${esc(t.doblada ? textos.doblez : textos.orillo)}</text>`
     + `<text x="8" y="20" font-size="14" font-family="sans-serif" fill="${colores.linea}">${esc(textos.orillo)}</text>`
     + `</svg>`

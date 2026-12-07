@@ -5,7 +5,7 @@ import { Suspense, lazy, useCallback, useMemo, useRef, useState, type KeyboardEv
 import { useTranslation } from 'react-i18next'
 import type { AjusteMolde } from '../../shared/schemas/ajustes.ts'
 import type { Ajustes } from '../molde/motor.ts'
-import { Mesa, dOcupada, dPieza, forma, girar180, metrosPorPrenda, rotulo, svgTizada, voltear, type PiezaTizada, type Tizada as TTizada } from '../molde/tizada.ts'
+import { Mesa, dPieza, dRelleno, forma, girar180, metrosPorPrenda, rotulo, svgTizada, voltear, type PiezaTizada, type Tizada as TTizada } from '../molde/tizada.ts'
 import { useTizada } from '../molde/useMolde.ts'
 import Cruceta from './Cruceta.tsx'
 
@@ -231,7 +231,7 @@ export default function Tizada({ slug, nombre, tallas, ajustesMolde, prendasEdit
                       tabIndex={0} role="button" aria-label={t('tizada.piezaAria', { pieza: texto })} aria-pressed={elegida === i}
                       onPointerDown={(e) => alBajar(e, i)} onPointerMove={(e) => alMover(e, i)} onPointerUp={alSoltar} onPointerCancel={alSoltar}
                       onFocus={() => setElegida(i)} onKeyDown={(e) => teclas(e, i)}>
-                      <path className="tizada-ocupa" d={dOcupada(q, c)} />
+                      <path className="tizada-ocupa" d={dRelleno(q)} />
                       <path className="tizada-trazo" d={dPieza(q)} />
                       <text x={r.cx} y={r.cy} fontSize={r.tam} transform={`rotate(90 ${r.cx} ${r.cy})`}>{texto}</text>
                     </g>

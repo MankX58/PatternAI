@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { designs } from '@freesewing/collection'
 import { dibujar, type Diccionario, type Disenho } from '../../src/molde/motor.ts'
 import { TALLAS } from '../../src/molde/tallas.ts'
-import { CELDA, Mesa, forma, ladoDoblez, metrosPorPrenda, puntosDe, svgTizada, tender, tizada, trazosDe, type Pt, type Tizada } from '../../src/molde/tizada.ts'
+import { CELDA, Mesa, dRelleno, forma, ladoDoblez, metrosPorPrenda, puntosDe, svgTizada, tender, tizada, trazosDe, type Pt, type Tizada } from '../../src/molde/tizada.ts'
 import { consumoConTizada, tallasDeFicha } from '../../src/ficha/tizadaFicha.ts'
 import type { FichaDoc } from '../../shared/schemas/ficha.ts'
 
@@ -40,6 +40,21 @@ describe('tizada', () => {
     expect(a).toEqual([[0, 0], [10, 0], [10, 10], [0, 0]])
     expect(b).toHaveLength(9) // el punto de partida + 8 tramos de la curva
     expect(b?.at(-1)).toEqual([10, 5])
+  })
+
+  it('el relleno de la pieza sigue su silueta: no se sale, llega al doblez y no une dos formas separadas', () => {
+    const puntos = (d: string) => [...d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])])
+    // Un triángulo: la cuadrícula de 5 mm se salía por la hipotenusa; el relleno no pasa de la línea.
+    const tri = dRelleno({ trazos: [[[0, 0], [100, 0], [0, 200], [0, 0]]], x: 10, y: 20 })
+    for (const [x, y] of puntos(tri)) expect((x! - 10) / 100 + (y! - 20) / 200).toBeLessThanOrEqual(1.001)
+    // Media pieza al doblez (como las de FreeSewing): costura cerrada y margen abierto del lado del doblez. Se rellena el margen hasta el doblez.
+    const media = puntos(dRelleno({ trazos: [[[0, 10], [90, 10], [90, 40], [0, 40], [0, 10]], [[0, 0], [100, 0], [100, 50], [0, 50]]], x: 0, y: 0 }))
+    expect(Math.min(...media.map(([x]) => x!))).toBe(0)
+    expect(Math.max(...media.map(([x]) => x!))).toBe(100)
+    // Dos formas en la misma pieza con 20 mm entre ellas: dos rellenos, nada en medio.
+    const dos = dRelleno({ trazos: [[[0, 0], [40, 0], [40, 50], [0, 50], [0, 0]], [[60, 0], [100, 0], [100, 50], [60, 50], [60, 0]]], x: 0, y: 0 })
+    expect(dos.match(/M/g)).toHaveLength(2)
+    expect(puntos(dos).some(([x]) => x! > 40 && x! < 60)).toBe(false)
   })
 
   it('pasa un contorno a la cuadrícula y lo rellena por dentro', () => {
