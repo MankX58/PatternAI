@@ -32,7 +32,7 @@ export default function MisDatos() {
       <section aria-labelledby="h-descargar">
         <h2 id="h-descargar">{t('misDatos.descargarTitulo')}</h2>
         <p>{t('misDatos.descargarAyuda')}</p>
-        <a className="btn-etiqueta" data-variante="kraft" href={api.misDatosUrl} download>{t('misDatos.descargar')}</a>
+        <a className="btn-texto" href={api.misDatosUrl} download>{t('misDatos.descargar')}</a>
       </section>
 
       <section aria-labelledby="h-borrar" className="zona-peligro">

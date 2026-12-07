@@ -64,6 +64,11 @@ describe.each([
   it('el foco se distingue del fondo (≥ 3:1)', () => {
     expect(ratio(resolve(vars, '--foco'), resolve(vars, '--fondo'))).toBeGreaterThanOrEqual(3)
   })
+
+  // WCAG 1.4.11: el borde de campos y controles se ve sobre la página y sobre las tarjetas.
+  it.each(['--fondo', '--superficie'])('el borde de los campos sobre %s ≥ 3:1', (bg) => {
+    expect(ratio(resolve(vars, '--borde-campo'), resolve(vars, bg))).toBeGreaterThanOrEqual(3)
+  })
 })
 
 it('el oscuro por preferencia del sistema es idéntico al tema oscuro explícito', () => {

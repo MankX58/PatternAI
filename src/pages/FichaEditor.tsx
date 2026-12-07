@@ -372,7 +372,7 @@ export default function FichaEditor({ id }: { id: string }) {
             {t('proyecto.opciones', { count: Object.keys(doc.origen.opciones).length })}
           </p>
           <div className="proyecto-acciones">
-            <a className="btn-etiqueta" data-variante="kraft" href={`#/fichas/${id}/molde`}>{t('proyecto.ajustar')}</a>
+            <a className="btn-texto" href={`#/fichas/${id}/molde`}>{t('proyecto.ajustar')}</a>
           </div>
         </section>
       )}
@@ -502,7 +502,7 @@ export default function FichaEditor({ id }: { id: string }) {
               <p className="plano-vacio">{t('editor.bocetoAyuda')}</p>
             )}
             <div className="acciones">
-              <label className="btn-etiqueta" data-variante="kraft">
+              <label className="btn-texto">
                 {subiendo ? t('editor.subiendo') : t(boceto === undefined ? 'editor.subirBoceto' : 'editor.cambiarBoceto')}
                 <input id="f-plano" className="visualmente-oculto" type="file" accept="image/*" disabled={subiendo} onChange={(e) => void subir(e)} />
               </label>

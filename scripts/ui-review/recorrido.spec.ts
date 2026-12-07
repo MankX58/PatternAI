@@ -45,8 +45,9 @@ function medir(): Medida {
     .filter((el) => !enLinea(el))
     .map((el) => ({ el, r: el.getBoundingClientRect() }))
     .filter(({ r }) => r.width < 44 || r.height < 44)
+  // Los textos de un dibujo SVG (molde, plano) escalan con el dibujo: no son texto de la interfaz.
   const conTexto = [...document.body.querySelectorAll('*')].filter(
-    (el) => visible(el) && [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? '').trim().length > 1),
+    (el) => visible(el) && !el.closest('svg') && [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? '').trim().length > 1),
   )
   const px = (el: Element) => parseFloat(getComputedStyle(el).fontSize)
   const t14 = conTexto.filter((el) => px(el) < 14)

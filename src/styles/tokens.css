@@ -22,7 +22,8 @@
   --pieza-texto: var(--tinta);
   --pieza-costura: #8a7356;
   --superficie: #fbf8f2;
-  --borde: #b9ab96;
+  --borde: #b9ab96; /* divisores y adornos */
+  --borde-campo: #8a7356; /* campos y controles: ≥ 3:1 (WCAG 1.4.11) */
   --enlace: var(--tiza);
   --acento: var(--alfiler);
   --error: #9e2a23;
@@ -40,9 +41,9 @@
   --f-ui: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --f-medida: 'IBM Plex Mono', ui-monospace, monospace;
 
-  /* Escala (1,25) y ritmo: 1 cm del tapete = 8 px */
-  --t-xs: 0.8rem;
-  --t-s: 0.9rem;
+  /* Escala (1,25) y ritmo: 1 cm del tapete = 8 px. Piso de 14 px para lo secundario (UI_AUDIT S-02). */
+  --t-xs: 0.875rem;
+  --t-s: 0.9375rem;
   --t-m: 1rem;
   --t-l: 1.25rem;
   --t-xl: 1.563rem;
@@ -53,7 +54,12 @@
   --sp-3: 16px;
   --sp-4: 24px;
   --sp-5: 40px;
-  --radio: 6px;
+  --radio-s: 4px; /* chips en tablas, muestras */
+  --radio: 8px; /* campos, tarjetas, paneles */
+  --radio-cinta: 999px; /* botones de texto y segmentos */
+  --sombra-pieza: 0 1px 2px rgb(0 0 0 / 0.2), 0 12px 24px -12px rgb(0 0 0 / 0.45); /* una pieza sobre la mesa */
+  --sombra-flota: 0 24px 60px -20px rgb(0 0 0 / 0.6); /* menú, diálogo, proyector */
+  --hover: color-mix(in srgb, var(--texto) 8%, transparent); /* fondo al pasar el puntero (el kraft es solo de las piezas) */
   --toque: 44px; /* objetivo táctil mínimo */
 }
 
@@ -68,6 +74,7 @@
   --pieza-costura: #8f7a5c;
   --superficie: #1b2925;
   --borde: #4a5a54;
+  --borde-campo: #738a80;
   --enlace: #a7c3d8;
   --acento: #e3584f;
   --error: #f08a80;
@@ -91,6 +98,7 @@
     --pieza-costura: #8f7a5c;
     --superficie: #1b2925;
     --borde: #4a5a54;
+    --borde-campo: #738a80;
     --enlace: #a7c3d8;
     --acento: #e3584f;
     --error: #f08a80;
