@@ -1,0 +1,473 @@
+[
+ {
+  "nombre": "a01-catalogo",
+  "ruta": "#/",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 109,
+  "campos": 1,
+  "menos44": 9,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "button.filtro \"Mujer30\" 82×36",
+   "button.filtro \"Hombre11\" 97×36",
+   "button.filtro \"Unisex33\" 89×36",
+   "button.filtro \"Bebé2\" 71×36",
+   "button.filtro \"Punto o elástica25\" 150×36"
+  ],
+  "texto14": 227,
+  "ejemplos14": [
+   "legend \"Para\" 12.8px",
+   "span.medida \"30\" 12.8px",
+   "span.medida \"11\" 12.8px",
+   "span.medida \"33\" 12.8px",
+   "legend \"Tela\" 12.8px",
+   "span.medida \"25\" 12.8px"
+  ],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "a02-busqueda",
+  "ruta": "#/",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 22,
+  "campos": 1,
+  "menos44": 10,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "button.filtro \"Mujer2\" 74×36",
+   "button.filtro \"Hombre1\" 89×36",
+   "button.filtro \"Unisex2\" 82×36",
+   "button.filtro \"Bebé0\" 71×36",
+   "button.filtro \"Punto o elástica4\" 142×36"
+  ],
+  "texto14": 18,
+  "ejemplos14": [
+   "legend \"Para\" 12.8px",
+   "legend \"Tela\" 12.8px",
+   "legend \"Dificultad\" 12.8px",
+   "span.insignia \"Molde\" 12.8px",
+   "span.insignia \"Plano\" 12.8px",
+   "small.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 12.8px"
+  ],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "a03-busqueda-sin-resultados",
+  "ruta": "#/",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 16,
+  "campos": 1,
+  "menos44": 10,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "button.filtro \"Mujer0\" 74×36",
+   "button.filtro \"Hombre0\" 89×36",
+   "button.filtro \"Unisex0\" 82×36",
+   "button.filtro \"Bebé0\" 71×36",
+   "button.filtro \"Punto o elástica0\" 142×36"
+  ],
+  "texto14": 3,
+  "ejemplos14": [
+   "legend \"Para\" 12.8px",
+   "legend \"Tela\" 12.8px",
+   "legend \"Dificultad\" 12.8px"
+  ],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "a04-diseno",
+  "ruta": "#/catalogo/vestido-bano-enterizo",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 55,
+  "campos": 30,
+  "menos44": 17,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "input \"\" 74×38",
+   "input \"\" 102×38",
+   "button.btn-herramienta \"Medidas de una clienta\" 206×40",
+   "button.btn-herramienta \"Ver varias tallas (escalado)\" 230×40",
+   "button \"Ajuste\" 75×40"
+  ],
+  "texto14": 35,
+  "ejemplos14": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 12.8px",
+   "a \"Ver el código del diseño\" 12.8px",
+   "small \"Equivalencia aproximada por busto o pech\" 12.8px",
+   "span \"Redondo\" 12.8px",
+   "span \"Corazón\" 12.8px",
+   "span \"En V\" 12.8px"
+  ],
+  "cuerpo16": 8,
+  "ejemplos16": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 12.8px",
+   "p.nota.paso-molde-nota \"Empieza por una talla estándar; si coses\" 14.4px",
+   "p.nota.paso-molde-nota \"Cada cambio se ve al instante. Si no sab\" 14.4px",
+   "p.nota.paso-molde-nota \"El borde extra para coser: 1 cm lo común\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "a05-diseno-ficha-y-plano",
+  "ruta": "#/catalogo/vestido-bano-enterizo/ficha",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 30,
+  "campos": 13,
+  "menos44": 2,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "a.btn-texto \"Imprimir para revisar con una modista\" 289×40"
+  ],
+  "texto14": 15,
+  "ejemplos14": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 12.8px",
+   "a \"Ver el código del diseño\" 12.8px",
+   "span \"Redondo\" 12.8px",
+   "span \"Corazón\" 12.8px",
+   "span \"En V\" 12.8px",
+   "span \"Recto\" 12.8px"
+  ],
+  "cuerpo16": 17,
+  "ejemplos16": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 12.8px",
+   "p.nota \"Vestido de baño de una pieza, con tirant\" 14.4px",
+   "p.nota \"Entra con tu cuenta de Google para guard\" 14.4px",
+   "li \"Contorno de pecho\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "a06-molde-propio",
+  "ruta": "#/catalogo/vestido-bano-enterizo/molde",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 55,
+  "campos": 30,
+  "menos44": 17,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "input \"\" 74×38",
+   "input \"\" 102×38",
+   "button.btn-herramienta \"Medidas de una clienta\" 206×40",
+   "button.btn-herramienta \"Ver varias tallas (escalado)\" 230×40",
+   "button \"Ajuste\" 75×40"
+  ],
+  "texto14": 35,
+  "ejemplos14": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 12.8px",
+   "a \"Ver el código del diseño\" 12.8px",
+   "small \"Equivalencia aproximada por busto o pech\" 12.8px",
+   "span \"Redondo\" 12.8px",
+   "span \"Corazón\" 12.8px",
+   "span \"En V\" 12.8px"
+  ],
+  "cuerpo16": 8,
+  "ejemplos16": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 12.8px",
+   "p.nota.paso-molde-nota \"Empieza por una talla estándar; si coses\" 14.4px",
+   "p.nota.paso-molde-nota \"Cada cambio se ve al instante. Si no sab\" 14.4px",
+   "p.nota.paso-molde-nota \"El borde extra para coser: 1 cm lo común\" 14.4px"
+  ],
+  "axe": [
+   {
+    "id": "scrollable-region-focusable",
+    "impacto": "serious",
+    "ayuda": "Scrollable region must have keyboard access",
+    "nodos": 1,
+    "ejemplos": [
+     ".vista-hojas-fila"
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "a07-molde-freesewing",
+  "ruta": "#/catalogo/aaron/molde",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 51,
+  "campos": 25,
+  "menos44": 18,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "input \"\" 74×38",
+   "input \"\" 102×38",
+   "button.btn-herramienta \"Medidas de una clienta\" 206×40",
+   "button.btn-herramienta \"Ver varias tallas (escalado)\" 230×40",
+   "button \"Ajuste\" 75×40"
+  ],
+  "texto14": 27,
+  "ejemplos14": [
+   "p.atribucion \"Basado en \"Aaron A-shirt\" de Joost De Co\" 12.8px",
+   "a \"Ver el diseño original\" 12.8px",
+   "small \"Equivalencia aproximada por busto o pech\" 12.8px",
+   "span \"Sin margen\" 12.8px",
+   "span \"0,6 cm\" 12.8px",
+   "span \"1 cm\" 12.8px"
+  ],
+  "cuerpo16": 8,
+  "ejemplos16": [
+   "p.atribucion \"Basado en \"Aaron A-shirt\" de Joost De Co\" 12.8px",
+   "p.nota.paso-molde-nota \"Empieza por una talla estándar; si coses\" 14.4px",
+   "p.nota.paso-molde-nota \"Cada cambio se ve al instante. Si no sab\" 14.4px",
+   "p.nota.paso-molde-nota \"El borde extra para coser: 1 cm lo común\" 14.4px"
+  ],
+  "axe": [
+   {
+    "id": "scrollable-region-focusable",
+    "impacto": "serious",
+    "ayuda": "Scrollable region must have keyboard access",
+    "nodos": 1,
+    "ejemplos": [
+     ".vista-hojas-fila"
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "a08-tizada",
+  "ruta": "#/catalogo/aaron/molde",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 62,
+  "campos": 30,
+  "menos44": 25,
+  "menos24": 4,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "input \"\" 74×38",
+   "input \"\" 102×38",
+   "button.btn-herramienta \"Medidas de una clienta\" 206×40",
+   "button.btn-herramienta \"Ver varias tallas (escalado)\" 230×40",
+   "button \"Ajuste\" 75×40"
+  ],
+  "texto14": 34,
+  "ejemplos14": [
+   "p.atribucion \"Basado en \"Aaron A-shirt\" de Joost De Co\" 12.8px",
+   "a \"Ver el diseño original\" 12.8px",
+   "small \"Equivalencia aproximada por busto o pech\" 12.8px",
+   "span \"Sin margen\" 12.8px",
+   "span \"0,6 cm\" 12.8px",
+   "span \"1 cm\" 12.8px"
+  ],
+  "cuerpo16": 10,
+  "ejemplos16": [
+   "p.atribucion \"Basado en \"Aaron A-shirt\" de Joost De Co\" 12.8px",
+   "p.nota.paso-molde-nota \"Empieza por una talla estándar; si coses\" 14.4px",
+   "p.nota.paso-molde-nota \"Cada cambio se ve al instante. Si no sab\" 14.4px",
+   "p.nota.paso-molde-nota \"El borde extra para coser: 1 cm lo común\" 14.4px"
+  ],
+  "axe": [
+   {
+    "id": "scrollable-region-focusable",
+    "impacto": "serious",
+    "ayuda": "Scrollable region must have keyboard access",
+    "nodos": 1,
+    "ejemplos": [
+     ".vista-hojas-fila"
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "a09-proyector",
+  "ruta": "#/catalogo/aaron/molde",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 58,
+  "campos": 27,
+  "menos44": 20,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "input \"\" 74×38",
+   "input \"\" 102×38",
+   "button.btn-herramienta \"Medidas de una clienta\" 206×40",
+   "button.btn-herramienta \"Ver varias tallas (escalado)\" 230×40",
+   "button \"Ajuste\" 75×40"
+  ],
+  "texto14": 27,
+  "ejemplos14": [
+   "p.atribucion \"Basado en \"Aaron A-shirt\" de Joost De Co\" 12.8px",
+   "a \"Ver el diseño original\" 12.8px",
+   "small \"Equivalencia aproximada por busto o pech\" 12.8px",
+   "span \"Sin margen\" 12.8px",
+   "span \"0,6 cm\" 12.8px",
+   "span \"1 cm\" 12.8px"
+  ],
+  "cuerpo16": 9,
+  "ejemplos16": [
+   "p.atribucion \"Basado en \"Aaron A-shirt\" de Joost De Co\" 12.8px",
+   "p.nota.paso-molde-nota \"Empieza por una talla estándar; si coses\" 14.4px",
+   "p.nota.paso-molde-nota \"Cada cambio se ve al instante. Si no sab\" 14.4px",
+   "p.nota.paso-molde-nota \"El borde extra para coser: 1 cm lo común\" 14.4px"
+  ],
+  "axe": [
+   {
+    "id": "scrollable-region-focusable",
+    "impacto": "serious",
+    "ayuda": "Scrollable region must have keyboard access",
+    "nodos": 1,
+    "ejemplos": [
+     ".vista-hojas-fila"
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "a10-paso-a-paso",
+  "ruta": "#/catalogo/vestido-bano-enterizo/pasos",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 31,
+  "campos": 9,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25"
+  ],
+  "texto14": 3,
+  "ejemplos14": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 12.8px",
+   "a \"Ver el código del diseño\" 12.8px",
+   "p.atribucion \"Diseño y paso a paso de ConfeccIA (licen\" 12.8px"
+  ],
+  "cuerpo16": 4,
+  "ejemplos16": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 12.8px",
+   "p.nota \"Sale del molde, con las opciones del dis\" 14.4px",
+   "p.avance \"0 de 9 pasos hechos\" 14.4px",
+   "p.atribucion \"Diseño y paso a paso de ConfeccIA (licen\" 12.8px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "a11-paso-a-paso-en-ingles",
+  "ruta": "#/catalogo/simone/pasos",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 16,
+  "campos": 2,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25"
+  ],
+  "texto14": 3,
+  "ejemplos14": [
+   "p.atribucion \"Basado en \"Simone button-down shirt\" de \" 12.8px",
+   "a \"Ver el diseño original\" 12.8px",
+   "p.atribucion \"Instrucciones e imágenes de FreeSewing (\" 12.8px"
+  ],
+  "cuerpo16": 4,
+  "ejemplos16": [
+   "p.atribucion \"Basado en \"Simone button-down shirt\" de \" 12.8px",
+   "p.nota \"Sale del molde, con las opciones del dis\" 14.4px",
+   "p.avance \"0 de 2 pasos hechos\" 14.4px",
+   "p.atribucion \"Instrucciones e imágenes de FreeSewing (\" 12.8px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "a12-pide-sesion",
+  "ruta": "#/fichas",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 5,
+  "campos": 0,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25"
+  ],
+  "texto14": 0,
+  "ejemplos14": [],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "a13-revision-modista",
+  "ruta": "#/revision",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 20,
+  "campos": 15,
+  "menos44": 16,
+  "menos24": 13,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "input \"\" 20×20",
+   "input \"\" 20×20",
+   "input \"\" 20×20",
+   "input \"\" 20×20",
+   "input \"\" 20×20"
+  ],
+  "texto14": 13,
+  "ejemplos14": [
+   "small.procedencia \"por revisar\" 12.8px"
+  ],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "a14-ruta-desconocida",
+  "ruta": "#/no-existe",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 16,
+  "campos": 1,
+  "menos44": 10,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "button.filtro \"Mujer0\" 74×36",
+   "button.filtro \"Hombre0\" 89×36",
+   "button.filtro \"Unisex0\" 82×36",
+   "button.filtro \"Bebé0\" 71×36",
+   "button.filtro \"Punto o elástica0\" 142×36"
+  ],
+  "texto14": 3,
+  "ejemplos14": [
+   "legend \"Para\" 12.8px",
+   "legend \"Tela\" 12.8px",
+   "legend \"Dificultad\" 12.8px"
+  ],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ }
+]

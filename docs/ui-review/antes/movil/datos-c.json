@@ -1,0 +1,249 @@
+[
+ {
+  "nombre": "c01-foto-vacia",
+  "ruta": "#/fichas/foto",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 6,
+  "campos": 1,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25"
+  ],
+  "texto14": 2,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px"
+  ],
+  "cuerpo16": 2,
+  "ejemplos16": [
+   "p.nota \"Sube una foto o un boceto de la prenda: \" 14.4px",
+   "p.nota \"Salen de la foto, sin IA. Van a las vari\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "c02-foto-cargada",
+  "ruta": "#/fichas/foto",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 10,
+  "campos": 3,
+  "menos44": 3,
+  "menos24": 2,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "input.visualmente-oculto \"\" 1×1",
+   "input \"\" 20×20"
+  ],
+  "texto14": 2,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px"
+  ],
+  "cuerpo16": 2,
+  "ejemplos16": [
+   "p.nota \"Sube una foto o un boceto de la prenda: \" 14.4px",
+   "p.nota \"La foto se envía a Gemini de Google. En \" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "c03-foto-sugerencias",
+  "ruta": "#/fichas/foto",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 15,
+  "campos": 8,
+  "menos44": 8,
+  "menos24": 7,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "input.visualmente-oculto \"\" 1×1",
+   "input \"\" 20×20",
+   "input \"\" 20×20",
+   "input \"\" 20×20",
+   "input \"\" 20×20"
+  ],
+  "texto14": 4,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "small.procedencia \"sugerido por la IA\" 12.8px",
+   "small.diseno-cambiar \"Ver los 5 diseños de este tipo\" 12.8px"
+  ],
+  "cuerpo16": 2,
+  "ejemplos16": [
+   "p.nota \"Sube una foto o un boceto de la prenda: \" 14.4px",
+   "p.nota \"Deja marcado lo que te sirve. En la fich\" 14.4px"
+  ],
+  "axe": [
+   {
+    "id": "label-content-name-mismatch",
+    "impacto": "serious",
+    "ayuda": "Elements must have their visible text as part of their accessible name",
+    "nodos": 1,
+    "ejemplos": [
+     ".diseno-elegido"
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "c04-dialogo-disenos",
+  "ruta": "#/fichas/foto",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 22,
+  "campos": 14,
+  "menos44": 9,
+  "menos24": 7,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "input.visualmente-oculto \"\" 1×1",
+   "input \"\" 20×20",
+   "input \"\" 20×20",
+   "input \"\" 20×20",
+   "input \"\" 20×20"
+  ],
+  "texto14": 5,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "small.procedencia \"sugerido por la IA\" 12.8px",
+   "small.diseno-cambiar \"Ver los 5 diseños de este tipo\" 12.8px"
+  ],
+  "cuerpo16": 2,
+  "ejemplos16": [
+   "p.nota \"Sube una foto o un boceto de la prenda: \" 14.4px",
+   "p.nota \"Deja marcado lo que te sirve. En la fich\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "c05-clientas-vacia",
+  "ruta": "#/clientas",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 10,
+  "campos": 2,
+  "menos44": 3,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "input \"\" 74×38",
+   "input \"\" 102×38"
+  ],
+  "texto14": 2,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px"
+  ],
+  "cuerpo16": 4,
+  "ejemplos16": [
+   "p.nota \"Las medidas de tus clientas son datos pe\" 14.4px",
+   "p.nota \"Todavía no tienes clientas. Agrega la pr\" 14.4px",
+   "p.nota \"Si tu marca tiene sus propias medidas po\" 14.4px",
+   "p.nota \"Sin tabla propia: el molde usa las talla\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "c06-clienta-nueva",
+  "ruta": "#/clientas",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 52,
+  "campos": 42,
+  "menos44": 4,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "summary \"Otras medidas\" 308×24",
+   "input \"\" 74×38",
+   "input \"\" 102×38"
+  ],
+  "texto14": 2,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px"
+  ],
+  "cuerpo16": 4,
+  "ejemplos16": [
+   "p.nota \"Las medidas de tus clientas son datos pe\" 14.4px",
+   "p.nota \"Todavía no tienes clientas. Agrega la pr\" 14.4px",
+   "p.nota \"Si tu marca tiene sus propias medidas po\" 14.4px",
+   "p.nota \"Sin tabla propia: el molde usa las talla\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "c07-clienta-error-medida",
+  "ruta": "#/clientas",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 52,
+  "campos": 42,
+  "menos44": 4,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "summary \"Otras medidas\" 308×24",
+   "input \"\" 74×38",
+   "input \"\" 102×38"
+  ],
+  "texto14": 2,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px"
+  ],
+  "cuerpo16": 4,
+  "ejemplos16": [
+   "p.nota \"Las medidas de tus clientas son datos pe\" 14.4px",
+   "p.nota \"Todavía no tienes clientas. Agrega la pr\" 14.4px",
+   "p.nota \"Si tu marca tiene sus propias medidas po\" 14.4px",
+   "p.nota \"Sin tabla propia: el molde usa las talla\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "c08-clienta-guardada",
+  "ruta": "#/clientas",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 55,
+  "campos": 42,
+  "menos44": 4,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "summary \"Otras medidas\" 308×24",
+   "input \"\" 74×38",
+   "input \"\" 102×38"
+  ],
+  "texto14": 4,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "strong \"Rosa Pérez\" 13.3333px",
+   "small \"Medida el 7 de dic de 2026: 2 medidas\" 11.1111px"
+  ],
+  "cuerpo16": 4,
+  "ejemplos16": [
+   "p.nota \"Las medidas de tus clientas son datos pe\" 14.4px",
+   "p.nota \"Clienta guardada.\" 14.4px",
+   "p.nota \"Si tu marca tiene sus propias medidas po\" 14.4px",
+   "p.nota \"Sin tabla propia: el molde usa las talla\" 14.4px"
+  ],
+  "axe": []
+ }
+]

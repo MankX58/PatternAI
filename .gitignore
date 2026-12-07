@@ -42,3 +42,9 @@ tmp/
 
 # Base local de desarrollo (PGlite)
 .pglite/
+
+# Revisión de UI: se versionan las capturas en claro (móvil y escritorio), los datos y los resúmenes.
+docs/ui-review/*/movil-oscuro/*.jpg
+docs/ui-review/*/escritorio-oscuro/*.jpg
+docs/ui-review/*/zoom200/*.jpg
+docs/ui-review/*/lighthouse/*.json

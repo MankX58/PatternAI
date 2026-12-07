@@ -1,0 +1,142 @@
+[
+ {
+  "nombre": "d01-mis-fichas-cargando",
+  "ruta": "#/fichas",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 6,
+  "campos": 0,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25"
+  ],
+  "texto14": 2,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px"
+  ],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "d02-mis-fichas-error",
+  "ruta": "#/fichas",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 6,
+  "campos": 0,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25"
+  ],
+  "texto14": 2,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px"
+  ],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "d03-ficha-que-no-existe",
+  "ruta": "#/fichas/no-existe",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 4,
+  "campos": 0,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25"
+  ],
+  "texto14": 2,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px"
+  ],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "d04-editor-no-guardo",
+  "ruta": "#/fichas/6d648c92-87a3-4d11-bd74-b768604e6ed2",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 95,
+  "campos": 45,
+  "menos44": 32,
+  "menos24": 11,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "button \"Línea\" 66×36",
+   "button \"Tipo de prenda\" 123×36",
+   "button \"Cantidades por talla\" 153×36",
+   "button \"Color de la variante 1\" 159×36",
+   "button \"Plano\" 67×36"
+  ],
+  "texto14": 32,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "button \"Línea\" 12.8px",
+   "button \"Tipo de prenda\" 12.8px",
+   "button \"Cantidades por talla\" 12.8px",
+   "button \"Color de la variante 1\" 12.8px"
+  ],
+  "cuerpo16": 10,
+  "ejemplos16": [
+   "p.estado \"No se pudo guardar. Se reintentará con e\" 14.4px",
+   "p.nota \"Te falta:\" 14.4px",
+   "p.nota \"El código y el hilo salen solos del colo\" 14.4px",
+   "p.nota \"El total suma un 4 % de merma de tela (r\" 14.4px"
+  ],
+  "axe": [
+   {
+    "id": "scrollable-region-focusable",
+    "impacto": "serious",
+    "ayuda": "Scrollable region must have keyboard access",
+    "nodos": 2,
+    "ejemplos": [
+     ".tabla-desliza:nth-child(2)",
+     ".tabla-desliza:nth-child(5)"
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "d05-foto-ia-no-disponible",
+  "ruta": "#/fichas/foto",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 10,
+  "campos": 3,
+  "menos44": 3,
+  "menos24": 2,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "input.visualmente-oculto \"\" 1×1",
+   "input \"\" 20×20"
+  ],
+  "texto14": 2,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px"
+  ],
+  "cuerpo16": 2,
+  "ejemplos16": [
+   "p.nota \"Sube una foto o un boceto de la prenda: \" 14.4px",
+   "p.nota \"La foto se envía a Gemini de Google. En \" 14.4px"
+  ],
+  "axe": []
+ }
+]

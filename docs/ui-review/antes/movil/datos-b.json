@@ -1,0 +1,531 @@
+[
+ {
+  "nombre": "b01-mis-fichas-vacia",
+  "ruta": "#/fichas",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 8,
+  "campos": 0,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25"
+  ],
+  "texto14": 2,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px"
+  ],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "b02-menu-cuenta",
+  "ruta": "#/fichas",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 12,
+  "campos": 0,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25"
+  ],
+  "texto14": 3,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "small \"ui-b-movil@example.com\" 13.3333px"
+  ],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ },
+ {
+  "nombre": "b03-mis-costos",
+  "ruta": "#/mis-costos",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 147,
+  "campos": 96,
+  "menos44": 14,
+  "menos24": 11,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "input \"\" 215×38",
+   "input \"\" 132×38",
+   "a \"Textti\" 37×19",
+   "a \"Textti\" 37×19",
+   "a \"Textti\" 37×19"
+  ],
+  "texto14": 6,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "span.falta-precio \"Lo pone la marca\" 12.8px"
+  ],
+  "cuerpo16": 3,
+  "ejemplos16": [
+   "p.nota \"Si no los pones, la ficha suma un 15 % d\" 14.4px",
+   "p.nota \"El IVA (19 %) va aparte. GAT\" 14.4px",
+   "p.nota \"Si compras más barato o a un proveedor f\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b04-mis-datos",
+  "ruta": "#/mis-datos",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 7,
+  "campos": 1,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25"
+  ],
+  "texto14": 2,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px"
+  ],
+  "cuerpo16": 1,
+  "ejemplos16": [
+   "p.nota \"Las medidas y las fotos no se envían a n\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b05-ficha-y-plano-con-sesion",
+  "ruta": "#/catalogo/vestido-bano-enterizo/ficha",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 37,
+  "campos": 20,
+  "menos44": 8,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "input \"\" 41×44",
+   "input \"\" 41×44",
+   "input \"\" 41×44",
+   "input \"\" 41×44",
+   "input \"\" 41×44"
+  ],
+  "texto14": 17,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 12.8px",
+   "a \"Ver el código del diseño\" 12.8px",
+   "span \"Redondo\" 12.8px",
+   "span \"Corazón\" 12.8px"
+  ],
+  "cuerpo16": 16,
+  "ejemplos16": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 12.8px",
+   "p.nota \"Vestido de baño de una pieza, con tirant\" 14.4px",
+   "li \"Contorno de pecho\" 14.4px",
+   "li \"Contorno de cintura\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b06-datos-de-la-marca",
+  "ruta": "#/catalogo/vestido-bano-enterizo/ficha",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 35,
+  "campos": 18,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25"
+  ],
+  "texto14": 17,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 12.8px",
+   "a \"Ver el código del diseño\" 12.8px",
+   "span \"Redondo\" 12.8px",
+   "span \"Corazón\" 12.8px"
+  ],
+  "cuerpo16": 17,
+  "ejemplos16": [
+   "p.atribucion \"Diseño propio de ConfeccIA (licencia MIT\" 12.8px",
+   "p.nota \"Vestido de baño de una pieza, con tirant\" 14.4px",
+   "p.nota \"Se piden una sola vez: con ellos se llen\" 14.4px",
+   "li \"Contorno de pecho\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b07-editor-desde-diseno",
+  "ruta": "#/fichas/db6a3290-232c-48a8-9808-3da12847a87a",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 187,
+  "campos": 98,
+  "menos44": 55,
+  "menos24": 11,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "button \"Cantidades por talla\" 153×36",
+   "button.hoja-zona.c4 \"FECHA: 2026-12-07\" 105×16",
+   "button.hoja-zona.c6 \"RESPONSABLE: Marta\" 159×16",
+   "button.hoja-zona.c2 \"FICHA No.: VB-001\" 52×16",
+   "button.hoja-zona.c6 \"MARCA: Taller Luz\" 159×16"
+  ],
+  "texto14": 60,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "button \"Cantidades por talla\" 12.8px",
+   "div.hoja-titulo \"FICHA TÉCNICA\" 7px",
+   "button.hoja-zona.c4 \"FECHA: 2026-12-07\" 7px",
+   "b \"FECHA\" 7px"
+  ],
+  "cuerpo16": 13,
+  "ejemplos16": [
+   "p.estado \"Guardado\" 14.4px",
+   "p.nota \"Te falta:\" 14.4px",
+   "p.nota \"4 opciones del diseño elegidas.\" 14.4px",
+   "p.nota \"El código y el hilo salen solos del colo\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b08-hoja-materiales",
+  "ruta": "#/fichas/db6a3290-232c-48a8-9808-3da12847a87a",
+  "zona": true,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 187,
+  "campos": 98,
+  "menos44": 55,
+  "menos24": 11,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "button \"Cantidades por talla\" 153×36",
+   "button.hoja-zona.c4 \"FECHA: 2026-12-07\" 105×16",
+   "button.hoja-zona.c6 \"RESPONSABLE: Marta\" 159×16",
+   "button.hoja-zona.c2 \"FICHA No.: VB-001\" 52×16",
+   "button.hoja-zona.c6 \"MARCA: Taller Luz\" 159×16"
+  ],
+  "texto14": 60,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "button \"Cantidades por talla\" 12.8px",
+   "div.hoja-titulo \"FICHA TÉCNICA\" 7px",
+   "button.hoja-zona.c4 \"FECHA: 2026-12-07\" 7px",
+   "b \"FECHA\" 7px"
+  ],
+  "cuerpo16": 13,
+  "ejemplos16": [
+   "p.estado \"Guardado\" 14.4px",
+   "p.nota \"Te falta:\" 14.4px",
+   "p.nota \"4 opciones del diseño elegidas.\" 14.4px",
+   "p.nota \"El código y el hilo salen solos del colo\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b09-hoja-procesos",
+  "ruta": "#/fichas/db6a3290-232c-48a8-9808-3da12847a87a",
+  "zona": true,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 207,
+  "campos": 107,
+  "menos44": 69,
+  "menos24": 11,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "button \"Cantidades por talla\" 153×36",
+   "button.hoja-zona.c4 \"FECHA: 2026-12-07\" 105×16",
+   "button.hoja-zona.c6 \"RESPONSABLE: Marta\" 159×16",
+   "button.hoja-zona.c2 \"FICHA No.: VB-001\" 52×16",
+   "button.hoja-zona.c6 \"MARCA: Taller Luz\" 159×16"
+  ],
+  "texto14": 54,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "button \"Cantidades por talla\" 12.8px",
+   "div.hoja-titulo \"FICHA TÉCNICA\" 7px",
+   "button.hoja-zona.c4 \"FECHA: 2026-12-07\" 7px",
+   "b \"FECHA\" 7px"
+  ],
+  "cuerpo16": 11,
+  "ejemplos16": [
+   "p.estado \"Guardado\" 14.4px",
+   "p.nota \"Te falta:\" 14.4px",
+   "p.nota \"4 opciones del diseño elegidas.\" 14.4px",
+   "p.nota \"El código y el hilo salen solos del colo\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b10-hoja-costos",
+  "ruta": "#/fichas/db6a3290-232c-48a8-9808-3da12847a87a",
+  "zona": true,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 147,
+  "campos": 64,
+  "menos44": 51,
+  "menos24": 11,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "button \"Cantidades por talla\" 153×36",
+   "button.hoja-zona.c4 \"FECHA: 2026-12-07\" 105×16",
+   "button.hoja-zona.c6 \"RESPONSABLE: Marta\" 159×16",
+   "button.hoja-zona.c2 \"FICHA No.: VB-001\" 52×16",
+   "button.hoja-zona.c6 \"MARCA: Taller Luz\" 159×16"
+  ],
+  "texto14": 57,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "button \"Cantidades por talla\" 12.8px",
+   "div.hoja-titulo \"FICHA TÉCNICA\" 7px",
+   "button.hoja-zona.c4 \"FECHA: 2026-12-07\" 7px",
+   "b \"FECHA\" 7px"
+  ],
+  "cuerpo16": 11,
+  "ejemplos16": [
+   "p.estado \"Guardado\" 14.4px",
+   "p.nota \"Te falta:\" 14.4px",
+   "p.nota \"4 opciones del diseño elegidas.\" 14.4px",
+   "p.nota \"El código y el hilo salen solos del colo\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b11-cotizacion",
+  "ruta": "#/fichas/db6a3290-232c-48a8-9808-3da12847a87a",
+  "zona": true,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 147,
+  "campos": 64,
+  "menos44": 51,
+  "menos24": 11,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "button \"Cantidades por talla\" 153×36",
+   "button.hoja-zona.c4 \"FECHA: 2026-12-07\" 105×16",
+   "button.hoja-zona.c6 \"RESPONSABLE: Marta\" 159×16",
+   "button.hoja-zona.c2 \"FICHA No.: VB-001\" 52×16",
+   "button.hoja-zona.c6 \"MARCA: Taller Luz\" 159×16"
+  ],
+  "texto14": 57,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "button \"Cantidades por talla\" 12.8px",
+   "div.hoja-titulo \"FICHA TÉCNICA\" 7px",
+   "button.hoja-zona.c4 \"FECHA: 2026-12-07\" 7px",
+   "b \"FECHA\" 7px"
+  ],
+  "cuerpo16": 11,
+  "ejemplos16": [
+   "p.estado \"Guardado\" 14.4px",
+   "p.nota \"Te falta:\" 14.4px",
+   "p.nota \"4 opciones del diseño elegidas.\" 14.4px",
+   "p.nota \"El código y el hilo salen solos del colo\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b12-compras",
+  "ruta": "#/fichas/db6a3290-232c-48a8-9808-3da12847a87a",
+  "zona": true,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 140,
+  "campos": 56,
+  "menos44": 47,
+  "menos24": 10,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "button \"Cantidades por talla\" 153×36",
+   "button.hoja-zona.c4 \"FECHA: 2026-12-07\" 105×16",
+   "button.hoja-zona.c6 \"RESPONSABLE: Marta\" 159×16",
+   "button.hoja-zona.c2 \"FICHA No.: VB-001\" 52×16",
+   "button.hoja-zona.c6 \"MARCA: Taller Luz\" 159×16"
+  ],
+  "texto14": 57,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "button \"Cantidades por talla\" 12.8px",
+   "div.hoja-titulo \"FICHA TÉCNICA\" 7px",
+   "button.hoja-zona.c4 \"FECHA: 2026-12-07\" 7px",
+   "b \"FECHA\" 7px"
+  ],
+  "cuerpo16": 12,
+  "ejemplos16": [
+   "p.estado \"Guardado\" 14.4px",
+   "p.nota \"Te falta:\" 14.4px",
+   "p.nota \"4 opciones del diseño elegidas.\" 14.4px",
+   "p.nota \"El código y el hilo salen solos del colo\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b13-orden-de-corte",
+  "ruta": "#/fichas/db6a3290-232c-48a8-9808-3da12847a87a",
+  "zona": true,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 140,
+  "campos": 57,
+  "menos44": 47,
+  "menos24": 10,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "button \"Cantidades por talla\" 153×36",
+   "button.hoja-zona.c4 \"FECHA: 2026-12-07\" 105×16",
+   "button.hoja-zona.c6 \"RESPONSABLE: Marta\" 159×16",
+   "button.hoja-zona.c2 \"FICHA No.: VB-001\" 52×16",
+   "button.hoja-zona.c6 \"MARCA: Taller Luz\" 159×16"
+  ],
+  "texto14": 57,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "button \"Cantidades por talla\" 12.8px",
+   "div.hoja-titulo \"FICHA TÉCNICA\" 7px",
+   "button.hoja-zona.c4 \"FECHA: 2026-12-07\" 7px",
+   "b \"FECHA\" 7px"
+  ],
+  "cuerpo16": 12,
+  "ejemplos16": [
+   "p.estado \"Guardado\" 14.4px",
+   "p.nota \"Te falta:\" 14.4px",
+   "p.nota \"4 opciones del diseño elegidas.\" 14.4px",
+   "p.nota \"El código y el hilo salen solos del colo\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b14-molde-del-proyecto",
+  "ruta": "#/fichas/db6a3290-232c-48a8-9808-3da12847a87a/molde",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 28,
+  "campos": 14,
+  "menos44": 16,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "input \"\" 74×38",
+   "input \"\" 102×38",
+   "input \"\" 41×44",
+   "input \"\" 41×44",
+   "input \"\" 41×44"
+  ],
+  "texto14": 8,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "small \"Equivalencia aproximada por busto o pech\" 12.8px",
+   "span \"Sin margen\" 12.8px",
+   "span \"0,6 cm\" 12.8px",
+   "span \"1 cm\" 12.8px"
+  ],
+  "cuerpo16": 6,
+  "ejemplos16": [
+   "p.nota \"Cambia la talla, tus medidas o las opcio\" 14.4px",
+   "p.nota \"Cuando el molde quede como lo quieres, g\" 14.4px",
+   "p.nota.paso-molde-nota \"Empieza por una talla estándar; si coses\" 14.4px",
+   "p.nota.paso-molde-nota \"Cada cambio se ve al instante. Si no sab\" 14.4px"
+  ],
+  "axe": []
+ },
+ {
+  "nombre": "b15-editor-en-blanco",
+  "ruta": "#/fichas/9835eb45-af15-4a74-8ad5-e77dd24f3aef",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 98,
+  "campos": 47,
+  "menos44": 32,
+  "menos24": 11,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25",
+   "button \"Tipo de prenda\" 123×36",
+   "button \"Descripción\" 104×36",
+   "button \"Cantidades por talla\" 153×36",
+   "button \"Color de la variante 1\" 159×36",
+   "button \"Plano\" 67×36"
+  ],
+  "texto14": 34,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "button \"Tipo de prenda\" 12.8px",
+   "button \"Descripción\" 12.8px",
+   "button \"Cantidades por talla\" 12.8px",
+   "button \"Color de la variante 1\" 12.8px"
+  ],
+  "cuerpo16": 10,
+  "ejemplos16": [
+   "p.estado \"Guardado\" 14.4px",
+   "p.nota \"Te falta:\" 14.4px",
+   "p.nota \"El código y el hilo salen solos del colo\" 14.4px",
+   "p.nota \"El total suma un 4 % de merma de tela (r\" 14.4px"
+  ],
+  "axe": [
+   {
+    "id": "scrollable-region-focusable",
+    "impacto": "serious",
+    "ayuda": "Scrollable region must have keyboard access",
+    "nodos": 2,
+    "ejemplos": [
+     ".tabla-desliza:nth-child(2)",
+     ".tabla-desliza:nth-child(5)"
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "b16-mis-fichas-con-fichas",
+  "ruta": "#/fichas",
+  "zona": false,
+  "titulo": "ConfeccIA",
+  "desborde": 0,
+  "controles": 8,
+  "campos": 0,
+  "menos44": 1,
+  "menos24": 0,
+  "ejemplos44": [
+   "a.marca \"ConfeccIA\" 123×25"
+  ],
+  "texto14": 8,
+  "ejemplos14": [
+   "span \"Catálogo\" 12.8px",
+   "span \"Mis fichas\" 12.8px",
+   "span.ficha-numero \"FT-001\" 12.8px",
+   "span.ficha-tallas.medida \"S M L XL\" 12.8px",
+   "small.ficha-fecha \"7 de dic de 2026\" 10.6667px",
+   "span.ficha-numero \"VB-001\" 12.8px"
+  ],
+  "cuerpo16": 0,
+  "ejemplos16": [],
+  "axe": []
+ }
+]
